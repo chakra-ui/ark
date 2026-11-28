@@ -60,7 +60,7 @@ goes inside the child. If the child is replaced, the new child receives the prop
 Load every component from a CDN with one module script:
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@ark-ui/web@0/dist/cdn/ark-web.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@ark-ui/web@6/dist/cdn/ark-web.js"></script>
 ```
 
 `ark-web.js` is a single file with all components and their dependencies. To load only what a page uses, import the
@@ -68,8 +68,8 @@ per-component entries instead. They share one common chunk:
 
 ```html
 <script type="module">
-  import 'https://cdn.jsdelivr.net/npm/@ark-ui/web@0/dist/cdn/select.js'
-  import 'https://cdn.jsdelivr.net/npm/@ark-ui/web@0/dist/cdn/dialog.js'
+  import 'https://cdn.jsdelivr.net/npm/@ark-ui/web@6/dist/cdn/select.js'
+  import 'https://cdn.jsdelivr.net/npm/@ark-ui/web@6/dist/cdn/dialog.js'
 </script>
 ```
 
