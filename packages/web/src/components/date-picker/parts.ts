@@ -3,7 +3,19 @@ import { num, str } from '../../utils/attrs.js'
 import { definePart, wrapped, wrappedButton } from '../../utils/define.js'
 import { definePresencePart } from '../../utils/presence.js'
 import { repeat, templateOf } from '../../utils/repeat.js'
-import { autoText, cellOf, dates, items, markAutoText, offsetOf, root, rowsOf, tablePropsOf, viewOf } from './shared.js'
+import {
+  autoText,
+  cellOf,
+  dates,
+  items,
+  markAutoText,
+  offsetOf,
+  root,
+  rowIndexes,
+  rowsOf,
+  tablePropsOf,
+  viewOf,
+} from './shared.js'
 
 type Api = datePicker.Api
 
@@ -40,6 +52,61 @@ export const DatePickerTrigger = definePart<Api, datePicker.TriggerState>({
   target: wrappedButton,
   props: (api) => api.getTriggerProps(),
   state: (api) => api.getTriggerState(),
+})
+
+export const DatePickerValueText = definePart<Api>({
+  tag: 'ark-date-picker-value-text',
+  root,
+  attributes: ['placeholder', 'separator'],
+  display: 'inline',
+  setup: markAutoText,
+  props: () => ({ 'data-scope': 'date-picker', 'data-part': 'value-text' }),
+  render: (api, el) => {
+    if (!autoText.has(el)) return
+    const text = api.valueAsString.join(str(el, 'separator') ?? ', ') || (str(el, 'placeholder') ?? '')
+    if (el.textContent !== text) el.textContent = text
+  },
+})
+
+const optionKeys = new WeakMap<HTMLSelectElement, string>()
+
+const fillOptions = (select: HTMLSelectElement, options: datePicker.Cell[], value: number) => {
+  const key = options.map((o) => `${o.value}:${o.label}:${!!o.disabled}`).join()
+  if (optionKeys.get(select) !== key) {
+    optionKeys.set(select, key)
+    select.replaceChildren(
+      ...options.map((o) => {
+        const option = select.ownerDocument.createElement('option')
+        option.value = String(o.value)
+        option.textContent = o.label
+        option.disabled = !!o.disabled
+        return option
+      }),
+    )
+  }
+  select.value = String(value)
+}
+
+export const DatePickerMonthSelect = definePart<Api>({
+  tag: 'ark-date-picker-month-select',
+  root,
+  target: wrapped('select'),
+  props: (api) => api.getMonthSelectProps(),
+  render: (api, el) => {
+    const select = el.querySelector<HTMLSelectElement>(':scope > select')
+    if (select) fillOptions(select, api.getMonths(), api.visibleRange.start.month)
+  },
+})
+
+export const DatePickerYearSelect = definePart<Api>({
+  tag: 'ark-date-picker-year-select',
+  root,
+  target: wrapped('select'),
+  props: (api) => api.getYearSelectProps(),
+  render: (api, el) => {
+    const select = el.querySelector<HTMLSelectElement>(':scope > select')
+    if (select) fillOptions(select, api.getYears(), api.visibleRange.start.year)
+  },
 })
 
 export const DatePickerClearTrigger = definePart<Api>({
@@ -166,7 +233,10 @@ export const DatePickerTableBody = definePart<Api>({
         template,
         rowsOf(api, el),
         (_, i) => String(i),
-        (node, row) => items.set(node, row),
+        (node, row, index) => {
+          items.set(node, row)
+          rowIndexes.set(node, index)
+        },
       )
   },
 })
@@ -245,5 +315,29 @@ export const DatePickerTableCellTrigger = definePart<Api, CellState>({
   render: (_, el) => {
     const cell = cellOf(el)
     if (cell && autoText.has(el)) el.textContent = cell.label
+  },
+})
+
+export const DatePickerWeekNumberHeaderCell = definePart<Api>({
+  tag: 'ark-date-picker-week-number-header-cell',
+  root,
+  display: 'table-cell',
+  props: (api, el) => ({ role: 'columnheader', ...api.getWeekNumberHeaderCellProps(tablePropsOf(el)) }),
+})
+
+export const DatePickerWeekNumberCell = definePart<Api>({
+  tag: 'ark-date-picker-week-number-cell',
+  root,
+  display: 'table-cell',
+  setup: markAutoText,
+  props: (api, el) => {
+    const row = el.closest('ark-date-picker-table-row')
+    const week = (row && (items.get(row) as datePicker.DateValue[] | undefined)) ?? []
+    return api.getWeekNumberCellProps({ week, weekIndex: (row && rowIndexes.get(row)) ?? 0 })
+  },
+  render: (api, el) => {
+    const row = el.closest('ark-date-picker-table-row')
+    const week = row && (items.get(row) as datePicker.DateValue[] | undefined)
+    if (week && autoText.has(el)) el.textContent = String(api.getWeekNumber(week))
   },
 })

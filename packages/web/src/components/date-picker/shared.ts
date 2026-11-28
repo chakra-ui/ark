@@ -1,3 +1,4 @@
+import { parseAbsoluteToLocal, parseDateTime } from '@internationalized/date'
 import * as datePicker from '@zag-js/date-picker'
 import { num, str } from '../../utils/attrs.js'
 
@@ -6,9 +7,17 @@ export const root = 'ark-date-picker'
 type Api = datePicker.Api
 type View = datePicker.DateView
 
+const zoned = /(Z|[+-]\d{2}:?\d{2})$/
+
+export const parseValue = (values: (string | Date)[]): datePicker.DateValue[] =>
+  values.map((value) => {
+    if (typeof value !== 'string' || !value.includes('T')) return datePicker.parse(value)
+    return zoned.test(value) ? parseAbsoluteToLocal(value) : parseDateTime(value)
+  })
+
 export const dates = (el: Element, name: string) => {
   const value = el.getAttribute(name)
-  return value ? datePicker.parse(value.split(',').map((item) => item.trim())) : undefined
+  return value ? parseValue(value.split(',').map((item) => item.trim())) : undefined
 }
 
 export const date = (el: Element, name: string) => dates(el, name)?.[0]
@@ -66,6 +75,9 @@ export function rowsOf(api: Api, body: Element): Row[] {
 
 /** Item a stamped node renders: a weekday, a row, or a cell's date. */
 export const items = new WeakMap<Element, unknown>()
+
+/** A stamped body row's index, for week numbers. */
+export const rowIndexes = new WeakMap<Element, number>()
 
 export function cellOf(part: Element) {
   const cell = part.closest<HTMLElement>('ark-date-picker-table-cell')

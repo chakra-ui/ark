@@ -1,7 +1,7 @@
 import * as datePicker from '@zag-js/date-picker'
 import { controlled, num, positioning, positioningAttributes, str } from '../../utils/attrs.js'
 import { definePresenceRoot } from '../../utils/presence.js'
-import { date, dates, root } from './shared.js'
+import { date, dates, parseValue, root } from './shared.js'
 
 definePresenceRoot<datePicker.Api>({
   properties: ['createCalendar', 'isDateUnavailable', 'format', 'parse', 'ids', 'translations', 'positioning'],
@@ -48,7 +48,7 @@ definePresenceRoot<datePicker.Api>({
     },
     value: {
       get: (api) => api.value.map(String),
-      set: (api, value) => api.setValue(datePicker.parse(value as string[])),
+      set: (api, value) => api.setValue(parseValue(value as (string | Date)[])),
     },
     view: {
       get: (api) => api.view,
