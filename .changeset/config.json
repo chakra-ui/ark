@@ -2,7 +2,9 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": "./changelog-release-line.cjs",
   "commit": false,
-  "fixed": [["@ark-ui/react", "@ark-ui/solid", "@ark-ui/svelte", "@ark-ui/vue", "@ark-ui/codemod"]],
+  "fixed": [
+    ["@ark-ui/react", "@ark-ui/solid", "@ark-ui/svelte", "@ark-ui/vue", "@ark-ui/codemod", "@ark-ui/mcp", "@ark-ui/web"]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "v6",
