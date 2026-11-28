@@ -8,7 +8,11 @@ import { mount as Locale } from '../examples/locale.js'
 import { mount as MinMax } from '../examples/min-max.js'
 import { mount as MultiSelection } from '../examples/multi-selection.js'
 import { mount as RangeSelection } from '../examples/range-selection.js'
+import { mount as MonthYearSelect } from '../examples/month-year-select.js'
+import { mount as TriggerValue } from '../examples/trigger-value.js'
 import { mount as Unavailable } from '../examples/unavailable.js'
+import { mount as WeekNumbers } from '../examples/week-numbers.js'
+import { mount as WithTime } from '../examples/with-time.js'
 import { mount } from '../../../test-utils.js'
 
 const user = userEvent.setup()
@@ -357,4 +361,75 @@ test('an inline calendar is always shown and stays open after selecting', async 
   await waitFor(() => expect(lastValue(valuechange)).toEqual(['2025-03-20']))
   expect(screen.getByRole('grid')).toBeVisible()
   expect(day('Selected date. Thursday, March 20, 2025')).toHaveAttribute('data-selected', '')
+})
+
+test('the value text shows the placeholder, then the selected date', async () => {
+  await setup(TriggerValue)
+  const valueText = document.querySelector('ark-date-picker-value-text')!
+  expect(valueText).toHaveTextContent('Select date')
+
+  await open()
+  await user.click(day('Choose Thursday, March 20, 2025'))
+
+  await waitFor(() => expect(valueText).toHaveTextContent('3/20/2025'))
+
+  picker().value = []
+  await waitFor(() => expect(valueText).toHaveTextContent('Select date'))
+})
+
+test('the month and year selects move the calendar and follow its navigation', async () => {
+  await setup(MonthYearSelect)
+  await open()
+  const month = screen.getByRole('combobox', { name: 'Select month' }) as HTMLSelectElement
+  const year = screen.getByRole('combobox', { name: 'Select year' }) as HTMLSelectElement
+  expect(month.value).toBe('3')
+  expect(year.value).toBe('2025')
+  expect(month.options).toHaveLength(12)
+  expect(month.options[0]).toHaveTextContent('January')
+
+  await user.selectOptions(month, '7')
+  await waitFor(() => expect(day(/Tuesday, July 15, 2025/)).toBeInTheDocument())
+
+  await user.selectOptions(year, '2030')
+  await waitFor(() => expect(day(/July 15, 2030/)).toBeInTheDocument())
+
+  await user.click(screen.getByRole('button', { name: 'Switch to next month' }))
+  await waitFor(() => expect(month.value).toBe('8'))
+  expect(year.value).toBe('2030')
+})
+
+test('week numbers label each row of the day grid', async () => {
+  await setup(WeekNumbers)
+  await open()
+  const grid = screen.getByRole('grid')
+  const header = document.querySelector('ark-date-picker-week-number-header-cell')!
+  expect(header).toHaveAttribute('role', 'columnheader')
+  expect(header).toHaveAttribute('aria-label', 'Wk')
+  const rowHeaders = within(grid).getAllByRole('rowheader')
+  expect(rowHeaders.length).toBe(within(grid).getAllByRole('row').length)
+  expect(rowHeaders[0]).toHaveTextContent('8')
+  expect(rowHeaders[0]).toHaveAccessibleName('Week 8')
+
+  await user.click(screen.getByRole('button', { name: 'Switch to next month' }))
+  await waitFor(() => expect(within(grid).getAllByRole('rowheader')[0]).toHaveTextContent('13'))
+})
+
+test('a default value with a time keeps its time', async () => {
+  await setup(WithTime)
+  const valueText = document.querySelector('ark-date-picker-value-text')!
+  expect(String(picker().value[0])).toBe('2025-01-29T14:30:00')
+  expect(valueText).toHaveTextContent('Jan 29, 2025, 2:30 PM')
+  expect(document.querySelector<HTMLInputElement>('input[type="time"]')!.value).toBe('14:30')
+
+  await open()
+  await user.click(day('Choose Saturday, January 4, 2025'))
+  await waitFor(() => expect(valueText).toHaveTextContent('Jan 4, 2025, 2:30 PM'))
+})
+
+test('the value property accepts dates, date-times and Date objects', async () => {
+  await setup(Basic)
+  picker().value = ['2025-03-20T09:15']
+  await waitFor(() => expect(String(picker().value[0])).toBe('2025-03-20T09:15:00'))
+  picker().value = [new Date(2025, 2, 21)] as unknown as string[]
+  await waitFor(() => expect(String(picker().value[0])).toBe('2025-03-21'))
 })

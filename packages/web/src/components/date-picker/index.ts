@@ -25,7 +25,12 @@ import type {
   DatePickerTrigger,
   DatePickerView,
   DatePickerViewControl,
+  DatePickerValueText,
   DatePickerViewTrigger,
+  DatePickerMonthSelect,
+  DatePickerYearSelect,
+  DatePickerWeekNumberCell,
+  DatePickerWeekNumberHeaderCell,
 } from './parts.js'
 
 export type { Api as DatePickerApi } from '@zag-js/date-picker'
@@ -63,6 +68,11 @@ declare global {
     'ark-date-picker-table-cell-trigger': InstanceType<typeof DatePickerTableCellTrigger>
     'ark-date-picker-control': InstanceType<typeof DatePickerControl>
     'ark-date-picker-content': InstanceType<typeof DatePickerContent>
+    'ark-date-picker-value-text': InstanceType<typeof DatePickerValueText>
+    'ark-date-picker-month-select': InstanceType<typeof DatePickerMonthSelect>
+    'ark-date-picker-year-select': InstanceType<typeof DatePickerYearSelect>
+    'ark-date-picker-week-number-header-cell': InstanceType<typeof DatePickerWeekNumberHeaderCell>
+    'ark-date-picker-week-number-cell': InstanceType<typeof DatePickerWeekNumberCell>
   }
 }
 
