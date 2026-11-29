@@ -8,6 +8,7 @@ import { mount as ContextLazyMountExample } from './examples/context-lazy-mount.
 import { mount as ContextExample } from './examples/context.js'
 import { mount as ControlledExample } from './examples/controlled.js'
 import { mount as FilteringExample } from './examples/filtering.js'
+import { mount as FilteringSubmenuExample } from './examples/filtering-submenu.js'
 import { mount as GroupExample } from './examples/group.js'
 import { mount as LinksExample } from './examples/links.js'
 import { mount as MenuInDialogExample } from './examples/menu-in-dialog.js'
@@ -34,6 +35,8 @@ export const Context: StoryObj = { name: 'Context', render: renderExample(Contex
 export const Controlled: StoryObj = { name: 'Controlled', render: renderExample(ControlledExample) }
 
 export const Filtering: StoryObj = { name: 'Filtering', render: renderExample(FilteringExample) }
+
+export const FilteringSubmenu: StoryObj = { name: 'Filtering Submenu', render: renderExample(FilteringSubmenuExample) }
 
 export const Group: StoryObj = { name: 'Group', render: renderExample(GroupExample) }
 
