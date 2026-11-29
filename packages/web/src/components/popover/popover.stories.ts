@@ -16,6 +16,8 @@ import { mount as PositioningExample } from './examples/positioning.js'
 import { mount as SameWidthExample } from './examples/same-width.js'
 import { mount as TextSelectionExample } from './examples/text-selection.js'
 import { mount as WithDialogExample } from './examples/with-dialog.js'
+import { mount as RenderExample } from './examples/render.js'
+import { mount as AsChildExample } from './examples/as-child.js'
 
 const meta: Meta = { title: 'Components / Popover' }
 export default meta
@@ -54,3 +56,7 @@ export const SameWidth: StoryObj = { name: 'Same Width', render: renderExample(S
 export const WithDialog: StoryObj = { name: 'With Dialog', render: renderExample(WithDialogExample) }
 
 export const TextSelection: StoryObj = { name: 'Text Selection', render: renderExample(TextSelectionExample) }
+
+export const Render: StoryObj = { name: 'Render', render: renderExample(RenderExample) }
+
+export const AsChild: StoryObj = { name: 'As Child', render: renderExample(AsChildExample) }
