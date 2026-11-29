@@ -3,9 +3,14 @@ import userEvent from '@testing-library/user-event'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Controlled } from '../examples/controlled.js'
+import { mount as IndentBackground } from '../examples/indent-background.js'
 import { mount } from '../../../test-utils.js'
 
 const user = userEvent.setup()
+
+afterEach(() => {
+  document.body.innerHTML = ''
+})
 
 const findOpenDrawer = async () => {
   const dialog = await screen.findByRole('dialog')
@@ -72,4 +77,40 @@ test('a controlled drawer stays open until its open attribute changes', async ()
   drawer.setAttribute('open', 'false')
 
   await waitFor(() => expect(dialog).not.toBeVisible())
+})
+
+test('a drawer inside a stack activates the indent and its background while open', async () => {
+  mount(IndentBackground)
+  const indent = document.querySelector('ark-drawer-indent')!
+  const background = document.querySelector('ark-drawer-indent-background')!
+  await waitFor(() => expect(indent).toHaveAttribute('data-inactive'))
+  expect(background).toHaveAttribute('data-inactive')
+  expect(indent).not.toHaveAttribute('data-active')
+
+  await user.click(await screen.findByRole('button', { name: 'Open Drawer' }))
+  const dialog = await findOpenDrawer()
+  expect(dialog).toHaveAccessibleName('Notifications')
+
+  await waitFor(() => expect(indent).toHaveAttribute('data-active'))
+  expect(background).toHaveAttribute('data-active')
+  expect(indent).not.toHaveAttribute('data-inactive')
+  expect(document.querySelector('ark-drawer-stack')!.snapshot.openCount).toBe(1)
+
+  await user.click(screen.getByRole('button', { name: 'Close' }))
+
+  await waitFor(() => expect(indent).toHaveAttribute('data-inactive'))
+  expect(background).toHaveAttribute('data-inactive')
+  expect(document.querySelector('ark-drawer-stack')!.snapshot.active).toBe(false)
+})
+
+test('a drawer outside a stack leaves the indent of another stack alone', async () => {
+  mount(IndentBackground)
+  mount(Basic)
+  const indent = document.querySelector('ark-drawer-indent')!
+  await waitFor(() => expect(indent).toHaveAttribute('data-inactive'))
+
+  await user.click(await screen.findByRole('button', { name: 'Open' }))
+  await findOpenDrawer()
+
+  expect(indent).toHaveAttribute('data-inactive')
 })
