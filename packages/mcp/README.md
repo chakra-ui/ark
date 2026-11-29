@@ -1,7 +1,7 @@
 # Ark UI MCP Server
 
 An MCP server providing AI assistants with access to Ark UI components, examples, documentation, and styling guides
-across React, Vue, Svelte, and Solid.js frameworks.
+across React, Vue, Svelte, Solid.js and Web Components.
 
 ## Features
 
@@ -9,7 +9,7 @@ across React, Vue, Svelte, and Solid.js frameworks.
 - **Example Retrieval**: Get complete, runnable code examples
 - **Documentation Search**: Search docs and fetch full page content
 - **Styling Guides**: Access CSS variables and data attributes for customization
-- **Multi-Framework**: Support for React, Vue, Svelte, and Solid.js
+- **Multi-Framework**: Support for React, Vue, Svelte, Solid.js and Web Components (`@ark-ui/web`)
 
 ## Available Tools
 
