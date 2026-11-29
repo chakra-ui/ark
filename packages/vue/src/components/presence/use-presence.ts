@@ -46,6 +46,7 @@ export const usePresence = (props: MaybeRefOrGetter<UsePresenceProps>, emit?: Em
       const isPresent = api.value.present
       if (isPresent) wasEverPresent.value = true
     },
+    { immediate: true },
   )
 
   watch(nodeRef, () => {

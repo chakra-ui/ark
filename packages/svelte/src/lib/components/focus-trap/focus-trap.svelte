@@ -42,7 +42,8 @@
 
   $effect(() => {
     if (!localNode || trapProps.disabled) return
-    return trapFocus(localNode, trapProps)
+    const autoFocusNode = localNode.querySelector<HTMLElement>('[autofocus], [data-autofocus]')
+    return trapFocus(localNode, { ...trapProps, initialFocus: trapProps.initialFocus || autoFocusNode || undefined })
   })
 
   function setNode(node: HTMLDivElement | null) {

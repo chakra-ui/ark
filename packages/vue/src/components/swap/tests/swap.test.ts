@@ -45,8 +45,7 @@ describe('Swap', () => {
     await waitFor(() => expect(screen.getByText('On')).toBeVisible())
   })
 
-  // use-presence.ts:43-49 watches present without immediate, so an initially present indicator never sets wasEverPresent and stays mounted
-  it.skip('should remove the hidden indicator when unmountOnExit', async () => {
+  it('should remove the hidden indicator when unmountOnExit', async () => {
     render(ComponentUnderTest, { props: { unmountOnExit: true } })
 
     await user.click(screen.getByRole('button', { name: 'Toggle' }))

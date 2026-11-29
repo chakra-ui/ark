@@ -39,7 +39,7 @@
   let { head, onMount, onUnmount, srcdoc, ref = $bindable(null), ...localProps }: FrameProps = $props()
 
   let frameRef: HTMLIFrameElement | null = $state(null)
-  let mountNode: HTMLElement | null = $derived(frameRef ? getMountNode(frameRef) : null)
+  let mountNode: HTMLElement | null = $state(null)
 
   $effect(() => {
     if (!frameRef) return
@@ -50,6 +50,7 @@
     doc.open()
     doc.write(srcdoc ?? initialSrcDoc)
     doc.close()
+    mountNode = getMountNode(frameRef)
   })
 
   $effect(() => {

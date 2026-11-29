@@ -44,11 +44,18 @@ export const FocusTrap = forwardRef<HTMLDivElement, FocusTrapProps>((props, ref)
   ])
   const composedRefs = useComposedRefs(localRef, ref)
 
+  const optionsRef = useRef(trapProps)
+  optionsRef.current = trapProps
+
   useSafeLayoutEffect(() => {
     const node = localRef.current
     if (!node || trapProps.disabled) return
-    return trapFocus(node, trapProps)
-  }, [ref, trapProps])
+    return trapFocus(node, {
+      ...optionsRef.current,
+      onActivate: () => optionsRef.current.onActivate?.(),
+      onDeactivate: () => optionsRef.current.onDeactivate?.(),
+    })
+  }, [trapProps.disabled])
 
   return <ark.div ref={composedRefs} {...localProps} />
 })

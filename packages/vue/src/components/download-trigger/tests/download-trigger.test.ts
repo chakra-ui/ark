@@ -67,8 +67,7 @@ describe('DownloadTrigger', () => {
     expect(await downloads[0].blob.text()).toBe('a,b\n1,2')
   })
 
-  // download-trigger.vue:30-33 handles its own @click before the fallthrough onClick runs, so preventDefault comes too late
-  it.skip('should not download when the click handler prevents default', async () => {
+  it('should not download when the click handler prevents default', async () => {
     const downloads = captureDownloads()
     const onClick = vi.fn((event: MouseEvent) => event.preventDefault())
     render(ComponentUnderTest, { attrs: { onClick } })
