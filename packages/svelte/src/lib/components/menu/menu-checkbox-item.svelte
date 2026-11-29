@@ -21,9 +21,7 @@
   let { ref = $bindable(null), checked = $bindable<boolean>(), ...props }: MenuCheckboxItemProps = $props()
 
   const [partialOptionItemProps, localProps] = $derived(
-    // @ts-expect-error - TODO: fix this
-    createSplitProps<PartialOptionItemProps>()(props, [
-      'checked',
+    createSplitProps<Omit<PartialOptionItemProps, 'checked'>>()(props, [
       'closeOnSelect',
       'disabled',
       'onCheckedChange',
