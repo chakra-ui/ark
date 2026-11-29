@@ -8,7 +8,7 @@ import { mount as Invalid } from '../examples/invalid.js'
 import { mount as Item } from '../examples/item.js'
 import { mount as Select } from '../examples/select.js'
 import { mount as ServerErrors } from '../examples/server-errors.js'
-import { mount as ShadowRoot } from '../examples/shadow-root.js'
+import { mount as ShadowDom } from '../examples/shadow-dom.js'
 import { mount as Textarea } from '../examples/textarea.js'
 import { mount as Validation } from '../examples/validation.js'
 import { mount as CheckboxWithField } from '../../checkbox/examples/with-field.js'
@@ -138,7 +138,7 @@ test('each field item gets its own control id and the label targets one of them'
 })
 
 test('a field inside a shadow root links its input and error', async () => {
-  const root = mount(ShadowRoot)
+  const root = mount(ShadowDom)
   const shadow = root.firstElementChild!.shadowRoot! as unknown as HTMLElement
 
   const input = await findNative(() => within(shadow).findByRole('textbox', { name: 'Email' }), 'input')
