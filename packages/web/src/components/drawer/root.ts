@@ -2,6 +2,7 @@ import * as drawer from '@zag-js/drawer'
 
 import { controlled, num, str } from '../../utils/attrs.js'
 import { definePresenceRoot } from '../../utils/presence.js'
+import { stackOf } from './stack.js'
 import { dirOf, focusEl, root, snapPointOf, snapPointsOf, swipeDirectionOf, unlessFalse } from './shared.js'
 
 type Role = NonNullable<drawer.Props['role']>
@@ -34,7 +35,7 @@ definePresenceRoot<drawer.Api>({
     'initial-focus',
     'final-focus',
   ],
-  properties: ['initialFocusEl', 'finalFocusEl', 'ids'],
+  properties: ['initialFocusEl', 'finalFocusEl', 'ids', 'stack'],
   state: {
     open: {
       get: (api) => api.open,
@@ -66,6 +67,7 @@ definePresenceRoot<drawer.Api>({
     preventDragOnScroll: unlessFalse(el, 'prevent-drag-on-scroll'),
     initialFocusEl: focusEl(el, 'initial-focus'),
     finalFocusEl: focusEl(el, 'final-focus'),
+    stack: stackOf(el),
   }),
 
   events: {
