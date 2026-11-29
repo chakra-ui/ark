@@ -15,7 +15,7 @@ export interface DownloadTriggerProps
 </script>
 
 <script setup lang="ts">
-import { computed, useAttrs } from 'vue'
+import { useAttrs } from 'vue'
 import { ark } from '../factory.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { useDownload } from './use-download.ts'
@@ -24,10 +24,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = defineProps<DownloadTriggerProps>()
 const attrs = useAttrs()
-const restAttrs = computed(() => {
-  const { onClick: _, ...rest } = attrs
-  return rest
-})
+const withoutClick = ({ onClick: _, ...rest }: Record<string, unknown>) => rest
 
 const { download } = useDownload(() => ({
   fileName: props.fileName,
@@ -46,7 +43,7 @@ useForwardExpose()
 </script>
 
 <template>
-  <ark.button v-bind="restAttrs" :as-child="asChild" type="button" @click="handleClick">
+  <ark.button type="button" v-bind="withoutClick($attrs)" :as-child="asChild" @click="handleClick">
     <template v-if="$slots.render" #render="scope">
       <slot name="render" v-bind="scope" />
     </template>
