@@ -1,6 +1,7 @@
 import * as dateInput from '@zag-js/date-input'
 
 import { num, str } from '../../utils/attrs.js'
+import { parseDateValues } from '../../utils/date-value.js'
 import { defineRoot } from '../../utils/define.js'
 import { type Api, date, dates, root } from './shared.js'
 
@@ -28,6 +29,8 @@ defineRoot<Api>({
     'time-zone',
     'granularity',
     'max-granularity',
+    'hide-time-zone',
+    'should-force-leading-zeros',
     'hour-cycle',
     'selection-mode',
     'disabled',
@@ -41,7 +44,8 @@ defineRoot<Api>({
   state: {
     value: {
       get: (api) => api.value.map(String),
-      set: (api, value: string[] | null) => (value?.length ? api.setValue(dateInput.parse(value)) : api.clearValue()),
+      set: (api, value: string[] | null, el) =>
+        value?.length ? api.setValue(parseDateValues(value, str(el, 'time-zone'))) : api.clearValue(),
     },
   },
   props: (el) => ({
@@ -53,6 +57,8 @@ defineRoot<Api>({
     timeZone: str(el, 'time-zone'),
     granularity: str<Granularity>(el, 'granularity'),
     maxGranularity: str<MaxGranularity>(el, 'max-granularity'),
+    hideTimeZone: el.hasAttribute('hide-time-zone'),
+    shouldForceLeadingZeros: el.hasAttribute('should-force-leading-zeros'),
     hourCycle: hourCycleOf(el),
     selectionMode: str<dateInput.SelectionMode>(el, 'selection-mode'),
     disabled: el.hasAttribute('disabled'),
