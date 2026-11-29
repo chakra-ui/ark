@@ -9,6 +9,10 @@ export interface AsyncList<T, C = string> extends asyncList.Api<T, C> {
    */
   subscribe: (listener: (list: AsyncList<T, C>) => void) => VoidFunction
   /**
+   * Updates the list's props after creation. Changing `dependencies` reloads the list
+   */
+  setProps: (props: Partial<AsyncListProps<T, C>>) => void
+  /**
    * Stops the list, aborting any pending load
    */
   destroy: VoidFunction
@@ -19,6 +23,8 @@ export function createAsyncList<T, C = string>(props: AsyncListProps<T, C>): Asy
   const api = () => asyncList.connect(machine.service)
   const list = {
     subscribe: (listener) => machine.subscribe(() => listener(list)),
+    // updateProps merges partial props at runtime; its type asks for the full set
+    setProps: (props) => machine.updateProps(props as AsyncListProps<T, C>),
     destroy: () => machine.stop(),
   } as AsyncList<T, C>
   for (const key of Object.keys(api()) as (keyof asyncList.Api<T, C>)[]) {
