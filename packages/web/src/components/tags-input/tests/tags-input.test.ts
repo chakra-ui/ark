@@ -9,6 +9,7 @@ import { mount as Delimiter } from '../examples/delimiter.js'
 import { mount as DisabledEditing } from '../examples/disabled-editing.js'
 import { mount as MaxWithOverflow } from '../examples/max-with-overflow.js'
 import { mount as PasteBehavior } from '../examples/paste-behavior.js'
+import { mount as ProgrammaticControl } from '../examples/programmatic-control.js'
 import { mount as Readonly } from '../examples/readonly.js'
 import { mount as SanitizeValue } from '../examples/sanitize-value.js'
 import { mount as Validation } from '../examples/validation.js'
@@ -267,4 +268,36 @@ test('a controlled tags input keeps its value attribute in sync and follows it w
 
   await waitFor(() => expect(tags()).toEqual(['Svelte']))
   expect(hiddenInput()).toHaveValue('Svelte')
+})
+
+test('addValue and clearValue on the element add and clear tags, before and after it starts', async () => {
+  mount(Basic)
+  const el = root()
+  const changed = listenFor('valuechange')
+
+  el.addValue('React')
+  await el.ready
+  el.addValue('Vue')
+
+  await waitFor(() => expect(tags()).toEqual(['React', 'Vue']))
+  expect(hiddenInput()).toHaveValue('React, Vue')
+  expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ value: ['React', 'Vue'] }))
+
+  el.clearValue()
+
+  await waitFor(() => expect(tags()).toEqual([]))
+})
+
+test('the programmatic control buttons add, set and clear tags', async () => {
+  mount(ProgrammaticControl)
+
+  await user.click(screen.getByRole('button', { name: 'Add React' }))
+  await user.click(screen.getByRole('button', { name: 'Add Solid' }))
+  await waitFor(() => expect(tags()).toEqual(['React', 'Solid']))
+
+  await user.click(screen.getByRole('button', { name: 'Set to Vue & Svelte' }))
+  await waitFor(() => expect(tags()).toEqual(['Vue', 'Svelte']))
+
+  await user.click(screen.getByRole('button', { name: 'Clear All' }))
+  await waitFor(() => expect(tags()).toEqual([]))
 })

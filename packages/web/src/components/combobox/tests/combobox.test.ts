@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 
 import { mount as AsyncSearch } from '../examples/async-search.js'
 import { mount as Grouping } from '../examples/grouping.js'
+import { mount as RehydrateValue } from '../examples/rehydrate-value.js'
 import { mount as TextareaMention } from '../examples/textarea-mention.js'
 import { mount as Virtualized } from '../examples/virtualized.js'
 import { mount } from '../../../test-utils.js'
@@ -118,4 +119,63 @@ test('typing @ in the textarea suggests people and inserts the chosen mention', 
 
   await waitFor(() => expect(textarea).toHaveValue('Hi @Grace Hopper '))
   expect(document.querySelector('ark-combobox')!.open).toBe(false)
+})
+
+test('syncSelectedItems fills the input from a preset value once its item loads', async () => {
+  mount((root) => {
+    root.innerHTML = /* html */ `
+      <ark-combobox default-value="banana">
+        <ark-combobox-input><input /></ark-combobox-input>
+        <ark-combobox-positioner>
+          <ark-combobox-content><ark-combobox-list></ark-combobox-list></ark-combobox-content>
+        </ark-combobox-positioner>
+      </ark-combobox>`
+  })
+  const combobox = document.querySelector('ark-combobox')!
+  const input = await findInput()
+  await combobox.ready
+  expect(input).toHaveValue('')
+
+  combobox.collection = createListCollection({
+    items: [
+      { value: 'apple', label: 'Apple' },
+      { value: 'banana', label: 'Banana' },
+    ],
+  })
+  await waitFor(() => expect(texts(items())).toEqual(['Apple', 'Banana']))
+  expect(input).toHaveValue('')
+
+  combobox.syncSelectedItems()
+
+  await waitFor(() => expect(input).toHaveValue('Banana'))
+  expect(combobox.value).toEqual(['banana'])
+  expect(item('banana')).toHaveAttribute('data-state', 'checked')
+})
+
+test('a preset value is shown in the input once the fetched items include it', async () => {
+  const people = [
+    { name: 'Luke Skywalker', height: '172', mass: '77' },
+    { name: 'C-3PO', height: '167', mass: '75' },
+  ]
+  const fetch = vi.fn(async (url: string) => {
+    const search = new URL(url).searchParams.get('search') ?? ''
+    return { json: async () => ({ results: people.filter((person) => person.name.includes(search)) }) }
+  })
+  vi.stubGlobal('fetch', fetch)
+  try {
+    mount(RehydrateValue)
+    const input = await findInput()
+
+    await waitFor(() => expect(input).toHaveValue('C-3PO'))
+    await waitFor(() =>
+      expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('search=C-3PO'), expect.anything()),
+    )
+
+    await user.click(input)
+    await user.keyboard('{ArrowDown}')
+    await waitFor(() => expect(item('C-3PO')).toHaveAttribute('data-state', 'checked'))
+    expect(item('C-3PO')).toHaveTextContent('C-3PO - 167cm / 75kg')
+  } finally {
+    vi.unstubAllGlobals()
+  }
 })
