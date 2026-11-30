@@ -138,7 +138,8 @@ For conditional control, use `onEscapeKeyDown` or `onInteractOutside` with `e.pr
 Unmounting `Dialog.Root` on toggle can break focus, scroll lock, and cleanup. Keep the root mounted and control it with
 `open` / `onOpenChange`.
 
-To remove portal content from the DOM while closed, add `lazyMount` and `unmountOnExit` to the root.
+To remove [portal](/docs/utilities/portal) content from the DOM while closed, add `lazyMount` and `unmountOnExit` to the
+root.
 
 ```tsx
 import { Dialog } from '@ark-ui/react/dialog'
