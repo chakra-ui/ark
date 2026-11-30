@@ -42,3 +42,5 @@ export const createTreeCollection = <T extends TreeNode>(options: TreeCollection
   new TreeCollection(options)
 
 export const createFileTreeCollection = (paths: string[]): TreeCollection<FilePathTreeNode> => filePathToTree(paths)
+
+export { createListSelection, type ListSelection, type ListSelectionProps } from './list-selection.js'
