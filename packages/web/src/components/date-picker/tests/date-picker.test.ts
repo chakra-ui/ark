@@ -433,3 +433,12 @@ test('the value property accepts dates, date-times and Date objects', async () =
   picker().value = [new Date(2025, 2, 21)] as unknown as string[]
   await waitFor(() => expect(String(picker().value[0])).toBe('2025-03-21'))
 })
+
+test('an absolute date-time is read in the picker time zone', async () => {
+  await setup((root) => {
+    Basic(root)
+    root.querySelector('ark-date-picker')?.setAttribute('time-zone', 'America/New_York')
+  })
+  picker().value = ['2025-03-20T14:00:00Z']
+  await waitFor(() => expect(String(picker().value[0])).toBe('2025-03-20T10:00:00-04:00[America/New_York]'))
+})
