@@ -77,8 +77,7 @@ describe('FocusTrap', () => {
     expect(onActivate).toHaveBeenCalledTimes(1)
   })
 
-  // Skipped: the trap effect depends on a props object rebuilt every render, so each re-render deactivates and re-activates it
-  it.skip('should keep the trap active and focus in place when the parent re-renders', async () => {
+  it('should keep the trap active and focus in place when the parent re-renders', async () => {
     const onActivate = vi.fn()
     const onDeactivate = vi.fn()
     const { rerender } = render(<ComponentUnderTest onActivate={onActivate} onDeactivate={onDeactivate} />)

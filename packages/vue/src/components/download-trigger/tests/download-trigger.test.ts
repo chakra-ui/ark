@@ -2,6 +2,7 @@ import user from '@testing-library/user-event'
 import { render, screen, waitFor } from '@testing-library/vue'
 import { axe } from 'vitest-axe'
 import BasicExample from '../examples/basic.vue'
+import { DownloadTrigger } from '../index.ts'
 import ComponentUnderTest from './download-trigger.test.vue'
 
 let controller = new AbortController()
@@ -67,8 +68,7 @@ describe('DownloadTrigger', () => {
     expect(await downloads[0].blob.text()).toBe('a,b\n1,2')
   })
 
-  // download-trigger.vue:30-33 handles its own @click before the fallthrough onClick runs, so preventDefault comes too late
-  it.skip('should not download when the click handler prevents default', async () => {
+  it('should not download when the click handler prevents default', async () => {
     const downloads = captureDownloads()
     const onClick = vi.fn((event: MouseEvent) => event.preventDefault())
     render(ComponentUnderTest, { attrs: { onClick } })
@@ -78,5 +78,21 @@ describe('DownloadTrigger', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
     expect(downloads).toEqual([])
     expect(screen.getByRole('button', { name: 'Export' })).toHaveAttribute('type', 'button')
+  })
+
+  it('should keep attributes in sync after mount and let a type attribute win', async () => {
+    const { rerender } = render(DownloadTrigger, {
+      props: { fileName: 'a.txt', mimeType: 'text/plain', data: 'a' },
+      attrs: { class: 'first', type: 'submit' },
+      slots: { default: 'Download' },
+    })
+    const button = screen.getByRole('button', { name: 'Download' })
+    expect(button).toHaveClass('first')
+    expect(button).toHaveAttribute('type', 'submit')
+
+    await rerender({ class: 'second' })
+
+    expect(button).toHaveClass('second')
+    expect(button).not.toHaveClass('first')
   })
 })

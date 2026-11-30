@@ -23,12 +23,11 @@ afterAll(() => {
 const frameOf = () => screen.getByTitle<HTMLIFrameElement>('Custom Frame')
 
 describe('Frame', () => {
-  // mountNode is derived (frame.svelte:42) before the $effect's doc.write (:51) replaces the body, so content portals into a detached body
-  it.skip('should render the content inside the iframe document', async () => {
+  it('should render the content inside the iframe document', async () => {
     render(BasicExample)
     const doc = () => frameOf().contentDocument!
 
-    await waitFor(() => expect(doc().querySelector('h1')).toHaveTextContent('Hello from inside the frame!'))
+    await waitFor(() => expect(doc().querySelector('h1')?.textContent).toContain('Hello from inside the frame!'))
     expect(doc().querySelector('.frame-root h1')).not.toBeNull()
     expect(screen.queryByText('Hello from inside the frame!')).not.toBeInTheDocument()
   })
@@ -50,12 +49,13 @@ describe('Frame', () => {
     )
   })
 
-  // mountNode is derived (frame.svelte:42) before the $effect's doc.write (:51) replaces the body, so content portals into a detached body
-  it.skip('should render the content into the srcdoc document', async () => {
+  it('should render the content into the srcdoc document', async () => {
     render(SrcDocExample)
 
     await waitFor(() =>
-      expect(frameOf().contentDocument!.body.querySelector('h1')).toHaveTextContent('Hello from inside the frame!'),
+      expect(frameOf().contentDocument!.body.querySelector('h1')?.textContent).toContain(
+        'Hello from inside the frame!',
+      ),
     )
   })
 

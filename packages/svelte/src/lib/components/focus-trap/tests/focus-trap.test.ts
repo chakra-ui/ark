@@ -55,8 +55,7 @@ describe('FocusTrap', () => {
     await waitFor(() => expect(screen.getByPlaceholderText('Second input (initial focus)')).toHaveFocus())
   })
 
-  // focus-trap.svelte:45 passes no [autofocus] node as initialFocus (Vue does, focus-trap.vue:44-47), so the first tabbable wins
-  it.skip('should focus an autofocus field', async () => {
+  it('should focus an autofocus field', async () => {
     render(AutofocusExample)
 
     await user.click(screen.getByRole('button', { name: 'Start Trap' }))
@@ -69,7 +68,7 @@ describe('FocusTrap', () => {
     const toggle = screen.getByRole('button', { name: 'Start Trap' })
 
     await user.click(toggle)
-    await waitFor(() => expect(screen.getByPlaceholderText('Regular input')).toHaveFocus())
+    await waitFor(() => expect(screen.getByPlaceholderText('Autofocused input')).toHaveFocus())
 
     await user.click(screen.getAllByRole('button', { name: 'End Trap' })[1])
     await waitFor(() => expect(toggle).toHaveFocus())
