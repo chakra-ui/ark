@@ -96,12 +96,14 @@ const extractTypes = (component: string) => {
         .getNonNullableType()
         .getCallSignatures()
         .flatMap((signature) =>
-          signature
-            .getParameters()
-            .map((param) => [
-              param.getName(),
-              param.getTypeAtLocation(sourceFile).getText(sourceFile).replace(IMPORT_PATH_RE, "import('$1')"),
-            ]),
+          signature.getParameters().map((param, index) => {
+            const type = param.getTypeAtLocation(sourceFile).getText(sourceFile).replace(IMPORT_PATH_RE, "import('$1')")
+            // a type zag doesn't export from any entry point can't be imported; read it off the machine's props
+            const portable = type.includes('node_modules')
+              ? `Parameters<NonNullable<${zagNamespace}.Props['${property.getName()}']>>[${index}]`
+              : type
+            return [param.getName(), portable]
+          }),
         ),
     }))
 

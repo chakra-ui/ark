@@ -137,9 +137,7 @@ export type RootEmits = {
   /**
    * Function called when this layer is closed due to a parent layer being closed
    */
-  requestDismiss: [
-    event: import('../../../../../node_modules/.bun/@zag-js+dismissable@2.0.0-next.4/node_modules/@zag-js/dismissable/dist/layer-stack.mjs').LayerDismissEvent,
-  ]
+  requestDismiss: [event: Parameters<NonNullable<drawer.Props['onRequestDismiss']>>[0]]
   /**
    * Callback fired when the snap point changes.
    */
