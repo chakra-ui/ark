@@ -20,12 +20,11 @@ export const useTagsInput = (inProps: MaybeFunction<UseTagsInputProps>): UseTags
   const locale = useLocaleContext()
   const field = useFieldContext()
 
-  const machineProps = $derived<UseTagsInputProps>({
+  const machineProps = $derived({
     ids: {
       label: field?.()?.ids.label,
       hiddenInput: field?.()?.ids.control,
     },
-    // @ts-expect-error - TODO: dir is not a valid prop
     dir: locale().dir,
     disabled: field?.()?.disabled,
     invalid: field?.()?.invalid,

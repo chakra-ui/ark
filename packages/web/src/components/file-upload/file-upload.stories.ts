@@ -12,6 +12,8 @@ import { mount as InitialFilesExample } from './examples/initial-files.js'
 import { mount as MediaCaptureExample } from './examples/media-capture.js'
 import { mount as PastingFilesExample } from './examples/pasting-files.js'
 import { mount as RejectedFilesExample } from './examples/rejected-files.js'
+import { mount as FormUsageExample } from './examples/form-usage.js'
+import { mount as WithFieldExample } from './examples/with-field.js'
 
 const meta: Meta = { title: 'Components / File Upload' }
 export default meta
@@ -42,3 +44,7 @@ export const RejectedFiles: StoryObj = { name: 'Rejected Files', render: renderE
 export const CustomValidation: StoryObj = { name: 'Custom Validation', render: renderExample(CustomValidationExample) }
 
 export const TransformFiles: StoryObj = { name: 'Transform Files', render: renderExample(TransformFilesExample) }
+
+export const FormUsage: StoryObj = { name: 'Form Usage', render: renderExample(FormUsageExample) }
+
+export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }

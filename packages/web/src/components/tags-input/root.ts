@@ -43,6 +43,10 @@ defineRoot<tagsInput.Api>({
       set: (api, value) => api.setInputValue(value),
     },
   },
+  actions: {
+    addValue: (api, value: string) => api.addValue(value),
+    clearValue: (api, id?: string) => api.clearValue(id),
+  },
   props: (el) => {
     const { validate, sanitizeValue, delimiter, translations } = el as TagsInputElement
     return withField(el, 'hiddenInput', {

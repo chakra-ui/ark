@@ -131,8 +131,7 @@ const withRender = (Component: React.ElementType) => {
     }),
   )
 
-  // @ts-expect-error - it exists
-  Comp.displayName = Component.displayName || Component.name
+  Comp.displayName = typeof Component === 'string' ? Component : Component.displayName || Component.name
 
   return Comp
 }

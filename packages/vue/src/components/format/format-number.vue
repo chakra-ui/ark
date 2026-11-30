@@ -9,8 +9,8 @@ export interface FormatNumberProps {
   signDisplay?: 'auto' | 'never' | 'always' | 'exceptZero' | undefined
   unit?: string | undefined
   unitDisplay?: 'short' | 'long' | 'narrow' | undefined
-  currencyDisplay?: string | undefined
-  currencySign?: string | undefined
+  currencyDisplay?: 'symbol' | 'narrowSymbol' | 'code' | 'name' | undefined
+  currencySign?: 'standard' | 'accounting' | undefined
 }
 </script>
 
@@ -23,7 +23,6 @@ const props = defineProps<FormatNumberProps>()
 const locale = useLocaleContext(DEFAULT_LOCALE)
 const text = computed(() => {
   const { value, ...intlProps } = props
-  // @ts-expect-error TS 5.5.2
   return formatNumber(value, locale.value.locale, intlProps)
 })
 </script>
