@@ -3,6 +3,7 @@ import { flushSync, tick } from 'svelte'
 import { describe, expect, it } from 'vitest'
 import PortalContainerFixture from './tests/portal-container-fixture.svelte'
 import PortalFixture from './tests/portal-fixture.svelte'
+import PortalShadowRootFixture from './tests/portal-shadow-root-fixture.svelte'
 
 describe('Portal', () => {
   it('should render children into the container', async () => {
@@ -37,5 +38,14 @@ describe('Portal', () => {
     expect(screen.getAllByTestId('portal-content')).toHaveLength(1)
     a.remove()
     b.remove()
+  })
+
+  it('should render into the environment shadow root', async () => {
+    const host = document.body.appendChild(document.createElement('div'))
+    const shadowRoot = host.attachShadow({ mode: 'open' })
+    render(PortalShadowRootFixture, { shadowRoot })
+    await waitFor(() => expect(shadowRoot.querySelector('[data-testid="portal-content"]')).not.toBeNull())
+    expect(screen.queryByTestId('portal-content')).not.toBeInTheDocument()
+    host.remove()
   })
 })
