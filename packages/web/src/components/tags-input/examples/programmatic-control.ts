@@ -36,10 +36,12 @@ export function mount(root: HTMLElement) {
     </div>`
   const el = root.querySelector('ark-tags-input')!
   const actions: Record<string, VoidFunction> = {
-    react: () => el.api?.addValue('React'),
-    solid: () => el.api?.addValue('Solid'),
-    set: () => el.api?.setValue(['Vue', 'Svelte']),
-    clear: () => el.api?.clearValue(),
+    react: () => el.addValue('React'),
+    solid: () => el.addValue('Solid'),
+    set: () => {
+      el.value = ['Vue', 'Svelte']
+    },
+    clear: () => el.clearValue(),
   }
   root.addEventListener('click', (event) => {
     const action = (event.target as HTMLElement).closest<HTMLElement>('[data-action]')?.dataset.action

@@ -1,4 +1,4 @@
-import type { Api, Props } from '@zag-js/tree-view'
+import type { Api, Props, VisibleNode } from '@zag-js/tree-view'
 
 import type { TreeCollection, TreeNode } from '../collection/index.js'
 import type { ActionMethods, RootElement, StateProperties } from '../../utils/define.js'
@@ -22,7 +22,7 @@ import type {
 
 type PropTypes = Api extends Api<infer P> ? P : never
 
-export type { Api as TreeViewApi } from '@zag-js/tree-view'
+export type { Api as TreeViewApi, VisibleNode as TreeViewVisibleNode } from '@zag-js/tree-view'
 export {
   createFileTreeCollection,
   createTreeCollection,
@@ -43,6 +43,11 @@ export interface TreeViewElement<T extends TreeNode = TreeNode>
    * The nodes to show, e.g. from `createTreeCollection`. Assign a new collection to update the tree.
    */
   collection?: TreeCollection<T> | undefined
+  /**
+   * The nodes a user can see, with their index paths, in display order. Collapsed branches hide their children.
+   * Empty until the element connects. Use it to render a virtualized tree.
+   */
+  getVisibleNodes(): VisibleNode<T>[]
 }
 
 declare global {
