@@ -2,12 +2,14 @@ import { screen, waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
 
 import { mount as Basic } from '../examples/basic.js'
+import { mount as Composition } from '../examples/composition.js'
 import { mount as Formatting } from '../examples/formatting.js'
 import { mount as PrefixSuffix } from '../examples/prefix-suffix.js'
 import { mount as Pricing } from '../examples/pricing.js'
 import { mount as Trend } from '../examples/trend.js'
 import { mount as WithTimer } from '../examples/with-timer.js'
 import { mount } from '../../../test-utils.js'
+import styles from 'styles/number-flow.module.css'
 
 const user = userEvent.setup()
 
@@ -97,4 +99,75 @@ test('trend moves the price and its change badge together', async () => {
   } finally {
     vi.useRealTimers()
   }
+})
+
+test('composition stamps a template per segment so fraction digits and the currency style apart', async () => {
+  mount(Composition)
+  const flow = document.querySelector('ark-number-flow')!
+  await waitFor(() => expect(document.querySelector('ark-number-flow-value-text')).toHaveTextContent('$1,299.99'))
+  expect(styles.Fraction).toMatch(/\w/)
+  const stamped = () => Array.from(flow.querySelectorAll('ark-number-flow-digit'))
+  const fractions = () => stamped().filter((digit) => digit.classList.contains(styles.Fraction))
+
+  expect(stamped()).toHaveLength(6)
+  expect(fractions().map((digit) => digit.getAttribute('data-place'))).toEqual(['-1', '-2'])
+  expect(stamped().every((digit) => digit.hasAttribute('data-number-flow-digit'))).toBe(true)
+  expect(stamped()[0].querySelector('[data-number-flow-digit-track]')!.children).toHaveLength(
+    flow.api!.digitCells.length,
+  )
+
+  const currency = flow.querySelector(`ark-number-flow-symbol.${styles.Currency}`)!
+  expect(currency).toHaveAttribute('data-type', 'currency')
+  expect(currency).toHaveTextContent('$')
+  const symbols = Array.from(flow.querySelectorAll('ark-number-flow-symbol'), (el) => el.getAttribute('data-type'))
+  expect(symbols).toEqual(['currency', 'group', 'decimal'])
+  expect(flow.querySelectorAll('ark-number-flow-segments > span')).toHaveLength(0)
+
+  const ones = flow.querySelector('ark-number-flow-digit[data-place="0"]')
+  flow.value = 42.5
+  await waitFor(() => expect(flow.api?.valueText).toBe('$42.50'))
+  await waitFor(() => expect(fractions().map((digit) => digit.getAttribute('data-place'))).toEqual(['-1', '-2']))
+  expect(flow.querySelector('ark-number-flow-digit[data-place="0"]')).toBe(ones)
+  expect(flow.querySelector(`.${styles.Currency}`)).toHaveTextContent('$')
+})
+
+test('the update button sets a new total', async () => {
+  mount(Composition)
+  const flow = document.querySelector('ark-number-flow')!
+  await waitFor(() => expect(flow.value).toBe(1299.99))
+  vi.spyOn(Math, 'random').mockReturnValue(0.5)
+  await user.click(screen.getByRole('button', { name: 'Update total' }))
+  vi.restoreAllMocks()
+  await waitFor(() => expect(flow.value).toBe(2500))
+})
+
+test('composition templates match signs, percent and compact symbols, and skip empty templates', async () => {
+  document.body.innerHTML = /* html */ `
+    <ark-number-flow default-value="-1234.5">
+      <ark-number-flow-segments>
+        <template></template>
+        <template type="minusSign plusSign"><ark-number-flow-symbol class="sign"></ark-number-flow-symbol></template>
+        <template type="percentSign compact"><ark-number-flow-symbol class="unit"></ark-number-flow-symbol></template>
+        <template kind="symbol"><ark-number-flow-symbol></ark-number-flow-symbol></template>
+        <template kind="digit"><ark-number-flow-digit></ark-number-flow-digit></template>
+      </ark-number-flow-segments>
+    </ark-number-flow>`
+  const flow = document.querySelector('ark-number-flow')!
+  const sign = () => flow.querySelector('ark-number-flow-symbol.sign')
+  const unit = () => flow.querySelector('ark-number-flow-symbol.unit')
+
+  await waitFor(() => expect(sign()).toHaveTextContent('-'))
+  expect(flow.querySelectorAll('ark-number-flow-digit')).toHaveLength(5)
+  expect(unit()).toBeNull()
+
+  flow.formatOptions = { style: 'percent', signDisplay: 'exceptZero' }
+  flow.value = 0.25
+  await waitFor(() => expect(flow.querySelector('.sign[data-type="plusSign"]')).toHaveTextContent('+'))
+  expect(unit()).toHaveTextContent('%')
+
+  flow.formatOptions = { notation: 'compact' }
+  flow.value = 1284000
+  await waitFor(() => expect(flow.api!.valueText).toBe('1.3M'))
+  await waitFor(() => expect(flow.querySelector('.unit[data-type="compact"]')).toHaveTextContent('M'))
+  expect(flow.querySelectorAll('ark-number-flow-segments > span')).toHaveLength(0)
 })

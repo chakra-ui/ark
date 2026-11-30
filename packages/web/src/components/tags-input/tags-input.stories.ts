@@ -16,6 +16,7 @@ import { mount as ProgrammaticControlExample } from './examples/programmatic-con
 import { mount as ReadonlyExample } from './examples/readonly.js'
 import { mount as SanitizeValueExample } from './examples/sanitize-value.js'
 import { mount as ValidationExample } from './examples/validation.js'
+import { mount as WithFieldExample } from './examples/with-field.js'
 
 const meta: Meta = { title: 'Components / Tags Input' }
 export default meta
@@ -57,3 +58,5 @@ export const Readonly: StoryObj = { name: 'Readonly', render: renderExample(Read
 export const SanitizeValue: StoryObj = { name: 'Sanitize Value', render: renderExample(SanitizeValueExample) }
 
 export const Validation: StoryObj = { name: 'Validation', render: renderExample(ValidationExample) }
+
+export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }

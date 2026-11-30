@@ -34,7 +34,7 @@ export {
 
 export interface ComboboxElement<T extends CollectionItem = CollectionItem>
   extends
-    ActionMethods<Api<PropTypes, T>, 'clearValue'>,
+    ActionMethods<Api<PropTypes, T>, 'clearValue' | 'syncSelectedItems'>,
     RootElement<Api<PropTypes, T>, Props<T>>,
     FunctionProperties<Props<T>>,
     Pick<Props<T>, 'ids' | 'translations' | 'positioning' | 'openOnChange'>,
@@ -43,6 +43,12 @@ export interface ComboboxElement<T extends CollectionItem = CollectionItem>
    * The items to choose from, e.g. from `createListCollection`. Assign a new collection to update the list.
    */
   collection?: ListCollection<T> | undefined
+  /**
+   * Re-derives the selected items from the current `collection` and refills the input with their text.
+   * Call it once the items behind a preset `value` have loaded. Assigning `collection` doesn't do this on its own,
+   * so typing a search that replaces the collection never overwrites the input.
+   */
+  syncSelectedItems(): void
 }
 
 declare global {

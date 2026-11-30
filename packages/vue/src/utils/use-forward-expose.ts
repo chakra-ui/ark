@@ -1,7 +1,6 @@
 // Credit to the Radix Vue team: https://github.com/radix-vue/radix-vue/blob/main/packages/radix-vue/src/shared/useForwardExpose.ts
 
 import { type ComponentPublicInstance, computed, getCurrentInstance, ref } from 'vue'
-import { unrefElement } from './unref-element.ts'
 
 const isElement = (el: any): el is Element =>
   // biome-ignore lint/suspicious/noPrototypeBuiltins: <explanation>
@@ -13,14 +12,13 @@ export function useForwardExpose() {
 
   const currentRef = ref<Element | ComponentPublicInstance | null>()
 
-  const currentElement = computed<HTMLElement>(() => {
+  const currentElement = computed(() => {
+    const value = currentRef.value
+    if (!value) return undefined as unknown as HTMLElement
+    const node: Node = isElement(value) ? value : value.$el
     // $el could be text/comment for non-single root normal or text root, thus we retrieve the nextElementSibling
-    // @ts-expect-error ignore ts error
-    return ['#text', '#comment'].includes(currentRef.value?.$el.nodeName)
-      ? // @ts-expect-error ignore ts error
-        currentRef.value?.$el.nextElementSibling
-      : // @ts-expect-error ignore ts error
-        unrefElement(currentRef)
+    const isPlaceholder = node?.nodeName === '#text' || node?.nodeName === '#comment'
+    return (isPlaceholder ? (node as CharacterData).nextElementSibling : node) as HTMLElement
   })
 
   // localExpose should only be assigned once else will create infinite loop

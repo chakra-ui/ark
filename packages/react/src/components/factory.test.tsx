@@ -307,4 +307,9 @@ describe('Ark Factory', () => {
     const { container } = render(<ark.div asChild>text</ark.div>)
     expect(container.firstChild).toBeNull()
   })
+
+  it('should name each element component after its tag', () => {
+    expect(ark.div.displayName).toBe('div')
+    expect(ark.button.displayName).toBe('button')
+  })
 })

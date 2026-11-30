@@ -14,25 +14,30 @@ interface PropOptions {
 export function useForwardProps<T extends MaybeRefOrGetter<Record<string, any>>, U extends UnwrapRef<T>>(props: T) {
   const vm = getCurrentInstance()
   // Default value for declared props
-  const defaultProps = Object.keys(vm?.type.props ?? {}).reduce((prev, curr) => {
-    const defaultValue = (vm?.type.props[curr] as PropOptions).default
-    if (defaultValue !== undefined) prev[curr as keyof U] = defaultValue
-    return prev
-  }, {} as U)
+  const declaredProps: Record<string, PropOptions> = vm?.type.props ?? {}
+  const defaultProps = Object.keys(declaredProps).reduce(
+    (prev, curr) => {
+      const defaultValue = declaredProps[curr]?.default
+      if (defaultValue !== undefined) prev[curr] = defaultValue
+      return prev
+    },
+    {} as Record<string, unknown>,
+  )
 
   const refProps = toRef(props)
   return computed(() => {
-    const preservedProps = {} as U
+    const preservedProps: Record<string, unknown> = {}
     const assignedProps = vm?.vnode.props ?? {}
 
     Object.keys(assignedProps).forEach((key) => {
-      preservedProps[camelize(key) as keyof U] = assignedProps[key]
+      preservedProps[camelize(key)] = assignedProps[key]
     })
 
-    // @ts-expect-error
-    return Object.keys({ ...defaultProps, ...preservedProps }).reduce((prev, curr) => {
-      if (refProps.value[curr] !== undefined) prev[curr as keyof U] = refProps.value[curr]
-      return prev
-    }, {} as U)
+    const result = {} as U
+    for (const key of Object.keys({ ...defaultProps, ...preservedProps })) {
+      const value = refProps.value[key]
+      if (value !== undefined) result[key as keyof U] = value
+    }
+    return result
   })
 }

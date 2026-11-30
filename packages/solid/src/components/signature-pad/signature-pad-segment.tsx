@@ -15,8 +15,7 @@ export const SignaturePadSegment = (props: SignaturePadSegmentProps) => {
       <ark.title>Signature</ark.title>
       <For each={signaturePad().paths}>{(path) => <ark.path {...signaturePad().getSegmentPathProps({ path })} />}</For>
       <Show when={signaturePad().currentPath}>
-        {/* @ts-expect-error */}
-        <ark.path {...signaturePad().getSegmentPathProps({ path: signaturePad().currentPath })} />
+        {(path) => <ark.path {...signaturePad().getSegmentPathProps({ path: path() })} />}
       </Show>
     </ark.svg>
   )

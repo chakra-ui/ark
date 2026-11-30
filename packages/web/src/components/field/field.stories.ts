@@ -11,7 +11,7 @@ import { mount as ServerErrorsExample } from './examples/server-errors.js'
 import { mount as SelectExample } from './examples/select.js'
 import { mount as TextareaExample } from './examples/textarea.js'
 import { mount as TextareaAutoresizeExample } from './examples/textarea-autoresize.js'
-import { mount as ShadowRootExample } from './examples/shadow-root.js'
+import { mount as ShadowDomExample } from './examples/shadow-dom.js'
 
 const meta: Meta = { title: 'Components / Field' }
 export default meta
@@ -41,4 +41,4 @@ export const TextareaAutoresize: StoryObj = {
   render: renderExample(TextareaAutoresizeExample),
 }
 
-export const ShadowRoot: StoryObj = { name: 'Shadow Root', render: renderExample(ShadowRootExample) }
+export const ShadowDom: StoryObj = { name: 'Shadow DOM', render: renderExample(ShadowDomExample) }
