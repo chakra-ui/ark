@@ -1,6 +1,7 @@
-import * as dateInput from '@zag-js/date-input'
+import type * as dateInput from '@zag-js/date-input'
 
 import { num } from '../../utils/attrs.js'
+import { dateValuesOf } from '../../utils/date-value.js'
 
 export type Api = dateInput.Api
 
@@ -10,10 +11,7 @@ export const segmentGroupTag = 'ark-date-input-segment-group'
 
 export const segmentTag = 'ark-date-input-segment'
 
-export const dates = (el: Element, name: string) => {
-  const value = el.getAttribute(name)
-  return value ? dateInput.parse(value.split(',').map((item) => item.trim())) : undefined
-}
+export const dates = dateValuesOf
 
 export const date = (el: Element, name: string) => dates(el, name)?.[0]
 

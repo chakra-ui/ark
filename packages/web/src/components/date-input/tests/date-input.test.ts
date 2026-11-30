@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as DefaultValue } from '../examples/default-value.js'
+import { mount as LeadingZeros } from '../examples/leading-zeros.js'
+import { mount as TimeZone } from '../examples/time-zone.js'
 import { mount as WithClearButton } from '../examples/with-clear-button.js'
 import { mount } from '../../../test-utils.js'
 
@@ -90,4 +92,28 @@ test('the date is submitted with its form', async () => {
 
   await waitFor(() => expect(form.querySelectorAll('ark-date-input-segment[role=spinbutton]')).toHaveLength(3))
   await waitFor(() => expect(new FormData(form).get('date')).toBe('6/15/2024'))
+})
+
+test('should-force-leading-zeros pads the month and day, and can be turned off', async () => {
+  mount(LeadingZeros)
+  const [month, day] = await findSegments()
+  await waitFor(() => expect(month).toHaveTextContent('06'))
+  expect(day).toHaveTextContent('05')
+
+  await user.click(screen.getByRole('checkbox', { name: 'Force leading zeros' }))
+
+  await waitFor(() => expect(month).toHaveTextContent(/^6$/))
+  expect(day).toHaveTextContent(/^5$/)
+})
+
+test('a zoned default value shows its time zone until hide-time-zone is set', async () => {
+  mount(TimeZone)
+  const dateInput = document.querySelector('ark-date-input')!
+  await waitFor(() => expect(dateInput.value.map(String)).toEqual(['2025-02-03T08:45:00-08:00[America/Los_Angeles]']))
+  const zone = () => document.querySelector('ark-date-input-segment[data-type="timeZoneName"]')
+  await waitFor(() => expect(zone()).not.toBeNull())
+
+  await user.click(screen.getByRole('checkbox', { name: 'Hide time zone' }))
+
+  await waitFor(() => expect(zone()).toBeNull())
 })
