@@ -43,7 +43,10 @@ export class DrawerStackElement extends HTMLElement {
 
 let uid = 0
 
-function defineStackPart(tag: string, props: (api: drawer.DrawerStackApi) => Record<string, unknown>) {
+function defineStackPart(
+  tag: string,
+  props: (api: drawer.DrawerStackApi) => Record<string, unknown>,
+): typeof HTMLElement {
   class StackPart extends HTMLElement {
     private scope = `${tag}-${++uid}`
     private node: HTMLElement | null = null
