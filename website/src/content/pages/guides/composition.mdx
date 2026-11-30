@@ -11,8 +11,18 @@ Every Ark part renders a sensible default element. When you want your own (a des
 
 <ExampleCode id="render" component="popover" />
 
+<FrameworkOnly framework={['react', 'solid', 'vue', 'svelte']}>
+
 The `Popover.Trigger` no longer renders its own `button`. Yours takes its place, with the trigger's props, event
 handlers and ARIA attributes applied to it.
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+The trigger applies its props, event handlers and ARIA attributes to the `button` you wrote inside it.
+
+</FrameworkOnly>
 
 Each framework spells this the way that framework composes:
 
@@ -26,6 +36,8 @@ Each framework spells this the way that framework composes:
 
 The capability is the same in the four framework packages: each one hands you the part's props to apply, and the part's
 state. The web package has no render function; see [Web Components](#web-components).
+
+<FrameworkOnly framework={['react', 'solid', 'vue', 'svelte']}>
 
 ### Merging your own props
 
@@ -89,6 +101,8 @@ The factory renders the child element in place of the `span`, so this produces:
 Any props you pass to `ark.span` are merged onto the child element, which is how the factory forwards styling and
 behavior to whatever you render.
 
+</FrameworkOnly>
+
 <FrameworkOnly framework="web">
 
 ## Web Components
@@ -103,6 +117,8 @@ extra API.
 
 For other parts, add `as-child` to put the part's props on its first element child instead of the custom element. The
 wrapper gets `display: contents`, and `template` and `script` children are skipped.
+
+<ExampleCode id="as-child" component="popover" />
 
 ```html
 <ark-menu-item value="settings" as-child><a href="/settings">Settings</a></ark-menu-item>
@@ -159,12 +175,20 @@ avatar.ids = { root: 'avatar' }
 
 ## Limitations
 
+<FrameworkOnly framework={['react', 'solid', 'vue', 'svelte']}>
+
 Render one element. `render` and `asChild` both replace a single element, so returning a fragment or several siblings
 will not work.
+
+</FrameworkOnly>
 
 Certain components, such as `Checkbox.Root` or `RadioGroup.Item`, have specific requirements for their child elements.
 For instance, they may require a label element as a child. If you change the underlying element type, ensure it remains
 accessible and functional.
 
+<FrameworkOnly framework={['react', 'solid', 'vue', 'svelte']}>
+
 Pass one or the other. Giving a part both `render` and `asChild` is a mistake. React throws in development, Solid warns,
 and Vue and Svelte use the `render` form.
+
+</FrameworkOnly>
