@@ -14,8 +14,7 @@ export function useForwardPropsEmits<T extends Parameters<typeof useForwardProps
   const emitsAsProps = emit ? useEmitAsProps(emit) : {}
 
   return computed(() => ({
-    // @ts-expect-error
-    ...parsedProps.value,
+    ...(parsedProps.value as Record<string, unknown>),
     ...emitsAsProps,
   }))
 }

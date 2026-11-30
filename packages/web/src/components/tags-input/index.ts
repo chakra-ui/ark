@@ -2,7 +2,7 @@ import type { CallbackEvents } from '../../utils/events.js'
 import './root.js'
 import './parts.js'
 import type { Api, Props } from '@zag-js/tags-input'
-import type { RootElement, StateProperties } from '../../utils/define.js'
+import type { ActionMethods, RootElement, StateProperties } from '../../utils/define.js'
 import type { FunctionProperties } from '../../utils/events.js'
 import type {
   TagsInputClearTrigger,
@@ -20,6 +20,7 @@ import type {
 export type { Api as TagsInputApi } from '@zag-js/tags-input'
 export interface TagsInputElement
   extends
+    ActionMethods<Api, 'addValue' | 'clearValue'>,
     RootElement<Api, Props>,
     FunctionProperties<Props>,
     Pick<Props, 'ids' | 'translations' | 'delimiter'>,

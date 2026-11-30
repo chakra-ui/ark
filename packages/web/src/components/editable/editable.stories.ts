@@ -5,6 +5,7 @@ import { mount as ControlledExample } from './examples/controlled.js'
 import { mount as ControlsExample } from './examples/controls.js'
 import { mount as DoubleClickExample } from './examples/double-click.js'
 import { mount as TextareaExample } from './examples/textarea.js'
+import { mount as WithFieldExample } from './examples/with-field.js'
 
 const meta: Meta = { title: 'Components / Editable' }
 export default meta
@@ -18,3 +19,5 @@ export const Controls: StoryObj = { name: 'Controls', render: renderExample(Cont
 export const DoubleClick: StoryObj = { name: 'Double Click', render: renderExample(DoubleClickExample) }
 
 export const Textarea: StoryObj = { name: 'Textarea', render: renderExample(TextareaExample) }
+
+export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }

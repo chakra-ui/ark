@@ -1,6 +1,7 @@
 import { renderExample } from '../../../.storybook/render-example.js'
 import type { Meta, StoryObj } from '@storybook/html-vite'
 import { mount as BasicExample } from './examples/basic.js'
+import { mount as CompositionExample } from './examples/composition.js'
 import { mount as ContinuousExample } from './examples/continuous.js'
 import { mount as FormattingExample } from './examples/formatting.js'
 import { mount as LiveExample } from './examples/live.js'
@@ -33,3 +34,5 @@ export const WithTimer: StoryObj = { name: 'With Timer', render: renderExample(W
 export const Pricing: StoryObj = { name: 'Pricing', render: renderExample(PricingExample) }
 
 export const Trend: StoryObj = { name: 'Trend', render: renderExample(TrendExample) }
+
+export const Composition: StoryObj = { name: 'Composition', render: renderExample(CompositionExample) }

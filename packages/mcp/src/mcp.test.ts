@@ -10,6 +10,8 @@ import { initializeTools } from './tools/index.js'
 const routes: Record<string, unknown> = {
   '/types/react': ['dialog', 'date-picker', 'select'],
   '/types/vue': ['dialog', 'select'],
+  '/types/web': ['dialog'],
+  '/examples/web/dialog/basic': { id: 'basic', code: '<ark-dialog></ark-dialog>' },
   '/types/vue/dialog': { Root: { open: { type: 'boolean' } } },
   '/examples/vue/dialog': { examples: [{ id: 'basic' }, { id: 'nested' }] },
   '/style-guide/date-picker': { dataAttr: { 'data-date-picker-content': '' } },
@@ -98,6 +100,18 @@ describe('server', () => {
     const client = await connect()
     const { tools } = await client.listTools()
     assert.equal(tools.length, 7)
+  })
+
+  it('serves web component examples', async () => {
+    const client = await connect()
+    const result = await client.callTool({
+      name: 'get_example',
+      arguments: { framework: 'web', component: 'Dialog', exampleId: 'basic' },
+    })
+    assert.equal(result.isError, undefined)
+    assert.match(text(result), /ark-dialog/)
+    assert.ok(requested.includes('/types/web'))
+    assert.ok(requested.includes('/examples/web/dialog/basic'))
   })
 
   it('checks the component against the requested framework', async () => {

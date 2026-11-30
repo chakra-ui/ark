@@ -1,12 +1,12 @@
 import * as tree from '@zag-js/tree-view'
 
 import { str } from '../../utils/attrs.js'
-import { defineRoot } from '../../utils/define.js'
+import { defineRoot, type ElementMeta, type RootElement } from '../../utils/define.js'
 import { collection, controlledList, listOf, root } from './shared.js'
 
 type SelectionMode = NonNullable<tree.Props['selectionMode']>
 
-defineRoot<tree.Api>({
+const TreeView = defineRoot<tree.Api>({
   tag: root,
   machine: tree.machine,
   connect: tree.connect,
@@ -73,3 +73,13 @@ defineRoot<tree.Api>({
   rootProps: (api) => api.getRootProps(),
   setup: (el) => collection.setup(el),
 })
+
+Object.defineProperty(TreeView.prototype, 'getVisibleNodes', {
+  configurable: true,
+  value(this: RootElement<tree.Api>) {
+    return this.api?.getVisibleNodes() ?? []
+  },
+})
+
+const meta = (TreeView as unknown as { meta: ElementMeta }).meta
+meta.methods = [...(meta.methods ?? []), 'getVisibleNodes']

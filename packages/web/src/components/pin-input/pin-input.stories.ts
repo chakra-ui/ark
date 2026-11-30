@@ -7,6 +7,7 @@ import { mount as CustomPlaceholderExample } from './examples/custom-placeholder
 import { mount as MaskExample } from './examples/mask.js'
 import { mount as OTPModeExample } from './examples/otp-mode.js'
 import { mount as VerifyOnCompleteExample } from './examples/verify-on-complete.js'
+import { mount as WithFieldExample } from './examples/with-field.js'
 
 const meta: Meta = { title: 'Components / Pin Input' }
 export default meta
@@ -27,3 +28,5 @@ export const OTPMode: StoryObj = { name: 'OTP Mode', render: renderExample(OTPMo
 export const VerifyOnComplete: StoryObj = { name: 'Verify On Complete', render: renderExample(VerifyOnCompleteExample) }
 
 export const NormalizeValue: StoryObj = { name: 'Normalize Value', render: renderExample(NormalizeValueExample) }
+
+export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }

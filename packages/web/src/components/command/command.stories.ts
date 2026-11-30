@@ -8,6 +8,7 @@ import { mount as FromJsonExample } from './examples/from-json.js'
 import { mount as GroupsExample } from './examples/groups.js'
 import { mount as KeywordsExample } from './examples/keywords.js'
 import { mount as PagesExample } from './examples/pages.js'
+import { mount as WithDialogExample } from './examples/with-dialog.js'
 
 const meta: Meta = { title: 'Components / Command' }
 export default meta
@@ -27,3 +28,5 @@ export const Groups: StoryObj = { name: 'Groups', render: renderExample(GroupsEx
 export const Keywords: StoryObj = { name: 'Keywords', render: renderExample(KeywordsExample) }
 
 export const Pages: StoryObj = { name: 'Pages', render: renderExample(PagesExample) }
+
+export const WithDialog: StoryObj = { name: 'With Dialog', render: renderExample(WithDialogExample) }

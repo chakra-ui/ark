@@ -6,6 +6,7 @@ import { mount as ControlledVisibilityExample } from './examples/controlled-visi
 import { mount as IgnorePasswordManagerExample } from './examples/ignore-password-manager.js'
 import { mount as StrengthMeterExample } from './examples/strength-meter.js'
 import { mount as WithValidationExample } from './examples/with-validation.js'
+import { mount as WithFieldExample } from './examples/with-field.js'
 
 const meta: Meta = { title: 'Components / Password Input' }
 export default meta
@@ -27,3 +28,5 @@ export const IgnorePasswordManager: StoryObj = {
 export const WithValidation: StoryObj = { name: 'With Validation', render: renderExample(WithValidationExample) }
 
 export const StrengthMeter: StoryObj = { name: 'Strength Meter', render: renderExample(StrengthMeterExample) }
+
+export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }

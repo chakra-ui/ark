@@ -56,8 +56,7 @@ export function useVModel<P extends object, K extends keyof P, Name extends stri
   const { passive = false, eventName, defaultValue } = options
 
   const vm = getCurrentInstance()
-  // @ts-expect-error mis-alignment with @vue/composition-api
-  const _emit = emit || vm?.emit || vm?.$emit?.bind(vm) || vm?.proxy?.$emit?.bind(vm?.proxy)
+  const _emit = (emit ?? vm?.emit) as (name: string, ...args: unknown[]) => void
 
   const prop = key || ('modelValue' as K)
   const getValue = () => props[prop] ?? defaultValue

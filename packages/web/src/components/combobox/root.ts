@@ -76,6 +76,7 @@ definePresenceRoot<combobox.Api>({
 
   actions: {
     clearValue: (api, value?: string) => api.clearValue(value),
+    syncSelectedItems: (api) => api.syncSelectedItems(),
   },
 
   props: (el) =>

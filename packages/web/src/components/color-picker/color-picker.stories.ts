@@ -4,6 +4,7 @@ import { mount as BasicExample } from './examples/basic.js'
 import { mount as ControlledExample } from './examples/controlled.js'
 import { mount as DisabledExample } from './examples/disabled.js'
 import { mount as FormUsageExample } from './examples/form-usage.js'
+import { mount as InsideDialogExample } from './examples/inside-dialog.js'
 import { mount as InlineExample } from './examples/inline.js'
 import { mount as InputOnlyExample } from './examples/input-only.js'
 import { mount as OpenControlledExample } from './examples/open-controlled.js'
@@ -25,6 +26,8 @@ export const Disabled: StoryObj = { name: 'Disabled', render: renderExample(Disa
 export const FormUsage: StoryObj = { name: 'Form Usage', render: renderExample(FormUsageExample) }
 
 export const Inline: StoryObj = { name: 'Inline', render: renderExample(InlineExample) }
+
+export const InsideDialog: StoryObj = { name: 'Inside Dialog', render: renderExample(InsideDialogExample) }
 
 export const InputOnly: StoryObj = { name: 'Input Only', render: renderExample(InputOnlyExample) }
 

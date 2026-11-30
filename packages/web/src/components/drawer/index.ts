@@ -2,6 +2,7 @@ import type { Api, Props } from '@zag-js/drawer'
 
 import type { RootElement, StateProperties } from '../../utils/define.js'
 import type { CallbackEvents, FunctionProperties } from '../../utils/events.js'
+import './stack.js'
 import './root.js'
 import './parts.js'
 import type {
@@ -16,14 +17,22 @@ import type {
   DrawerDescription,
   DrawerCloseTrigger,
 } from './parts.js'
+import type { DrawerIndent, DrawerIndentBackground, DrawerStackElement } from './stack.js'
 
-export type { Api as DrawerApi, SnapPoint as DrawerSnapPoint } from '@zag-js/drawer'
+export type {
+  Api as DrawerApi,
+  DrawerStack,
+  DrawerStackApi,
+  DrawerStackSnapshot,
+  SnapPoint as DrawerSnapPoint,
+} from '@zag-js/drawer'
+export type { DrawerStackElement } from './stack.js'
 
 export interface DrawerElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids'>,
+    Pick<Props, 'ids' | 'stack'>,
     StateProperties<Props, 'open' | 'snapPoint'> {}
 
 declare global {
@@ -39,6 +48,9 @@ declare global {
     'ark-drawer-title': InstanceType<typeof DrawerTitle>
     'ark-drawer-description': InstanceType<typeof DrawerDescription>
     'ark-drawer-close-trigger': InstanceType<typeof DrawerCloseTrigger>
+    'ark-drawer-stack': DrawerStackElement
+    'ark-drawer-indent': InstanceType<typeof DrawerIndent>
+    'ark-drawer-indent-background': InstanceType<typeof DrawerIndentBackground>
   }
 }
 

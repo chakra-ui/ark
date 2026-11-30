@@ -13,8 +13,10 @@ import { mount as FromJsonExample } from './examples/from-json.js'
 import { mount as LargeExample } from './examples/large.js'
 import { mount as LazyMountExample } from './examples/lazy-mount.js'
 import { mount as LinksExample } from './examples/links.js'
+import { mount as MutationExample } from './examples/mutation.js'
 import { mount as RenameNodeExample } from './examples/rename-node.js'
 import { mount as ShadowRootExample } from './examples/shadow-root.js'
+import { mount as VirtualizedExample } from './examples/virtualized.js'
 
 const meta: Meta = { title: 'Components / Tree View' }
 export default meta
@@ -57,3 +59,7 @@ export const RenameNode: StoryObj = { name: 'Rename Node', render: renderExample
 export const ShadowRoot: StoryObj = { name: 'Shadow Root', render: renderExample(ShadowRootExample) }
 
 export const AsyncLoading: StoryObj = { name: 'Async Loading', render: renderExample(AsyncLoadingExample) }
+
+export const Mutation: StoryObj = { name: 'Mutation', render: renderExample(MutationExample) }
+
+export const Virtualized: StoryObj = { name: 'Virtualized', render: renderExample(VirtualizedExample) }
