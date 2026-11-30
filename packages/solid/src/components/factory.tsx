@@ -1,7 +1,7 @@
 import { mergeProps } from '@zag-js/solid'
 import { warn } from '@zag-js/utils'
 import { type Accessor, children, omit, untrack } from 'solid-js'
-import { type ComponentProps, Dynamic, type JSX } from '@solidjs/web'
+import { type ComponentProps, type JSX, type ValidComponent, dynamic } from '@solidjs/web'
 import type { Assign } from '../types.ts'
 
 type ElementType = keyof JSX.IntrinsicElements
@@ -62,6 +62,8 @@ type ArkComponent<E extends ElementType> = (
 const EMPTY_STATE: EmptyState = Object.freeze({})
 
 const withRender = <T extends ElementType>(Component: T) => {
+  const Tag = dynamic<ValidComponent>(() => Component, { static: true })
+
   const ArkComponent: ArkComponent<T> = (props) => {
     const localProps = props as FactoryProps
     const parentProps = omit(localProps, 'asChild', 'render', 'state')
@@ -89,8 +91,7 @@ const withRender = <T extends ElementType>(Component: T) => {
     const resolved = children(() => localProps.children)
     const elementProps = omit(parentProps, 'children')
 
-    // @ts-expect-error generic element props can't be expressed against Dynamic
-    return <Dynamic component={Component} {...elementProps} children={resolved()} />
+    return <Tag {...elementProps} children={resolved()} />
   }
 
   return ArkComponent

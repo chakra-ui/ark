@@ -7,8 +7,7 @@
   let buttonNode: HTMLButtonElement | null = $state(null)
 
   function getButtonNode() {
-    if (!buttonNode) throw new Error('Button not found')
-    return buttonNode
+    return buttonNode ?? false
   }
 </script>
 
