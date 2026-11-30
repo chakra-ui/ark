@@ -1,0 +1,175 @@
+---
+id: portal
+title: Portal
+description: Renders content in a different part of the DOM, outside its parent.
+---
+
+Overlays like dialogs, popovers, menus and tooltips are usually written inside the component that opens them, but they
+need to appear above the rest of the page. A parent with `overflow: hidden`, or one that creates a stacking context
+(through `transform`, `filter`, `opacity`, `contain`, `isolation` or `perspective`), can clip an overlay rendered inline
+or trap it under other content.
+
+A portal moves the rendered nodes to another container, `document.body` by default, while keeping them in the same
+component tree. Context, state and events still flow as if the content were rendered in place, so the parts inside a
+portal keep talking to their root.
+
+## When to use it
+
+Wrap the positioner (or backdrop and positioner) of an overlay in a portal when:
+
+- an ancestor clips its children with `overflow`
+- an ancestor creates a stacking context that `z-index` can't escape
+- the overlay should sit above the whole page, like a modal dialog
+
+Inline rendering is fine when none of these apply, for example a popover inside a toolbar with no clipping.
+
+<FrameworkOnly framework="react">
+
+## Usage
+
+```tsx
+import { Dialog } from '@ark-ui/react/dialog'
+import { Portal } from '@ark-ui/react/portal'
+
+export const Demo = () => (
+  <Dialog.Root>
+    <Dialog.Trigger>Open</Dialog.Trigger>
+    <Portal>
+      <Dialog.Backdrop />
+      <Dialog.Positioner>
+        <Dialog.Content>...</Dialog.Content>
+      </Dialog.Positioner>
+    </Portal>
+  </Dialog.Root>
+)
+```
+
+`Portal` is built on React's [`createPortal`](https://react.dev/reference/react-dom/createPortal) and adds:
+
+- **Server rendering:** on the server, and on the first client render while hydrating, children render in place, so the
+  markup matches. They move into the container once the client takes over.
+- **Shadow DOM:** inside an [`EnvironmentProvider`](/docs/utilities/environment) whose root node is in a shadow root,
+  content renders into that shadow root instead of `document.body`, so it keeps the shadow root's styles.
+- **Container:** pass a ref as `container` to render somewhere other than the body.
+- **Disabled:** set `disabled` to render children in place.
+
+```tsx
+const container = useRef<HTMLDivElement>(null)
+
+<Portal container={container}>...</Portal>
+<div ref={container} />
+```
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="svelte">
+
+## Usage
+
+```svelte
+<script lang="ts">
+  import { Dialog } from '@ark-ui/svelte/dialog'
+  import { Portal } from '@ark-ui/svelte/portal'
+</script>
+
+<Dialog.Root>
+  <Dialog.Trigger>Open</Dialog.Trigger>
+  <Portal>
+    <Dialog.Backdrop />
+    <Dialog.Positioner>
+      <Dialog.Content>...</Dialog.Content>
+    </Dialog.Positioner>
+  </Portal>
+</Dialog.Root>
+```
+
+`Portal` mounts its children into `document.body` and passes the surrounding context along, so the parts still reach
+their root. Pass an element as `container` to render somewhere else, or set `disabled` to render children in place.
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="solid">
+
+## Usage
+
+Ark doesn't ship a portal for Solid. Use `Portal` from `@solidjs/web`, which keeps context across the boundary.
+
+```tsx
+import { Dialog } from '@ark-ui/solid/dialog'
+import { Portal } from '@solidjs/web'
+
+export const Demo = () => (
+  <Dialog.Root>
+    <Dialog.Trigger>Open</Dialog.Trigger>
+    <Portal>
+      <Dialog.Backdrop />
+      <Dialog.Positioner>
+        <Dialog.Content>...</Dialog.Content>
+      </Dialog.Positioner>
+    </Portal>
+  </Dialog.Root>
+)
+```
+
+Pass `mount` to render into another element. With Shadow DOM, see [Environment](/docs/utilities/environment).
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="vue">
+
+## Usage
+
+Ark doesn't ship a portal for Vue. Use Vue's built-in [`<Teleport>`](https://vuejs.org/guide/built-ins/teleport), which
+keeps provide/inject across the boundary.
+
+```vue
+<script setup lang="ts">
+import { Dialog } from '@ark-ui/vue/dialog'
+</script>
+
+<template>
+  <Dialog.Root>
+    <Dialog.Trigger>Open</Dialog.Trigger>
+    <Teleport to="body">
+      <Dialog.Backdrop />
+      <Dialog.Positioner>
+        <Dialog.Content>...</Dialog.Content>
+      </Dialog.Positioner>
+    </Teleport>
+  </Dialog.Root>
+</template>
+```
+
+Set `to` to another selector or element, or `disabled` to render in place.
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+## Web Components
+
+`@ark-ui/web` has no portal element. Place the parts wherever they should render, and point them at their root with the
+`for` attribute set to the root's `id`.
+
+```html
+<ark-dialog id="settings">
+  <ark-dialog-trigger><button>Open</button></ark-dialog-trigger>
+</ark-dialog>
+
+<!-- elsewhere, for example at the end of <body> -->
+<ark-dialog-backdrop for="settings"></ark-dialog-backdrop>
+<ark-dialog-positioner for="settings">
+  <ark-dialog-content>...</ark-dialog-content>
+</ark-dialog-positioner>
+```
+
+</FrameworkOnly>
+
+## Styling
+
+Portalled content leaves its parent, so styles that depend on the parent, like descendant selectors or inherited CSS
+variables, no longer apply. Style the parts directly, or set the variables on a shared ancestor such as `:root`.
+
+## API Reference
+
+<ComponentTypes id="portal" />
