@@ -48,6 +48,19 @@ following styles:
 }
 ```
 
+### Collapsible Content
+
+Collapsible and accordion content only has `data-state="open"` while its open animation runs. Once the animation ends,
+or when the content starts open, the attribute is left off so a re-render doesn't replay the animation. To style open
+content, select it through the root or item, which always have `data-state`:
+
+```css
+[data-collapsible-root][data-state='open'] [data-collapsible-content],
+[data-accordion-item][data-state='open'] [data-accordion-item-content] {
+  border-color: blue;
+}
+```
+
 ## Animating with JS Libraries
 
 There's plenty of versatility when it comes to animating your Ark UI Elements with JavaScript libraries. Various
