@@ -51,7 +51,7 @@ export default async function Page(props: Props) {
   if (!meta || (!page && !isChangelogSlug(slugStr))) return notFound()
 
   const changelog = isChangelogSlug(slugStr) ? await renderChangelog(getChangelogContent(framework)) : null
-  const toc = changelog ? changelog.toc : page ? docsPageToc(page) : []
+  const toc = changelog ? changelog.toc : page ? await docsPageToc(page, framework) : []
 
   return (
     <Container display="flex" py="12" gap="8" justifyContent="center">

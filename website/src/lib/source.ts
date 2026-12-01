@@ -88,7 +88,39 @@ export const getRawBySlug = async (slug: string): Promise<string> => {
   return page ? await page.data.getText('raw') : ''
 }
 
-export const docsPageToc = (page: DocsPage): TocEntry[] => tocEntries(page.data.toc)
+const FRAMEWORK_ONLY_OPEN_RE = /^<FrameworkOnly\s+framework=(?:"([^"]*)"|\{\[([^\]]*)\]\})\s*>/
+
+const headingFrameworks = (raw: string): (string[] | null)[] => {
+  const result: (string[] | null)[] = []
+  let inFence = false
+  let allowed: string[] | null = null
+  for (const line of raw.split('\n')) {
+    const trimmed = line.trim()
+    if (/^(```|~~~)/.test(trimmed)) {
+      inFence = !inFence
+      continue
+    }
+    if (inFence) continue
+    const open = trimmed.match(FRAMEWORK_ONLY_OPEN_RE)
+    if (open) {
+      allowed = open[1] ? [open[1]] : (open[2] ?? '').split(',').map((value) => value.trim().replace(/['"]/g, ''))
+      continue
+    }
+    if (trimmed.startsWith('</FrameworkOnly>')) {
+      allowed = null
+      continue
+    }
+    if (/^#{2,6}\s/.test(line)) result.push(allowed)
+  }
+  return result
+}
+
+export const docsPageToc = async (page: DocsPage, framework: string): Promise<TocEntry[]> => {
+  const entries = tocEntries(page.data.toc)
+  const frameworks = headingFrameworks(await page.data.getText('raw'))
+  if (frameworks.length !== entries.length) return entries
+  return entries.filter((_, index) => frameworks[index]?.includes(framework) ?? true)
+}
 
 export const blogs: BlogMeta[] = blogSource.getPages().map((page) => ({
   slug: page.slugs.join('/'),
