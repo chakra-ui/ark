@@ -51,14 +51,22 @@ Paths are globs, `**/*` by default. `.gitignore`, `node_modules` and `dist` are 
 
 ## Transforms
 
-| Transform                   | Files          |
-| --------------------------- | -------------- |
-| `react/as-child-to-render`  | `.tsx`, `.jsx` |
-| `solid/as-child-to-render`  | `.tsx`, `.jsx` |
-| `vue/as-child-to-render`    | `.vue`         |
-| `svelte/as-child-to-render` | `.svelte`      |
+| Transform                   | Files                                                                   |
+| --------------------------- | ----------------------------------------------------------------------- |
+| `react/as-child-to-render`  | `.tsx`, `.jsx`                                                          |
+| `solid/as-child-to-render`  | `.tsx`, `.jsx`                                                          |
+| `vue/as-child-to-render`    | `.vue`                                                                  |
+| `svelte/as-child-to-render` | `.svelte`                                                               |
+| `<framework>/<prop-rename>` | `.tsx`, `.jsx` (react, solid), `.vue`, `.svelte`                        |
+| `css/data-attributes`       | `.css`, `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.vue`, `.svelte` |
 
-See [docs/AS_CHILD_MIGRATION.md](./docs/AS_CHILD_MIGRATION.md) for what each one does and what it leaves for you.
+Run `npx @ark-ui/codemod list` for every prop-rename transform (`carousel-props`, `field-indicator`, `pin-input-count`,
+…). See [docs/AS_CHILD_MIGRATION.md](./docs/AS_CHILD_MIGRATION.md) for what the `as-child-to-render` transforms do and
+what they leave for you.
+
+`css/data-attributes` merges `[data-scope="x"][data-part="y"]` into `[data-x-y]` and renames the attributes zag v2
+changed (tree-view and field parts map to their v6 names). In JS/TS, Vue and Svelte files it rewrites selectors in style
+objects, CSS-in-JS template literals, `<style>` blocks and `querySelector` strings.
 
 ## Scope
 

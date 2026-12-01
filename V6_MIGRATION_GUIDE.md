@@ -332,10 +332,13 @@ Update your selectors:
 }
 ```
 
-The `css/data-attributes` codemod rewrites stylesheets: it merges scope/part selectors, turns toggle `[data-state="on"]`
-into `[data-pressed]`, and swaps the removed `data-focus` on toggle-group and toolbar for `:focus-within` /
-`:focus-visible`. Attributes referenced from JavaScript strings, or selectors where scope and part aren't adjacent, are
-left for you to update.
+The `css/data-attributes` codemod merges scope/part selectors, turns toggle `[data-state="on"]` into `[data-pressed]`,
+and swaps the removed `data-focus` on toggle-group and toolbar for `:focus-within` / `:focus-visible`. It runs on
+stylesheets and on JS/TS, Vue and Svelte files, so selectors in style objects (Panda recipes, vanilla-extract),
+CSS-in-JS template literals, `<style>` blocks and `querySelector` strings are rewritten too. Outside `.css` files,
+`[data-state="on"]` only becomes `[data-pressed]` after a toggle or toggle-group item selector, so other libraries'
+`data-state` selectors are left alone. Selectors built from variables, or where scope and part aren't adjacent, are left
+for you to update.
 
 A few attributes also changed name (tree-view parts, the image-cropper and floating-panel `data-placement`, and
 JsonTreeView now using the tree view's attributes). The codemod renames these too; see the table in the website's
