@@ -145,13 +145,32 @@ select.api!.getItemState({ item })
 
 <FrameworkOnly framework="svelte">
 
-## Computed Controlled Values
+## Controlled State
 
-To control a prop with a computed value, use a function binding. With `open={a || b}` and `onOpenChange`, the
-component's own update wins until the expression changes.
+Props like `value`, `open` and `checked` work three ways in Svelte:
+
+- `value={value}`: the component follows your variable when it changes, but a click only updates the component. Your
+  variable keeps its old value, so setting it to that value again does nothing.
+- `bind:value`: two-way. Every change is written back to your variable.
+- A function binding: your state decides. The component reads the getter and sends changes to the setter, which can
+  reject them.
 
 ```svelte
-<Tooltip.Root bind:open={() => open || dragging, (value) => (open = value)}>
+<Tabs.Root
+  bind:value={
+    () => value,
+    (next) => {
+      if (next !== 'billing') value = next
+    }
+  }
+>
+```
+
+For a computed value, `open={a || b}` lets the component's own update win until the expression changes. A function
+binding keeps the expression in charge:
+
+```svelte
+<Tooltip.Root bind:open={() => open || dragging, (next) => (open = next)}>
 ```
 
 </FrameworkOnly>
