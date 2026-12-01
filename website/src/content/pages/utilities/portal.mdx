@@ -84,7 +84,9 @@ const container = useRef<HTMLDivElement>(null)
 ```
 
 `Portal` mounts its children into `document.body` and passes the surrounding context along, so the parts still reach
-their root. Pass an element as `container` to render somewhere else, or set `disabled` to render children in place.
+their root. Inside an [`EnvironmentProvider`](/docs/utilities/environment) whose root node is in a shadow root, it
+mounts into that shadow root instead. Pass an element as `container` to render somewhere else, or set `disabled` to
+render children in place.
 
 </FrameworkOnly>
 
