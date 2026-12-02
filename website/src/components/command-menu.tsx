@@ -1,6 +1,6 @@
 'use client'
 import { createListCollection } from '@ark-ui/react/collection'
-import { useEnvironmentContext } from '@ark-ui/react/environment'
+import { useFormatHotkey, useHotkey } from '@ark-ui/react/hotkeys'
 import { Portal } from '@ark-ui/react/portal'
 import { CornerDownLeftIcon, SearchIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -109,7 +109,7 @@ export const CommandMenu = (props: Props) => {
     [filteredItems],
   )
 
-  useHotkey(openMenu)
+  useHotkey({ hotkey: 'mod+K', action: openMenu })
 
   return (
     <Dialog.Root
@@ -318,7 +318,7 @@ export interface CommandMenuSearchTriggerProps extends ButtonHTMLAttributes<HTML
 export const CommandMenuSearchTrigger = forwardRef<HTMLButtonElement, CommandMenuSearchTriggerProps>(
   function CommandMenuSearchTrigger(props, ref) {
     const { className, unstyled, ...rest } = props
-    const shortcut = useKeyboardShortcutLabel()
+    const formatHotkey = useFormatHotkey()
 
     return (
       <button
@@ -330,7 +330,9 @@ export const CommandMenuSearchTrigger = forwardRef<HTMLButtonElement, CommandMen
       >
         <SearchIcon />
         <span className={css({ hideBelow: 'sm' })}>Search</span>
-        <span className={cx(!unstyled && shortcutClassName, unstyled && css({ hideBelow: 'sm' }))}>{shortcut}</span>
+        <span className={cx(!unstyled && shortcutClassName, unstyled && css({ hideBelow: 'sm' }))}>
+          {formatHotkey('mod+K')}
+        </span>
       </button>
     )
   },
@@ -344,41 +346,4 @@ const useFilteredItems = (data: SearchData | null, inputValue: string) => {
   const filteredItems = useMemo(() => Object.values(matches).flat(), [matches])
 
   return { matchEntries, filteredItems }
-}
-
-const useIsMac = () => {
-  const [isMac, setIsMac] = useState(true)
-
-  useEffect(() => {
-    setIsMac(/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform))
-  }, [])
-
-  return isMac
-}
-
-const useKeyboardShortcutLabel = () => {
-  const isMac = useIsMac()
-  return isMac ? '⌘K' : 'Ctrl K'
-}
-
-const useHotkey = (onOpen: () => void) => {
-  const env = useEnvironmentContext()
-  const isMac = useIsMac()
-
-  useEffect(() => {
-    const document = env.getDocument()
-    const hotkey = isMac ? 'metaKey' : 'ctrlKey'
-
-    const handleKeydown = (event: KeyboardEvent) => {
-      if (event.key?.toLowerCase() === 'k' && event[hotkey]) {
-        event.preventDefault()
-        onOpen()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeydown, true)
-    return () => {
-      document.removeEventListener('keydown', handleKeydown, true)
-    }
-  }, [env, isMac, onOpen])
 }
