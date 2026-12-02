@@ -22,6 +22,10 @@ const contributors = [
     name: 'Esther Adebayo',
     src: 'https://avatars.githubusercontent.com/u/53586167?v=4',
   },
+  {
+    name: 'Adebesin Tolulope',
+    src: 'https://avatars.githubusercontent.com/u/66301634?v=4',
+  },
 ]
 
 export const Community = () => {
