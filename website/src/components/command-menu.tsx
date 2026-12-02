@@ -1,5 +1,5 @@
 'use client'
-import { createListCollection } from '@ark-ui/react/collection'
+import { Command, createListCollection } from '@ark-ui/react/command'
 import { useFormatHotkey, useHotkey } from '@ark-ui/react/hotkeys'
 import { Portal } from '@ark-ui/react/portal'
 import { CornerDownLeftIcon, SearchIcon } from 'lucide-react'
@@ -16,8 +16,7 @@ import {
   useState,
 } from 'react'
 import { css, cx } from 'styled-system/css'
-import { Box, Center, HStack } from 'styled-system/jsx'
-import { Combobox } from '~/components/ui/combobox'
+import { Center, HStack } from 'styled-system/jsx'
 import { Dialog } from '~/components/ui/dialog'
 import { IconButton } from '~/components/ui/icon-button'
 import { Input } from '~/components/ui/input'
@@ -59,6 +58,32 @@ const shortcutClassName = css({
   fontWeight: 'medium',
   hideBelow: 'sm',
 })
+
+const listClassName = css({
+  flex: '1',
+  minH: '0',
+  overflow: 'auto',
+  overscrollBehavior: 'contain',
+})
+
+const groupLabelClassName = css({ color: 'fg.muted', textStyle: 'xs', fontWeight: 'medium', px: '3', py: '1.5' })
+
+const itemClassName = css({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  minH: '10',
+  px: '3',
+  py: '2',
+  borderRadius: 'l1',
+  cursor: 'pointer',
+  textStyle: 'md',
+  _hover: { bg: 'bg.muted' },
+  _highlighted: { bg: 'bg.muted' },
+  transitionDuration: '0s',
+})
+
+const matchAll = <T,>(items: T[]) => items
 
 interface Props {
   trigger?: ReactElement
@@ -134,6 +159,7 @@ export const CommandMenu = (props: Props) => {
         <Dialog.Backdrop />
         <Dialog.Positioner alignItems="start" top="4.5rem" bottom="auto">
           <Dialog.Content
+            aria-label="Search docs"
             p="0"
             width={{ base: 'calc(100vw - 2rem)', sm: 'md' }}
             maxH="min(29.5rem, calc(100vh - 6rem))"
@@ -142,32 +168,39 @@ export const CommandMenu = (props: Props) => {
             overflow="hidden"
             _closed={{ animationName: 'fade-out', animationDuration: '50ms' }}
           >
-            <Combobox.Root
-              open
-              inline
-              inputBehavior="autohighlight"
-              placeholder="Search"
-              selectionBehavior="preserve"
-              loopFocus={false}
+            <Command.Root
               collection={collection}
-              onValueChange={(e) => {
-                const href = e.value[0]?.replaceAll('%23', '#')
+              filter={matchAll}
+              inputValue={inputValue}
+              onInputValueChange={({ inputValue }) => setInputValue(inputValue)}
+              loading={isLoading}
+              loopFocus={false}
+              onSelect={({ itemValue }) => {
+                const href = itemValue?.replaceAll('%23', '#')
                 if (!href) return
                 router.push(href)
                 requestAnimationFrame(() => {
                   setOpen(false)
                 })
               }}
-              onInputValueChange={({ inputValue }) => setInputValue(inputValue)}
-              css={{
+              className={css({
                 display: 'flex',
                 flexDirection: 'column',
+                gap: '1.5',
                 flex: '1',
                 minH: '0',
                 overflow: 'hidden',
-              }}
+              })}
             >
-              <Box position="relative" borderBottomWidth="1px" borderColor="border.subtle" flexShrink="0">
+              <Command.Label className={css({ srOnly: true })}>Search docs</Command.Label>
+              <Command.Control
+                className={css({
+                  position: 'relative',
+                  borderBottomWidth: '1px',
+                  borderColor: 'border.subtle',
+                  flexShrink: '0',
+                })}
+              >
                 <Center
                   position="absolute"
                   insetStart="3"
@@ -179,77 +212,64 @@ export const CommandMenu = (props: Props) => {
                 >
                   <SearchIcon size={16} />
                 </Center>
-                <Combobox.Control>
-                  <Combobox.Input asChild>
-                    <Input
-                      ps="10"
-                      borderWidth="0"
-                      borderRadius="0"
-                      boxShadow="none"
-                      _focus={{ boxShadow: 'none', outline: 'none' }}
-                    />
-                  </Combobox.Input>
-                </Combobox.Control>
-              </Box>
-              <Combobox.Content
-                className="scroller"
-                boxShadow="none"
-                borderWidth="0"
-                px="0"
-                py="0"
-                flex="1"
-                minH="0"
-                overflow="auto"
-                overscrollBehavior="contain"
-              >
-                <Combobox.List>
-                  {isLoading ? (
-                    <Center p="3" minH="40">
-                      <Text color="fg.muted" textStyle="sm">
-                        Loading…
-                      </Text>
-                    </Center>
-                  ) : loadError ? (
-                    <Center p="3" minH="40" flexDirection="column" gap="3">
-                      <Text color="fg.muted" textStyle="sm">
-                        Couldn’t load search.
-                      </Text>
-                      <button
-                        type="button"
-                        className={css({
-                          color: 'colorPalette.default',
-                          textStyle: 'sm',
-                          fontWeight: 'medium',
-                          cursor: 'pointer',
-                        })}
-                        onClick={ensureSearchData}
-                      >
-                        Try again
-                      </button>
-                    </Center>
-                  ) : matchEntries.length === 0 ? (
+                <Command.Input asChild placeholder="Search">
+                  <Input
+                    ps="10"
+                    borderWidth="0"
+                    borderRadius="0"
+                    boxShadow="none"
+                    _focus={{ boxShadow: 'none', outline: 'none' }}
+                  />
+                </Command.Input>
+              </Command.Control>
+              <Command.List className={cx('scroller', listClassName)}>
+                {isLoading ? (
+                  <Center p="3" minH="40">
+                    <Text color="fg.muted" textStyle="sm">
+                      Loading…
+                    </Text>
+                  </Center>
+                ) : loadError ? (
+                  <Center p="3" minH="40" flexDirection="column" gap="3">
+                    <Text color="fg.muted" textStyle="sm">
+                      Couldn’t load search.
+                    </Text>
+                    <button
+                      type="button"
+                      className={css({
+                        color: 'colorPalette.default',
+                        textStyle: 'sm',
+                        fontWeight: 'medium',
+                        cursor: 'pointer',
+                      })}
+                      onClick={ensureSearchData}
+                    >
+                      Try again
+                    </button>
+                  </Center>
+                ) : (
+                  matchEntries.map(([key, items]) => (
+                    <Command.ItemGroup key={key}>
+                      <Command.ItemGroupLabel className={groupLabelClassName}>{key}</Command.ItemGroupLabel>
+                      {items.map((item) => (
+                        <Command.Item key={item.value} item={item} className={itemClassName}>
+                          <SearchItemLabel item={item} />
+                        </Command.Item>
+                      ))}
+                    </Command.ItemGroup>
+                  ))
+                )}
+                {!isLoading && !loadError && (
+                  <Command.Empty asChild>
                     <Center p="3" minH="40">
                       <Text color="fg.muted" textStyle="sm">
                         No results for <Text as="strong">{inputValue}</Text>
                       </Text>
                     </Center>
-                  ) : (
-                    matchEntries.map(([key, items]) => (
-                      <Combobox.ItemGroup key={key}>
-                        <Combobox.ItemGroupLabel color="fg.muted" textStyle="xs" fontWeight="medium" px="3" py="1.5">
-                          {key}
-                        </Combobox.ItemGroupLabel>
-                        {items.map((item) => (
-                          <Combobox.Item key={item.value} item={item} persistFocus px="3" py="2" transitionDuration="0">
-                            <SearchItemLabel item={item} />
-                          </Combobox.Item>
-                        ))}
-                      </Combobox.ItemGroup>
-                    ))
-                  )}
-                </Combobox.List>
-              </Combobox.Content>
-            </Combobox.Root>
+                  </Command.Empty>
+                )}
+              </Command.List>
+            </Command.Root>
             <HStack
               gap="1.5"
               px="3"
