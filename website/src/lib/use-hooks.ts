@@ -7,17 +7,6 @@ export function useIsClient() {
   return isClient
 }
 
-export function useWindowScroll() {
-  const [scroll, setScroll] = useState({ x: 0, y: 0 })
-  useEffect(() => {
-    const onScroll = () => setScroll({ x: window.scrollX, y: window.scrollY })
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-  return scroll
-}
-
 export function useCopyToClipboard() {
   return useCallback(async (text: string) => {
     try {

@@ -1,23 +1,10 @@
 'use client'
-import { useWindowScroll } from '~/lib/use-hooks'
-import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
-import { SegmentGroup } from '~/components/ui/segment-group'
-import { Text } from '~/components/ui/text'
+import { Toc } from '@ark-ui/react/toc'
+import { css } from 'styled-system/css'
 
 interface TocEntry {
-  /**
-   * Title of the entry
-   */
   title: string
-  /**
-   * URL that can be used to reach
-   * the content
-   */
   url: string
-  /**
-   * Nested items
-   */
   items: TocEntry[]
 }
 
@@ -25,104 +12,67 @@ interface Props {
   entries?: TocEntry[]
 }
 
-export const TableOfContent = (props: Props) => {
-  const entries = flattenTocEntries(props.entries)
-  const activeItem = useScrollSpy(entries.map((entry) => entry.url))
-  const router = useRouter()
-  const { y } = useWindowScroll()
-  const navRef = useRef<HTMLElement>(null)
+interface Item {
+  value: string
+  depth: number
+  title: string
+}
 
-  useEffect(() => {
-    if (!activeItem || !navRef.current) return
-    const scroller = navRef.current.parentElement
-    const scrollActiveIntoView = () => {
-      const link = navRef.current?.querySelector<HTMLElement>(`a[href='${activeItem}']`)
-      link?.scrollIntoView({ block: 'nearest' })
-    }
-    scrollActiveIntoView()
-    if (!scroller) return
-    const observer = new ResizeObserver(scrollActiveIntoView)
-    observer.observe(scroller)
-    return () => observer.disconnect()
-  }, [activeItem])
+const flatten = (entries: TocEntry[] = [], depth = 2): Item[] =>
+  entries.flatMap((entry) => [
+    { value: entry.url.replace(/^#/, ''), depth, title: entry.title },
+    ...flatten(entry.items, depth + 1),
+  ])
+
+const styles = {
+  title: css({ textStyle: 'sm', fontWeight: 'semibold', py: '1.5', ps: '4' }),
+  list: css({ position: 'relative', display: 'flex', flexDirection: 'column' }),
+  indicator: css({
+    top: 'var(--top)',
+    left: '0',
+    height: 'var(--height)',
+    borderLeftWidth: '2px',
+    borderColor: 'colorPalette.default',
+    transitionProperty: 'top, height',
+    transitionDuration: 'normal',
+    transitionTimingFunction: 'default',
+    _motionReduce: { transition: 'none' },
+  }),
+  link: css({
+    display: 'flex',
+    width: 'fit-content',
+    py: '1.5',
+    ps: '4',
+    pe: '4',
+    color: 'fg.muted',
+    textStyle: { base: 'md', md: 'sm' },
+    transitionDuration: 'normal',
+    transitionProperty: 'color',
+    transitionTimingFunction: 'default',
+    _hover: { color: 'fg.default' },
+    '&[data-active]': { color: 'fg.default' },
+    '[data-depth]:not([data-depth="2"]) > &': { ps: '8' },
+  }),
+}
+
+export const TableOfContent = (props: Props) => {
+  const items = flatten(props.entries)
 
   return (
-    <nav ref={navRef}>
-      <Text textStyle="sm" fontWeight="semibold" py="1.5" ps="4">
-        On this page
-      </Text>
-      <SegmentGroup.Root
-        onValueChange={(details) => router.push(details.value ?? '/')}
-        value={y && y > 32 ? activeItem : ''}
-        orientation="vertical"
-        size={{ base: 'md', md: 'sm' }}
-        gap="0"
-        borderLeftWidth="0"
-      >
-        {entries.map((entry) => (
-          <a key={entry.url} href={entry.url} style={{ display: 'flex', width: 'fit-content' }}>
-            <SegmentGroup.Item
-              value={entry.url}
-              data-orientation="vertical"
-              fontWeight="normal"
-              ps={entry.depth === 0 ? '4' : '8'}
-              pe="4"
-            >
-              <SegmentGroup.ItemControl />
-              <SegmentGroup.ItemText>{entry.title}</SegmentGroup.ItemText>
-            </SegmentGroup.Item>
-          </a>
-        ))}
-        <SegmentGroup.Indicator />
-      </SegmentGroup.Root>
-    </nav>
+    <Toc.Root items={items}>
+      <Toc.Nav>
+        <Toc.Title className={styles.title}>On this page</Toc.Title>
+        <Toc.List className={styles.list}>
+          <Toc.Indicator className={styles.indicator} />
+          {items.map((item) => (
+            <Toc.Item key={item.value} item={item}>
+              <Toc.Link href={`#${item.value}`} className={styles.link}>
+                {item.title}
+              </Toc.Link>
+            </Toc.Item>
+          ))}
+        </Toc.List>
+      </Toc.Nav>
+    </Toc.Root>
   )
-}
-
-interface FlattenedTocEntry extends Omit<TocEntry, 'items'> {
-  depth: number
-}
-
-const flattenTocEntries = (entries: TocEntry[] = [], depth = 0): FlattenedTocEntry[] =>
-  entries.reduce<FlattenedTocEntry[]>(
-    (acc, entry) =>
-      acc.concat({ title: entry.title, url: entry.url, depth }, flattenTocEntries(entry.items, depth + 1)),
-    [],
-  )
-
-const useScrollSpy = (selectors: string[]) => {
-  const [activeId, setActiveId] = useState<string | null>(selectors[0])
-  const [previousId, setPreviousId] = useState<string | null>()
-  const observer = useRef<IntersectionObserver | null>(null)
-
-  useEffect(() => {
-    const elements = selectors.map((selector) => document.querySelector(`[id='${selector.replace('#', '')}']`))
-
-    observer.current = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = `#${entry.target.getAttribute('id')}`
-          if (entry?.isIntersecting) {
-            setPreviousId(activeId)
-            setActiveId(id)
-          } else {
-            if (id === previousId) {
-              setPreviousId(null)
-            }
-            if (activeId === id && previousId) {
-              setActiveId(previousId)
-            }
-          }
-        }
-      },
-      { rootMargin: '-30% 0px' },
-    )
-
-    for (const element of elements) {
-      if (element) observer.current?.observe(element)
-    }
-    return () => observer.current?.disconnect()
-  }, [selectors, previousId, activeId])
-
-  return activeId
 }
