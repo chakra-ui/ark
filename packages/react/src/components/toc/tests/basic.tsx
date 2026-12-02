@@ -19,8 +19,8 @@ export const ComponentUnderTest = (props: Omit<Toc.RootProps, 'items'>) => (
     </Toc.Content>
     <Toc.Nav>
       <Toc.Title>On this page</Toc.Title>
-      <Toc.Indicator data-testid="indicator" />
       <Toc.List>
+        <Toc.Indicator data-testid="indicator" />
         {items.map((item) => (
           <Toc.Item key={item.value} item={item}>
             <Toc.Link href={`#${item.value}`}>{item.value.replace(/-/g, ' ')}</Toc.Link>

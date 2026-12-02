@@ -48,6 +48,14 @@ describe('Toc', () => {
     expect(screen.getByTestId('indicator')).toHaveAttribute('data-toc-indicator')
   })
 
+  it('should render the indicator as a hidden list item', () => {
+    render(<ComponentUnderTest />)
+    const indicator = screen.getByTestId('indicator')
+    expect(indicator.tagName).toBe('LI')
+    expect(indicator.parentElement).toHaveAttribute('data-toc-list')
+    expect(indicator).toHaveAttribute('aria-hidden', 'true')
+  })
+
   it('should apply part attributes to all parts', () => {
     const { container } = render(<ComponentUnderTest />)
     expect(container.querySelector('[data-toc-title]')).toBeInTheDocument()

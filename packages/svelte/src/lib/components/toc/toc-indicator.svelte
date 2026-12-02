@@ -1,8 +1,8 @@
 <script module lang="ts">
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '../../types.ts'
 
-  export interface TocIndicatorBaseProps extends PolymorphicProps<'div'>, RefAttribute {}
-  export interface TocIndicatorProps extends Assign<HTMLProps<'div'>, TocIndicatorBaseProps> {}
+  export interface TocIndicatorBaseProps extends PolymorphicProps<'li'>, RefAttribute {}
+  export interface TocIndicatorProps extends Assign<HTMLProps<'li'>, TocIndicatorBaseProps> {}
 </script>
 
 <script lang="ts">
@@ -15,4 +15,4 @@
   const mergedProps = $derived(mergeProps(toc().getIndicatorProps(), props))
 </script>
 
-<Ark as="div" bind:ref {...mergedProps} />
+<Ark as="li" bind:ref {...mergedProps} />
