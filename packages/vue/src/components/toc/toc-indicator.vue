@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { LiHTMLAttributes } from 'vue'
 import type { PolymorphicProps } from '../factory.ts'
 
 export interface TocIndicatorBaseProps extends PolymorphicProps {}
@@ -9,7 +9,7 @@ export interface TocIndicatorProps
     /**
      * @vue-ignore
      */
-    HTMLAttributes {}
+    LiHTMLAttributes {}
 </script>
 
 <script setup lang="ts">
