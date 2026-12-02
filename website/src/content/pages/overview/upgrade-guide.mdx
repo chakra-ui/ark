@@ -483,6 +483,7 @@ Codemod: `<framework>/tags-input-editable`.
 - `multiple` defaults to `false`.
 - `Toc.Nav` renders its own props: it carries `data-toc-nav` and an `id`, and takes `aria-labelledby` from `Root`.
 - Svelte: `Toc.Nav` reads the Toc from `Toc.Root` and no longer accepts `useToc` props. Wrap it in `Toc.Root`.
+- `Toc.Indicator` renders an `li` instead of a `div`. Keep it inside `Toc.List`.
 
 ### Tour
 

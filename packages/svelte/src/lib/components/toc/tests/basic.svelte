@@ -28,8 +28,8 @@
   </Toc.Content>
   <Toc.Nav>
     <Toc.Title>On this page</Toc.Title>
-    <Toc.Indicator data-testid="indicator" />
     <Toc.List>
+      <Toc.Indicator data-testid="indicator" />
       {#each items as item (item.value)}
         <Toc.Item {item}>
           <Toc.Link href="#{item.value}">{item.value.replace(/-/g, ' ')}</Toc.Link>

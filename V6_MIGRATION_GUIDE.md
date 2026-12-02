@@ -355,6 +355,8 @@ every framework at once.
 reached the nav through `[data-toc-root]`. `aria-labelledby` moves from `Toc.Root` to `Toc.Nav`. In Svelte, `Toc.Nav` no
 longer creates its own Toc; render it inside `Toc.Root`.
 
+`Toc.Indicator` renders an `li` instead of a `div`, so keep it inside `Toc.List`.
+
 Steps keeps a step completed when the user goes back to it, so a step can carry both `data-current` and `data-complete`.
 Put your current-step style after the completed one, or scope the completed style with `:not([data-current])`.
 
