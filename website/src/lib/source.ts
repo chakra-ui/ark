@@ -103,6 +103,7 @@ const headingFrameworks = (raw: string): (string[] | null)[] => {
     if (inFence) continue
     const open = trimmed.match(FRAMEWORK_ONLY_OPEN_RE)
     if (open) {
+      if (trimmed.includes('</FrameworkOnly>')) continue
       allowed = open[1] ? [open[1]] : (open[2] ?? '').split(',').map((value) => value.trim().replace(/['"]/g, ''))
       continue
     }
