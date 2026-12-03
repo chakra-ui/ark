@@ -1,5 +1,14 @@
 # @ark-ui/mcp
 
+## [6.0.0-next.1] - 2026-12-03
+
+### Added
+
+- The server now reads the v6 docs and starts without a network connection. Set `ARK_UI_MCP_API_URL` to use another docs
+  deployment.
+- The tools now accept `web` as a framework, so assistants can list, read and look up props for `@ark-ui/web` custom
+  elements.
+
 ## [1.3.0] - 2026-08-01
 
 ### Added
