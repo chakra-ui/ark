@@ -48,7 +48,7 @@
     "prettier": "3.10.1",
     "prettier-plugin-svelte": "4.2.0",
     "typescript": "6.0.3",
-    "vercel": "65.17.0"
+    "vercel": "68.6.0"
   },
   "packageManager": "bun@1.4.5",
   "trustedDependencies": [
