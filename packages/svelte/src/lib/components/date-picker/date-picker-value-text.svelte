@@ -1,5 +1,6 @@
 <script module lang="ts">
   import type { DateValue } from '@zag-js/date-picker'
+  import type { Snippet } from 'svelte'
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types.js'
 
   export interface DatePickerValueTextRenderProps {
@@ -9,7 +10,7 @@
     remove: () => void
   }
 
-  export interface DatePickerValueTextBaseProps extends PolymorphicProps<'span'>, RefAttribute {
+  export interface DatePickerValueTextBaseProps extends Omit<PolymorphicProps<'span'>, 'children'>, RefAttribute {
     /**
      * Text to display when no date is selected.
      */
@@ -19,24 +20,21 @@
      * @default ", "
      */
     separator?: string | undefined
+    /**
+     * Render snippet for custom formatting of each selected date value.
+     */
+    children?: Snippet<[DatePickerValueTextRenderProps]> | undefined
   }
 
   export interface DatePickerValueTextProps extends Assign<HTMLProps<'span'>, DatePickerValueTextBaseProps> {}
 </script>
 
 <script lang="ts">
-  import type { Snippet } from 'svelte'
   import { Ark } from '../factory/index.js'
   import { datePickerAnatomy } from './date-picker.anatomy.js'
   import { useDatePickerContext } from './use-date-picker-context.js'
 
-  let {
-    ref = $bindable(null),
-    placeholder,
-    separator = ', ',
-    children,
-    ...props
-  }: DatePickerValueTextProps & { children?: Snippet<[DatePickerValueTextRenderProps]> } = $props()
+  let { ref = $bindable(null), placeholder, separator = ', ', children, ...props }: DatePickerValueTextProps = $props()
 
   const datePicker = useDatePickerContext()
 
