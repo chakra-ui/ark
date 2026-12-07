@@ -1,4 +1,6 @@
 import { DatePicker } from '@ark-ui/react/date-picker'
+import { Field } from '@ark-ui/react/field'
+import { Fieldset } from '@ark-ui/react/fieldset'
 import { Portal } from '@ark-ui/react/portal'
 
 export const ComponentUnderTest = (props: DatePicker.RootProps) => (
@@ -111,3 +113,39 @@ export const ComponentUnderTest = (props: DatePicker.RootProps) => (
     </Portal>
   </DatePicker.Root>
 )
+
+export const DatePickerWithField = (props: Field.RootProps & { datePickerProps?: Partial<DatePicker.RootProps> }) => {
+  const { datePickerProps, ...fieldProps } = props
+  return (
+    <Field.Root {...fieldProps}>
+      <Field.Label>Label</Field.Label>
+      <DatePicker.Root {...datePickerProps}>
+        <DatePicker.Control>
+          <DatePicker.Input />
+          {datePickerProps?.selectionMode === 'range' && <DatePicker.Input index={1} />}
+          <DatePicker.Trigger>📅</DatePicker.Trigger>
+        </DatePicker.Control>
+      </DatePicker.Root>
+      <Field.HelperText>Additional Info</Field.HelperText>
+      <Field.ErrorText>Error Info</Field.ErrorText>
+    </Field.Root>
+  )
+}
+
+export const DatePickerWithFieldset = (
+  props: Fieldset.RootProps & { datePickerProps?: Partial<DatePicker.RootProps> },
+) => {
+  const { datePickerProps, ...fieldsetProps } = props
+  return (
+    <Fieldset.Root {...fieldsetProps}>
+      <Fieldset.Legend>Legend</Fieldset.Legend>
+      <DatePicker.Root {...datePickerProps}>
+        <DatePicker.Label>Label</DatePicker.Label>
+        <DatePicker.Control>
+          <DatePicker.Input />
+          <DatePicker.Trigger>📅</DatePicker.Trigger>
+        </DatePicker.Control>
+      </DatePicker.Root>
+    </Fieldset.Root>
+  )
+}

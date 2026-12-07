@@ -5,6 +5,7 @@ import { mergeProps } from '@zag-js/react'
 import { forwardRef } from 'react'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
+import { useFieldContext } from '../field/index.ts'
 import { useDatePickerContext } from './use-date-picker-context.ts'
 
 export interface DatePickerInputBaseProps extends InputProps, PolymorphicProps {}
@@ -16,8 +17,9 @@ export const DatePickerInput = forwardRef<HTMLInputElement, DatePickerInputProps
   const [inputProps, localProps] = splitInputProps(props, ['index', 'fixOnBlur'])
   const datePicker = useDatePickerContext()
   const mergedProps = mergeProps(datePicker.getInputProps(inputProps), localProps)
+  const field = useFieldContext()
 
-  return <ark.input {...mergedProps} ref={ref} />
+  return <ark.input aria-describedby={field?.ariaDescribedby} {...mergedProps} ref={ref} />
 })
 
 DatePickerInput.displayName = 'DatePickerInput'

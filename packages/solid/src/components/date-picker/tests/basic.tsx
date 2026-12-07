@@ -1,4 +1,7 @@
 import { DatePicker } from '@ark-ui/solid/date-picker'
+import { Field } from '@ark-ui/solid/field'
+import { Fieldset } from '@ark-ui/solid/fieldset'
+import { Show, splitProps } from 'solid-js'
 import { Portal } from 'solid-js/web'
 
 export const ComponentUnderTest = (props: DatePicker.RootProps) => (
@@ -115,3 +118,41 @@ export const ComponentUnderTest = (props: DatePicker.RootProps) => (
     </Portal>
   </DatePicker.Root>
 )
+
+export const DatePickerWithField = (props: Field.RootProps & { datePickerProps?: Partial<DatePicker.RootProps> }) => {
+  const [local, fieldProps] = splitProps(props, ['datePickerProps'])
+  return (
+    <Field.Root {...fieldProps}>
+      <Field.Label>Label</Field.Label>
+      <DatePicker.Root {...local.datePickerProps}>
+        <DatePicker.Control>
+          <DatePicker.Input />
+          <Show when={local.datePickerProps?.selectionMode === 'range'}>
+            <DatePicker.Input index={1} />
+          </Show>
+          <DatePicker.Trigger>📅</DatePicker.Trigger>
+        </DatePicker.Control>
+      </DatePicker.Root>
+      <Field.HelperText>Additional Info</Field.HelperText>
+      <Field.ErrorText>Error Info</Field.ErrorText>
+    </Field.Root>
+  )
+}
+
+export const DatePickerWithFieldset = (
+  props: Fieldset.RootProps & { datePickerProps?: Partial<DatePicker.RootProps> },
+) => {
+  const [local, fieldsetProps] = splitProps(props, ['datePickerProps'])
+  return (
+    <Fieldset.Root {...fieldsetProps}>
+      <Fieldset.Legend>Legend</Fieldset.Legend>
+      <DatePicker.Root {...local.datePickerProps}>
+        <DatePicker.Label>Label</DatePicker.Label>
+        <DatePicker.Control>
+          <DatePicker.Input />
+          <DatePicker.Trigger>📅</DatePicker.Trigger>
+        </DatePicker.Control>
+      </DatePicker.Root>
+    </Fieldset.Root>
+  )
+}

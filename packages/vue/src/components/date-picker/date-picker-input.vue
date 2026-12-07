@@ -15,6 +15,7 @@ export interface DatePickerInputProps
 
 <script setup lang="ts">
 import { ark } from '../factory.ts'
+import { useFieldContext } from '../field/index.ts'
 import { useDatePickerContext } from './use-date-picker-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
@@ -22,10 +23,13 @@ const props = withDefaults(defineProps<DatePickerInputBaseProps>(), {
   fixOnBlur: undefined,
 })
 const datePicker = useDatePickerContext()
+const field = useFieldContext()
 
 useForwardExpose()
 </script>
 
 <template>
-  <ark.input v-bind="datePicker.getInputProps(props)" :as-child="asChild"><slot /></ark.input>
+  <ark.input :aria-describedby="field?.ariaDescribedby" v-bind="datePicker.getInputProps(props)" :as-child="asChild">
+    <slot />
+  </ark.input>
 </template>

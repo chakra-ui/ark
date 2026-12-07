@@ -10,13 +10,15 @@
   import { mergeProps } from '@zag-js/svelte'
   import { createSplitProps } from '../../utils/create-split-props.js'
   import { Ark } from '../factory/index.js'
+  import { useFieldContext } from '../field/index.js'
   import { useDatePickerContext } from './use-date-picker-context.js'
 
   let { ref = $bindable(null), ...props }: DatePickerInputProps = $props()
 
   const [inputProps, localProps] = $derived(createSplitProps<InputProps>()(props, ['index', 'fixOnBlur']))
   const datePicker = useDatePickerContext()
+  const field = useFieldContext()
   const mergedProps = $derived(mergeProps(datePicker().getInputProps(inputProps), localProps))
 </script>
 
-<Ark as="input" bind:ref {...mergedProps} />
+<Ark as="input" bind:ref aria-describedby={field?.()?.ariaDescribedby} {...mergedProps} />

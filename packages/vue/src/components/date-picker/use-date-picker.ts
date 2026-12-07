@@ -3,7 +3,10 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/vue'
 import { type ComputedRef, type MaybeRefOrGetter, computed, toValue, useId } from 'vue'
 import { DEFAULT_ENVIRONMENT, DEFAULT_LOCALE, useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
 import type { EmitFn, Optional } from '../../types.ts'
+import { toBooleanValue } from '../../utils/boolean.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
+import { useFieldContext } from '../field/index.ts'
+import { useFieldsetContext } from '../fieldset/index.ts'
 import type { RootEmits } from './date-picker.types.ts'
 
 export interface UseDatePickerProps extends Optional<Omit<datePicker.Props, 'dir' | 'getRootNode'>, 'id'> {
@@ -22,17 +25,36 @@ export const useDatePicker = (
   const id = useId()
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
   const locale = useLocaleContext(DEFAULT_LOCALE)
+  const field = useFieldContext()
+  const fieldset = useFieldsetContext()
 
   const context = computed<datePicker.Props>(() => {
     const localeProps = toValue<UseDatePickerProps>(props)
+    const fieldContext = field?.value
+    const fieldsetContext = fieldset?.value
+    const cleanedProps = cleanProps(localeProps)
+    const machineId = cleanedProps.id ?? id
+    const fieldsetDisabled =
+      fieldsetContext?.disabled !== undefined ? toBooleanValue(fieldsetContext.disabled) : undefined
 
     return {
       id,
       dir: locale.value.dir,
       locale: locale.value.locale,
       value: localeProps.modelValue,
+      disabled: fieldContext?.disabled ?? fieldsetDisabled,
+      readOnly: fieldContext?.readOnly,
+      required: fieldContext?.required,
+      invalid: fieldContext?.invalid ?? fieldsetContext?.invalid,
       getRootNode: env?.value.getRootNode,
-      ...cleanProps(localeProps),
+      ...cleanedProps,
+      ids: fieldContext
+        ? {
+            label: (index) => (index === 0 ? fieldContext.ids.label : `datepicker:${machineId}:label:${index}`),
+            input: (index) => (index === 0 ? fieldContext.ids.control : `datepicker:${machineId}:input:${index}`),
+            ...cleanedProps.ids,
+          }
+        : cleanedProps.ids,
       onFocusChange: (details) => {
         emit?.('focusChange', details)
         emit?.('update:focusedValue', details.focusedValue)
