@@ -5,9 +5,9 @@
     "prepare": "bun panda codegen",
     "generate:examples": "bun run --cwd ../scripts src/generate-example-registry.ts",
     "predev": "bun run generate:examples",
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "prebuild": "bun run generate:examples",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "setup": "vc link --scope=chakra-ui -p ark-docs -y && vc env pull .env",
     "setup:prod": "vc link --scope=chakra-ui -p ark-docs -y && vc env pull --environment production .env"
