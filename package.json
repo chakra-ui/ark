@@ -44,7 +44,7 @@
     "@shikijs/themes": "4.6.1",
     "@types/bun": "1.4.5",
     "lefthook": "2.3.2",
-    "next": "15.5.29",
+    "next": "16.5.1",
     "prettier": "3.10.2",
     "prettier-plugin-svelte": "4.2.0",
     "typescript": "6.0.3",
