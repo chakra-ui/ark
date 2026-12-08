@@ -30,6 +30,7 @@ export const useSignaturePad = (
       },
       disabled: field?.value.disabled,
       readOnly: field?.value.readOnly,
+      invalid: field?.value.invalid,
       required: field?.value.required,
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,

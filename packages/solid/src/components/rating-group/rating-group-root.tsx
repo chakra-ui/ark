@@ -17,6 +17,7 @@ export const RatingGroupRoot = (props: RatingGroupRootProps) => {
     'form',
     'id',
     'ids',
+    'invalid',
     'name',
     'onHoverChange',
     'onValueChange',

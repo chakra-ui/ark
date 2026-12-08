@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/svelte'
 import BasicExample from './examples/basic.svelte'
 import ControlledExample from './examples/controlled.svelte'
+import InvalidExample from './examples/invalid.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import WithContextExample from './examples/with-context.svelte'
 
@@ -19,6 +20,12 @@ export const Basic = {
 export const Controlled = {
   render: () => ({
     Component: ControlledExample,
+  }),
+}
+
+export const Invalid = {
+  render: () => ({
+    Component: InvalidExample,
   }),
 }
 

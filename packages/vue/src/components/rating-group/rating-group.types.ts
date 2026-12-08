@@ -36,6 +36,10 @@ export interface RootProps {
    */
   ids?: Partial<{ root: string; label: string; hiddenInput: string; control: string; item(id: string): string }>
   /**
+   * Whether the rating is invalid.
+   */
+  invalid?: boolean
+  /**
    * The v-model value of the rating group
    */
   modelValue?: number

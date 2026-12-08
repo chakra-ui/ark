@@ -5,6 +5,7 @@ import ControlledExample from './examples/controlled.vue'
 import DisabledExample from './examples/disabled.vue'
 import FormUsageExample from './examples/form-usage.vue'
 import HalfStarExample from './examples/half-star.vue'
+import InvalidExample from './examples/invalid.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import WithFieldExample from './examples/with-field.vue'
 
@@ -45,6 +46,13 @@ export const FormUsage = {
 export const HalfStar = {
   render: () => ({
     components: { Component: HalfStarExample },
+    template: '<Component />',
+  }),
+}
+
+export const Invalid = {
+  render: () => ({
+    components: { Component: InvalidExample },
     template: '<Component />',
   }),
 }

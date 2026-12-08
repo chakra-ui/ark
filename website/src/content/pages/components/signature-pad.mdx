@@ -46,6 +46,13 @@ handling ARIA labels, helper text, and error text to ensure proper accessibility
 
 <Example id="with-field" />
 
+### Invalid
+
+To mark the signature pad as invalid, set the `invalid` prop to `true`. It sets `data-invalid` on its parts and
+`aria-invalid` on the control.
+
+<Example id="invalid" />
+
 ### Root Provider
 
 An alternative way to control the signature pad is to use the `RootProvider` component and the `useSignaturePad` hook.

@@ -67,6 +67,11 @@
         "isRequired": false,
         "description": "The ids of the elements in the rating. Useful for composition."
       },
+      "invalid": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the rating is invalid."
+      },
       "name": {
         "type": "string",
         "isRequired": false,

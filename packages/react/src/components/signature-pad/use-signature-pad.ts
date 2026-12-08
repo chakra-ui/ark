@@ -25,6 +25,7 @@ export const useSignaturePad = (props?: UseSignaturePadProps): UseSignaturePadRe
     dir,
     disabled: field?.disabled,
     readOnly: field?.readOnly,
+    invalid: field?.invalid,
     required: field?.required,
     getRootNode,
     ...props,

@@ -439,6 +439,7 @@ import * as RatingGroup_Controlled from '@examples/rating-group/examples/control
 import * as RatingGroup_Disabled from '@examples/rating-group/examples/disabled'
 import * as RatingGroup_FormUsage from '@examples/rating-group/examples/form-usage'
 import * as RatingGroup_HalfStar from '@examples/rating-group/examples/half-star'
+import * as RatingGroup_Invalid from '@examples/rating-group/examples/invalid'
 import * as RatingGroup_RootProvider from '@examples/rating-group/examples/root-provider'
 import * as RatingGroup_WithField from '@examples/rating-group/examples/with-field'
 import * as ScrollArea_Basic from '@examples/scroll-area/examples/basic'
@@ -470,6 +471,7 @@ import * as Select_WithField from '@examples/select/examples/with-field'
 import * as SignaturePad_Basic from '@examples/signature-pad/examples/basic'
 import * as SignaturePad_Controlled from '@examples/signature-pad/examples/controlled'
 import * as SignaturePad_ImagePreview from '@examples/signature-pad/examples/image-preview'
+import * as SignaturePad_Invalid from '@examples/signature-pad/examples/invalid'
 import * as SignaturePad_RootProvider from '@examples/signature-pad/examples/root-provider'
 import * as SignaturePad_WithField from '@examples/signature-pad/examples/with-field'
 import * as Slider_Basic from '@examples/slider/examples/basic'
@@ -556,6 +558,7 @@ import * as Toast_VaryingHeight from '@examples/toast/examples/varying-height'
 import * as Toc_Basic from '@examples/toc/examples/basic'
 import * as Toc_Nested from '@examples/toc/examples/nested'
 import * as Toc_RootProvider from '@examples/toc/examples/root-provider'
+import * as Toc_SingleActive from '@examples/toc/examples/single-active'
 import * as Toc_WithCollapsible from '@examples/toc/examples/with-collapsible'
 import * as Toc_WithHover from '@examples/toc/examples/with-hover'
 import * as Toc_WithIndicator from '@examples/toc/examples/with-indicator'
@@ -1067,6 +1070,7 @@ const exampleModules: Record<string, ExampleModule> = {
   'rating-group/disabled': RatingGroup_Disabled,
   'rating-group/form-usage': RatingGroup_FormUsage,
   'rating-group/half-star': RatingGroup_HalfStar,
+  'rating-group/invalid': RatingGroup_Invalid,
   'rating-group/root-provider': RatingGroup_RootProvider,
   'rating-group/with-field': RatingGroup_WithField,
   'scroll-area/basic': ScrollArea_Basic,
@@ -1098,6 +1102,7 @@ const exampleModules: Record<string, ExampleModule> = {
   'signature-pad/basic': SignaturePad_Basic,
   'signature-pad/controlled': SignaturePad_Controlled,
   'signature-pad/image-preview': SignaturePad_ImagePreview,
+  'signature-pad/invalid': SignaturePad_Invalid,
   'signature-pad/root-provider': SignaturePad_RootProvider,
   'signature-pad/with-field': SignaturePad_WithField,
   'slider/basic': Slider_Basic,
@@ -1184,6 +1189,7 @@ const exampleModules: Record<string, ExampleModule> = {
   'toc/basic': Toc_Basic,
   'toc/nested': Toc_Nested,
   'toc/root-provider': Toc_RootProvider,
+  'toc/single-active': Toc_SingleActive,
   'toc/with-collapsible': Toc_WithCollapsible,
   'toc/with-hover': Toc_WithHover,
   'toc/with-indicator': Toc_WithIndicator,

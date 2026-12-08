@@ -25,6 +25,7 @@ export const useSignaturePad = (props?: MaybeFunction<UseSignaturePadProps>) => 
       },
       disabled: field?.()?.disabled,
       readOnly: field?.()?.readOnly,
+      invalid: field?.()?.invalid,
       required: field?.()?.required,
       ...resolvedProps,
     }

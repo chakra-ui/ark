@@ -25,6 +25,7 @@ export const useRatingGroup = (props?: UseRatingGroupProps): UseRatingGroupRetur
     dir,
     disabled: field?.disabled,
     readOnly: field?.readOnly,
+    invalid: field?.invalid,
     required: field?.required,
     getRootNode,
     ...props,

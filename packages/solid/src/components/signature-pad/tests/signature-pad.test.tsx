@@ -1,6 +1,6 @@
 import { render, screen } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
-import { SignaturePadWithField } from './basic.tsx'
+import { ComponentUnderTest, SignaturePadWithField } from './basic.tsx'
 
 describe('Signature Pad / Field', () => {
   it('should describe the control with the helper and error text', async () => {
@@ -23,6 +23,11 @@ describe('Signature Pad / Field', () => {
     expect(screen.getByRole('textbox', { hidden: true })).toHaveAttribute('readonly')
   })
 
+  it('should mark the control as invalid', async () => {
+    render(() => <SignaturePadWithField invalid />)
+    expect(await screen.findByRole('application')).toHaveAttribute('aria-invalid', 'true')
+  })
+
   it('should display helper text', async () => {
     render(() => <SignaturePadWithField />)
     expect(screen.getByText('Additional Info')).toBeInTheDocument()
@@ -42,5 +47,12 @@ describe('Signature Pad / Field', () => {
   it('should not display error text when no error is present', async () => {
     render(() => <SignaturePadWithField />)
     expect(screen.queryByText('Error Info')).not.toBeInTheDocument()
+  })
+})
+
+describe('Signature Pad / Invalid', () => {
+  it('should mark the control as invalid', async () => {
+    render(() => <ComponentUnderTest invalid />)
+    expect(await screen.findByRole('application')).toHaveAttribute('aria-invalid', 'true')
   })
 })
