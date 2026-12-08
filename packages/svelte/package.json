@@ -224,9 +224,9 @@
     "@zag-js/utils": "1.49.1"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "10.6.10",
-    "@storybook/svelte": "10.6.10",
-    "@storybook/sveltekit": "10.6.10",
+    "@storybook/addon-a11y": "11.0.3",
+    "@storybook/svelte": "11.0.3",
+    "@storybook/sveltekit": "11.0.3",
     "@sveltejs/adapter-auto": "7.0.1",
     "@sveltejs/kit": "2.70.4",
     "@sveltejs/package": "3.0.3",
@@ -243,7 +243,7 @@
     "image-conversion": "2.1.1",
     "jsdom": "30.1.3",
     "lucide-svelte": "1.0.1",
-    "storybook": "10.6.10",
+    "storybook": "11.0.3",
     "svelte": "5.60.2",
     "svelte-check": "4.7.9",
     "tslib": "2.9.1",
