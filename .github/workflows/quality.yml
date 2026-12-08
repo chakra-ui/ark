@@ -23,7 +23,7 @@ jobs:
         run: bun run build
 
       - name: Build website
-        run: bun --cwd website run build
+        run: bun run --cwd website build
 
   tests:
     name: Tests
