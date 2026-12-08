@@ -5,6 +5,7 @@ import ResizeObserver from 'resize-observer-polyfill'
 import { vi } from 'vitest'
 
 global.document.execCommand = () => true
+global.document.elementFromPoint = () => null
 global.ResizeObserver = ResizeObserver
 global.URL.createObjectURL = () => 'https://i.pravatar.cc/300'
 global.URL.revokeObjectURL = () => {}
