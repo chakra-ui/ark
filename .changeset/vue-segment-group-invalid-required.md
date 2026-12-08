@@ -2,4 +2,5 @@
 '@ark-ui/vue': patch
 ---
 
-- **SegmentGroup**: Forwarded `invalid` and `required` runtime props in Vue `SegmentGroup.Root`.
+- **Segment Group**: Fix `invalid` and `required` on `SegmentGroup.Root` being ignored and rendered as plain HTML
+  attributes.

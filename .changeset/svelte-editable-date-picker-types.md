@@ -2,4 +2,5 @@
 '@ark-ui/svelte': patch
 ---
 
-- **Editable / DatePicker**: Fixed Svelte `EditableRootProps` to extend `PolymorphicProps<'div'>` (enabling `asChild` typing) and allowed `children` snippet prop on `DatePicker.ValueText`.
+- **Editable, Date Picker**: Fix type errors when passing `asChild` to `Editable.Root` or a `children` snippet to
+  `DatePicker.ValueText`.
