@@ -24,6 +24,7 @@ import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 const props = withDefaults(defineProps<SignaturePadRootBaseProps>(), {
   readOnly: undefined,
   disabled: undefined,
+  invalid: undefined,
   required: undefined,
 } satisfies BooleanDefaults<RootProps>)
 

@@ -24,6 +24,7 @@ export const useRatingGroup = (props: MaybeFunction<UseRatingGroupProps>): UseRa
       dir: locale().dir,
       disabled: field?.()?.disabled ?? localProps.disabled,
       readOnly: field?.()?.readOnly ?? localProps.readOnly,
+      invalid: field?.()?.invalid ?? localProps.invalid,
       required: field?.()?.required ?? localProps.required,
       getRootNode: env().getRootNode,
       ...localProps,

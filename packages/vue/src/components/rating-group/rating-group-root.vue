@@ -25,6 +25,7 @@ const props = withDefaults(defineProps<RatingGroupRootProps>(), {
   allowHalf: undefined,
   autoFocus: undefined,
   disabled: undefined,
+  invalid: undefined,
   readOnly: undefined,
   required: undefined,
 } satisfies BooleanDefaults<RootProps>)

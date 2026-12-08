@@ -39,6 +39,10 @@
   &[data-disabled] {
     cursor: not-allowed;
   }
+
+  &[data-invalid] {
+    border-color: var(--demo-error);
+  }
 }
 
 .Segment {

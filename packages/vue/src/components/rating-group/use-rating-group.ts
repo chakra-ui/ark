@@ -35,6 +35,7 @@ export const useRatingGroup = (
       },
       disabled: field?.value.disabled,
       readOnly: field?.value.readOnly,
+      invalid: field?.value.invalid,
       required: field?.value.required,
       dir: locale.value.dir,
       value: localProps.modelValue,

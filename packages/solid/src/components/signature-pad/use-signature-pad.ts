@@ -23,6 +23,7 @@ export const useSignaturePad = (props?: MaybeAccessor<UseSignaturePadProps>): Us
     },
     disabled: field?.().disabled,
     readOnly: field?.().readOnly,
+    invalid: field?.().invalid,
     required: field?.().required,
     dir: locale().dir,
     getRootNode: environment().getRootNode,

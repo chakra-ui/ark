@@ -23,6 +23,7 @@
       'defaultPaths',
       'drawing',
       'disabled',
+      'invalid',
       'readOnly',
       'name',
       'onDraw',

@@ -13,6 +13,7 @@ export const splitRatingGroupProps = <T extends UseRatingGroupProps>(props: T) =
     'form',
     'id',
     'ids',
+    'invalid',
     'name',
     'onHoverChange',
     'onValueChange',

@@ -49,6 +49,11 @@ describe('Rating Group / Field', () => {
     expect(screen.getByRole('textbox', { hidden: true })).toHaveAttribute('readonly')
   })
 
+  it('should mark the control as invalid', async () => {
+    render(RatingGroupWithField, { props: { invalid: true } })
+    expect(await screen.findByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true')
+  })
+
   it('should display helper text', async () => {
     render(RatingGroupWithField)
     expect(screen.getByText('Additional Info')).toBeInTheDocument()
@@ -76,5 +81,12 @@ describe('Rating Group / Field', () => {
     for (const radio of screen.getAllByRole('radio')) {
       expect(radio).toHaveAccessibleDescription('Error Info Additional Info')
     }
+  })
+})
+
+describe('Rating Group / Invalid', () => {
+  it('should mark the control as invalid', async () => {
+    render(ComponentUnderTest, { props: { invalid: true } })
+    expect(await screen.findByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true')
   })
 })
