@@ -1,5 +1,6 @@
 'use client'
 
+import { isInternalChangeEvent } from '@zag-js/dom-query'
 import * as radio from '@zag-js/radio-group'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/react'
 import { useId } from 'react'
@@ -29,5 +30,25 @@ export const useRadioGroup = (props?: UseRadioGroupProps): UseRadioGroupReturn =
   }
 
   const service = useMachine(radio.machine, machineProps)
-  return radio.connect(service, normalizeProps)
+  const api = radio.connect(service, normalizeProps)
+
+  if (machineProps.value === undefined) return api
+
+  return {
+    ...api,
+    getItemHiddenInputProps(itemProps) {
+      const { defaultChecked, ...inputProps } = api.getItemHiddenInputProps(itemProps)
+      return {
+        ...inputProps,
+        // React restores the native group if the controlled value does not change.
+        checked: defaultChecked,
+        onClick: undefined,
+        onChange(event) {
+          if (event.currentTarget.checked && !isInternalChangeEvent(event.nativeEvent)) {
+            service.send({ type: 'SET_VALUE', value: itemProps.value, isTrusted: true })
+          }
+        },
+      }
+    },
+  }
 }
