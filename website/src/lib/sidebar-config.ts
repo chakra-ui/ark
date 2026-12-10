@@ -18,6 +18,7 @@ export const sidebarConfig: SidebarGroupConfig[] = [
     items: [
       { id: 'styling' },
       { id: 'composition' },
+      { id: 'custom-machine' },
       { id: 'component-state' },
       { id: 'animation' },
       { id: 'forms' },
