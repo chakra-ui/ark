@@ -1,5 +1,19 @@
 # @ark-ui/solid
 
+## [5.40.3] - 2026-12-10
+
+### Fixed
+
+- **Solid**: Fix `mergeProps` defining non-configurable getters, which crashed Solid DevTools with "Cannot redefine
+  property".
+- **Carousel**: Fix autoplay restarting the page's delay when it resumes on the same page.
+
+- **Combobox, Select**: Fix the list jumping to the top while its exit animation plays. It now resets when the list
+  opens again.
+
+- **Navigation Menu**: Fix a menu opened through `defaultValue` or an initial `value` not measuring its viewport or
+  closing on Escape and outside click.
+
 ## [5.40.2] - 2026-12-10
 
 ### Fixed

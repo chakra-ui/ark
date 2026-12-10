@@ -1,5 +1,19 @@
 # @ark-ui/svelte
 
+## [5.25.4] - 2026-12-10
+
+### Fixed
+
+- **Combobox**: Add the `focusable` prop to `Combobox.Trigger`, matching React, Solid and Vue. It lets the trigger take
+  focus with Tab and keeps focus on the trigger when the combobox closes.
+- **Carousel**: Fix autoplay restarting the page's delay when it resumes on the same page.
+
+- **Combobox, Select**: Fix the list jumping to the top while its exit animation plays. It now resets when the list
+  opens again.
+
+- **Navigation Menu**: Fix a menu opened through `defaultValue` or an initial `value` not measuring its viewport or
+  closing on Escape and outside click.
+
 ## [5.25.3] - 2026-12-10
 
 ### Fixed
