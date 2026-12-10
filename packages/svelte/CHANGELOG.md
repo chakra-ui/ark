@@ -1,5 +1,80 @@
 # @ark-ui/svelte
 
+## [5.25.3] - 2026-12-10
+
+### Fixed
+
+- **Editable, Date Picker**: Fix type errors when passing `asChild` to `Editable.Root` or a `children` snippet to
+  `DatePicker.ValueText`.
+- **Svelte**: Fix inputs focused on mount not entering their focused state or handling typing.
+
+- **Svelte**: Fix a stale value and a `derived_inert` warning when a component reads a `$derived` prop after it
+  unmounts.
+
+- **Date Picker**: Fix text typed into an empty input being cleared when the input re-renders, for example when
+  `invalid` changes.
+
+- **Tree View**: Fix Shift+ArrowDown and Shift+ArrowUp extending the selection one node too far.
+- **Rating Group, Signature Pad**: Add an `invalid` prop, which sets `data-invalid` on their parts and `aria-invalid` on
+  the control. Both also pick it up from `Field.Root`.
+
+- **Signature Pad**: Add `data-readonly` to the root, control and clear trigger.
+
+- **Slider**: Add `data-in-range` to markers on the filled part of the track. Unlike `data-state`, it follows `origin`.
+
+- **Angle Slider, Rating Group, Slider**: Fix the focus ring showing in Chrome after clicking or dragging the control, a
+  star, or the label.
+
+- **Field**: Fix an autoresizing `Field.Textarea` moving the page while typing near the bottom of a scrolled page, and a
+  `max-height` in `%` or `calc()` capping it at the wrong height.
+
+- **Checkbox, Switch**: Fix the hidden input staying toggled when a controlled checkbox or switch keeps its value.
+
+- **Color Picker**: Fix the popup having no accessible name, and the trigger losing its own name when a label is
+  rendered.
+
+- **Combobox**: Fix the input taking focus when the combobox mounts open without `autoFocus`.
+
+- **Date Input**: Fix `ZonedDateTime` values being shown in the `timeZone` prop's zone instead of their own.
+
+- **Date Picker**: Fix non-Gregorian month labels shifting to the previous month when the focused date is the first of
+  the month.
+
+- **Dialog, Drawer, Popover, Tour**: Fix the iOS keyboard not opening for the initially focused field when the content
+  mounts.
+
+- **Drawer**: Fix the content and backdrop keeping `will-change` while idle.
+
+- **Editable**: Fix Enter and Space on the focused preview not starting edit mode when `activationMode` is `"click"` or
+  `"dblclick"`.
+
+- **File Upload**: Keep the files that fit when a drop or selection exceeds `maxFiles`, and reject only the rest with
+  `TOO_MANY_FILES`.
+
+- **Format**: Fix `Format.Byte` showing `1,000 kB` instead of `1 MB` when rounding reaches the next unit, and rounding
+  away digits in binary units. Fix `Format.Time` formatting malformed strings like `12:30:abc`.
+
+- **Highlight**: Fix the text splitting into one chunk per character when every item in a `query` array is empty.
+
+- **Listbox**: Fix `selectAll()` and Cmd/Ctrl+A selecting disabled options.
+
+- **Menu**: Fix Enter, Space and the arrow keys opening a disabled menu trigger.
+
+- **Popover**: Fix the popover moving focus after it unmounts or closes in the frame it opened.
+
+- **Rating Group**: Fix arrow keys, Home, End and Space doing nothing while the pointer is over the stars.
+
+- **Select**: Fix clicking the label opening the hidden native picker in Chrome.
+
+- **Signature Pad**: Fix the clear trigger erasing the signature when `readOnly` is set.
+
+- **Slider**: Fix the value staying outside the range when `min` or `max` changes.
+
+- **Toast**: Fix the expanded stack collapsing when the pointer moves while toasts slide into a dismissed toast's place,
+  toasts waiting for a dismissed toast to unmount before closing the gap, and a gap left after `store.remove()`.
+
+- **Tree View**: Fix node checkboxes having no accessible name.
+
 ## [5.25.2] - 2026-11-23
 
 ### Fixed
