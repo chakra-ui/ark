@@ -1,0 +1,483 @@
+---
+id: custom-machine
+title: Custom Machines
+description: Build your own Zag machine and use it like any Ark UI component
+---
+
+Ark UI components are built on [Zag.js](https://zagjs.com) machines. When you need a component that Zag doesn't provide,
+you can write the machine yourself and wrap it with the same helpers Ark uses: the `ark` factory, `createContext` and
+`mergeProps`. The result supports `asChild`, styling through data attributes and composition with other Ark components.
+
+This guide builds a counter: a value that responds to the arrow keys, plus decrement and increment buttons that stop at
+a min and max.
+
+## Installation
+
+Install the Zag packages for the machine and your framework's adapter. Use the same version as the `@zag-js/*`
+dependencies of your Ark UI package so you only ship one copy.
+
+```bash
+npm install @zag-js/core @zag-js/anatomy @zag-js/types @zag-js/react
+```
+
+Replace `@zag-js/react` with `@zag-js/solid`, `@zag-js/vue` or `@zag-js/svelte` for other frameworks.
+
+## Create the Machine
+
+The machine holds the state and logic, and `connect` turns it into props for each part. This file doesn't depend on a
+framework, so it's the same for React, Solid, Vue and Svelte.
+
+`counter.machine.ts`
+
+```ts
+import { createAnatomy } from '@zag-js/anatomy'
+import { createMachine, type EventObject, type Service } from '@zag-js/core'
+import type { NormalizeProps, PropTypes, RequiredBy } from '@zag-js/types'
+
+export const anatomy = createAnatomy('counter').parts('root', 'decrement', 'value', 'increment')
+const parts = anatomy.build()
+
+export interface CounterProps {
+  id: string
+  defaultValue?: number | undefined
+  min?: number | undefined
+  max?: number | undefined
+  onValueChange?: ((details: { value: number }) => void) | undefined
+}
+
+interface CounterSchema {
+  props: RequiredBy<CounterProps, 'defaultValue' | 'min' | 'max'>
+  context: { value: number }
+  state: 'idle' | 'focused'
+  event: EventObject
+  action: 'increment' | 'decrement'
+  guard: 'canIncrement' | 'canDecrement'
+}
+
+export const machine = createMachine<CounterSchema>({
+  props: ({ props }) => ({ defaultValue: 0, min: 0, max: 10, ...props }),
+  initialState: () => 'idle',
+  context: ({ prop, bindable }) => ({
+    value: bindable(() => ({
+      defaultValue: prop('defaultValue'),
+      onChange: (value) => prop('onValueChange')?.({ value }),
+    })),
+  }),
+  on: {
+    INCREMENT: { guard: 'canIncrement', actions: ['increment'] },
+    DECREMENT: { guard: 'canDecrement', actions: ['decrement'] },
+  },
+  states: {
+    idle: { on: { FOCUS: { target: 'focused' } } },
+    focused: { on: { BLUR: { target: 'idle' } } },
+  },
+  implementations: {
+    guards: {
+      canIncrement: ({ context, prop }) => context.get('value') < prop('max'),
+      canDecrement: ({ context, prop }) => context.get('value') > prop('min'),
+    },
+    actions: {
+      increment: ({ context }) => context.set('value', (value) => value + 1),
+      decrement: ({ context }) => context.set('value', (value) => value - 1),
+    },
+  },
+})
+
+export function connect<T extends PropTypes>(service: Service<CounterSchema>, normalize: NormalizeProps<T>) {
+  const { state, context, prop, send } = service
+  const value = context.get('value')
+
+  return {
+    value,
+    focused: state.matches('focused'),
+    increment: () => send({ type: 'INCREMENT' }),
+    decrement: () => send({ type: 'DECREMENT' }),
+    getRootProps() {
+      return normalize.element({ ...parts.root.attrs, role: 'group' })
+    },
+    getDecrementProps() {
+      return normalize.button({
+        ...parts.decrement.attrs,
+        type: 'button',
+        tabIndex: -1,
+        'aria-label': 'Decrease',
+        disabled: value <= prop('min'),
+        onClick: () => send({ type: 'DECREMENT' }),
+      })
+    },
+    getValueProps() {
+      return normalize.element({
+        ...parts.value.attrs,
+        role: 'spinbutton',
+        tabIndex: 0,
+        'aria-valuenow': value,
+        'aria-valuemin': prop('min'),
+        'aria-valuemax': prop('max'),
+        'data-focus': state.matches('focused') ? '' : undefined,
+        onFocus: () => send({ type: 'FOCUS' }),
+        onBlur: () => send({ type: 'BLUR' }),
+        onKeyDown(event) {
+          if (event.key === 'ArrowUp') send({ type: 'INCREMENT' })
+          else if (event.key === 'ArrowDown') send({ type: 'DECREMENT' })
+          else return
+          event.preventDefault()
+        },
+      })
+    },
+    getIncrementProps() {
+      return normalize.button({
+        ...parts.increment.attrs,
+        type: 'button',
+        tabIndex: -1,
+        'aria-label': 'Increase',
+        disabled: value >= prop('max'),
+        onClick: () => send({ type: 'INCREMENT' }),
+      })
+    },
+  }
+}
+
+export type CounterApi = ReturnType<typeof connect>
+```
+
+- The anatomy names the parts. Spreading `parts.value.attrs` adds `data-scope="counter"` and `data-part="value"`, which
+  you can use for styling.
+- Props listed in `RequiredBy` have defaults in `props()`, so `prop('max')` is always a number inside the machine.
+- Guards stop the value at `min` and `max`, so the actions never need to clamp.
+- The value has no visible label, so give it one with `aria-label`, as the usage examples below do.
+
+To learn about states, context, effects and the other machine options, see
+[Building Machines](https://zagjs.com/guides/building-machines) in the Zag docs.
+
+## Wrap it in Ark
+
+The `Root` runs the machine and shares the API through context. Each part reads the API, then spreads its props onto an
+`ark` element with `mergeProps`, so user props and handlers merge with the machine's instead of replacing them.
+
+### React
+
+`counter.tsx`
+
+```tsx
+import { type Optional, createContext, mergeProps } from '@ark-ui/react'
+import { type HTMLProps, type PolymorphicProps, ark } from '@ark-ui/react/factory'
+import { normalizeProps, useMachine } from '@zag-js/react'
+import { forwardRef, useId } from 'react'
+import * as counter from './counter.machine'
+
+const [CounterProvider, useCounterContext] = createContext<counter.CounterApi>({ name: 'CounterContext' })
+
+export interface RootProps
+  extends Omit<HTMLProps<'div'>, 'defaultValue' | 'id'>, PolymorphicProps, Optional<counter.CounterProps, 'id'> {}
+
+export const Root = forwardRef<HTMLDivElement, RootProps>((props, ref) => {
+  const { id, defaultValue, min, max, onValueChange, ...rest } = props
+  const generatedId = useId()
+  const service = useMachine(counter.machine, { defaultValue, min, max, onValueChange, id: id ?? generatedId })
+  const api = counter.connect(service, normalizeProps)
+
+  return (
+    <CounterProvider value={api}>
+      <ark.div {...mergeProps(api.getRootProps(), rest)} ref={ref} />
+    </CounterProvider>
+  )
+})
+
+export const Decrement = forwardRef<HTMLButtonElement, HTMLProps<'button'> & PolymorphicProps>((props, ref) => {
+  const api = useCounterContext()
+  return <ark.button {...mergeProps(api.getDecrementProps(), props)} ref={ref} />
+})
+
+export const Increment = forwardRef<HTMLButtonElement, HTMLProps<'button'> & PolymorphicProps>((props, ref) => {
+  const api = useCounterContext()
+  return <ark.button {...mergeProps(api.getIncrementProps(), props)} ref={ref} />
+})
+
+export const Value = forwardRef<HTMLSpanElement, HTMLProps<'span'> & PolymorphicProps>((props, ref) => {
+  const api = useCounterContext()
+  return (
+    <ark.span {...mergeProps(api.getValueProps(), props)} ref={ref}>
+      {props.children ?? api.value}
+    </ark.span>
+  )
+})
+
+export { useCounterContext }
+```
+
+`demo.tsx`
+
+```tsx
+import * as Counter from './counter'
+
+export const Demo = () => (
+  <Counter.Root defaultValue={2} min={1} max={5} onValueChange={(details) => console.log(details.value)}>
+    <Counter.Decrement>-</Counter.Decrement>
+    <Counter.Value aria-label="Quantity" />
+    <Counter.Increment>+</Counter.Increment>
+  </Counter.Root>
+)
+```
+
+### Solid
+
+`counter.tsx`
+
+```tsx
+import { type Optional, createContext } from '@ark-ui/solid'
+import { type HTMLProps, type PolymorphicProps, ark } from '@ark-ui/solid/factory'
+import { mergeProps, normalizeProps, useMachine } from '@zag-js/solid'
+import { type Accessor, createMemo, createUniqueId, splitProps } from 'solid-js'
+import * as counter from './counter.machine'
+
+const [CounterProvider, useCounterContext] = createContext<Accessor<counter.CounterApi>>({
+  hookName: 'useCounterContext',
+  providerName: '<Counter.Root />',
+})
+
+export interface RootProps
+  extends
+    Omit<HTMLProps<'div'>, 'defaultValue' | 'id'>,
+    PolymorphicProps<'div'>,
+    Optional<counter.CounterProps, 'id'> {}
+
+export const Root = (props: RootProps) => {
+  const [machineProps, rest] = splitProps(props, ['id', 'defaultValue', 'min', 'max', 'onValueChange'])
+  const generatedId = createUniqueId()
+  const service = useMachine(counter.machine, () => ({ ...machineProps, id: machineProps.id ?? generatedId }))
+  const api = createMemo(() => counter.connect(service, normalizeProps))
+  const mergedProps = mergeProps(() => api().getRootProps(), rest)
+
+  return (
+    <CounterProvider value={api}>
+      <ark.div {...mergedProps} />
+    </CounterProvider>
+  )
+}
+
+export const Decrement = (props: HTMLProps<'button'> & PolymorphicProps<'button'>) => {
+  const api = useCounterContext()
+  const mergedProps = mergeProps(() => api().getDecrementProps(), props)
+  return <ark.button {...mergedProps} />
+}
+
+export const Increment = (props: HTMLProps<'button'> & PolymorphicProps<'button'>) => {
+  const api = useCounterContext()
+  const mergedProps = mergeProps(() => api().getIncrementProps(), props)
+  return <ark.button {...mergedProps} />
+}
+
+export const Value = (props: HTMLProps<'span'> & PolymorphicProps<'span'>) => {
+  const api = useCounterContext()
+  const mergedProps = mergeProps(() => api().getValueProps(), props)
+  return <ark.span {...mergedProps}>{props.children ?? api().value}</ark.span>
+}
+
+export { useCounterContext }
+```
+
+`demo.tsx`
+
+```tsx
+import * as Counter from './counter'
+
+export const Demo = () => (
+  <Counter.Root defaultValue={2} min={1} max={5} onValueChange={(details) => console.log(details.value)}>
+    <Counter.Decrement>-</Counter.Decrement>
+    <Counter.Value aria-label="Quantity" />
+    <Counter.Increment>+</Counter.Increment>
+  </Counter.Root>
+)
+```
+
+### Vue
+
+`use-counter.ts`
+
+```ts
+import { createContext } from '@ark-ui/vue'
+import { normalizeProps, useMachine } from '@zag-js/vue'
+import { type ComputedRef, type MaybeRefOrGetter, computed, toValue, useId } from 'vue'
+import * as counter from './counter.machine'
+
+export interface UseCounterProps extends Omit<counter.CounterProps, 'id'> {
+  id?: string
+}
+
+export const useCounter = (props: MaybeRefOrGetter<UseCounterProps>, emit?: (details: { value: number }) => void) => {
+  const generatedId = useId()
+
+  const machineProps = computed(() => {
+    const { id, ...rest } = toValue(props)
+    return {
+      ...rest,
+      id: id ?? generatedId,
+      onValueChange: (details: { value: number }) => emit?.(details),
+    }
+  })
+
+  const service = useMachine(counter.machine, machineProps)
+  return computed(() => counter.connect(service, normalizeProps))
+}
+
+export const [CounterProvider, useCounterContext] = createContext<ComputedRef<counter.CounterApi>>('CounterContext')
+```
+
+`CounterRoot.vue`
+
+```vue
+<script setup lang="ts">
+import { ark } from '@ark-ui/vue/factory'
+import { CounterProvider, useCounter } from './use-counter'
+
+interface CounterRootProps {
+  asChild?: boolean
+  id?: string
+  defaultValue?: number
+  min?: number
+  max?: number
+}
+
+const props = defineProps<CounterRootProps>()
+const emit = defineEmits<{ valueChange: [details: { value: number }] }>()
+
+const api = useCounter(props, (details) => emit('valueChange', details))
+CounterProvider(api)
+</script>
+
+<template>
+  <ark.div v-bind="api.getRootProps()" :as-child="asChild">
+    <slot />
+  </ark.div>
+</template>
+```
+
+`CounterValue.vue`
+
+```vue
+<script setup lang="ts">
+import { ark } from '@ark-ui/vue/factory'
+import { useCounterContext } from './use-counter'
+
+defineProps<{ asChild?: boolean }>()
+const api = useCounterContext()
+</script>
+
+<template>
+  <ark.span v-bind="api.getValueProps()" :as-child="asChild">
+    <slot>{{ api.value }}</slot>
+  </ark.span>
+</template>
+```
+
+`CounterIncrement` and `CounterDecrement` follow the same shape as `CounterValue`, using `getIncrementProps()` and
+`getDecrementProps()`.
+
+`Demo.vue`
+
+```vue
+<script setup lang="ts">
+import CounterDecrement from './CounterDecrement.vue'
+import CounterIncrement from './CounterIncrement.vue'
+import CounterRoot from './CounterRoot.vue'
+import CounterValue from './CounterValue.vue'
+</script>
+
+<template>
+  <CounterRoot :default-value="2" :min="1" :max="5" @value-change="(details) => console.log(details.value)">
+    <CounterDecrement>-</CounterDecrement>
+    <CounterValue aria-label="Quantity" />
+    <CounterIncrement>+</CounterIncrement>
+  </CounterRoot>
+</template>
+```
+
+### Svelte
+
+`counter-context.ts`
+
+```ts
+import { createContext } from '@ark-ui/svelte'
+import type { CounterApi } from './counter.machine'
+
+export const [CounterProvider, useCounterContext] = createContext<() => CounterApi>({
+  name: 'CounterContext',
+  hookName: 'useCounterContext',
+  providerName: '<CounterRoot />',
+})
+```
+
+`CounterRoot.svelte`
+
+```svelte
+<script lang="ts">
+  import { Ark, type HTMLProps, type Optional, type PolymorphicProps } from '@ark-ui/svelte'
+  import { mergeProps, normalizeProps, useMachine } from '@zag-js/svelte'
+  import * as counter from './counter.machine'
+  import { CounterProvider } from './counter-context'
+
+  type Props = Omit<HTMLProps<'div'>, 'id'> & PolymorphicProps<'div'> & Optional<counter.CounterProps, 'id'>
+
+  let { id, defaultValue, min, max, onValueChange, ...rest }: Props = $props()
+  const generatedId = $props.id()
+
+  const service = useMachine(counter.machine, () => ({ defaultValue, min, max, onValueChange, id: id ?? generatedId }))
+  const api = $derived(counter.connect(service, normalizeProps))
+  CounterProvider(() => api)
+
+  const mergedProps = $derived(mergeProps(api.getRootProps(), rest))
+</script>
+
+<Ark as="div" {...mergedProps} />
+```
+
+`CounterValue.svelte`
+
+```svelte
+<script lang="ts">
+  import { Ark, type HTMLProps, type PolymorphicProps } from '@ark-ui/svelte'
+  import { mergeProps } from '@zag-js/svelte'
+  import { useCounterContext } from './counter-context'
+
+  const { children, ...props }: HTMLProps<'span'> & PolymorphicProps<'span'> = $props()
+  const api = useCounterContext()
+  const mergedProps = $derived(mergeProps(api().getValueProps(), props))
+</script>
+
+<Ark as="span" {...mergedProps}>
+  {#if children}{@render children()}{:else}{api().value}{/if}
+</Ark>
+```
+
+`CounterIncrement` and `CounterDecrement` follow the same shape, using `getIncrementProps()` and `getDecrementProps()`.
+
+`Demo.svelte`
+
+```svelte
+<script lang="ts">
+  import CounterDecrement from './CounterDecrement.svelte'
+  import CounterIncrement from './CounterIncrement.svelte'
+  import CounterRoot from './CounterRoot.svelte'
+  import CounterValue from './CounterValue.svelte'
+</script>
+
+<CounterRoot defaultValue={2} min={1} max={5} onValueChange={(details) => console.log(details.value)}>
+  <CounterDecrement>-</CounterDecrement>
+  <CounterValue aria-label="Quantity" />
+  <CounterIncrement>+</CounterIncrement>
+</CounterRoot>
+```
+
+## Things to Watch
+
+- **Pass the id last.** Write `id: props.id ?? generatedId`. Spreading props after a generated id lets an `undefined` id
+  replace it, and every instance ends up sharing the same element ids.
+- **Solid:** create merged props once in a variable, as shown above. Calling `mergeProps` inside the JSX spread
+  recreates the children whenever the API changes, which drops focus.
+- **Vue:** declare props, including `asChild`, in the component file, since `defineProps` can't always resolve types
+  extended from other packages. Set optional boolean props to `undefined` in `withDefaults`, or Vue turns them into
+  `false` and overrides the machine's defaults.
+- **React:** `context.get()` returns the previous value until the next render. To move focus after a change, focus the
+  element first and update the state from its `onFocus` handler.
+- **Nullable defaults:** leave props like `defaultValue?: string | null` out of `RequiredBy`, and give them a fallback
+  in `props()` instead.
