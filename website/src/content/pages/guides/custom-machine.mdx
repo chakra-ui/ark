@@ -24,8 +24,9 @@ Replace `@zag-js/react` with `@zag-js/solid`, `@zag-js/vue` or `@zag-js/svelte` 
 
 ## Create the Machine
 
-The machine holds the state and logic, and `connect` turns it into props for each part. This file doesn't depend on a
-framework, so it's the same for React, Solid, Vue and Svelte.
+The machine holds the state and logic, and `connect` turns it into props for each part. It doesn't depend on a
+framework, so this file is the same for React, Solid, Vue and Svelte. To learn how to write one, see
+[Building Machines](https://zagjs.com/guides/building-machines) in the Zag docs.
 
 `counter.machine.ts`
 
@@ -139,15 +140,6 @@ export function connect<T extends PropTypes>(service: Service<CounterSchema>, no
 
 export type CounterApi = ReturnType<typeof connect>
 ```
-
-- The anatomy names the parts. Spreading `parts.value.attrs` adds `data-scope="counter"` and `data-part="value"`, which
-  you can use for styling.
-- Props listed in `RequiredBy` have defaults in `props()`, so `prop('max')` is always a number inside the machine.
-- Guards stop the value at `min` and `max`, so the actions never need to clamp.
-- The value has no visible label, so give it one with `aria-label`, as the usage examples below do.
-
-To learn about states, context, effects and the other machine options, see
-[Building Machines](https://zagjs.com/guides/building-machines) in the Zag docs.
 
 ## Wrap it in Ark
 
@@ -470,14 +462,9 @@ export const [CounterProvider, useCounterContext] = createContext<() => CounterA
 
 ## Things to Watch
 
-- **Pass the id last.** Write `id: props.id ?? generatedId`. Spreading props after a generated id lets an `undefined` id
-  replace it, and every instance ends up sharing the same element ids.
-- **Solid:** create merged props once in a variable, as shown above. Calling `mergeProps` inside the JSX spread
-  recreates the children whenever the API changes, which drops focus.
 - **Vue:** declare props, including `asChild`, in the component file, since `defineProps` can't always resolve types
-  extended from other packages. Set optional boolean props to `undefined` in `withDefaults`, or Vue turns them into
-  `false` and overrides the machine's defaults.
-- **React:** `context.get()` returns the previous value until the next render. To move focus after a change, focus the
-  element first and update the state from its `onFocus` handler.
-- **Nullable defaults:** leave props like `defaultValue?: string | null` out of `RequiredBy`, and give them a fallback
-  in `props()` instead.
+  extended from other packages.
+- **Accessible name:** the counter value has no visible label, so the examples pass `aria-label`.
+
+For pitfalls that apply to any wrapped machine, such as generated ids, `RequiredBy` defaults and framework quirks, see
+[Common Pitfalls](https://zagjs.com/guides/building-machines#common-pitfalls) in the Zag docs.
