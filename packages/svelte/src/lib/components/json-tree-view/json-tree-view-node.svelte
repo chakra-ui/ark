@@ -5,7 +5,7 @@
     getAccessibleDescription,
     jsonNodeToElement,
     keyPathToKey,
-  } from '@zag-js/json-tree-utils'
+  } from '@zag-js/utils/json-tree'
   import type { Snippet } from 'svelte'
   import { TreeView, useTreeViewContext } from '../tree-view/index.ts'
   import JsonTreeViewKeyNode from './json-tree-view-key-node.svelte'

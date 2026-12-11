@@ -1,0 +1,36 @@
+diff --git a/package.json b/package.json
+index 044d45b..23a5c34 100644
+--- a/package.json
++++ b/package.json
+@@ -93,21 +93,21 @@
+         "types": "./dist/swipe/index.d.mts",
+         "default": "./dist/swipe/index.mjs"
+       },
+-      "./tabbable": {
+-        "import": {
+-          "types": "./dist/tabbable/index.d.mts",
+-          "default": "./dist/tabbable/index.mjs"
+-        },
+-        "require": {
+-          "types": "./dist/tabbable/index.d.ts",
+-          "default": "./dist/tabbable/index.js"
+-        }
+-      },
+       "require": {
+         "types": "./dist/swipe/index.d.ts",
+         "default": "./dist/swipe/index.js"
+       }
+     },
++    "./tabbable": {
++      "import": {
++        "types": "./dist/tabbable/index.d.mts",
++        "default": "./dist/tabbable/index.mjs"
++      },
++      "require": {
++        "types": "./dist/tabbable/index.d.ts",
++        "default": "./dist/tabbable/index.js"
++      }
++    },
+     "./scroll": {
+       "import": {
+         "types": "./dist/scroll/index.d.mts",

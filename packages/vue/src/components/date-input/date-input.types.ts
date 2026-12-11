@@ -43,7 +43,7 @@ export interface RootProps {
    * Determines the smallest unit that is displayed in the date input.
    * @default "day"
    */
-  granularity?: import('@zag-js/date-utils').DateGranularity
+  granularity?: import('@zag-js/utils/date').DateGranularity
   /**
    * Whether to hide the time zone segment when the value is a `ZonedDateTime`.
    * Has no effect for values without a time zone.

@@ -1,6 +1,6 @@
 'use client'
 
-import { type FocusTrapOptions, trapFocus } from '@zag-js/focus-trap'
+import { type FocusTrapOptions, trapFocus } from '@zag-js/dom-query/focus-trap'
 import { forwardRef, useRef } from 'react'
 import type { Assign } from '../../types.ts'
 import { useComposedRefs } from '../../utils/compose-refs.ts'

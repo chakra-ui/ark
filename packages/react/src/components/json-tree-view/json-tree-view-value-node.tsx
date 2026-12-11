@@ -1,6 +1,6 @@
 'use client'
 
-import type { JsonNodeHastElement } from '@zag-js/json-tree-utils'
+import type { JsonNodeHastElement } from '@zag-js/utils/json-tree'
 
 interface JsonTreeViewValueNodeProps {
   node: JsonNodeHastElement

@@ -1,6 +1,6 @@
 'use client'
 
-import { type FilterOptions, type FilterReturn, createFilter } from '@zag-js/i18n-utils'
+import { type FilterOptions, type FilterReturn, createFilter } from '@zag-js/utils/search'
 import { useMemo } from 'react'
 import { useLocaleContext } from './use-locale-context.ts'
 

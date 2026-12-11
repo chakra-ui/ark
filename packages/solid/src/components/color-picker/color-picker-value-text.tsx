@@ -1,4 +1,4 @@
-import type { ColorStringFormat } from '@zag-js/color-utils'
+import type { ColorStringFormat } from '@zag-js/utils/color'
 import { mergeProps } from '@zag-js/solid'
 import { createMemo } from 'solid-js'
 import { createSplitProps } from '../../utils/create-split-props.ts'

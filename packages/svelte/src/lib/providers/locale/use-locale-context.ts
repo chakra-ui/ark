@@ -1,6 +1,6 @@
 import type { Accessor } from '$lib/types'
 import { createContext } from '$lib/utils/create-context'
-import type { Locale } from '@zag-js/i18n-utils'
+import type { Locale } from '@zag-js/utils/i18n'
 
 export interface UseLocaleContext extends Accessor<Locale> {}
 

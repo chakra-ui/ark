@@ -6,7 +6,7 @@ import {
   getAccessibleDescription,
   jsonNodeToElement,
   keyPathToKey,
-} from '@zag-js/json-tree-utils'
+} from '@zag-js/utils/json-tree'
 import { useMemo } from 'react'
 import { TreeView, useTreeViewContext } from '../tree-view/index.ts'
 import { JsonTreeViewKeyNode } from './json-tree-view-key-node.tsx'

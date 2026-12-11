@@ -1,4 +1,4 @@
-import type { JsonNodeHastElement } from '@zag-js/json-tree-utils'
+import type { JsonNodeHastElement } from '@zag-js/utils/json-tree'
 import { For } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { Dynamic } from '@solidjs/web'

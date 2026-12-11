@@ -15,7 +15,7 @@
 </script>
 
 <script lang="ts">
-  import type { Color, ColorFormat } from '@zag-js/color-utils'
+  import type { Color, ColorFormat } from '@zag-js/utils/color'
   import { mergeProps } from '@zag-js/svelte'
   import { Ark } from '../factory/index.ts'
   import { PresenceProvider, splitPresenceProps, usePresence } from '../presence/index.ts'

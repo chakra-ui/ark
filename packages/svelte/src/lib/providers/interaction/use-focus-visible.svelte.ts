@@ -1,5 +1,5 @@
 import type { Accessor } from '$lib/types'
-import { isFocusVisible, trackFocusVisible } from '@zag-js/focus-visible'
+import { isFocusVisible, trackFocusVisible } from '@zag-js/dom-query/focus-visible'
 import { useEnvironmentContext } from '../environment/index.ts'
 
 export interface UseFocusVisibleProps {

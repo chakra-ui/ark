@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type JsonNode, keyPathToKey } from '@zag-js/json-tree-utils'
+  import { type JsonNode, keyPathToKey } from '@zag-js/utils/json-tree'
 
   interface JsonTreeViewKeyNodeProps {
     /**

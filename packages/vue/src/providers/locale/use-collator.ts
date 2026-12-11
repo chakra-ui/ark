@@ -1,4 +1,4 @@
-import { createCollator } from '@zag-js/i18n-utils'
+import { createCollator } from '@zag-js/utils/i18n'
 import { type MaybeRefOrGetter, computed, toValue } from 'vue'
 import { DEFAULT_LOCALE, useLocaleContext } from './use-locale-context.ts'
 

@@ -1,6 +1,6 @@
 'use client'
 
-import type { Locale } from '@zag-js/i18n-utils'
+import type { Locale } from '@zag-js/utils/i18n'
 import { createContext } from '../../utils/create-context.ts'
 
 export interface UseLocaleContext extends Locale {}

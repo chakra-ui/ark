@@ -1,7 +1,7 @@
 'use client'
 
 import type { TreeCollection } from '@zag-js/collection'
-import type { JsonNode } from '@zag-js/json-tree-utils'
+import type { JsonNode } from '@zag-js/utils/json-tree'
 
 export function getBranchValues(tree: TreeCollection<JsonNode>, depth: number) {
   let values: string[] = []

@@ -1,6 +1,6 @@
 'use client'
 
-import type { JsonNodePreviewOptions } from '@zag-js/json-tree-utils'
+import type { JsonNodePreviewOptions } from '@zag-js/utils/json-tree'
 import { createContext } from '../../utils/create-context.ts'
 
 export interface JsonTreeViewOptions extends Partial<JsonNodePreviewOptions> {

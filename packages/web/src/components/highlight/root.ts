@@ -1,4 +1,4 @@
-import { highlightWord, type HighlightChunk, type HighlightWordProps } from '@zag-js/highlight-word'
+import { highlightWord, type HighlightChunk, type HighlightWordProps } from '@zag-js/utils/search'
 
 type Query = HighlightWordProps['query']
 

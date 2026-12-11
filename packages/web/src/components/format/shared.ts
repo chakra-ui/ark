@@ -1,4 +1,4 @@
-import { getDefaultLocale } from '@zag-js/i18n-utils'
+import { getDefaultLocale } from '@zag-js/utils/i18n'
 
 import { localeOf } from '../../utils/locale.js'
 

@@ -1,4 +1,4 @@
-import { type FilterOptions, type FilterReturn, createFilter } from '@zag-js/i18n-utils'
+import { type FilterOptions, type FilterReturn, createFilter } from '@zag-js/utils/search'
 import { createMemo } from 'solid-js'
 import { useLocaleContext } from './use-locale-context.ts'
 
