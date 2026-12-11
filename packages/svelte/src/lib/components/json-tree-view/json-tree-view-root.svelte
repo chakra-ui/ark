@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/json-tree-utils'
+  import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/utils/json-tree'
   import { createSplitProps } from '../../utils/create-split-props.ts'
   import { TreeView, createTreeCollection, type TreeViewRootProps } from '../tree-view/index.ts'
   import { getBranchValues } from './get-branch-value.ts'

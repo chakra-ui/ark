@@ -1,4 +1,4 @@
-import type { JsonNodePreviewOptions } from '@zag-js/json-tree-utils'
+import type { JsonNodePreviewOptions } from '@zag-js/utils/json-tree'
 import type { ComputedRef } from 'vue'
 import { createContext } from '../../utils/create-context.ts'
 

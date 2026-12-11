@@ -5,7 +5,7 @@ import {
   formatTime,
   type FormatBytesOptions,
   type FormatTimeOptions,
-} from '@zag-js/i18n-utils'
+} from '@zag-js/utils/i18n'
 
 import { define, FormatElement } from './shared.js'
 

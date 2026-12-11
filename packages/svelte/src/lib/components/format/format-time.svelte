@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import type { FormatTimeOptions } from '@zag-js/i18n-utils'
+  import type { FormatTimeOptions } from '@zag-js/utils/i18n'
 
   export interface FormatTimeProps extends FormatTimeOptions {
     /**
@@ -10,7 +10,7 @@
 </script>
 
 <script lang="ts">
-  import { formatTime } from '@zag-js/i18n-utils'
+  import { formatTime } from '@zag-js/utils/i18n'
   import { useLocaleContext } from '$lib/providers/locale'
 
   let { value, ...props }: FormatTimeProps = $props()

@@ -1,4 +1,4 @@
-import type { Locale } from '@zag-js/i18n-utils'
+import type { Locale } from '@zag-js/utils/i18n'
 import { type ComputedRef, computed } from 'vue'
 import { createContext } from '../../utils/create-context.ts'
 

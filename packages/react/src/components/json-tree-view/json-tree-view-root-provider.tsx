@@ -1,6 +1,6 @@
 'use client'
 
-import type { JsonNode } from '@zag-js/json-tree-utils'
+import type { JsonNode } from '@zag-js/utils/json-tree'
 import { forwardRef } from 'react'
 import { TreeView } from '../tree-view/index.ts'
 import { JsonTreeViewPropsProvider } from './json-tree-view-props-context.ts'

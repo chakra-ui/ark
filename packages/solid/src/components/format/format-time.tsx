@@ -1,4 +1,4 @@
-import { formatTime, type FormatTimeOptions } from '@zag-js/i18n-utils'
+import { formatTime, type FormatTimeOptions } from '@zag-js/utils/i18n'
 import { createMemo } from 'solid-js'
 import { useLocaleContext } from '../../providers/index.tsx'
 

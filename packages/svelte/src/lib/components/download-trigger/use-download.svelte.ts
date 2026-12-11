@@ -1,5 +1,5 @@
 import { useEnvironmentContext } from '$lib/providers/environment'
-import { type FileMimeType, downloadFile } from '@zag-js/file-utils'
+import { type FileMimeType, downloadFile } from '@zag-js/utils/file'
 import { type MaybeFunction, isFunction, runIfFn } from '@zag-js/utils'
 
 export type DownloadableData = string | Blob | File

@@ -1,13 +1,6 @@
 import { DateFormatter } from '@internationalized/date'
-import {
-  createCollator as collator,
-  createFilter as filter,
-  getDefaultLocale,
-  getLocaleDir,
-  type FilterOptions,
-  type FilterReturn,
-  type Locale,
-} from '@zag-js/i18n-utils'
+import { createCollator as collator, getDefaultLocale, getLocaleDir, type Locale } from '@zag-js/utils/i18n'
+import { createFilter as filter, type FilterOptions, type FilterReturn } from '@zag-js/utils/search'
 
 export { DateFormatter }
 export type { FilterOptions, FilterReturn, Locale }

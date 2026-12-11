@@ -1,4 +1,4 @@
-import { type FocusTrapOptions, trapFocus } from '@zag-js/focus-trap'
+import { type FocusTrapOptions, trapFocus } from '@zag-js/dom-query/focus-trap'
 import { createEffect } from 'solid-js'
 import type { Assign } from '../../types.ts'
 import { composeRefs } from '../../utils/compose-refs.ts'

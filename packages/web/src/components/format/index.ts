@@ -1,7 +1,7 @@
 import { FormatByteElement, FormatNumberElement, FormatRelativeTimeElement, FormatTimeElement } from './elements.js'
 
 export { FormatByteElement, FormatNumberElement, FormatRelativeTimeElement, FormatTimeElement }
-export type { FormatBytesOptions, FormatTimeOptions } from '@zag-js/i18n-utils'
+export type { FormatBytesOptions, FormatTimeOptions } from '@zag-js/utils/i18n'
 
 declare global {
   interface HTMLElementTagNameMap {

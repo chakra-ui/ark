@@ -2,7 +2,7 @@
 
 import { isPageListCollection, type PageListCollection } from '@zag-js/collection'
 import * as combobox from '@zag-js/combobox'
-import { createFuzzySearch } from '@zag-js/fuzzy'
+import { createFuzzySearch } from '@zag-js/utils/search'
 import { type PropTypes, mergeProps, normalizeProps, useMachine } from '@zag-js/react'
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'

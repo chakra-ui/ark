@@ -23,7 +23,7 @@ export interface FieldTextareaProps
 </script>
 
 <script setup lang="ts">
-import { autoresizeTextarea } from '@zag-js/auto-resize'
+import { autoresizeTextarea } from '@zag-js/dom-query/auto-resize'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { type PolymorphicSlots, ark } from '../factory.ts'

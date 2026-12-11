@@ -1,4 +1,4 @@
-import { getInteractionModality, trackInteractionModality, type Modality } from '@zag-js/focus-visible'
+import { getInteractionModality, trackInteractionModality, type Modality } from '@zag-js/dom-query/focus-visible'
 import { useSyncExternalStore } from '@zag-js/solid'
 import type { Accessor } from 'solid-js'
 import { useEnvironmentContext } from '../environment/index.tsx'

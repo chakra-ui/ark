@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types.js'
   import { createSplitProps } from '$lib/utils/create-split-props.js'
-  import { type FocusTrapOptions, trapFocus } from '@zag-js/focus-trap'
+  import { type FocusTrapOptions, trapFocus } from '@zag-js/dom-query/focus-trap'
   import { Ark } from '../factory/index.js'
 
   export interface TrapOptions extends Pick<

@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { JsonNodeHastElement } from '@zag-js/json-tree-utils'
+import type { JsonNodeHastElement } from '@zag-js/utils/json-tree'
 import type { TreeViewTreeProps } from '../tree-view/tree-view-tree.vue'
 import type { JsonTreeViewNodeBaseProps } from './json-tree-view-node.vue'
 

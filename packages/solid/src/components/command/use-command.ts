@@ -1,6 +1,6 @@
 import { isPageListCollection, type PageListCollection } from '@zag-js/collection'
 import * as combobox from '@zag-js/combobox'
-import { createFuzzySearch } from '@zag-js/fuzzy'
+import { createFuzzySearch } from '@zag-js/utils/search'
 import { type PropTypes, mergeProps, normalizeProps, useMachine } from '@zag-js/solid'
 import { type Accessor, createEffect, createMemo, createSignal, createUniqueId, untrack } from 'solid-js'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.tsx'

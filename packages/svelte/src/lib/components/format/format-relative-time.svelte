@@ -8,7 +8,7 @@
 </script>
 
 <script lang="ts">
-  import { formatRelativeTime } from '@zag-js/i18n-utils'
+  import { formatRelativeTime } from '@zag-js/utils/i18n'
   import { useLocaleContext } from '$lib/providers/locale'
 
   let { value, ...props }: FormatRelativeTimeProps = $props()

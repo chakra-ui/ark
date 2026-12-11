@@ -20,7 +20,7 @@
 </script>
 
 <script lang="ts">
-  import { formatBytes } from '@zag-js/i18n-utils'
+  import { formatBytes } from '@zag-js/utils/i18n'
   import { useLocaleContext } from '../../providers/index.ts'
 
   const props: FormatByteProps = $props()

@@ -9,7 +9,7 @@ export interface LocaleProviderProps {
 </script>
 
 <script setup lang="ts">
-import { isRTL, type Locale } from '@zag-js/i18n-utils'
+import { isRTL, type Locale } from '@zag-js/utils/i18n'
 import { computed } from 'vue'
 import { LocaleContextProvider } from './use-locale-context.ts'
 

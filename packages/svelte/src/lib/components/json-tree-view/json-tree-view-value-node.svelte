@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { JsonNodeHastElement } from '@zag-js/json-tree-utils'
+  import type { JsonNodeHastElement } from '@zag-js/utils/json-tree'
   import JsonTreeViewValueNode from './json-tree-view-value-node.svelte'
   import type { Snippet } from 'svelte'
 

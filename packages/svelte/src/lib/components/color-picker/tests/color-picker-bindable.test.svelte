@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ColorFormat } from '@zag-js/color-utils'
+  import type { ColorFormat } from '@zag-js/utils/color'
   import { ColorPicker, parseColor } from '../index.ts'
 
   let format = $state<ColorFormat>('rgba')

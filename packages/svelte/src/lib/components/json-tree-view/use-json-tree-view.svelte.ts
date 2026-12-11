@@ -1,6 +1,6 @@
 import type { Accessor } from '$lib/types'
 import { runIfFn } from '$lib/utils/run-if-fn'
-import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/json-tree-utils'
+import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/utils/json-tree'
 import type { PropTypes } from '@zag-js/svelte'
 import type * as treeView from '@zag-js/tree-view'
 import type { MaybeFunction } from '@zag-js/utils'

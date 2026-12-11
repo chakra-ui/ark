@@ -4,7 +4,7 @@ import {
   getAccessibleDescription,
   jsonNodeToElement,
   keyPathToKey,
-} from '@zag-js/json-tree-utils'
+} from '@zag-js/utils/json-tree'
 import { createMemo } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { For, Show } from '@solidjs/web'
