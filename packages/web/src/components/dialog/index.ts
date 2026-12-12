@@ -25,7 +25,7 @@ export interface DialogElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'dismissable' | 'initialFocusEl' | 'finalFocusEl'>,
+    Pick<Props, 'ids' | 'dismissable' | 'initialFocusEl' | 'finalFocusEl' | 'parentId' | 'persistentElements'>,
     StateProperties<Props, 'open'> {}
 
 declare global {

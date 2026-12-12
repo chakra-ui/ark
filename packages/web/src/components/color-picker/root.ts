@@ -25,9 +25,10 @@ definePresenceRoot<colorPicker.Api>({
     'invalid',
     'name',
     'locale',
+    'dismissable',
     ...positioningAttributes,
   ],
-  properties: ['ids', 'positioning', 'initialFocusEl', 'finalFocusEl', 'dismissable'],
+  properties: ['ids', 'positioning', 'initialFocusEl', 'finalFocusEl', 'dismissable', 'parentId', 'persistentElements'],
   state: {
     value: {
       get: (api) => api.valueAsString,
@@ -58,6 +59,7 @@ definePresenceRoot<colorPicker.Api>({
       invalid: el.hasAttribute('invalid'),
       name: str(el, 'name'),
       locale: str(el, 'locale'),
+      dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
       positioning: positioning(el),
     }),
 

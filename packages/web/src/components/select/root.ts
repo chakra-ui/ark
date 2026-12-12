@@ -1,6 +1,6 @@
 import * as select from '@zag-js/select'
 
-import { positioning, positioningAttributes, str } from '../../utils/attrs.js'
+import { num, positioning, positioningAttributes, str } from '../../utils/attrs.js'
 import { definePresenceRoot } from '../../utils/presence.js'
 import { withField } from '../../utils/field.js'
 import { collection, hiddenSelects, listOf, root, syncHiddenSelect, usesHiddenInput } from './shared.js'
@@ -21,6 +21,9 @@ definePresenceRoot<select.Api>({
     'required',
     'align-item-with-trigger',
     'fit-viewport',
+    'max-selected',
+    'page-size',
+    'dismissable',
     ...positioningAttributes,
   ],
   properties: [
@@ -63,6 +66,9 @@ definePresenceRoot<select.Api>({
       required: el.hasAttribute('required'),
       name: str(el, 'name'),
       alignItemWithTrigger: el.hasAttribute('align-item-with-trigger'),
+      maxSelected: num(el, 'max-selected'),
+      pageSize: num(el, 'page-size'),
+      dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
       positioning: { ...positioning(el), ...(el.hasAttribute('fit-viewport') && { fitViewport: true }) },
     }),
 

@@ -31,7 +31,7 @@ definePresenceRoot<drawer.Api>({
     'initial-focus',
     'final-focus',
   ],
-  properties: ['initialFocusEl', 'finalFocusEl', 'ids', 'stack', 'dismissable', 'persistentElements'],
+  properties: ['initialFocusEl', 'finalFocusEl', 'ids', 'stack', 'dismissable', 'persistentElements', 'parentId'],
   state: {
     open: {
       get: (api) => api.open,
