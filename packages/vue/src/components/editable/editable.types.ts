@@ -2,45 +2,42 @@ import type * as editable from '@zag-js/editable'
 
 export interface RootProps {
   /**
-   * The activation mode for the preview element.
+   * How the preview starts editing. With `"click"` or `"dblclick"`, the preview is a button, so `Enter`, `Space`
+   * and `F2` also start it.
    *
-   * - "focus" - Enter edit mode when the preview is focused
-   * - "dblclick" - Enter edit mode when the preview is double-clicked
-   * - "click" - Enter edit mode when the preview is clicked
-   * - "none" - Edit can be triggered programmatically only
+   * - `"click"`: a click
+   * - `"dblclick"`: a double-click
+   * - `"manual"`: the preview is plain text; only `api.edit()` or `editingValue` start editing
    *
-   * @default "focus"
+   * @default "click"
    */
   activationMode?: editable.ActivationMode
   /**
-   * Whether the editable should auto-resize to fit the content.
+   * Whether an item can be edited. An item that can't shows plain text.
    */
-  autoResize?: boolean
+  canEdit?: (value: string) => boolean
   /**
-   * Whether the editable is in edit mode by default.
+   * The item being edited when rendered. A single field uses `""`.
    */
-  defaultEdit?: boolean
-  /**
-   * The initial value of the editable when rendered.
-   * Use when you don't need to control the value of the editable.
-   */
-  defaultValue?: string
+  defaultEditingValue?: string | null
   /**
    * Whether the editable is disabled.
    */
   disabled?: boolean
   /**
-   * Whether the editable is in edit mode.
+   * The v-model:editingValue of the editable. The item being edited, or `null`. A single field uses `""`.
    */
-  edit?: boolean
+  editingValue?: string | null
   /**
-   * The element to receive focus when the editable is closed.
+   * The element to receive focus when an edit ends. By default, focus returns to the element that started the
+   * edit, or the item's preview.
    */
   finalFocusEl?: () => HTMLElement | null
   /**
-   * The associate form of the underlying input.
+   * Returns an item's text: what its preview shows and what fills the input when editing starts.
+   * Parts without a `value` belong to the item `""`, so a single field can ignore the argument.
    */
-  form?: string
+  getValueText: (value: string) => string
   /**
    * The unique identifier of the machine.
    */
@@ -50,90 +47,31 @@ export interface RootProps {
    */
   ids?: editable.ElementIds
   /**
-   * Whether the input's value is invalid.
+   * Whether the text can be committed. Return `false` to keep editing, with the text as typed.
    */
-  invalid?: boolean
-  /**
-   * The maximum number of characters allowed in the editable
-   */
-  maxLength?: number
-  /**
-   * The v-model value of the editable
-   */
-  modelValue?: string
-  /**
-   * The name attribute of the editable component. Used for form submission.
-   */
-  name?: string
-  /**
-   * The placeholder text for the editable.
-   */
-  placeholder?: string | { edit: string; preview: string }
-  /**
-   * Whether the editable is read-only.
-   */
-  readOnly?: boolean
-  /**
-   * Whether the editable is required.
-   */
-  required?: boolean
-  /**
-   * Whether to select the text in the input when it is focused.
-   * @default true
-   */
-  selectOnFocus?: boolean
-  /**
-   * The action that triggers submit in the edit mode:
-   *
-   * - "enter" - Trigger submit when the enter key is pressed
-   * - "blur" - Trigger submit when the editable is blurred
-   * - "none" - No action will trigger submit. You need to use the submit button
-   * - "both" - Pressing `Enter` and blurring the input will trigger submit
-   *
-   * @default "both"
-   */
-  submitMode?: editable.SubmitMode
-  /**
-   * The translations for the editable.
-   */
-  translations?: editable.IntlTranslations
+  validate?: (details: editable.ValidateDetails) => boolean
 }
 
 export type RootEmits = {
   /**
-   * Function to call when the edit mode changes.
+   * Called when an edit is cancelled.
    */
-  editChange: [details: editable.EditChangeDetails]
+  cancel: [details: editable.CancelDetails]
   /**
-   * Function called when the focus is moved outside the component
+   * Called when an edit commits text that changed.
    */
-  focusOutside: [event: editable.FocusOutsideEvent]
+  commit: [details: editable.CommitDetails]
   /**
-   * Function called when an interaction happens outside the component
+   * Called when an edit starts or ends.
    */
-  interactOutside: [event: editable.InteractOutsideEvent]
+  editingValueChange: [details: editable.EditingValueChangeDetails]
   /**
-   * Function called when the pointer is pressed down outside the component
+   * Called when a press or focus happens outside the input, before it ends editing. Call `preventDefault()` to keep
+   * editing, for example when the target is your own Save or Cancel button.
    */
-  pointerDownOutside: [event: editable.PointerDownOutsideEvent]
+  interactOutside: [details: editable.InteractOutsideDetails]
   /**
-   * Function to call when the value changes.
+   * The callback fired when the item being edited changes.
    */
-  valueChange: [details: editable.ValueChangeDetails]
-  /**
-   * Function to call when the value is committed.
-   */
-  valueCommit: [details: editable.ValueChangeDetails]
-  /**
-   * Function to call when the value is reverted.
-   */
-  valueRevert: [details: editable.ValueChangeDetails]
-  /**
-   * The callback fired when the model value changes.
-   */
-  'update:modelValue': [value: string]
-  /**
-   * Event handler called when the edit state of the editable changes.
-   */
-  'update:edit': [edit: boolean]
+  'update:editingValue': [editingValue: string | null]
 }

@@ -1,49 +1,19 @@
 export type {
-  EditChangeDetails as EditableEditChangeDetails,
-  FocusOutsideEvent as EditableFocusOutsideEvent,
-  InteractOutsideEvent as EditableInteractOutsideEvent,
-  PointerDownOutsideEvent as EditablePointerDownOutsideEvent,
-  ValueChangeDetails as EditableValueChangeDetails,
+  ActivationMode as EditableActivationMode,
+  CancelDetails as EditableCancelDetails,
+  CommitDetails as EditableCommitDetails,
+  EditingValueChangeDetails as EditableEditingValueChangeDetails,
+  EditOptions as EditableEditOptions,
+  EditReason as EditableEditReason,
+  InteractOutsideDetails as EditableInteractOutsideDetails,
+  ValidateDetails as EditableValidateDetails,
 } from '@zag-js/editable'
-export {
-  default as EditableArea,
-  type EditableAreaBaseProps,
-  type EditableAreaProps,
-  type EditableAreaState,
-} from './editable-area.svelte'
-export {
-  default as EditableCancelTrigger,
-  type EditableCancelTriggerBaseProps,
-  type EditableCancelTriggerProps,
-} from './editable-cancel-trigger.svelte'
 export { default as EditableContext, type EditableContextProps } from './editable-context.svelte'
-export {
-  default as EditableControl,
-  type EditableControlBaseProps,
-  type EditableControlProps,
-} from './editable-control.svelte'
-export {
-  default as EditableEditTrigger,
-  type EditableEditTriggerBaseProps,
-  type EditableEditTriggerProps,
-} from './editable-edit-trigger.svelte'
-export {
-  default as EditableInput,
-  type EditableInputBaseProps,
-  type EditableInputProps,
-  type EditableInputState,
-} from './editable-input.svelte'
-export {
-  default as EditableLabel,
-  type EditableLabelBaseProps,
-  type EditableLabelProps,
-  type EditableLabelState,
-} from './editable-label.svelte'
+export { default as EditableInput, type EditableInputBaseProps, type EditableInputProps } from './editable-input.svelte'
 export {
   default as EditablePreview,
   type EditablePreviewBaseProps,
   type EditablePreviewProps,
-  type EditablePreviewState,
 } from './editable-preview.svelte'
 export { default as EditableRoot, type EditableRootBaseProps, type EditableRootProps } from './editable-root.svelte'
 export {
@@ -51,11 +21,6 @@ export {
   type EditableRootProviderBaseProps,
   type EditableRootProviderProps,
 } from './editable-root-provider.svelte'
-export {
-  default as EditableSubmitTrigger,
-  type EditableSubmitTriggerBaseProps,
-  type EditableSubmitTriggerProps,
-} from './editable-submit-trigger.svelte'
 export { editableAnatomy } from './editable.anatomy.ts'
 export { useEditableContext } from './use-editable-context.ts'
 export type { UseEditableContext } from './use-editable-context.ts'

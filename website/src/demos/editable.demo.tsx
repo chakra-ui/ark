@@ -1,45 +1,49 @@
 'use client'
+import { useRef, useState } from 'react'
+import { HStack, Stack } from 'styled-system/jsx'
 import { Button } from '~/components/ui/button'
 import { Editable } from '~/components/ui/editable'
 import { FormLabel } from '~/components/ui/form-label'
 
-export const Demo = (props: Editable.RootProps) => {
+export const Demo = (props: Partial<Editable.RootProps>) => {
+  const [value, setValue] = useState('Double click to edit')
+  const controlRef = useRef<HTMLDivElement>(null)
+
   return (
     <Editable.Root
-      placeholder="Your favorite Framework"
-      defaultValue="Double click to edit"
       activationMode="dblclick"
+      getValueText={() => value}
+      onCommit={(details) => setValue(details.text)}
+      onInteractOutside={(details) => {
+        if (details.target instanceof Node && controlRef.current?.contains(details.target)) details.preventDefault()
+      }}
       {...props}
     >
-      <Editable.Context>
-        {(api) => (
-          <>
-            <Editable.Label asChild>
-              <FormLabel>Framework</FormLabel>
-            </Editable.Label>
-            <Editable.Area>
-              <Editable.Input />
-              <Editable.Preview />
-            </Editable.Area>
-            <Editable.Control>
+      <Stack gap="1.5" width="full">
+        <FormLabel>Framework</FormLabel>
+        <Editable.Input aria-label="Framework" placeholder="Your favorite Framework" />
+        <Editable.Preview>{value || 'Your favorite Framework'}</Editable.Preview>
+        <Editable.Context>
+          {(api) => (
+            <HStack gap="2" ref={controlRef}>
               {api.editing ? (
                 <>
-                  <Editable.SubmitTrigger asChild>
-                    <Button variant="link">Save</Button>
-                  </Editable.SubmitTrigger>
-                  <Editable.CancelTrigger asChild>
-                    <Button variant="link">Cancel</Button>
-                  </Editable.CancelTrigger>
+                  <Button variant="link" onClick={() => api.commit()}>
+                    Save
+                  </Button>
+                  <Button variant="link" onClick={() => api.cancel()}>
+                    Cancel
+                  </Button>
                 </>
               ) : (
-                <Editable.EditTrigger asChild>
-                  <Button variant="link">Edit</Button>
-                </Editable.EditTrigger>
+                <Button variant="link" onClick={() => api.edit()}>
+                  Edit
+                </Button>
               )}
-            </Editable.Control>
-          </>
-        )}
-      </Editable.Context>
+            </HStack>
+          )}
+        </Editable.Context>
+      </Stack>
     </Editable.Root>
   )
 }

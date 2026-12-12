@@ -5,11 +5,8 @@ import { forwardRef } from 'react'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
 import { useFieldContext } from '../field/index.ts'
 import { useEditableContext } from './use-editable-context.ts'
-import type { RootState } from '@zag-js/editable'
 
-export interface EditableInputState extends RootState {}
-
-export interface EditableInputBaseProps extends PolymorphicProps<EditableInputState> {}
+export interface EditableInputBaseProps extends PolymorphicProps {}
 export interface EditableInputProps extends HTMLProps<'input'>, EditableInputBaseProps {}
 
 export const EditableInput = forwardRef<HTMLInputElement, EditableInputProps>((props, ref) => {
@@ -18,7 +15,13 @@ export const EditableInput = forwardRef<HTMLInputElement, EditableInputProps>((p
   const field = useFieldContext()
 
   return (
-    <ark.input aria-describedby={field?.ariaDescribedby} {...mergedProps} ref={ref} state={editable.getRootState()} />
+    <ark.input
+      aria-describedby={field?.ariaDescribedby}
+      aria-invalid={field?.invalid || undefined}
+      aria-required={field?.required || undefined}
+      {...mergedProps}
+      ref={ref}
+    />
   )
 })
 

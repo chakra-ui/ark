@@ -1,27 +1,20 @@
 <script setup lang="ts">
-import { Editable, type EditableRootEmits, type EditableRootProps } from '@ark-ui/vue/editable'
-import { useForwardPropsEmits } from '@ark-ui/vue'
+import { Editable } from '@ark-ui/vue/editable'
+import { ref } from 'vue'
 
-const props = defineProps<EditableRootProps>()
-const emits = defineEmits<EditableRootEmits>()
-const localProps = useForwardPropsEmits(props, emits)
+const value = ref('React')
+const editingValue = ref<string | null>(null)
 </script>
 
 <template>
-  <Editable.Root placeholder="Placeholder" v-bind="localProps">
-    <Editable.Label>Label</Editable.Label>
-    <Editable.Area>
-      <Editable.Input />
-      <Editable.Preview />
-    </Editable.Area>
-    <Editable.Context v-slot="{ editing }">
-      <Editable.Control v-if="editing">
-        <Editable.SubmitTrigger>Save</Editable.SubmitTrigger>
-        <Editable.CancelTrigger>Cancel</Editable.CancelTrigger>
-      </Editable.Control>
-      <Editable.Control v-else>
-        <Editable.EditTrigger>Edit</Editable.EditTrigger>
-      </Editable.Control>
-    </Editable.Context>
+  <Editable.Root
+    v-model:editing-value="editingValue"
+    :get-value-text="() => value"
+    @commit="(details) => (value = details.text)"
+  >
+    <Editable.Input aria-label="Label" />
+    <Editable.Preview>{{ value }}</Editable.Preview>
   </Editable.Root>
+  <output data-testid="editing">{{ String(editingValue) }}</output>
+  <button type="button" @click="editingValue = ''">Start</button>
 </template>
