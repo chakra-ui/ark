@@ -1,8 +1,8 @@
 export type {
-  FocusOutsideEvent,
-  InteractOutsideEvent,
+  DismissDetails,
+  Dismissable,
   OpenChangeDetails,
-  PointerDownOutsideEvent,
+  OpenChangeReason,
   TriggerValueChangeDetails,
 } from '@zag-js/hover-card'
 export {
