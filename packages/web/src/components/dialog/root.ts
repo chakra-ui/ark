@@ -4,7 +4,7 @@ import { definePresenceRoot } from '../../utils/presence.js'
 import { focusEl, modalOf, root } from './shared.js'
 
 definePresenceRoot<dialog.Api>({
-  properties: ['initialFocusEl', 'finalFocusEl', 'ids', 'dismissable'],
+  properties: ['initialFocusEl', 'finalFocusEl', 'ids', 'dismissable', 'parentId', 'persistentElements'],
 
   tag: root,
   machine: dialog.machine,

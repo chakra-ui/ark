@@ -36,7 +36,10 @@ export interface DrawerElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'stack' | 'dismissable' | 'persistentElements' | 'initialFocusEl' | 'finalFocusEl'>,
+    Pick<
+      Props,
+      'ids' | 'stack' | 'dismissable' | 'persistentElements' | 'initialFocusEl' | 'finalFocusEl' | 'parentId'
+    >,
     StateProperties<Props, 'open' | 'snapPoint'> {}
 
 declare global {

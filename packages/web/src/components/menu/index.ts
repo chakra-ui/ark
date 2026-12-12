@@ -46,7 +46,10 @@ export interface MenuElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'positioning' | 'dismissable' | 'persistentElements' | 'initialFocusEl' | 'finalFocusEl'>,
+    Pick<
+      Props,
+      'ids' | 'positioning' | 'dismissable' | 'persistentElements' | 'initialFocusEl' | 'finalFocusEl' | 'parentId'
+    >,
     StateProperties<Props, 'open'> {
   /**
    * Items to render into the list, e.g. from `createListCollection`. Assign a new collection to update the list.

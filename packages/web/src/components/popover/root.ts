@@ -4,7 +4,16 @@ import { definePresenceRoot } from '../../utils/presence.js'
 import { focusEl, positioningOf, root } from './shared.js'
 
 definePresenceRoot<popover.Api>({
-  properties: ['initialFocusEl', 'finalFocusEl', 'ids', 'translations', 'positioning', 'dismissable'],
+  properties: [
+    'initialFocusEl',
+    'finalFocusEl',
+    'ids',
+    'translations',
+    'positioning',
+    'dismissable',
+    'parentId',
+    'persistentElements',
+  ],
 
   tag: root,
   machine: popover.machine,

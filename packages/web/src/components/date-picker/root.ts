@@ -5,7 +5,19 @@ import { parseDateValues } from '../../utils/date-value.js'
 import { date, dates, root } from './shared.js'
 
 definePresenceRoot<datePicker.Api>({
-  properties: ['createCalendar', 'unavailable', 'format', 'parse', 'ids', 'translations', 'positioning'],
+  properties: [
+    'createCalendar',
+    'unavailable',
+    'format',
+    'parse',
+    'ids',
+    'translations',
+    'positioning',
+    'initialFocusEl',
+    'finalFocusEl',
+    'parentId',
+    'persistentElements',
+  ],
 
   tag: root,
   machine: datePicker.machine,

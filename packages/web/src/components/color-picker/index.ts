@@ -45,7 +45,10 @@ export interface ColorPickerElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'positioning' | 'dismissable' | 'initialFocusEl' | 'finalFocusEl'>,
+    Pick<
+      Props,
+      'ids' | 'positioning' | 'dismissable' | 'initialFocusEl' | 'finalFocusEl' | 'parentId' | 'persistentElements'
+    >,
     StateProperties<Props, 'format' | 'open'> {
   value: string
 }

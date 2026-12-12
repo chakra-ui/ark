@@ -28,7 +28,17 @@ export interface PopoverElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'translations' | 'positioning' | 'dismissable' | 'initialFocusEl' | 'finalFocusEl'>,
+    Pick<
+      Props,
+      | 'ids'
+      | 'translations'
+      | 'positioning'
+      | 'dismissable'
+      | 'initialFocusEl'
+      | 'finalFocusEl'
+      | 'parentId'
+      | 'persistentElements'
+    >,
     StateProperties<Props, 'open'> {}
 
 declare global {

@@ -38,7 +38,17 @@ export interface DatePickerElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'translations' | 'positioning' | 'unavailable'>,
+    Pick<
+      Props,
+      | 'ids'
+      | 'translations'
+      | 'positioning'
+      | 'unavailable'
+      | 'initialFocusEl'
+      | 'finalFocusEl'
+      | 'parentId'
+      | 'persistentElements'
+    >,
     StateProperties<Props, 'open'> {
   value: string[]
   view: DateView

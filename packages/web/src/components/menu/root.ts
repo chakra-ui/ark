@@ -14,6 +14,7 @@ definePresenceRoot<menu.Api>({
     'positioning',
     'dismissable',
     'persistentElements',
+    'parentId',
   ],
   ownProperties: ['collection'],
   propertyChanged: (el, name) => {
