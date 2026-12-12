@@ -18,9 +18,6 @@ import { TooltipProvider } from './use-tooltip-context.ts'
 
 const props = withDefaults(defineProps<TooltipRootProps>(), {
   closeOnClick: undefined,
-  closeOnEscape: undefined,
-  closeOnPointerDown: undefined,
-  closeOnScroll: undefined,
   defaultOpen: undefined,
   disabled: undefined,
   interactive: undefined,
