@@ -12,7 +12,7 @@ export const ValueState = () => (
   <div class={styles.Stack}>
     <For each={servers}>
       {(server) => (
-        <Meter.Root class={`${styles.Root} ${styles.Graded}`} defaultValue={server.load} low={50} high={80} optimum={0}>
+        <Meter.Root class={`${styles.Root} ${styles.Graded}`} value={server.load} low={50} high={80} optimum={0}>
           <Meter.Label class={styles.Label}>{server.name}</Meter.Label>
           <Meter.ValueText class={styles.ValueText} />
           <Meter.Track class={styles.Track}>

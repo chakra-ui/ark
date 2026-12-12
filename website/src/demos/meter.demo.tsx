@@ -39,14 +39,7 @@ export const Demo = () => (
     <p className={css({ textStyle: 'sm', fontWeight: 'semibold', mb: '5' })}>System resources</p>
     <Stack gap="5">
       {resources.map((resource) => (
-        <Meter.Root
-          key={resource.label}
-          className={rootStyles}
-          defaultValue={resource.value}
-          low={60}
-          high={85}
-          optimum={0}
-        >
+        <Meter.Root key={resource.label} className={rootStyles} value={resource.value} low={60} high={85} optimum={0}>
           <Meter.Label className={css({ textStyle: 'sm', color: 'fg.default' })}>{resource.label}</Meter.Label>
           <Meter.ValueText
             className={css({ textStyle: 'sm', color: 'fg.muted', fontVariantNumeric: 'tabular-nums' })}

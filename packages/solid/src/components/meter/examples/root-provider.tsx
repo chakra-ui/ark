@@ -1,9 +1,11 @@
 import { Meter, useMeter } from '@ark-ui/solid/meter'
+import { createSignal } from 'solid-js'
 import button from 'styles/button.module.css'
 import styles from 'styles/meter.module.css'
 
 export const RootProvider = () => {
-  const meter = useMeter({ defaultValue: 40 })
+  const [value, setValue] = createSignal(40)
+  const meter = useMeter(() => ({ value: value() }))
 
   return (
     <div class={styles.Stack}>
@@ -15,13 +17,13 @@ export const RootProvider = () => {
         </Meter.Track>
       </Meter.RootProvider>
       <div class="hstack">
-        <button type="button" class={button.Root} onClick={() => meter().setValue(meter().value - 10)}>
+        <button type="button" class={button.Root} onClick={() => setValue((v) => Math.max(v - 10, meter().min))}>
           -10
         </button>
-        <button type="button" class={button.Root} onClick={() => meter().setValue(meter().value + 10)}>
+        <button type="button" class={button.Root} onClick={() => setValue((v) => Math.min(v + 10, meter().max))}>
           +10
         </button>
-        <button type="button" class={button.Root} onClick={() => meter().setToMax()}>
+        <button type="button" class={button.Root} onClick={() => setValue(meter().max)}>
           Complete
         </button>
       </div>
