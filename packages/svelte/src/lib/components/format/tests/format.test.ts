@@ -37,7 +37,7 @@ describe('Format', () => {
   it('should pick a unit for each byte size', () => {
     const { container } = render(ByteSizesExample)
 
-    expect(texts(container, 'span')).toEqual(['50 byte', '5 kB', '5 MB', '5 GB'])
+    expect(texts(container, 'span')).toEqual(['50 B', '5 kB', '5 MB', '5 GB'])
   })
 
   it('should format each byte value in its own locale', () => {

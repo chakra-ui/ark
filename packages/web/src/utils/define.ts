@@ -1,4 +1,4 @@
-import { createSharedMutationObserver } from '@zag-js/dom-query'
+import { createSharedMutationObserver } from '@zag-js/dom-query/observe'
 import { normalizeProps, spreadProps, VanillaMachine } from '@zag-js/vanilla'
 import { debug, traceState } from './debug.js'
 import { emit, silently, trackInput, type CallbackEvents, type EventElement } from './events.js'

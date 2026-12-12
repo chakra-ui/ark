@@ -106,7 +106,7 @@ export const CommandPalette = () => {
                 collection={collection()}
                 open
                 inline
-                inputBehavior="autohighlight"
+                autoHighlight
                 selectionBehavior="preserve"
                 loopFocus={false}
                 placeholder="Search commands…"

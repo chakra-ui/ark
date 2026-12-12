@@ -11,6 +11,7 @@ export function useFilter(props: UseFilterProps): UseFilterReturn {
     contains: (string, substring) => filter().contains(string, substring),
     startsWith: (string, substring) => filter().startsWith(string, substring),
     endsWith: (string, substring) => filter().endsWith(string, substring),
+    prefixLength: (string, substring) => filter().prefixLength(string, substring),
   }
 }
 
