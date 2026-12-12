@@ -21,13 +21,7 @@
 
   const virtualizer = useGridVirtualizerContext()
   const row = useGridVirtualizerRowContext()
-  const mergedProps = $derived(
-    mergeProps(
-      virtualizer().getCellAriaAttrs(row().row, column.column),
-      { style: virtualizer().getCellStyleInRow(column) },
-      props,
-    ),
-  )
+  const mergedProps = $derived(mergeProps(virtualizer().getCellProps(row(), column), props))
 </script>
 
-<Ark as="div" bind:ref data-index={column.column} {...mergedProps} />
+<Ark as="div" bind:ref {...mergedProps} />

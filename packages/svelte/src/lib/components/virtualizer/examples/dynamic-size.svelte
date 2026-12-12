@@ -9,14 +9,14 @@
 
   const virtualizer = useListVirtualizer(() => ({
     count: items.length,
-    estimatedSize: () => 64,
+    estimatedItemSize: 64,
   }))
 </script>
 
 <ListVirtualizer.Root value={virtualizer} class={styles.Root}>
   <ListVirtualizer.Content>
     {#each virtualizer.getVirtualItems() as item (item.key)}
-      <ListVirtualizer.Item {item} measure class={`${styles.ItemDynamic} ${item.index % 2 ? styles.ItemAlt : ''}`}>
+      <ListVirtualizer.Item {item} class={`${styles.ItemDynamic} ${item.index % 2 ? styles.ItemAlt : ''}`}>
         <strong>{items[item.index].title}</strong>
         {#each items[item.index].lines as line (line)}
           <p>{line}</p>

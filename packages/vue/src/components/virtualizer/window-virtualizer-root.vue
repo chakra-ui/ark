@@ -36,10 +36,7 @@ const bindRoot = (element: Element | ComponentPublicInstance | null) => {
   virtualizer.value.ref(element)
 }
 
-const rootProps = computed(() => ({
-  ...virtualizer.value.getContainerAriaAttrs(),
-  style: virtualizer.value.getContainerStyle(),
-}))
+const rootProps = computed(() => virtualizer.value.getRootProps())
 </script>
 
 <template>

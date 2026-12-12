@@ -24,10 +24,7 @@ const splitRootProps = createSplitProps<RootProps>()
 export const WindowVirtualizerRoot = forwardRef<HTMLDivElement, WindowVirtualizerRootProps>((props, ref) => {
   const [{ value: virtualizer }, localProps] = splitRootProps(props, ['value'])
   const composedRef = useComposedRefs(virtualizer.ref, ref)
-  const mergedProps = mergeProps(
-    { ...virtualizer.getContainerAriaAttrs(), style: virtualizer.getContainerStyle() },
-    localProps,
-  )
+  const mergedProps = mergeProps(virtualizer.getRootProps(), localProps)
 
   return (
     <WindowVirtualizerProvider value={virtualizer}>

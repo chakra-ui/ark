@@ -16,20 +16,15 @@
   import { Ark } from '../factory/index.js'
   import { ListVirtualizerProvider } from './use-list-virtualizer-context.ts'
 
-  let { ref = $bindable(null), value, onscroll, ...props }: ListVirtualizerRootProps = $props()
+  let { ref = $bindable(null), value, ...props }: ListVirtualizerRootProps = $props()
 
-  const mergedProps = $derived(mergeProps(value.getContainerAriaAttrs(), { style: value.getContainerStyle() }, props))
+  const mergedProps = $derived(mergeProps(value.getRootProps(), props))
 
   ListVirtualizerProvider(() => value)
 
   $effect(() => {
     value.ref(ref instanceof HTMLElement ? ref : null)
   })
-
-  const handleScroll: HTMLProps<'div'>['onscroll'] = (event) => {
-    value.getScrollHandler()(event)
-    onscroll?.(event)
-  }
 </script>
 
-<Ark as="div" bind:ref {...mergedProps} onscroll={handleScroll} />
+<Ark as="div" bind:ref {...mergedProps} />

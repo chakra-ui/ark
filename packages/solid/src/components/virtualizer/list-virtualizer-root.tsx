@@ -1,4 +1,4 @@
-import { mergeProps, normalizeProps } from '@zag-js/solid'
+import { mergeProps } from '@zag-js/solid'
 import type { Assign } from '../../types.ts'
 import { composeRefs } from '../../utils/compose-refs.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
@@ -20,25 +20,11 @@ const splitRootProps = createSplitProps<RootProps>()
 
 export const ListVirtualizerRoot = (props: ListVirtualizerRootProps) => {
   const [rootProps, localProps] = splitRootProps(props, ['value'])
-  const mergedProps = mergeProps(
-    () => ({
-      ...rootProps.value.getContainerAriaAttrs(),
-      style: normalizeProps.style(rootProps.value.getContainerStyle()),
-    }),
-    localProps,
-  )
+  const mergedProps = mergeProps(() => rootProps.value.getRootProps(), localProps)
 
   return (
     <ListVirtualizerProvider value={rootProps.value}>
-      <ark.div
-        {...mergedProps}
-        ref={composeRefs(rootProps.value.ref, localProps.ref)}
-        onScroll={(event) => {
-          rootProps.value.getScrollHandler()(event)
-          const onScroll = localProps.onScroll
-          if (typeof onScroll === 'function') onScroll(event)
-        }}
-      />
+      <ark.div {...mergedProps} ref={composeRefs(rootProps.value.ref, localProps.ref)} />
     </ListVirtualizerProvider>
   )
 }

@@ -13,7 +13,7 @@
   let { ref = $bindable(null), ...props }: ListVirtualizerContentProps = $props()
 
   const virtualizer = useListVirtualizerContext()
-  const mergedProps = $derived(mergeProps({ style: virtualizer().getContentStyle() }, props))
+  const mergedProps = $derived(mergeProps(virtualizer().getContentProps(), props))
 </script>
 
 <Ark as="div" bind:ref {...mergedProps} />

@@ -8,11 +8,6 @@ export interface GridVirtualizerRowBaseProps extends PolymorphicProps {
    * The virtual row to render.
    */
   row: VirtualRow
-  /**
-   * Whether to measure the rendered height of the row and use it instead of the estimate.
-   * @default false
-   */
-  measure?: boolean
 }
 export interface GridVirtualizerRowProps
   extends
@@ -24,7 +19,7 @@ export interface GridVirtualizerRowProps
 </script>
 
 <script setup lang="ts">
-import { type ComponentPublicInstance, computed } from 'vue'
+import { computed } from 'vue'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { ark } from '../factory.ts'
 import { useGridVirtualizerContext } from './use-grid-virtualizer-context.ts'
@@ -35,28 +30,13 @@ const virtualizer = useGridVirtualizerContext()
 
 GridVirtualizerRowProvider(computed(() => props.row))
 
-const { forwardRef } = useForwardExpose()
+useForwardExpose()
 
-let measuredElement: HTMLElement | null = null
-
-const bindRow = (element: Element | ComponentPublicInstance | null) => {
-  forwardRef(element)
-  if (!props.measure) return
-  const node = element && '$el' in element ? element.$el : element
-  const next = node instanceof HTMLElement ? node : null
-  if (next === measuredElement) return
-  measuredElement = next
-  props.row.measureRow(next)
-}
-
-const rowProps = computed(() => ({
-  ...virtualizer.value.getRowAriaAttrs(props.row.row),
-  style: virtualizer.value.getRowStyle(props.row),
-}))
+const rowProps = computed(() => virtualizer.value.getRowProps(props.row))
 </script>
 
 <template>
-  <ark.div :ref="bindRow" v-bind="rowProps" :data-index="row.row" :as-child="asChild">
+  <ark.div v-bind="rowProps" :as-child="asChild">
     <slot />
   </ark.div>
 </template>

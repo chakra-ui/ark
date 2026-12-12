@@ -31,14 +31,11 @@ const row = useGridVirtualizerRowContext()
 
 useForwardExpose()
 
-const cellProps = computed(() => ({
-  ...virtualizer.value.getCellAriaAttrs(row.value.row, props.column.column),
-  style: virtualizer.value.getCellStyleInRow(props.column),
-}))
+const cellProps = computed(() => virtualizer.value.getCellProps(row.value, props.column))
 </script>
 
 <template>
-  <ark.div v-bind="cellProps" :data-index="column.column" :as-child="asChild">
+  <ark.div v-bind="cellProps" :as-child="asChild">
     <slot />
   </ark.div>
 </template>

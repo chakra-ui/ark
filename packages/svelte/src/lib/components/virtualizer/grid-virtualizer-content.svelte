@@ -13,7 +13,7 @@
   let { ref = $bindable(null), ...props }: GridVirtualizerContentProps = $props()
 
   const virtualizer = useGridVirtualizerContext()
-  const mergedProps = $derived(mergeProps({ style: virtualizer().getContentStyle() }, props))
+  const mergedProps = $derived(mergeProps(virtualizer().getContentProps(), props))
 </script>
 
 <Ark as="div" bind:ref {...mergedProps} />

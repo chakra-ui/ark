@@ -18,7 +18,7 @@
 
   const virtualizer = useListVirtualizer(() => ({
     count: list().items.length,
-    estimatedSize: () => 48,
+    itemSize: 48,
     onRangeChange: ({ range }) => {
       const current = list()
       if (range.endIndex >= current.items.length - 10 && current.cursor !== undefined && !current.isLoading) {

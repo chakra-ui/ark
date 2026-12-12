@@ -6,7 +6,7 @@
 
   const virtualizer = useListVirtualizer(() => ({
     count: items.length,
-    estimatedSize: () => 48,
+    itemSize: 48,
   }))
 </script>
 

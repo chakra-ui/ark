@@ -18,7 +18,7 @@ const loadPage = async ({ cursor }: { cursor?: string }) => {
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
     <div class="stack">
-      <ark-list-virtualizer class="${styles.Root}" count="0" estimated-size="48">
+      <ark-list-virtualizer class="${styles.Root}" count="0" item-size="48">
         <ark-list-virtualizer-content>
           <template><ark-list-virtualizer-item class="${styles.Item}"></ark-list-virtualizer-item></template>
         </ark-list-virtualizer-content>

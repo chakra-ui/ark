@@ -1,15 +1,29 @@
-import type { ListVirtualizerOptions, VirtualItem, WindowVirtualizerOptions } from '@zag-js/virtualizer'
+import type { VirtualItem } from '@zag-js/virtualizer'
 
-import type { CreateListVirtualizerReturn, CreateWindowVirtualizerReturn } from './create.js'
+import type {
+  CreateListVirtualizerOptions,
+  CreateListVirtualizerReturn,
+  CreateWindowVirtualizerOptions,
+  CreateWindowVirtualizerReturn,
+} from './create.js'
 import { adoptDisplay, asChild } from '../../utils/define.js'
 
-import { composed, contentOf, defined, number, reuse, templateOf } from './dom.js'
+import { composed, contentOf, defined, number, reuse, templateOf, withoutSemantics } from './dom.js'
 import { renderVirtualItems, spreadVirtualizerProps } from './render.js'
 
-const listAttributes = ['count', 'estimated-size', 'overscan', 'gap', 'orientation', 'padding-start', 'padding-end']
+const listAttributes = [
+  'count',
+  'item-size',
+  'estimated-item-size',
+  'overscan',
+  'gap',
+  'orientation',
+  'padding-start',
+  'padding-end',
+]
 
 type ListLike = CreateListVirtualizerReturn | CreateWindowVirtualizerReturn
-type ListLikeOptions = ListVirtualizerOptions | WindowVirtualizerOptions
+type ListLikeOptions = CreateListVirtualizerOptions | CreateWindowVirtualizerOptions
 
 export abstract class ListLikeVirtualizerElement<V extends ListLike, O extends ListLikeOptions> extends HTMLElement {
   static observedAttributes = listAttributes
@@ -46,12 +60,13 @@ export abstract class ListLikeVirtualizerElement<V extends ListLike, O extends L
   }
 
   #resolve(): O {
-    const size = number(this, 'estimated-size') ?? 40
+    const itemSize = number(this, 'item-size')
 
     return {
-      estimatedSize: () => size,
+      estimatedItemSize: number(this, 'estimated-item-size') ?? 40,
       ...defined({
         count: this.count,
+        itemSize,
         overscan: number(this, 'overscan'),
         gap: number(this, 'gap'),
         orientation: this.getAttribute('orientation') ?? undefined,
@@ -69,38 +84,28 @@ export abstract class ListLikeVirtualizerElement<V extends ListLike, O extends L
     const content = contentOf(this, this.contentTag)
     const template = templateOf(content)
 
-    const measured: Array<[VirtualItem, HTMLElement]> = []
-
     const renderItem = (item: VirtualItem, element?: HTMLElement) => {
       const next = reuse(element, template, this.itemTag, String(item.index))
 
       const target = asChild(next.element) ?? next.element
 
-      if (next.fresh) {
-        this.renderItem?.(target, item)
-        if (next.element.hasAttribute('measure')) measured.push([item, target])
-      }
+      if (next.fresh) this.renderItem?.(target, item)
 
-      spreadVirtualizerProps(target, {
-        ...(target.localName === this.itemTag ? virtualizer.getItemAriaAttrs(item.index) : {}),
-        style: virtualizer.getItemStyle(item),
-      })
+      const itemProps = virtualizer.getItemProps(item)
+      spreadVirtualizerProps(target, target.localName === this.itemTag ? itemProps : withoutSemantics(itemProps))
 
       return next.element
     }
 
     const render = () => {
-      this.style.setProperty('--total-size', `${virtualizer.getTotalSize()}px`)
-      spreadVirtualizerProps(content, { style: virtualizer.getContentStyle() })
+      const rootProps = virtualizer.getRootProps()
+      spreadVirtualizerProps(this, composed(this) ? withoutSemantics(rootProps) : rootProps)
+      spreadVirtualizerProps(content, virtualizer.getContentProps())
       renderVirtualItems(content, virtualizer.getVirtualItems(), (item) => item.key, renderItem)
-
-      for (const [item, element] of measured.splice(0)) item.measureElement(element)
     }
 
-    spreadVirtualizerProps(this, {
-      ...(composed(this) ? {} : virtualizer.getContainerAriaAttrs()),
-      style: virtualizer.getContainerStyle(),
-    })
+    const rootProps = virtualizer.getRootProps()
+    spreadVirtualizerProps(this, composed(this) ? withoutSemantics(rootProps) : rootProps)
 
     this.#virtualizer = virtualizer
     const unsubscribe = virtualizer.subscribe(render)
