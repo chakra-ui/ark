@@ -91,7 +91,7 @@
 
   const virtualizer = useListVirtualizer(() => ({
     count: collection().size,
-    estimatedSize: () => 36,
+    itemSize: 36,
     overscan: 10,
   }))
 
@@ -120,7 +120,7 @@
   <Portal>
     <Combobox.Positioner class={styles.Positioner}>
       <Combobox.Content class={styles.Content}>
-        <Combobox.List class={styles.Scroller} style={`--total-size: ${virtualizer.getTotalSize()}px`}>
+        <Combobox.List class={styles.Scroller}>
           {#snippet render(props)}
             <ListVirtualizer.Root {...props()} value={virtualizer}>
               <ListVirtualizer.Content>

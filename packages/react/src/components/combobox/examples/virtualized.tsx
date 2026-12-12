@@ -3,7 +3,7 @@ import { useFilter } from '@ark-ui/react/locale'
 import { Portal } from '@ark-ui/react/portal'
 import { ListVirtualizer, useListVirtualizer } from '@ark-ui/react/virtualizer'
 import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react'
-import { type CSSProperties, useLayoutEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import styles from 'styles/combobox.module.css'
 
 export const Virtualized = () => {
@@ -16,7 +16,7 @@ export const Virtualized = () => {
 
   const virtualizer = useListVirtualizer({
     count: collection.size,
-    estimatedSize: () => 36,
+    itemSize: 36,
     overscan: 10,
   })
 
@@ -52,11 +52,7 @@ export const Virtualized = () => {
       <Portal>
         <Combobox.Positioner className={styles.Positioner}>
           <Combobox.Content className={styles.Content}>
-            <Combobox.List
-              className={styles.Scroller}
-              style={{ '--total-size': `${virtualizer.getTotalSize()}px` } as CSSProperties}
-              render={<ListVirtualizer.Root value={virtualizer} />}
-            >
+            <Combobox.List className={styles.Scroller} render={<ListVirtualizer.Root value={virtualizer} />}>
               <ListVirtualizer.Content>
                 {virtualizer.getVirtualItems().map((virtualItem) => {
                   const item = collection.items[virtualItem.index]

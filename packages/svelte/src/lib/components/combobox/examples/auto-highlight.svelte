@@ -31,7 +31,7 @@
   }
 </script>
 
-<Combobox.Root class={styles.Root} {collection} onInputValueChange={handleInputChange} inputBehavior="autohighlight">
+<Combobox.Root class={styles.Root} {collection} onInputValueChange={handleInputChange} autoHighlight>
   <Combobox.Label class={styles.Label}>Department</Combobox.Label>
   <Combobox.Control class={styles.Control}>
     <Combobox.Input class={styles.Input} placeholder="e.g. Engineering" />

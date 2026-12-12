@@ -8,7 +8,7 @@ import type { CollectionItem, ListCollection } from '../collection/index.tsx'
 import { useFieldContext } from '../field/index.tsx'
 
 export interface UseComboboxProps<T extends CollectionItem> extends Optional<
-  Omit<combobox.Props<T>, 'collection' | 'dir' | 'getRootNode'>,
+  Omit<combobox.Props<T>, 'collection' | 'dir' | 'field' | 'getRootNode'>,
   'id'
 > {
   /**
@@ -37,6 +37,7 @@ export const useCombobox = <T extends CollectionItem>(
     readOnly: field?.().readOnly,
     required: field?.().required,
     invalid: field?.().invalid,
+    field: field?.(),
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),
