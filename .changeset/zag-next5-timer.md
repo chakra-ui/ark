@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Timer**: Rename `progressPercent` to `progress` in the API. It rises from 0 to 1 for a countdown too; use

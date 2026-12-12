@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Toast**: Replace `src` in the `onStatusChange` details with `reason`: `timeout`, `close-trigger`, `escape-key`,

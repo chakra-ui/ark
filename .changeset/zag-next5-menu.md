@@ -3,12 +3,11 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Menu**: Replace `onEscapeKeyDown`, `onInteractOutside`, `onPointerDownOutside`, `onFocusOutside` and
   `onRequestDismiss` with `dismissable`: a boolean, or a function that gets the `reason` and `target` and returns
-  `false` to keep the menu open. In Vue the matching events are removed, and in Web the matching DOM events.
+  `false` to keep the menu open. In Vue the matching events are removed.
 - **Menu**: Remove the `FocusOutsideEvent`, `InteractOutsideEvent` and `PointerDownOutsideEvent` types. Use
   `DismissDetails` for the `dismissable` function.
 - **Menu**: Render the items inside `Menu.List`, which is what scrolls, so a filter input, header or footer stays in

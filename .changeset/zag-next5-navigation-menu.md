@@ -3,16 +3,14 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **NavigationMenu**: `NavigationMenu.ViewportPositioner` now places the shared viewport with the positioner: below the
   open trigger in a horizontal menu, beside it in a vertical one. It flips and slides to stay on screen. Add
-  `positioning` to `NavigationMenu.Root` to change the placement, gap or anchor (`placement` and `gutter` attributes in
-  `@ark-ui/web`).
-- **NavigationMenu**: Remove `--viewport-x` and `--viewport-y`. Drop inset, translate and margin rules from the
-  viewport and positioner, and set `positioning.gutter` for the gap. `--viewport-width` and `--viewport-height` include
-  the viewport's border, so give it `box-sizing: border-box`.
+  `positioning` to `NavigationMenu.Root` to change the placement, gap or anchor.
+- **NavigationMenu**: Remove `--viewport-x` and `--viewport-y`. Drop inset, translate and margin rules from the viewport
+  and positioner, and set `positioning.gutter` for the gap. `--viewport-width` and `--viewport-height` include the
+  viewport's border, so give it `box-sizing: border-box`.
 
   ```diff
   - [data-navigation-menu-viewport] { margin-top: 15px; translate: var(--viewport-x) 0; }

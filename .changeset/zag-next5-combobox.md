@@ -3,11 +3,9 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
-- **Combobox**: Replace `inputBehavior` with `autoHighlight`. In `@ark-ui/web`, the `input-behavior` attribute becomes
-  `auto-highlight`.
+- **Combobox**: Replace `inputBehavior` with `autoHighlight`.
 
   ```diff
   - <Combobox.Root inputBehavior="autohighlight">
@@ -17,9 +15,9 @@
 - **Combobox**: Remove inline completion (`inputBehavior="autocomplete"`) and `alwaysSubmitOnEnter`. Zag moved them to
   its new autocomplete machine, which Ark doesn't ship yet. The inline autocomplete example is removed.
 
-- **Combobox**: Add `Combobox.HiddenInput` (`ark-combobox-hidden-input` in web). Render it to submit the value with a
-  form. The form now gets the item's value instead of its label, `name`, `form` and `required` move to the hidden input,
-  and with `multiple` it submits one entry per selected value.
+- **Combobox**: Add `Combobox.HiddenInput`. Render it to submit the value with a form. The form now gets the item's
+  value instead of its label, `name`, `form` and `required` move to the hidden input, and with `multiple` it submits one
+  entry per selected value.
 
   ```diff
     <Combobox.Control>
@@ -31,8 +29,7 @@
 - **Combobox**: Replace `onInteractOutside`, `onPointerDownOutside` and `onFocusOutside` with `dismissable`, a boolean
   or a function given the `reason` and `target`. Return `false` to keep the list open. The `FocusOutsideEvent`,
   `InteractOutsideEvent` and `PointerDownOutsideEvent` types are removed; use `DismissDetails`. In Vue, the
-  `focusOutside`, `interactOutside` and `pointerDownOutside` events are removed. In web, the `pointerdownoutside`,
-  `focusoutside` and `interactoutside` events are removed, and `dismissable="false"` keeps the list open.
+  `focusOutside`, `interactOutside` and `pointerDownOutside` events are removed.
 
   ```diff
   - <Combobox.Root onInteractOutside={(event) => event.preventDefault()}>

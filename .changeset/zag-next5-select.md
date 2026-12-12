@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Select**: Replace `onInteractOutside`, `onPointerDownOutside` and `onFocusOutside` with `dismissable`, a boolean or
@@ -15,7 +14,6 @@
   + <Select.Root dismissable={({ reason }) => !['interact-outside', 'focus-outside'].includes(reason)}>
   ```
 
-  In Vue, the `focusOutside`, `interactOutside` and `pointerDownOutside` emits are removed. In Web, the
-  `pointerdownoutside`, `focusoutside` and `interactoutside` events are removed; set the `dismissable` property.
+  In Vue, the `focusOutside`, `interactOutside` and `pointerDownOutside` emits are removed.
 
 - **Select**: Add `maxSelected`, `pageSize`, and `finalFocusEl` props, and allow `false` for `initialFocusEl`.

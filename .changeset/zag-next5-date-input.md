@@ -3,11 +3,10 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **DateInput**: Rename `isDateUnavailable` to `unavailable`. It takes a date, a `{ start, end }` span,
-  `{ weekday: [0, 6] }`, a function, or a list of these. In Web, set the `unavailable` property.
+  `{ weekday: [0, 6] }`, a function, or a list of these.
 
   ```diff
   - <DateInput.Root isDateUnavailable={isWeekend}>

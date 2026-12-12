@@ -3,11 +3,9 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
-- **RatingGroup**: Replace `allowHalf` with `step` (`allow-half` with `step` in `@ark-ui/web`). Use `step={0.5}` for
-  half stars.
+- **RatingGroup**: Replace `allowHalf` with `step`. Use `step={0.5}` for half stars.
 - **RatingGroup**: Replace the item state's `half` with `fill`, how much of the item is highlighted from `0` to `1`.
   Each item sets `--rating-group-item-fill`, so CSS can clip a star at any step. `ark-rating-group-item-indicator` no
   longer sets `data-half`.

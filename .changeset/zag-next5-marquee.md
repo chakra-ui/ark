@@ -3,13 +3,11 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Marquee**: Rename `paused`, `defaultPaused` and `onPauseChange` to `playing`, `defaultPlaying` and
   `onPlayingChange`, with the value flipped. In Vue, `v-model:paused` becomes `v-model:playing`; in Svelte,
-  `bind:paused` becomes `bind:playing`; in `@ark-ui/web`, the `paused` property and attribute become `playing`, and
-  `pausechange` becomes `playingchange`.
+  `bind:paused` becomes `bind:playing`.
 
   ```diff
   - <Marquee.Root paused={paused} onPauseChange={(e) => setPaused(e.paused)}>
