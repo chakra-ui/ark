@@ -47,25 +47,10 @@
         "isRequired": true,
         "description": "Function called when the animation ends in the closed state"
       },
-      "focusOutside": {
-        "type": "[event: FocusOutsideEvent]",
-        "isRequired": true,
-        "description": "Function called when the focus is moved outside the component"
-      },
-      "interactOutside": {
-        "type": "[event: InteractOutsideEvent]",
-        "isRequired": true,
-        "description": "Function called when an interaction happens outside the component"
-      },
       "openChange": {
         "type": "[details: OpenChangeDetails]",
         "isRequired": true,
         "description": "Function called when the hover card opens or closes."
-      },
-      "pointerDownOutside": {
-        "type": "[event: PointerDownOutsideEvent]",
-        "isRequired": true,
-        "description": "Function called when the pointer is pressed down outside the component"
       },
       "triggerValueChange": {
         "type": "[details: TriggerValueChangeDetails]",
@@ -101,6 +86,12 @@
         "description": "The initial trigger value when rendered.\nUse when you don't need to control the trigger value."
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the hover card is disabled" },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss the hover card with an outside press or focus. A function is asked on each attempt\nwith its `reason`; return `false` to keep it open."
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "ElementIds",

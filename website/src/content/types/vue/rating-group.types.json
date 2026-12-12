@@ -55,7 +55,6 @@
       }
     },
     "props": {
-      "allowHalf": { "type": "boolean", "isRequired": false, "description": "Whether to allow half stars." },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -85,6 +84,7 @@
         "isRequired": false,
         "description": "The ids of the elements in the rating. Useful for composition."
       },
+      "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the rating is invalid." },
       "modelValue": { "type": "number", "isRequired": false, "description": "The v-model value of the rating group" },
       "name": {
         "type": "string",
@@ -93,6 +93,12 @@
       },
       "readOnly": { "type": "boolean", "isRequired": false, "description": "Whether the rating is readonly." },
       "required": { "type": "boolean", "isRequired": false, "description": "Whether the rating is required." },
+      "step": {
+        "type": "number",
+        "defaultValue": "1",
+        "isRequired": false,
+        "description": "The amount the rating changes by. Use `0.5` for half stars."
+      },
       "translations": {
         "type": "IntlTranslations",
         "isRequired": false,

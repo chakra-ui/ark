@@ -75,6 +75,59 @@
       }
     }
   },
+  "HiddenInput": {
+    "props": {
+      "asChild": {
+        "type": "(props: PropsFn<'input'>) => Element",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
+      },
+      "id": { "type": "string", "isRequired": false },
+      "prop:accept": { "type": "string | number", "isRequired": false },
+      "prop:align": { "type": "string | number", "isRequired": false },
+      "prop:alt": { "type": "string | number", "isRequired": false },
+      "prop:autocomplete": { "type": "AutoFill", "isRequired": false },
+      "prop:capture": { "type": "string | number", "isRequired": false },
+      "prop:dirName": { "type": "string | number", "isRequired": false },
+      "prop:disabled": { "type": "boolean", "isRequired": false },
+      "prop:formAction": { "type": "string | number", "isRequired": false },
+      "prop:formEnctype": { "type": "string | number", "isRequired": false },
+      "prop:formMethod": { "type": "string | number", "isRequired": false },
+      "prop:formNoValidate": { "type": "boolean", "isRequired": false },
+      "prop:formTarget": { "type": "string | number", "isRequired": false },
+      "prop:height": { "type": "number", "isRequired": false },
+      "prop:indeterminate": { "type": "boolean", "isRequired": false },
+      "prop:max": { "type": "string | number", "isRequired": false },
+      "prop:maxLength": { "type": "number", "isRequired": false },
+      "prop:min": { "type": "string | number", "isRequired": false },
+      "prop:minLength": { "type": "number", "isRequired": false },
+      "prop:multiple": { "type": "boolean", "isRequired": false },
+      "prop:name": { "type": "string | number", "isRequired": false },
+      "prop:pattern": { "type": "string | number", "isRequired": false },
+      "prop:placeholder": { "type": "string | number", "isRequired": false },
+      "prop:popoverTargetAction": { "type": "string | number", "isRequired": false },
+      "prop:popoverTargetElement": { "type": "Element", "isRequired": false },
+      "prop:readOnly": { "type": "boolean", "isRequired": false },
+      "prop:required": { "type": "boolean", "isRequired": false },
+      "prop:selectionDirection": { "type": "SelectionDirection", "isRequired": false },
+      "prop:selectionEnd": { "type": "number", "isRequired": false },
+      "prop:selectionStart": { "type": "number", "isRequired": false },
+      "prop:size": { "type": "number", "isRequired": false },
+      "prop:src": { "type": "string | number", "isRequired": false },
+      "prop:step": { "type": "string | number", "isRequired": false },
+      "prop:type": { "type": "string | number", "isRequired": false },
+      "prop:useMap": { "type": "string | number", "isRequired": false },
+      "prop:valueAsDate": { "type": "Date", "isRequired": false },
+      "prop:valueAsNumber": { "type": "number", "isRequired": false },
+      "prop:webkitdirectory": { "type": "boolean", "isRequired": false },
+      "prop:width": { "type": "number", "isRequired": false },
+      "render": {
+        "type": "RenderFn<'input', EmptyState>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
+      }
+    }
+  },
   "Input": {
     "props": {
       "asChild": {
@@ -272,18 +325,18 @@
         "isRequired": false,
         "description": "Whether to allow typing custom values in the input"
       },
-      "alwaysSubmitOnEnter": {
-        "type": "boolean",
-        "defaultValue": "false",
-        "isRequired": false,
-        "description": "Whether to always submit on Enter key press, even if popup is open.\nUseful for single-field autocomplete forms where Enter should submit the form."
-      },
       "asChild": {
         "type": "(props: PropsFn<'div'>) => Element",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
       },
       "autoFocus": { "type": "boolean", "isRequired": false, "description": "Whether to autofocus the input on mount" },
+      "autoHighlight": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to highlight the first item as the user types"
+      },
       "closeOnSelect": {
         "type": "boolean",
         "isRequired": false,
@@ -312,7 +365,17 @@
         "description": "The initial value of the combobox's selected items when rendered.\nUse when you don't need to control the value of the combobox's selected items."
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the combobox is disabled" },
-      "form": { "type": "string", "isRequired": false, "description": "The associate form of the combobox." },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the form the hidden input belongs to"
+      },
       "highlightedValue": {
         "type": "string",
         "isRequired": false,
@@ -320,7 +383,7 @@
       },
       "id": { "type": "string", "isRequired": false },
       "ids": {
-        "type": "Partial<{\n  root: string\n  label: string\n  control: string\n  input: string\n  content: string\n  list: string\n  trigger: string\n  clearTrigger: string\n  item: (id: string, index?: number | undefined) => string\n  positioner: string\n  itemGroup: (id: string | number) => string\n  itemGroupLabel: (id: string | number) => string\n}>",
+        "type": "Partial<{ root: string; label: string; control: string; input: string; content: string; list: string; trigger: string; clearTrigger: string; item: (id: string, index?: number | undefined) => string; ... 4 more ...; chip: (value: string) => string; }>",
         "isRequired": false,
         "description": "The ids of the elements in the combobox. Useful for composition."
       },
@@ -333,12 +396,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Whether the list renders inline: always open, not positioned or dismissable"
-      },
-      "inputBehavior": {
-        "type": "'none' | 'autocomplete' | 'autohighlight'",
-        "defaultValue": "\"none\"",
-        "isRequired": false,
-        "description": "Defines the auto-completion behavior of the combobox.\n\n- `autohighlight`: The first focused item is highlighted as the user types\n- `autocomplete`: Navigating the listbox with the arrow keys selects the item and the input is updated"
       },
       "inputValue": {
         "type": "string",
@@ -363,6 +420,11 @@
         "isRequired": false,
         "description": "Whether to loop the keyboard navigation through the items"
       },
+      "maxSelected": {
+        "type": "number",
+        "isRequired": false,
+        "description": "With `multiple`, the most items that can be selected.\nOnce reached, the other items are disabled until one is deselected."
+      },
       "multiple": {
         "type": "boolean",
         "isRequired": false,
@@ -371,12 +433,17 @@
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The `name` attribute of the combobox's input. Useful for form submission"
+        "description": "The `name` of the hidden input that submits the value. Render it with `getHiddenInputProps`"
       },
       "navigate": {
         "type": "(details: NavigateDetails) => void",
         "isRequired": false,
         "description": "Function to navigate to the selected item"
+      },
+      "onCreate": {
+        "type": "(details: CreateDetails) => string | void | PromiseLike<string | void>",
+        "isRequired": false,
+        "description": "Function called when the create option is chosen. Return the new item's value, or a\nPromise of it, to select it."
       },
       "onEnterComplete": {
         "type": "VoidFunction",
@@ -388,11 +455,6 @@
         "isRequired": false,
         "description": "Function called when the animation ends in the closed state"
       },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
-      },
       "onHighlightChange": {
         "type": "(details: HighlightChangeDetails<T>) => void",
         "isRequired": false,
@@ -403,20 +465,10 @@
         "isRequired": false,
         "description": "Function called when the input's value changes"
       },
-      "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
       "onOpenChange": {
         "type": "(details: OpenChangeDetails) => void",
         "isRequired": false,
         "description": "Function called when the popup is opened"
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
       },
       "onSelect": {
         "type": "(details: SelectionDetails) => void",
@@ -447,6 +499,12 @@
         "isRequired": false,
         "description": "Whether to open the combobox on arrow key press"
       },
+      "pageSize": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "Number of items Page Up / Page Down moves the highlight by"
+      },
       "placeholder": {
         "type": "string",
         "isRequired": false,
@@ -456,11 +514,11 @@
         "type": "'dialog' | 'listbox'",
         "defaultValue": "\"listbox\"",
         "isRequired": false,
-        "description": "The ARIA pattern of the popup. Drives `aria-haspopup` on the trigger, the\n`role` of the content element, the trigger's keyboard handling, and the\nlabel's click target.\n- `\"listbox\"` (default) — input-driven combobox; popup is a passive listbox.\n- `\"dialog\"` — popover-style combobox; popup is announced as a dialog,\n  trigger is keyboard-active, label-click focuses the trigger."
+        "description": "The ARIA pattern of the popup. Drives `aria-haspopup` on the trigger, the\n`role` of the content element, the trigger's keyboard handling, and the\nlabel's click target.\n- `\"listbox\"` (default): input-driven combobox; popup is a passive listbox.\n- `\"dialog\"`: popover-style combobox; popup is announced as a dialog,\n  trigger is keyboard-active, label-click focuses the trigger."
       },
       "positioning": {
         "type": "PositioningOptions",
-        "defaultValue": "{ placement: \"bottom-start\" }",
+        "defaultValue": "{ placement: \"bottom\", sameWidth: true }",
         "isRequired": false,
         "description": "The positioning options to dynamically position the menu"
       },
@@ -490,7 +548,7 @@
         "type": "'replace' | 'clear' | 'preserve'",
         "defaultValue": "\"replace\"",
         "isRequired": false,
-        "description": "The behavior of the combobox input when an item is selected\n\n- `replace`: The selected item string is set as the input value\n- `clear`: The input value is cleared\n- `preserve`: The input value is preserved"
+        "description": "The behavior of the combobox input when an item is selected\n\n- `replace`: The selected item string is set as the input value\n- `clear`: The input value is cleared\n- `preserve`: The input value is kept as typed"
       },
       "skipAnimationOnMount": {
         "type": "boolean",

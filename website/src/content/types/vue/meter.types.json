@@ -18,29 +18,11 @@
     }
   },
   "Root": {
-    "emits": {
-      "update:modelValue": {
-        "type": "[value: number]",
-        "isRequired": true,
-        "description": "The callback fired when the model value changes."
-      },
-      "valueChange": {
-        "type": "[details: ValueChangeDetails]",
-        "isRequired": true,
-        "description": "Callback fired when the value changes."
-      }
-    },
     "props": {
       "asChild": {
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      },
-      "defaultValue": {
-        "type": "number",
-        "defaultValue": "min",
-        "isRequired": false,
-        "description": "The initial value of the meter when rendered.\nUse when you don't need to control the value of the meter."
       },
       "formatOptions": {
         "type": "NumberFormatOptions",
@@ -77,7 +59,6 @@
         "isRequired": false,
         "description": "The minimum allowed value of the meter."
       },
-      "modelValue": { "type": "number", "isRequired": false, "description": "The v-model value of the meter" },
       "optimum": {
         "type": "number",
         "isRequired": false,
@@ -93,6 +74,12 @@
         "type": "IntlTranslations",
         "isRequired": false,
         "description": "The localized messages to use."
+      },
+      "value": {
+        "type": "number",
+        "defaultValue": "min",
+        "isRequired": false,
+        "description": "The value of the meter. Values outside `min` and `max` are clamped."
       }
     }
   },

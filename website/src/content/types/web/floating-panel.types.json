@@ -47,12 +47,6 @@
         "isRequired": false,
         "description": "Whether the panel should close when the escape key is pressed"
       },
-      "restore-focus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to restore focus to the trigger when the panel is closed."
-      },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
@@ -155,14 +149,9 @@
         "description": "The controlled position of the panel"
       },
       "defaultPosition": {
-        "type": "Point",
+        "type": "Point | ((details: OpenPositionDetails) => Point | undefined)",
         "isRequired": false,
-        "description": "The initial position of the panel when rendered.\nUse when you don't need to control the position of the panel."
-      },
-      "getAnchorPosition": {
-        "type": "(details: AnchorPositionDetails) => Point",
-        "isRequired": false,
-        "description": "Function that returns the initial position of the panel when it is opened.\nIf provided, will be used instead of the default position."
+        "description": "Where the panel opens, when you don't control `position`. Pass a function to\nwork it out on each open, from the trigger and boundary; return `undefined` to\ncenter the panel. Without it, the panel opens centered in its boundary."
       },
       "getBoundaryEl": {
         "type": "() => HTMLElement | null",
@@ -170,14 +159,14 @@
         "description": "The boundary of the panel. Useful for recalculating the boundary rect when\nthe it is resized."
       },
       "initialFocusEl": {
-        "type": "() => HTMLElement | null | false",
+        "type": "unknown",
         "isRequired": false,
-        "description": "Element to receive focus when the panel is opened. Defaults to the panel content.\nReturn `false` to skip moving focus, or `null` to use the default."
+        "description": "The element to focus when the panel opens. Set or return `false` to leave focus where it is, or return `null` to\nfocus the content."
       },
       "finalFocusEl": {
-        "type": "() => HTMLElement | null",
+        "type": "false | (() => HTMLElement | null)",
         "isRequired": false,
-        "description": "Element to receive focus when the panel is closed.\nBy default, the trigger element is focused."
+        "description": "The element to focus when the panel closes. Set `false` to leave focus where it is, or return `null` to focus the\ntrigger."
       },
       "open": {
         "type": "boolean",
@@ -341,10 +330,9 @@
     "tag": "ark-floating-panel-resize-trigger",
     "props": {
       "placement": {
-        "type": "Placement",
+        "type": "CompassDirection",
         "isRequired": false,
-        "defaultValue": "\"bottom\"",
-        "description": "The placement of the floating element relative to its anchor."
+        "description": "The placement of the resize handle"
       },
       "as-child": {
         "type": "boolean",

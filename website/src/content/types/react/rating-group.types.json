@@ -69,11 +69,6 @@
   },
   "Root": {
     "props": {
-      "allowHalf": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether to allow half stars."
-      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -115,6 +110,11 @@
         "isRequired": false,
         "description": "The ids of the elements in the rating. Useful for composition."
       },
+      "invalid": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the rating is invalid."
+      },
       "name": {
         "type": "string",
         "isRequired": false,
@@ -144,6 +144,12 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Whether the rating is required."
+      },
+      "step": {
+        "type": "number",
+        "defaultValue": "1",
+        "isRequired": false,
+        "description": "The amount the rating changes by. Use `0.5` for half stars."
       },
       "translations": {
         "type": "IntlTranslations",

@@ -101,6 +101,7 @@
         "isRequired": false,
         "description": "The ids of the signature pad elements. Useful for composition."
       },
+      "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the signature pad is invalid." },
       "name": {
         "type": "string",
         "isRequired": false,

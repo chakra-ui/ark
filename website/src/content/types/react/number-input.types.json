@@ -238,7 +238,7 @@
         "type": "boolean",
         "defaultValue": "false",
         "isRequired": false,
-        "description": "Whether values snap to step multiples when scrubbing."
+        "description": "Whether stepping snaps the value to a multiple of `step`, counted from `min`."
       },
       "spinOnPress": {
         "type": "boolean",

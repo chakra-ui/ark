@@ -30,9 +30,8 @@
       },
       "time-zone": {
         "type": "string",
-        "defaultValue": "\"UTC\"",
         "isRequired": false,
-        "description": "The time zone to use"
+        "description": "The time zone `valueAsDate` uses, and the one that says what day today is when a\nsegment is first stepped. Defaults to the browser's."
       },
       "granularity": {
         "type": "DateGranularity",
@@ -40,7 +39,24 @@
         "isRequired": false,
         "description": "Determines the smallest unit that is displayed in the date input."
       },
-      "max-granularity": { "type": "string", "isRequired": false },
+      "max-granularity": {
+        "type": "MaxGranularity",
+        "defaultValue": "\"year\"",
+        "isRequired": false,
+        "description": "Determines the largest unit that is displayed in the date input.\nTo create a time-only input, set this to `\"hour\"` and set `granularity`\nto `\"hour\"`, `\"minute\"`, or `\"second\"`."
+      },
+      "hide-time-zone": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to hide the time zone segment when the value is a `ZonedDateTime`.\nHas no effect for values without a time zone."
+      },
+      "should-force-leading-zeros": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to always show leading zeros in month, day, and hour fields.\nWhen false, formatting follows the locale default (e.g. \"1\" instead of \"01\")."
+      },
       "hour-cycle": {
         "type": "HourCycle",
         "isRequired": false,
@@ -112,10 +128,10 @@
         "isRequired": false,
         "description": "A function that creates a calendar object for a given calendar identifier.\nUse this to support non-Gregorian calendars (e.g., Persian, Islamic, Buddhist)."
       },
-      "isDateUnavailable": {
-        "type": "(date: DateValue, locale: string) => boolean",
+      "unavailable": {
+        "type": "DateMatchers",
         "isRequired": false,
-        "description": "Returns whether a date is unavailable.\nWhen a committed date matches, the input is marked as invalid."
+        "description": "The dates that can't be entered: a date, a `{ start, end }` span, `{ weekday: [0, 6] }`\n(0 is Sunday), a function, or a list of these. A matching date marks the input invalid."
       },
       "format": {
         "type": "(date: DateValue, details: FormatDateDetails) => string",

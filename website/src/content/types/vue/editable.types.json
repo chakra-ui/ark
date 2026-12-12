@@ -1,50 +1,5 @@
 {
-  "Area": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
-  "CancelTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
-  "Control": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
-  "EditTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
   "Input": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
-  "Label": {
     "props": {
       "asChild": {
         "type": "boolean",
@@ -64,148 +19,77 @@
   },
   "Root": {
     "emits": {
-      "editChange": {
-        "type": "[details: EditChangeDetails]",
+      "cancel": {
+        "type": "[details: CancelDetails]",
         "isRequired": true,
-        "description": "Function to call when the edit mode changes."
+        "description": "Called when an edit is cancelled."
       },
-      "focusOutside": {
-        "type": "[event: FocusOutsideEvent]",
+      "commit": {
+        "type": "[details: CommitDetails]",
         "isRequired": true,
-        "description": "Function called when the focus is moved outside the component"
+        "description": "Called when an edit commits text that changed."
+      },
+      "editingValueChange": {
+        "type": "[details: EditingValueChangeDetails]",
+        "isRequired": true,
+        "description": "Called when an edit starts or ends."
       },
       "interactOutside": {
-        "type": "[event: InteractOutsideEvent]",
+        "type": "[details: InteractOutsideDetails]",
         "isRequired": true,
-        "description": "Function called when an interaction happens outside the component"
+        "description": "Called when a press or focus happens outside the input, before it ends editing. Call `preventDefault()` to keep\nediting, for example when the target is your own Save or Cancel button."
       },
-      "pointerDownOutside": {
-        "type": "[event: PointerDownOutsideEvent]",
+      "update:editingValue": {
+        "type": "[editingValue: string | null]",
         "isRequired": true,
-        "description": "Function called when the pointer is pressed down outside the component"
-      },
-      "update:edit": {
-        "type": "[edit: boolean]",
-        "isRequired": true,
-        "description": "Event handler called when the edit state of the editable changes."
-      },
-      "update:modelValue": {
-        "type": "[value: string]",
-        "isRequired": true,
-        "description": "The callback fired when the model value changes."
-      },
-      "valueChange": {
-        "type": "[details: ValueChangeDetails]",
-        "isRequired": true,
-        "description": "Function to call when the value changes."
-      },
-      "valueCommit": {
-        "type": "[details: ValueChangeDetails]",
-        "isRequired": true,
-        "description": "Function to call when the value is committed."
-      },
-      "valueRevert": {
-        "type": "[details: ValueChangeDetails]",
-        "isRequired": true,
-        "description": "Function to call when the value is reverted."
+        "description": "The callback fired when the item being edited changes."
       }
     },
     "props": {
+      "getValueText": {
+        "type": "(value: string) => string",
+        "isRequired": true,
+        "description": "Returns an item's text: what its preview shows and what fills the input when editing starts.\nParts without a `value` belong to the item `\"\"`, so a single field can ignore the argument."
+      },
       "activationMode": {
         "type": "ActivationMode",
-        "defaultValue": "\"focus\"",
+        "defaultValue": "\"click\"",
         "isRequired": false,
-        "description": "The activation mode for the preview element.\n\n- \"focus\" - Enter edit mode when the preview is focused\n- \"dblclick\" - Enter edit mode when the preview is double-clicked\n- \"click\" - Enter edit mode when the preview is clicked\n- \"none\" - Edit can be triggered programmatically only"
+        "description": "How the preview starts editing. With `\"click\"` or `\"dblclick\"`, the preview is a button, so `Enter`, `Space`\nand `F2` also start it.\n\n- `\"click\"`: a click\n- `\"dblclick\"`: a double-click\n- `\"manual\"`: the preview is plain text; only `api.edit()` or `editingValue` start editing"
       },
-      "asChild": {
-        "type": "boolean",
+      "canEdit": {
+        "type": "(value: string) => boolean",
         "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+        "description": "Whether an item can be edited. An item that can't shows plain text."
       },
-      "autoResize": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether the editable should auto-resize to fit the content."
-      },
-      "defaultEdit": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether the editable is in edit mode by default."
-      },
-      "defaultValue": {
+      "defaultEditingValue": {
         "type": "string",
         "isRequired": false,
-        "description": "The initial value of the editable when rendered.\nUse when you don't need to control the value of the editable."
+        "description": "The item being edited when rendered. A single field uses `\"\"`."
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the editable is disabled." },
-      "edit": { "type": "boolean", "isRequired": false, "description": "Whether the editable is in edit mode." },
+      "editingValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The v-model:editingValue of the editable. The item being edited, or `null`. A single field uses `\"\"`."
+      },
       "finalFocusEl": {
         "type": "() => HTMLElement | null",
         "isRequired": false,
-        "description": "The element to receive focus when the editable is closed."
+        "description": "The element to receive focus when an edit ends. By default, focus returns to the element that started the\nedit, or the item's preview."
       },
-      "form": { "type": "string", "isRequired": false, "description": "The associate form of the underlying input." },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "ElementIds",
         "isRequired": false,
         "description": "The ids of the elements in the editable. Useful for composition."
       },
-      "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the input's value is invalid." },
-      "maxLength": {
-        "type": "number",
+      "validate": {
+        "type": "(details: ValidateDetails) => boolean",
         "isRequired": false,
-        "description": "The maximum number of characters allowed in the editable"
-      },
-      "modelValue": { "type": "string", "isRequired": false, "description": "The v-model value of the editable" },
-      "name": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The name attribute of the editable component. Used for form submission."
-      },
-      "placeholder": {
-        "type": "string | { edit: string; preview: string }",
-        "isRequired": false,
-        "description": "The placeholder text for the editable."
-      },
-      "readOnly": { "type": "boolean", "isRequired": false, "description": "Whether the editable is read-only." },
-      "required": { "type": "boolean", "isRequired": false, "description": "Whether the editable is required." },
-      "selectOnFocus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to select the text in the input when it is focused."
-      },
-      "submitMode": {
-        "type": "SubmitMode",
-        "defaultValue": "\"both\"",
-        "isRequired": false,
-        "description": "The action that triggers submit in the edit mode:\n\n- \"enter\" - Trigger submit when the enter key is pressed\n- \"blur\" - Trigger submit when the editable is blurred\n- \"none\" - No action will trigger submit. You need to use the submit button\n- \"both\" - Pressing `Enter` and blurring the input will trigger submit"
-      },
-      "translations": {
-        "type": "IntlTranslations",
-        "isRequired": false,
-        "description": "The translations for the editable."
+        "description": "Whether the text can be committed. Return `false` to keep editing, with the text as typed."
       }
     }
   },
-  "RootProvider": {
-    "props": {
-      "value": { "type": "EditableApi<PropTypes>", "isRequired": true },
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
-  "SubmitTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  }
+  "RootProvider": { "props": { "value": { "type": "EditableApi<PropTypes>", "isRequired": true } } }
 }

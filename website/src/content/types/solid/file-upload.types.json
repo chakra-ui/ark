@@ -101,34 +101,6 @@
       }
     }
   },
-  "ItemDeleteTrigger": {
-    "props": {
-      "asChild": {
-        "type": "(props: PropsFn<'button'>) => Element",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
-      },
-      "id": { "type": "string", "isRequired": false },
-      "prop:command": { "type": "string | number", "isRequired": false },
-      "prop:commandForElement": { "type": "Element", "isRequired": false },
-      "prop:disabled": { "type": "boolean", "isRequired": false },
-      "prop:formAction": { "type": "string | number", "isRequired": false },
-      "prop:formEnctype": { "type": "string | number", "isRequired": false },
-      "prop:formMethod": { "type": "string | number", "isRequired": false },
-      "prop:formNoValidate": { "type": "boolean", "isRequired": false },
-      "prop:formTarget": { "type": "string | number", "isRequired": false },
-      "prop:name": { "type": "string | number", "isRequired": false },
-      "prop:popoverTargetAction": { "type": "string | number", "isRequired": false },
-      "prop:popoverTargetElement": { "type": "Element", "isRequired": false },
-      "prop:type": { "type": "'button' | 'submit' | 'reset'", "isRequired": false },
-      "prop:value": { "type": "string | number", "isRequired": false },
-      "render": {
-        "type": "RenderFn<'button', EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
-      }
-    }
-  },
   "ItemGroup": {
     "props": {
       "asChild": {
@@ -238,6 +210,34 @@
       }
     }
   },
+  "ItemRemoveTrigger": {
+    "props": {
+      "asChild": {
+        "type": "(props: PropsFn<'button'>) => Element",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
+      },
+      "id": { "type": "string", "isRequired": false },
+      "prop:command": { "type": "string | number", "isRequired": false },
+      "prop:commandForElement": { "type": "Element", "isRequired": false },
+      "prop:disabled": { "type": "boolean", "isRequired": false },
+      "prop:formAction": { "type": "string | number", "isRequired": false },
+      "prop:formEnctype": { "type": "string | number", "isRequired": false },
+      "prop:formMethod": { "type": "string | number", "isRequired": false },
+      "prop:formNoValidate": { "type": "boolean", "isRequired": false },
+      "prop:formTarget": { "type": "string | number", "isRequired": false },
+      "prop:name": { "type": "string | number", "isRequired": false },
+      "prop:popoverTargetAction": { "type": "string | number", "isRequired": false },
+      "prop:popoverTargetElement": { "type": "Element", "isRequired": false },
+      "prop:type": { "type": "'button' | 'submit' | 'reset'", "isRequired": false },
+      "prop:value": { "type": "string | number", "isRequired": false },
+      "render": {
+        "type": "RenderFn<'button', EmptyState>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
+      }
+    }
+  },
   "ItemSizeText": {
     "props": {
       "asChild": {
@@ -305,6 +305,11 @@
         "description": "Whether to accept directories, only works in webkit browsers"
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the file input is disabled" },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the form the file input belongs to, when it isn't inside it"
+      },
       "id": { "type": "string", "isRequired": false },
       "ids": {
         "type": "ElementIds",
@@ -320,9 +325,9 @@
       },
       "maxFiles": {
         "type": "number",
-        "defaultValue": "1",
+        "defaultValue": "Infinity",
         "isRequired": false,
-        "description": "The maximum number of files"
+        "description": "The most files the list can hold, when `multiple` is set"
       },
       "maxFileSize": {
         "type": "number",
@@ -336,27 +341,38 @@
         "isRequired": false,
         "description": "The minimum file size in bytes"
       },
+      "multiple": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether more than one file can be chosen"
+      },
       "name": { "type": "string", "isRequired": false, "description": "The name of the underlying file input" },
       "onFileAccept": {
         "type": "(details: FileAcceptDetails) => void",
         "isRequired": false,
-        "description": "Function called when the file is accepted"
+        "description": "Function called with the files just accepted"
       },
       "onFileChange": {
         "type": "(details: FileChangeDetails) => void",
         "isRequired": false,
-        "description": "Function called when the value changes, whether accepted or rejected"
+        "description": "Function called with the new accepted and rejected files when either changes"
       },
       "onFileReject": {
         "type": "(details: FileRejectDetails) => void",
         "isRequired": false,
-        "description": "Function called when the file is rejected"
+        "description": "Function called with the files just rejected"
       },
-      "preventDocumentDrop": {
-        "type": "boolean",
-        "defaultValue": "true",
+      "onFileRemove": {
+        "type": "(details: FileRemoveDetails) => void",
         "isRequired": false,
-        "description": "Whether to prevent the drop event on the document"
+        "description": "Function called with the files just removed from the accepted files"
+      },
+      "pageDropBehavior": {
+        "type": "PageDropBehavior",
+        "defaultValue": "\"prevent\"",
+        "isRequired": false,
+        "description": "What happens to files dropped on the page outside the dropzone:\n- `prevent`: they're ignored, so the browser doesn't open them\n- `accept`: they're added, so the whole page works as a dropzone; the dropzone only shows the drag\n- `allow`: they're left to the browser\n\nDrops on file inputs, editable fields, other dropzones, or ones another handler took are left alone."
       },
       "prop:align": { "type": "string | number", "isRequired": false },
       "readOnly": { "type": "boolean", "isRequired": false, "description": "Whether the file input is read-only" },
@@ -367,9 +383,9 @@
       },
       "required": { "type": "boolean", "isRequired": false, "description": "Whether the file input is required" },
       "transformFiles": {
-        "type": "(files: File[]) => Promise<File[]>",
+        "type": "(files: File[], details: TransformFilesDetails) => Promise<File[]>",
         "isRequired": false,
-        "description": "Function to transform the accepted files to apply transformations"
+        "description": "Function to transform the accepted files before they're added.\n`signal` aborts when the transform is superseded, cleared or unmounted."
       },
       "translations": {
         "type": "IntlTranslations",

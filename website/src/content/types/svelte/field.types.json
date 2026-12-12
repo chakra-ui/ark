@@ -45,7 +45,7 @@
       "type": {
         "type": "IndicatorType",
         "isRequired": true,
-        "description": "The state the indicator reflects. Hidden (not unmounted) unless the state\nmatches, so CSS transitions survive:\n- `required`: the field is required (e.g. an asterisk)\n- `invalid`: committed validity is invalid\n- `valid`: committed validity is valid — a pristine field shows neither\n- `validating`: an async validation is in flight (e.g. a spinner)"
+        "description": "The state the indicator reflects. Hidden (not unmounted) unless the state\nmatches, so CSS transitions survive:\n- `required`: the field is required (e.g. an asterisk)\n- `invalid`: committed validity is invalid\n- `valid`: committed validity is valid: a pristine field shows neither\n- `validating`: an async validation is in flight (e.g. a spinner)"
       },
       "asChild": {
         "type": "Snippet<[PropsFn<'span'>]>",

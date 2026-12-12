@@ -1,0 +1,31 @@
+{
+  "Root": {
+    "tag": "ark-focus-trap",
+    "props": {
+      "disabled": { "type": "boolean", "isRequired": false },
+      "initial-focus": { "type": "FocusTrapTarget", "isRequired": false },
+      "fallback-focus": { "type": "FocusTrapFallback", "isRequired": false },
+      "return-focus-on-deactivate": { "type": "boolean", "isRequired": false },
+      "set-return-focus": {
+        "type": "FocusTrapReturnTarget",
+        "isRequired": false
+      }
+    },
+    "emits": {
+      "activate": { "type": "CustomEvent", "isRequired": false },
+      "deactivate": { "type": "CustomEvent", "isRequired": false }
+    },
+    "properties": {
+      "initialFocus": { "type": "FocusTrapTarget", "isRequired": false },
+      "fallbackFocus": { "type": "FocusTrapFallback", "isRequired": false },
+      "setReturnFocus": {
+        "type": "FocusTrapReturnTarget",
+        "isRequired": false
+      },
+      "persistentElements": {
+        "type": "FocusTrapPersistentElements",
+        "isRequired": false
+      }
+    }
+  }
+}

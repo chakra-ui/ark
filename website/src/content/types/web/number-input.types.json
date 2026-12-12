@@ -3,24 +3,22 @@
     "tag": "ark-number-input",
     "props": {
       "value": {
-        "type": "string",
+        "type": "number",
         "isRequired": false,
-        "description": "The controlled value of the input"
+        "description": "The controlled value. Use `null` for an empty input."
       },
       "default-value": {
-        "type": "string",
+        "type": "number",
         "isRequired": false,
-        "description": "The initial value of the input when rendered.\nUse when you don't need to control the value of the input."
+        "description": "The initial value when rendered.\nUse when you don't need to control the value."
       },
       "min": {
         "type": "number",
-        "defaultValue": "Number.MIN_SAFE_INTEGER",
         "isRequired": false,
         "description": "The minimum value of the number input"
       },
       "max": {
         "type": "number",
-        "defaultValue": "Number.MAX_SAFE_INTEGER",
         "isRequired": false,
         "description": "The maximum value of the number input"
       },
@@ -32,15 +30,15 @@
       },
       "large-step": {
         "type": "number",
-        "defaultValue": "10 * step",
+        "defaultValue": "step * 10",
         "isRequired": false,
-        "description": "The amount to increment or decrement the value by when the `Shift` key is held."
+        "description": "Step value when Shift key is held (large increments)."
       },
       "small-step": {
         "type": "number",
-        "defaultValue": "step / 10",
+        "defaultValue": "step * 0.1",
         "isRequired": false,
-        "description": "The amount to increment or decrement the value by when the `Alt` key is held."
+        "description": "Step value when Alt/Option key is held (fine control)."
       },
       "format-options": {
         "type": "NumberFormatOptions",
@@ -55,9 +53,8 @@
       },
       "input-mode": {
         "type": "InputMode",
-        "defaultValue": "\"decimal\"",
         "isRequired": false,
-        "description": "Hints at the type of data that might be entered by the user. It also determines\nthe type of keyboard shown to the user on mobile devices"
+        "description": "Hints at the type of data that might be entered by the user. It also determines\nthe type of keyboard shown to the user on mobile devices.\nDefaults to `\"text\"` on iPhone when negatives are allowed, otherwise `\"decimal\"`."
       },
       "pattern": {
         "type": "string",
@@ -70,7 +67,12 @@
         "isRequired": false,
         "description": "Whether to allow mouse wheel to change the value"
       },
-      "allow-out-of-range": { "type": "boolean", "isRequired": false },
+      "allow-out-of-range": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether a typed value can stay outside the min/max range instead of being clamped on blur or Enter.\nThe value is then reported as invalid. Stepping always stays within the range."
+      },
       "focus-input-on-change": {
         "type": "boolean",
         "defaultValue": "true",
@@ -83,8 +85,18 @@
         "isRequired": false,
         "description": "Whether to spin the value when the increment/decrement button is pressed"
       },
-      "snap-on-step": { "type": "boolean", "isRequired": false },
-      "scrubber-direction": { "type": "string", "isRequired": false },
+      "snap-on-step": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether stepping snaps the value to a multiple of `step`, counted from `min`."
+      },
+      "scrubber-direction": {
+        "type": "'horizontal' | 'vertical'",
+        "defaultValue": "\"horizontal\"",
+        "isRequired": false,
+        "description": "The direction of scrubbing."
+      },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
@@ -141,7 +153,7 @@
       "valuecommit": {
         "type": "CustomEvent<ValueChangeDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "Fired when the value is committed (when the input is blurred or the Enter key is pressed)"
+        "description": "Fired when the value settles: the input is blurred or `Enter` is pressed, a stepper\nor scrub gesture ends, or a key or wheel step completes."
       }
     },
     "properties": {

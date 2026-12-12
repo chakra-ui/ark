@@ -153,9 +153,9 @@
         "description": "The initial open state of the panel when rendered.\nUse when you don't need to control the open state of the panel."
       },
       "defaultPosition": {
-        "type": "Point",
+        "type": "Point | ((details: OpenPositionDetails) => Point | undefined)",
         "isRequired": false,
-        "description": "The initial position of the panel when rendered.\nUse when you don't need to control the position of the panel."
+        "description": "The initial position of the panel when rendered.\nUse when you don't need to control the position of the panel.\nPass a function to compute it on each open from the trigger, boundary and panel size; return `undefined` to center\nthe panel."
       },
       "defaultSize": { "type": "Size", "isRequired": false, "description": "The default size of the panel" },
       "dir": {
@@ -172,14 +172,9 @@
         "description": "Whether the panel is draggable"
       },
       "finalFocusEl": {
-        "type": "() => HTMLElement | null",
+        "type": "false | (() => HTMLElement | null)",
         "isRequired": false,
-        "description": "Element to receive focus when the panel is closed.\nBy default, the trigger element is focused."
-      },
-      "getAnchorPosition": {
-        "type": "(details: AnchorPositionDetails) => Point",
-        "isRequired": false,
-        "description": "Function that returns the initial position of the panel when it is opened.\nIf provided, will be used instead of the default position."
+        "description": "The element to focus when the panel closes. Set `false` to leave focus where it is, or return `null` to focus the\ntrigger."
       },
       "getBoundaryEl": {
         "type": "() => HTMLElement | null",
@@ -228,12 +223,6 @@
         "defaultValue": "true",
         "isRequired": false,
         "description": "Whether the panel is resizable"
-      },
-      "restoreFocus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to restore focus to the trigger when the panel is closed."
       },
       "size": { "type": "Size", "isRequired": false, "description": "The size of the panel" },
       "strategy": {

@@ -11,7 +11,7 @@
   "Root": {
     "emits": {
       "pressedChange": {
-        "type": "[pressed: boolean]",
+        "type": "[details: PressedChangeDetails]",
         "isRequired": true,
         "description": "Event handler called when the pressed state of the toggle changes."
       },

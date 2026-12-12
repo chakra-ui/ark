@@ -16,7 +16,7 @@
       "rotation": {
         "type": "number",
         "isRequired": false,
-        "description": "The controlled rotation of the image in degrees (0 - 360)."
+        "description": "The controlled rotation of the image in degrees, from 0 up to 360."
       },
       "default-rotation": {
         "type": "number",
@@ -163,7 +163,7 @@
         "isRequired": false,
         "description": "Specifies the localized strings that identify accessibility elements and their states."
       },
-      "initialCrop": {
+      "defaultCrop": {
         "type": "Rect",
         "isRequired": false,
         "description": "The initial rectangle of the crop area.\nIf not provided, a smart default will be computed based on viewport size and aspect ratio."
@@ -176,7 +176,7 @@
       "rotation": {
         "type": "number",
         "isRequired": false,
-        "description": "The controlled rotation of the image in degrees (0 - 360)."
+        "description": "The controlled rotation of the image in degrees, from 0 up to 360."
       },
       "flip": {
         "type": "FlipState",
@@ -221,14 +221,14 @@
         "description": "Function to flip the image vertically. Pass a boolean to set explicitly or omit to toggle."
       },
       "resize": {
-        "type": "(handlePosition: HandlePosition, delta: number) => void",
+        "type": "(handlePlacement: CompassDirection, delta: number) => void",
         "isRequired": false,
         "description": "Function to resize the crop area from a handle programmatically."
       },
       "setCrop": {
         "type": "(crop: Rect) => void",
         "isRequired": false,
-        "description": "Function to set the crop area in viewport coordinates, constrained like `initialCrop`\n(min/max size, aspect ratio and viewport bounds). Zoom, rotation, flip and pan are kept.\nDoes nothing when `fixedCropArea` is set or before the viewport is measured."
+        "description": "Function to set the crop area in viewport coordinates, constrained like `defaultCrop`\n(min/max size, aspect ratio and viewport bounds). Zoom, rotation, flip and pan are kept.\nDoes nothing when `fixedCropArea` is set or before the viewport is measured."
       },
       "reset": {
         "type": "() => void",
@@ -268,10 +268,9 @@
     "tag": "ark-image-cropper-handle",
     "props": {
       "placement": {
-        "type": "Placement",
+        "type": "CompassDirection",
         "isRequired": false,
-        "defaultValue": "\"bottom\"",
-        "description": "The placement of the floating element relative to its anchor."
+        "description": "The placement of the handle"
       },
       "as-child": {
         "type": "boolean",

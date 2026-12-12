@@ -31,15 +31,6 @@
       }
     }
   },
-  "ItemDeleteTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
   "ItemGroup": {
     "props": {
       "asChild": {
@@ -94,6 +85,15 @@
       "type": { "type": "ItemType", "isRequired": false }
     }
   },
+  "ItemRemoveTrigger": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      }
+    }
+  },
   "ItemSizeText": {
     "props": {
       "asChild": {
@@ -128,6 +128,11 @@
         "type": "[details: FileRejectDetails]",
         "isRequired": true,
         "description": "Function called when the file is rejected"
+      },
+      "fileRemove": {
+        "type": "[details: FileRemoveDetails]",
+        "isRequired": true,
+        "description": "Function called when files leave the list"
       },
       "update:acceptedFiles": {
         "type": "[files: File[]]",
@@ -169,6 +174,11 @@
         "description": "Whether to accept directories, only works in webkit browsers"
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the file input is disabled" },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the form that the hidden input belongs to, when it isn't inside it."
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "ElementIds",
@@ -184,9 +194,9 @@
       },
       "maxFiles": {
         "type": "number",
-        "defaultValue": "1",
+        "defaultValue": "Infinity",
         "isRequired": false,
-        "description": "The maximum number of files"
+        "description": "The most files the list can hold, when `multiple` is set"
       },
       "maxFileSize": {
         "type": "number",
@@ -200,17 +210,23 @@
         "isRequired": false,
         "description": "The minimum file size in bytes"
       },
-      "name": { "type": "string", "isRequired": false, "description": "The name of the underlying file input" },
-      "preventDocumentDrop": {
+      "multiple": {
         "type": "boolean",
-        "defaultValue": "true",
+        "defaultValue": "false",
         "isRequired": false,
-        "description": "Whether to prevent the drop event on the document"
+        "description": "Whether more than one file can be chosen. Without it, a new file replaces the current one."
+      },
+      "name": { "type": "string", "isRequired": false, "description": "The name of the underlying file input" },
+      "pageDropBehavior": {
+        "type": "PageDropBehavior",
+        "defaultValue": "\"prevent\"",
+        "isRequired": false,
+        "description": "What to do with files dropped outside the dropzone. `\"prevent\"` ignores them, `\"accept\"` adds them so the whole\npage works as a dropzone, and `\"allow\"` leaves them to the browser."
       },
       "readOnly": { "type": "boolean", "isRequired": false, "description": "Whether the file input is read-only" },
       "required": { "type": "boolean", "isRequired": false, "description": "Whether the file input is required" },
       "transformFiles": {
-        "type": "(files: File[]) => Promise<File[]>",
+        "type": "(files: File[], details: TransformFilesDetails) => Promise<File[]>",
         "isRequired": false,
         "description": "Function to transform the accepted files to apply transformations"
       },

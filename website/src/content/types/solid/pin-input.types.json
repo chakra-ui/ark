@@ -169,6 +169,11 @@
         "isRequired": false,
         "description": "The ids of the elements in the pin input. Useful for composition."
       },
+      "inputMode": {
+        "type": "'tel' | 'none' | 'text' | 'decimal' | 'numeric'",
+        "isRequired": false,
+        "description": "The keyboard to show on touch devices.\nDefaults to `numeric` for a numeric `validationType` or OTP inputs, and `text` otherwise."
+      },
       "invalid": {
         "type": "boolean",
         "isRequired": false,
@@ -214,12 +219,6 @@
         "isRequired": false,
         "description": "The regular expression that the user-entered input value is checked against."
       },
-      "placeholder": {
-        "type": "string",
-        "defaultValue": "\"○\"",
-        "isRequired": false,
-        "description": "The placeholder text for the input"
-      },
       "prop:align": { "type": "string | number", "isRequired": false },
       "readOnly": {
         "type": "boolean",
@@ -237,11 +236,11 @@
         "isRequired": false,
         "description": "Specifies the localized strings that identifies the accessibility elements and their states"
       },
-      "type": {
+      "validationType": {
         "type": "'numeric' | 'alphanumeric' | 'alphabetic'",
         "defaultValue": "\"numeric\"",
         "isRequired": false,
-        "description": "The type of value the pin-input should allow"
+        "description": "Which characters the inputs accept."
       },
       "value": { "type": "string[]", "isRequired": false, "description": "The controlled value of the the pin input." }
     }

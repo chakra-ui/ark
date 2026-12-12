@@ -8,16 +8,22 @@
         "description": "The controlled open state of the dialog"
       },
       "modal": {
-        "type": "boolean",
+        "type": "ModalMode",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether to prevent pointer interaction outside the element and hide all content below it"
+        "description": "How the dialog blocks the rest of the page while open:\n- `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers\n- `\"trap-focus\"`: traps focus, but the page stays usable\n- `false`: none of these"
       },
       "role": {
         "type": "'dialog' | 'alertdialog'",
         "defaultValue": "\"dialog\"",
         "isRequired": false,
         "description": "The dialog's role"
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "`true`, or Escape only when `modal` is `false` or the role is `alertdialog`",
+        "isRequired": false,
+        "description": "Whether the user can dismiss the dialog with Escape or an outside press. A function is asked on each attempt with\nits `reason`; return `false` to keep it open."
       },
       "initial-focus": { "type": "string", "isRequired": false },
       "final-focus": { "type": "string", "isRequired": false },
@@ -48,48 +54,29 @@
         "type": "CustomEvent<TriggerValueChangeDetails & { source: InputSource; }>",
         "isRequired": false,
         "description": "Fired when the active trigger changes"
-      },
-      "escapekeydown": {
-        "type": "CustomEvent<KeyboardEvent>",
-        "isRequired": false,
-        "description": "Fired when the escape key is pressed"
-      },
-      "requestdismiss": {
-        "type": "CustomEvent<LayerDismissEvent>",
-        "isRequired": false,
-        "description": "Fired when this layer is closed due to a parent layer being closed"
-      },
-      "pointerdownoutside": {
-        "type": "CustomEvent<PointerDownOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the pointer is pressed down outside the component"
-      },
-      "focusoutside": {
-        "type": "CustomEvent<FocusOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the focus is moved outside the component"
-      },
-      "interactoutside": {
-        "type": "CustomEvent<InteractOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when an interaction happens outside the component"
       }
     },
     "properties": {
       "initialFocusEl": {
-        "type": "() => MaybeElement | false",
+        "type": "false | (() => HTMLElement | null | false)",
         "isRequired": false,
-        "description": "Element to receive focus when the dialog is opened.\nReturn `false` to skip moving focus, or `null` to use the default."
+        "description": "The element to focus when the dialog opens. Set or return `false` to leave focus where it is, or return `null` to\nfocus the first tabbable element in the content. A modal dialog focuses its content instead."
       },
       "finalFocusEl": {
-        "type": "() => MaybeElement",
+        "type": "false | (() => HTMLElement | null)",
         "isRequired": false,
-        "description": "Element to receive focus when the dialog is closed"
+        "description": "The element to focus when the dialog closes. Set `false` to leave focus where it is, or return `null` to focus\nthe trigger."
       },
       "ids": {
         "type": "ElementIds",
         "isRequired": false,
         "description": "The ids of the elements in the dialog. Useful for composition."
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "isRequired": false,
+        "defaultValue": "`true`, or Escape only when `modal` is `false` or the role is `alertdialog`",
+        "description": "Whether the user can dismiss the dialog with Escape or an outside press. A function is asked on each attempt with\nits `reason`; return `false` to keep it open."
       },
       "open": {
         "type": "boolean",

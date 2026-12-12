@@ -2,9 +2,11 @@
   "Root": {
     "tag": "ark-tour",
     "props": {
-      "step-id": { "type": "string", "isRequired": false },
-      "close-on-interact-outside": { "type": "string", "isRequired": false },
-      "close-on-escape": { "type": "string", "isRequired": false },
+      "dismissable": {
+        "type": "Dismissable",
+        "isRequired": false,
+        "defaultValue": "true"
+      },
       "keyboard-navigation": { "type": "string", "isRequired": false },
       "prevent-interaction": { "type": "string", "isRequired": false },
       "spotlight-radius": { "type": "number", "isRequired": false },
@@ -66,10 +68,16 @@
         "isRequired": false,
         "description": "Function to scroll the step target into view.\nDefaults to `scrollIntoView` with the nearest alignment."
       },
+      "dismissable": {
+        "type": "Dismissable",
+        "isRequired": false,
+        "defaultValue": "true",
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
       "stepId": {
         "type": "string",
         "isRequired": false,
-        "description": "The id of the currently highlighted step"
+        "description": "The id of the current step. Set it to move the tour to that step."
       },
       "ready": {
         "type": "Promise<void>",

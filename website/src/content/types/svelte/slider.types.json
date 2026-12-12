@@ -209,6 +209,12 @@
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
       },
+      "scale": {
+        "type": "NumberScale",
+        "defaultValue": "\"linear\"",
+        "isRequired": false,
+        "description": "How values spread along the track. `\"log\"` gives each ratio the same length (for volume, frequency or zoom,\nwith a positive `min`); pass `to` and `from` for your own curve. On a non-linear scale, arrow keys move 1% of\nthe track and `PageUp`/`PageDown` 10%."
+      },
       "step": {
         "type": "number",
         "defaultValue": "1",

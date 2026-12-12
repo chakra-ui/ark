@@ -37,12 +37,6 @@
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
       },
-      "defaultValue": {
-        "type": "number",
-        "defaultValue": "min",
-        "isRequired": false,
-        "description": "The initial value of the meter when rendered.\nUse when you don't need to control the value of the meter."
-      },
       "formatOptions": {
         "type": "NumberFormatOptions",
         "defaultValue": "{ style: \"percent\" }",
@@ -78,11 +72,6 @@
         "isRequired": false,
         "description": "The minimum allowed value of the meter."
       },
-      "onValueChange": {
-        "type": "(details: ValueChangeDetails) => void",
-        "isRequired": false,
-        "description": "Callback fired when the value changes."
-      },
       "optimum": {
         "type": "number",
         "isRequired": false,
@@ -105,7 +94,12 @@
         "isRequired": false,
         "description": "The localized messages to use."
       },
-      "value": { "type": "number", "isRequired": false, "description": "The controlled value of the meter." }
+      "value": {
+        "type": "number",
+        "defaultValue": "min",
+        "isRequired": false,
+        "description": "The value of the meter. Values outside `min` and `max` are clamped."
+      }
     }
   },
   "RootProvider": {

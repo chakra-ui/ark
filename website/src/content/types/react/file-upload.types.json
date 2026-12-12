@@ -52,22 +52,6 @@
     "element": "HTMLInputElement",
     "tag": "input"
   },
-  "ItemDeleteTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLButtonElement",
-    "tag": "button"
-  },
   "ItemGroup": {
     "props": {
       "asChild": {
@@ -162,6 +146,22 @@
     "element": "HTMLLIElement",
     "tag": "li"
   },
+  "ItemRemoveTrigger": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
+      },
+      "render": {
+        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
+      }
+    },
+    "element": "HTMLButtonElement",
+    "tag": "button"
+  },
   "ItemSizeText": {
     "props": {
       "asChild": {
@@ -237,6 +237,11 @@
         "isRequired": false,
         "description": "Whether the file input is disabled"
       },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the form the file input belongs to, when it isn't inside it"
+      },
       "ids": {
         "type": "ElementIds",
         "isRequired": false,
@@ -255,9 +260,9 @@
       },
       "maxFiles": {
         "type": "number",
-        "defaultValue": "1",
+        "defaultValue": "Infinity",
         "isRequired": false,
-        "description": "The maximum number of files"
+        "description": "The most files the list can hold, when `multiple` is set"
       },
       "maxFileSize": {
         "type": "number",
@@ -271,6 +276,12 @@
         "isRequired": false,
         "description": "The minimum file size in bytes"
       },
+      "multiple": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether more than one file can be chosen"
+      },
       "name": {
         "type": "string",
         "isRequired": false,
@@ -279,23 +290,28 @@
       "onFileAccept": {
         "type": "(details: FileAcceptDetails) => void",
         "isRequired": false,
-        "description": "Function called when the file is accepted"
+        "description": "Function called with the files just accepted"
       },
       "onFileChange": {
         "type": "(details: FileChangeDetails) => void",
         "isRequired": false,
-        "description": "Function called when the value changes, whether accepted or rejected"
+        "description": "Function called with the new accepted and rejected files when either changes"
       },
       "onFileReject": {
         "type": "(details: FileRejectDetails) => void",
         "isRequired": false,
-        "description": "Function called when the file is rejected"
+        "description": "Function called with the files just rejected"
       },
-      "preventDocumentDrop": {
-        "type": "boolean",
-        "defaultValue": "true",
+      "onFileRemove": {
+        "type": "(details: FileRemoveDetails) => void",
         "isRequired": false,
-        "description": "Whether to prevent the drop event on the document"
+        "description": "Function called with the files just removed from the accepted files"
+      },
+      "pageDropBehavior": {
+        "type": "PageDropBehavior",
+        "defaultValue": "\"prevent\"",
+        "isRequired": false,
+        "description": "What happens to files dropped on the page outside the dropzone:\n- `prevent`: they're ignored, so the browser doesn't open them\n- `accept`: they're added, so the whole page works as a dropzone; the dropzone only shows the drag\n- `allow`: they're left to the browser\n\nDrops on file inputs, editable fields, other dropzones, or ones another handler took are left alone."
       },
       "readOnly": {
         "type": "boolean",
@@ -313,9 +329,9 @@
         "description": "Whether the file input is required"
       },
       "transformFiles": {
-        "type": "(files: File[]) => Promise<File[]>",
+        "type": "(files: File[], details: TransformFilesDetails) => Promise<File[]>",
         "isRequired": false,
-        "description": "Function to transform the accepted files to apply transformations"
+        "description": "Function to transform the accepted files before they're added.\n`signal` aborts when the transform is superseded, cleared or unmounted."
       },
       "translations": {
         "type": "IntlTranslations",

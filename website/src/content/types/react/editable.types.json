@@ -1,68 +1,4 @@
 {
-  "Area": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EditableAreaState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLDivElement",
-    "tag": "div"
-  },
-  "CancelTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLButtonElement",
-    "tag": "button"
-  },
-  "Control": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLDivElement",
-    "tag": "div"
-  },
-  "EditTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLButtonElement",
-    "tag": "button"
-  },
   "Input": {
     "props": {
       "asChild": {
@@ -71,29 +7,13 @@
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
       },
       "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EditableInputState>",
+        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
     "element": "HTMLInputElement",
     "tag": "input"
-  },
-  "Label": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EditableLabelState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLLabelElement",
-    "tag": "label"
   },
   "Preview": {
     "props": {
@@ -103,7 +23,7 @@
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
       },
       "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EditablePreviewState>",
+        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
@@ -113,51 +33,41 @@
   },
   "Root": {
     "props": {
+      "getValueText": {
+        "type": "(value: string) => string",
+        "isRequired": true,
+        "description": "Returns an item's text: what its preview shows and what fills the input when editing starts.\nParts without a `value` belong to the item `\"\"`, so a single field can ignore the argument."
+      },
       "activationMode": {
         "type": "ActivationMode",
-        "defaultValue": "\"focus\"",
+        "defaultValue": "\"click\"",
         "isRequired": false,
-        "description": "The activation mode for the preview element.\n\n- \"focus\" - Enter edit mode when the preview is focused\n- \"dblclick\" - Enter edit mode when the preview is double-clicked\n- \"click\" - Enter edit mode when the preview is clicked\n- \"none\" - Edit can be triggered programmatically only"
+        "description": "How the preview starts editing. With `\"click\"` or `\"dblclick\"`, the preview is a button, so `Enter`, `Space`\nand `F2` also start it.\n\n- `\"click\"`: a click\n- `\"dblclick\"`: a double-click\n- `\"manual\"`: the preview is plain text; only `api.edit()` or `editingValue` start editing"
       },
-      "asChild": {
-        "type": "boolean",
+      "canEdit": {
+        "type": "(value: string) => boolean",
         "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
+        "description": "Whether an item can be edited. An item that can't shows plain text."
       },
-      "autoResize": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether the editable should auto-resize to fit the content."
-      },
-      "defaultEdit": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether the editable is in edit mode by default."
-      },
-      "defaultValue": {
+      "defaultEditingValue": {
         "type": "string",
         "isRequired": false,
-        "description": "The initial value of the editable when rendered.\nUse when you don't need to control the value of the editable."
+        "description": "The item being edited when rendered. A single field uses `\"\"`."
       },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
         "description": "Whether the editable is disabled."
       },
-      "edit": {
-        "type": "boolean",
+      "editingValue": {
+        "type": "string",
         "isRequired": false,
-        "description": "Whether the editable is in edit mode."
+        "description": "The item being edited, or `null`. A single field uses `\"\"`."
       },
       "finalFocusEl": {
         "type": "() => HTMLElement | null",
         "isRequired": false,
-        "description": "The element to receive focus when the editable is closed."
-      },
-      "form": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The associate form of the underlying input."
+        "description": "The element to receive focus when an edit ends. By default, focus returns to the element that started the\nedit, or the item's preview."
       },
       "id": {
         "type": "string",
@@ -169,136 +79,39 @@
         "isRequired": false,
         "description": "The ids of the elements in the editable. Useful for composition."
       },
-      "invalid": {
-        "type": "boolean",
+      "onCancel": {
+        "type": "(details: CancelDetails) => void",
         "isRequired": false,
-        "description": "Whether the input's value is invalid."
+        "description": "Called when an edit is cancelled."
       },
-      "maxLength": {
-        "type": "number",
+      "onCommit": {
+        "type": "(details: CommitDetails) => void",
         "isRequired": false,
-        "description": "The maximum number of characters allowed in the editable"
+        "description": "Called when an edit commits text that changed."
       },
-      "name": {
-        "type": "string",
+      "onEditingValueChange": {
+        "type": "(details: EditingValueChangeDetails) => void",
         "isRequired": false,
-        "description": "The name attribute of the editable component. Used for form submission."
-      },
-      "onEditChange": {
-        "type": "(details: EditChangeDetails) => void",
-        "isRequired": false,
-        "description": "Function to call when the edit mode changes."
-      },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
+        "description": "Called when an edit starts or ends."
       },
       "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
+        "type": "(details: InteractOutsideDetails) => void",
         "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
+        "description": "Called when a press or focus happens outside the input, before it ends editing. Call `preventDefault()` to keep\nediting, for example when the target is your own Save or Cancel button."
       },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
+      "validate": {
+        "type": "(details: ValidateDetails) => boolean",
         "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
-      },
-      "onValueChange": {
-        "type": "(details: ValueChangeDetails) => void",
-        "isRequired": false,
-        "description": "Function to call when the value changes."
-      },
-      "onValueCommit": {
-        "type": "(details: ValueChangeDetails) => void",
-        "isRequired": false,
-        "description": "Function to call when the value is committed."
-      },
-      "onValueRevert": {
-        "type": "(details: ValueChangeDetails) => void",
-        "isRequired": false,
-        "description": "Function to call when the value is reverted."
-      },
-      "placeholder": {
-        "type": "string | { edit: string; preview: string }",
-        "isRequired": false,
-        "description": "The placeholder text for the editable."
-      },
-      "readOnly": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether the editable is read-only."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      },
-      "required": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether the editable is required."
-      },
-      "selectOnFocus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to select the text in the input when it is focused."
-      },
-      "submitMode": {
-        "type": "SubmitMode",
-        "defaultValue": "\"both\"",
-        "isRequired": false,
-        "description": "The action that triggers submit in the edit mode:\n\n- \"enter\" - Trigger submit when the enter key is pressed\n- \"blur\" - Trigger submit when the editable is blurred\n- \"none\" - No action will trigger submit. You need to use the submit button\n- \"both\" - Pressing `Enter` and blurring the input will trigger submit"
-      },
-      "translations": {
-        "type": "IntlTranslations",
-        "isRequired": false,
-        "description": "The translations for the editable."
-      },
-      "value": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The controlled value of the editable."
+        "description": "Whether the text can be committed. Return `false` to keep editing, with the text as typed."
       }
-    },
-    "element": "HTMLDivElement",
-    "tag": "div"
+    }
   },
   "RootProvider": {
     "props": {
       "value": {
         "type": "UseEditableReturn",
         "isRequired": true
-      },
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
-    },
-    "element": "HTMLDivElement",
-    "tag": "div"
-  },
-  "SubmitTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLButtonElement",
-    "tag": "button"
+    }
   }
 }
