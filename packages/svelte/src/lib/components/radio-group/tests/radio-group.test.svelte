@@ -13,7 +13,6 @@
 
 <RadioGroup.Root {...props}>
   <RadioGroup.Label>Framework</RadioGroup.Label>
-  <RadioGroup.Indicator />
   {#each items as item (item.value)}
     <RadioGroup.Item value={item.value} disabled={item.disabled} data-testid={`item-${item.value}`}>
       <RadioGroup.ItemText>{item.label}</RadioGroup.ItemText>

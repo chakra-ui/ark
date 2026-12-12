@@ -1,11 +1,6 @@
 export type { ValueChangeDetails as RadioGroupValueChangeDetails } from '@zag-js/radio-group'
 export { RadioGroupContext, type RadioGroupContextProps } from './radio-group-context.tsx'
 export {
-  RadioGroupIndicator,
-  type RadioGroupIndicatorBaseProps,
-  type RadioGroupIndicatorProps,
-} from './radio-group-indicator.tsx'
-export {
   RadioGroupItem,
   type RadioGroupItemBaseProps,
   type RadioGroupItemProps,

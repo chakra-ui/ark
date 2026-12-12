@@ -6,7 +6,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldsetContext } from '../fieldset/index.tsx'
 
-export interface UseRadioGroupProps extends Optional<Omit<radio.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseRadioGroupProps extends Optional<Omit<radio.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseRadioGroupReturn extends Accessor<radio.Api<PropTypes>> {}
 
 export const useRadioGroup = (props?: MaybeAccessor<UseRadioGroupProps>): UseRadioGroupReturn => {
