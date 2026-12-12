@@ -7,7 +7,10 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './signature-pad.types.ts'
 
-export interface UseSignaturePadProps extends Optional<Omit<signaturepad.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseSignaturePadProps extends Optional<
+  Omit<signaturepad.Props, 'dir' | 'field' | 'getRootNode'>,
+  'id'
+> {}
 export interface UseSignaturePadReturn extends ComputedRef<signaturepad.Api<PropTypes>> {}
 
 export const useSignaturePad = (
@@ -29,10 +32,12 @@ export const useSignaturePad = (
         hiddenInput: field?.value.ids.control,
       },
       disabled: field?.value.disabled,
+      invalid: field?.value.invalid,
       readOnly: field?.value.readOnly,
       required: field?.value.required,
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
+      field: field?.value,
       ...cleanProps(localProps),
       onDraw: (details) => {
         emit?.('update:paths', details.paths)
