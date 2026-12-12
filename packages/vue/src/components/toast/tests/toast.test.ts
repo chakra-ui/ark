@@ -11,7 +11,7 @@ describe('Toast.Root', () => {
     const root = await screen.findByTestId('toast-host')
     expect(root.tagName).toBe('ARTICLE')
     expect(root).toHaveAttribute('data-toast-root')
-    expect(root).toHaveAttribute('role', 'status')
+    expect(root).toHaveAttribute('role', 'group')
     expect(root).toHaveTextContent('Custom root')
     expect(document.querySelector('[data-ghost]')).toBeNull()
   })
