@@ -14,7 +14,6 @@ import TextareaMentionExample from './examples/textarea-mention.svelte'
 import WithFieldExample from './examples/with-field.svelte'
 import HighlightMatchingTextExample from './examples/highlight-matching-text.svelte'
 import AutoHighlightExample from './examples/auto-highlight.svelte'
-import InlineAutocompleteExample from './examples/inline-autocomplete.svelte'
 import LimitResultsExample from './examples/limit-results.svelte'
 import VirtualizedExample from './examples/virtualized.svelte'
 import AsyncSearchExample from './examples/async-search.svelte'
@@ -106,12 +105,6 @@ export const CustomObject = {
 export const AutoHighlight = {
   render: () => ({
     Component: AutoHighlightExample,
-  }),
-}
-
-export const InlineAutocomplete = {
-  render: () => ({
-    Component: InlineAutocompleteExample,
   }),
 }
 

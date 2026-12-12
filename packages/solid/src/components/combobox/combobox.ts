@@ -1,10 +1,10 @@
 export type {
-  FocusOutsideEvent,
+  DismissDetails,
+  Dismissable,
   HighlightChangeDetails,
   InputValueChangeDetails,
-  InteractOutsideEvent,
   OpenChangeDetails,
-  PointerDownOutsideEvent,
+  OpenChangeReason,
   SelectionDetails,
   ValueChangeDetails,
 } from '@zag-js/combobox'
@@ -31,6 +31,11 @@ export {
   type ComboboxControlBaseProps as ControlBaseProps,
   type ComboboxControlProps as ControlProps,
 } from './combobox-control.tsx'
+export {
+  ComboboxHiddenInput as HiddenInput,
+  type ComboboxHiddenInputBaseProps as HiddenInputBaseProps,
+  type ComboboxHiddenInputProps as HiddenInputProps,
+} from './combobox-hidden-input.tsx'
 export {
   ComboboxInput as Input,
   type ComboboxInputBaseProps as InputBaseProps,

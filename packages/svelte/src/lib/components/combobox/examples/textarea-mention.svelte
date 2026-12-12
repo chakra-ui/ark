@@ -2,7 +2,7 @@
   import { Combobox, useCombobox, useListCollection } from '@ark-ui/svelte/combobox'
   import { useFilter } from '@ark-ui/svelte/locale'
   import { Portal } from '@ark-ui/svelte/portal'
-  import { getCaretPosition } from '@zag-js/dom-query'
+  import { getCaretPosition } from '@zag-js/dom-query/caret'
   import styles from 'styles/combobox.module.css'
   import field from 'styles/field.module.css'
 
@@ -45,7 +45,7 @@
     collection: collection(),
     value: [],
     allowCustomValue: true,
-    inputBehavior: 'autohighlight',
+    autoHighlight: true,
     selectionBehavior: 'preserve',
     openOnKeyPress: false,
     openOnChange: () => !!textareaRef && getMention(textareaRef) !== null,

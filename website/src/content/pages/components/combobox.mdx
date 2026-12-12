@@ -15,6 +15,7 @@ description: A single input field that combines the functionality of a select an
   <Combobox.Label />
   <Combobox.Control>
     <Combobox.Input />
+    <Combobox.HiddenInput />
     <Combobox.Trigger />
     <Combobox.ClearTrigger />
   </Combobox.Control>
@@ -38,15 +39,9 @@ description: A single input field that combines the functionality of a select an
 
 ### Auto Highlight
 
-Set `inputBehavior="autohighlight"` to highlight the first match as the user types.
+Set `autoHighlight` to highlight the first match as the user types.
 
 <Example id="auto-highlight" />
-
-### Inline Autocomplete
-
-Set `inputBehavior="autocomplete"` to complete the input with the first match. It works best with a `startsWith` filter.
-
-<Example id="inline-autocomplete" />
 
 ### Grouping
 
@@ -141,6 +136,32 @@ Set `limit` on `useListCollection` to cap how many items render.
 <Example id="limit-results" />
 
 ## Guides
+
+### Forms
+
+Set `name` and render `Combobox.HiddenInput` to submit the selected value with a form. The form gets the item's value,
+not its label. With `multiple`, it submits one entry per selected value.
+
+```tsx
+<Combobox.Root name="framework" collection={collection}>
+  <Combobox.Control>
+    <Combobox.Input />
+    <Combobox.HiddenInput />
+  </Combobox.Control>
+  {/* ... */}
+</Combobox.Root>
+```
+
+### Keep Open
+
+Pass `dismissable` a function to decide whether an Escape press or an outside click or focus closes the list. Return
+`false` to keep it open.
+
+```tsx
+<Combobox.Root dismissable={({ reason }) => !['interact-outside', 'focus-outside'].includes(reason)}>
+  {/* ... */}
+</Combobox.Root>
+```
 
 ### Router Links
 

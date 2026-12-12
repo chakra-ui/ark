@@ -1,10 +1,10 @@
 export type {
-  FocusOutsideEvent as ComboboxFocusOutsideEvent,
+  DismissDetails as ComboboxDismissDetails,
+  Dismissable as ComboboxDismissable,
   HighlightChangeDetails as ComboboxHighlightChangeDetails,
   InputValueChangeDetails as ComboboxInputValueChangeDetails,
-  InteractOutsideEvent as ComboboxInteractOutsideEvent,
   OpenChangeDetails as ComboboxOpenChangeDetails,
-  PointerDownOutsideEvent as ComboboxPointerDownOutsideEvent,
+  OpenChangeReason as ComboboxOpenChangeReason,
   SelectionDetails as ComboboxSelectionDetails,
   ValueChangeDetails as ComboboxValueChangeDetails,
 } from '@zag-js/combobox'
@@ -33,6 +33,11 @@ export {
   type ComboboxControlProps,
   type ComboboxControlBaseProps,
 } from './combobox-control.svelte'
+export {
+  default as ComboboxHiddenInput,
+  type ComboboxHiddenInputBaseProps,
+  type ComboboxHiddenInputProps,
+} from './combobox-hidden-input.svelte'
 export { default as ComboboxInput, type ComboboxInputProps, type ComboboxInputBaseProps } from './combobox-input.svelte'
 export {
   default as ComboboxItem,
