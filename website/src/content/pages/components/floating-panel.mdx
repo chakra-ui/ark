@@ -49,7 +49,8 @@ Use `position` and `onPositionChange` to control the position.
 
 ### Anchor Position
 
-Use `getAnchorPosition` to compute the initial position. It runs on open and receives `triggerRect` and `boundaryRect`.
+Pass a function to `defaultPosition` to compute the position on each open. It receives `triggerRect`, `boundaryRect` and
+the panel's `size`, and can return `undefined` to center the panel.
 
 <Example id="anchor-position" />
 

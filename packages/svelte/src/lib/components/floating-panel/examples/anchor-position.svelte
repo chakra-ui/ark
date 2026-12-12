@@ -6,7 +6,7 @@
 </script>
 
 <FloatingPanel.Root
-  getAnchorPosition={({ triggerRect }) => {
+  defaultPosition={({ triggerRect }) => {
     if (!triggerRect) return { x: 0, y: 0 }
     return {
       x: triggerRect.x + triggerRect.width / 2,

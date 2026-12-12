@@ -17,7 +17,7 @@ import type {
   FloatingPanelTrigger,
 } from './parts.js'
 
-export type { Api as FloatingPanelApi } from '@zag-js/floating-panel'
+export type { Api as FloatingPanelApi, OpenChangeReason as FloatingPanelOpenChangeReason } from '@zag-js/floating-panel'
 export interface FloatingPanelElement
   extends
     ActionMethods<Api, 'minimize' | 'maximize' | 'restore'>,
@@ -25,7 +25,15 @@ export interface FloatingPanelElement
     FunctionProperties<Props>,
     Pick<
       Props,
-      'ids' | 'translations' | 'size' | 'defaultSize' | 'minSize' | 'maxSize' | 'position' | 'defaultPosition'
+      | 'ids'
+      | 'translations'
+      | 'size'
+      | 'defaultSize'
+      | 'minSize'
+      | 'maxSize'
+      | 'position'
+      | 'defaultPosition'
+      | 'finalFocusEl'
     >,
     StateProperties<Props, 'open'> {}
 
