@@ -6,7 +6,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseColorPickerProps extends Omit<colorPicker.Props, 'dir' | 'getRootNode'> {}
+export interface UseColorPickerProps extends Omit<colorPicker.Props, 'dir' | 'field' | 'getRootNode'> {}
 
 export interface UseColorPickerReturn extends Accessor<colorPicker.Api<PropTypes>> {}
 
@@ -28,6 +28,7 @@ export const useColorPicker = (props: MaybeFunction<UseColorPickerProps>): UseCo
       invalid: field?.()?.invalid,
       required: field?.()?.required,
       getRootNode: env().getRootNode,
+      field: field?.(),
       ...resolvedProps,
     }
   })

@@ -7,7 +7,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './color-picker.types.ts'
 
-export interface UseColorPickerProps extends Optional<Omit<colorPicker.Props, 'dir' | 'getRootNode'>, 'id'> {
+export interface UseColorPickerProps extends Optional<Omit<colorPicker.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {
   /**
    * The v-model value of the color picker
    */
@@ -41,6 +41,7 @@ export const useColorPicker = (
       dir: locale.value.dir,
       value: localProps.modelValue,
       getRootNode: env?.value.getRootNode,
+      field: field?.value,
       ...cleanProps(localProps),
       onOpenChange(details) {
         emit?.('openChange', details)
@@ -52,22 +53,10 @@ export const useColorPicker = (
         emit?.('update:modelValue', details.value)
         localProps.onValueChange?.(details)
       },
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localProps.onFocusOutside?.(details)
-      },
       onFormatChange: (details) => {
         emit?.('formatChange', details)
         emit?.('update:format', details.format)
         localProps.onFormatChange?.(details)
-      },
-      onInteractOutside: (details) => {
-        emit?.('interactOutside', details)
-        localProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localProps.onPointerDownOutside?.(details)
       },
       onValueChangeEnd: (details) => {
         emit?.('valueChangeEnd', details)

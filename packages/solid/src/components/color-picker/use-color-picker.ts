@@ -6,7 +6,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UseColorPickerProps extends Optional<Omit<colorPicker.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseColorPickerProps extends Optional<Omit<colorPicker.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseColorPickerReturn extends Accessor<colorPicker.Api<PropTypes>> {}
 
 export const useColorPicker = (props?: MaybeAccessor<UseColorPickerProps>): UseColorPickerReturn => {
@@ -27,6 +27,7 @@ export const useColorPicker = (props?: MaybeAccessor<UseColorPickerProps>): UseC
     readOnly: field?.().readOnly,
     required: field?.().required,
     getRootNode: environment().getRootNode,
+    field: field?.(),
     ...runIfFn(props),
   }))
 
