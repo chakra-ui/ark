@@ -29,12 +29,15 @@ useForwardExpose()
 </script>
 
 <template>
-  <ark.input v-bind="mergeProps(combobox.getHiddenInputProps(), attrs)" />
+  <ark.input v-bind="mergeProps(combobox.getHiddenInputProps(), attrs)" :as-child="asChild">
+    <template v-if="$slots.render" #render="scope">
+      <slot name="render" v-bind="scope" />
+    </template>
+    <template v-else #default>
+      <slot />
+    </template>
+  </ark.input>
   <template v-if="combobox.multiple">
-    <ark.input
-      v-for="value in combobox.value"
-      :key="value"
-      v-bind="mergeProps(combobox.getHiddenInputProps({ value }), attrs)"
-    />
+    <input v-for="value in combobox.value" :key="value" v-bind="combobox.getHiddenInputProps({ value })" />
   </template>
 </template>
