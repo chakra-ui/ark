@@ -1,4 +1,4 @@
-export type { AutoplayStatusDetails, DragStatusDetails, PageChangeDetails } from '@zag-js/carousel'
+export type { DragStatusDetails, PageChangeDetails, PlayingChangeDetails } from '@zag-js/carousel'
 export {
   default as AutoplayIndicator,
   type CarouselAutoplayIndicatorBaseProps as AutoplayIndicatorBaseProps,

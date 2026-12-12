@@ -198,8 +198,8 @@ test('autoplay advances on an interval until it is stopped', async () => {
   try {
     const fakeUser = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     const carousel = await mountWithLayout(Autoplay)
-    const statuschange = vi.fn()
-    carousel.addEventListener('autoplaystatuschange', statuschange)
+    const playingchange = vi.fn()
+    carousel.addEventListener('playingchange', playingchange)
     const trigger = await screen.findByRole('button', { name: 'Stop slide rotation' })
     await waitFor(() => expect(trigger).toHaveAttribute('data-pressed', ''))
     expect(carousel.page).toBe(0)
@@ -211,7 +211,7 @@ test('autoplay advances on an interval until it is stopped', async () => {
 
     await waitFor(() => expect(trigger).toHaveAccessibleName('Start slide rotation'))
     expect(trigger).not.toHaveAttribute('data-pressed')
-    expect(statuschange.mock.lastCall?.[0].detail.isPlaying).toBe(false)
+    expect(playingchange.mock.lastCall?.[0].detail.playing).toBe(false)
     await vi.advanceTimersByTimeAsync(10_000)
     expect(carousel.page).toBe(1)
 

@@ -7,10 +7,11 @@ export interface RootProps {
    */
   allowMouseDrag?: boolean
   /**
-   * Whether to scroll automatically. The default delay is 4000ms.
+   * Autoplay settings. `true` uses the defaults: a 4000ms delay, paused while the pointer is over the carousel.
+   * Setting it also makes autoplay start, unless `defaultPlaying` or `playing` says otherwise.
    * @default false
    */
-  autoPlay?: boolean | { delay: number }
+  autoPlay?: boolean | { delay?: number | undefined; pauseOnHover?: boolean | undefined }
   /**
    * Whether to enable variable width slides.
    * @default false
@@ -28,6 +29,12 @@ export interface RootProps {
    */
   defaultPage?: number
   /**
+   * Whether autoplay starts rotating, when uncontrolled.
+   * It doesn't start when the user prefers reduced motion; the autoplay trigger still starts it.
+   * @default !!autoPlay
+   */
+  defaultPlaying?: boolean
+  /**
    * The unique identifier of the machine.
    */
   id?: string
@@ -40,11 +47,6 @@ export interface RootProps {
    * @default 0.6
    */
   inViewThreshold?: number | number[]
-  /**
-   * Defines the extra space added around the scrollable area,
-   * enabling nearby items to remain partially in view.
-   */
-  itemSpacing?: string
   /**
    * Whether the carousel should loop around.
    * @default false
@@ -59,6 +61,10 @@ export interface RootProps {
    * The controlled page of the carousel.
    */
   page?: number
+  /**
+   * Whether autoplay is rotating, when controlled.
+   */
+  playing?: boolean
   /**
    * The number of slides to scroll at a time.
    *
@@ -91,10 +97,6 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the autoplay status changes.
-   */
-  autoplayStatusChange: [details: carousel.AutoplayStatusDetails]
-  /**
    * Function called when the drag status changes.
    */
   dragStatusChange: [details: carousel.DragStatusDetails]
@@ -103,7 +105,16 @@ export type RootEmits = {
    */
   pageChange: [details: carousel.PageChangeDetails]
   /**
+   * Function called when autoplay starts or stops.
+   * Each page autoplay turns is reported by `onPageChange` with `reason: "autoplay"`.
+   */
+  playingChange: [details: carousel.PlayingChangeDetails]
+  /**
    * The callback fired when the carousel page changes.
    */
   'update:page': [page: number]
+  /**
+   * The callback fired when autoplay starts or stops.
+   */
+  'update:playing': [playing: boolean]
 }

@@ -21,10 +21,6 @@ export const useCarousel = (props: MaybeRefOrGetter<UseCarouselProps>, emit?: Em
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localProps),
-      onAutoplayStatusChange: (details) => {
-        emit?.('autoplayStatusChange', details)
-        localProps.onAutoplayStatusChange?.(details)
-      },
       onDragStatusChange: (details) => {
         emit?.('dragStatusChange', details)
         localProps.onDragStatusChange?.(details)
@@ -33,6 +29,11 @@ export const useCarousel = (props: MaybeRefOrGetter<UseCarouselProps>, emit?: Em
         emit?.('pageChange', details)
         emit?.('update:page', details.page)
         localProps.onPageChange?.(details)
+      },
+      onPlayingChange: (details) => {
+        emit?.('playingChange', details)
+        emit?.('update:playing', details.playing)
+        localProps.onPlayingChange?.(details)
       },
     }
   })

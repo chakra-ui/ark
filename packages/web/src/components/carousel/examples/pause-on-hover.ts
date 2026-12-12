@@ -30,9 +30,9 @@ export function mount(root: HTMLElement) {
     </ark-carousel>`
   const carouselEl = root.querySelector('ark-carousel')!
   const status = carouselEl.querySelector(`.${styles.StatusText}`)!
-  carouselEl.addEventListener('autoplaystatuschange', (event) => {
-    const { isPlaying } = event.detail
-    status.textContent = `Autoplay is: ${isPlaying ? 'playing' : 'paused'}`
+  carouselEl.addEventListener('playingchange', (event) => {
+    const { playing } = event.detail
+    status.textContent = `Autoplay is: ${playing ? 'playing' : 'paused'}`
   })
   const group = carouselEl.querySelector('ark-carousel-item-group')!
   group.addEventListener('pointerover', () => carouselEl.api?.pause())
