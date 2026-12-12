@@ -253,7 +253,7 @@ there is invalid HTML:
 - `Accordion.ItemIndicator`, `Collapsible.Indicator`, `Popover.Indicator`, `Toggle.Indicator`
 - `Select.Indicator`, `Select.ItemIndicator`, `Combobox.ItemIndicator`, `Listbox.ItemIndicator`
 - `Menu.Indicator`, `Menu.ItemIndicator`, `NavigationMenu.ItemIndicator`
-- `Checkbox.Control`, `Checkbox.Indicator`, `RadioGroup.ItemControl`, `SegmentGroup.ItemControl`
+- `Checkbox.Control`, `Checkbox.Indicator`, `RadioGroup.ItemControl`
 - `Clipboard.Indicator`, `Steps.Indicator`, `Splitter.ResizeTriggerIndicator`
 - `Avatar.Root`, `Avatar.RootProvider`, `Tabs.Indicator`, `NumberInput.Scrubber`
 
@@ -348,8 +348,9 @@ Ids are still generated where ARIA needs them to point somewhere, so `aria-contr
 Parts that nothing references no longer carry an `id` of their own. This comes from zag v2's anatomy, so it applies to
 every framework at once.
 
-`SegmentGroup` is built on the radio group machine and carries its attributes (`data-radio-group-root`,
-`data-radio-group-item`, …). There are no `data-segment-group-*` attributes.
+`SegmentGroup` keeps its name but renders zag's segmented control attributes (`data-segmented-control-root`,
+`data-segmented-control-item`, …), so style it with those. Replace `[data-scope="segment-group"]` selectors from v5 with
+them.
 
 `Toc.Nav` now carries `data-toc-nav` and its own `id` instead of the root's `data-toc-root`, so update styles that
 reached the nav through `[data-toc-root]`. `aria-labelledby` moves from `Toc.Root` to `Toc.Nav`. In Svelte, `Toc.Nav` no
@@ -503,6 +504,30 @@ unchanged.
 **Status.** Done across React, Solid, Vue, and Svelte.
 
 ---
+
+## `SegmentGroup` is built on the segmented control
+
+SegmentGroup moves from zag's radio group to the new segmented control machine, which now owns the sliding indicator.
+Items are `button`s with the `radio` role, and the value submits through one hidden input.
+
+- `SegmentGroup.Item` renders a `button` instead of a `label`.
+- `SegmentGroup.ItemControl` is removed.
+- `SegmentGroup.ItemHiddenInput` is replaced by `SegmentGroup.HiddenInput`, rendered once inside the root.
+- `orientation` defaults to `horizontal`.
+- New props: `loopFocus` (on by default) and `previewOnHover`. `Home` and `End` move to the first and last item.
+
+```diff
+ <SegmentGroup.Root name="framework">
+   <SegmentGroup.Item value="react">
+     <SegmentGroup.ItemText>React</SegmentGroup.ItemText>
+-    <SegmentGroup.ItemControl />
+-    <SegmentGroup.ItemHiddenInput />
+   </SegmentGroup.Item>
++  <SegmentGroup.HiddenInput />
+ </SegmentGroup.Root>
+```
+
+**Status.** Done across React, Solid, Vue, Svelte and Web.
 
 ## Solid 2
 
