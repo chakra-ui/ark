@@ -1,0 +1,17 @@
+import { DatePicker } from '@ark-ui/solid/date-picker'
+import { Field } from '@ark-ui/solid/field'
+
+export const DatePickerWithField = (props: Field.RootProps) => (
+  <Field.Root {...props}>
+    <Field.Label>Trip dates</Field.Label>
+    <DatePicker.Root selectionMode="range">
+      <DatePicker.Control>
+        <DatePicker.Input index={0} />
+        <DatePicker.Input index={1} />
+        <DatePicker.Trigger>Open calendar</DatePicker.Trigger>
+      </DatePicker.Control>
+    </DatePicker.Root>
+    <Field.HelperText>Additional Info</Field.HelperText>
+    <Field.ErrorText>Error Info</Field.ErrorText>
+  </Field.Root>
+)

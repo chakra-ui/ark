@@ -1,9 +1,10 @@
 import { DateInput } from '@ark-ui/solid/date-input'
 import { parseDate, parseZonedDateTime } from '@internationalized/date'
-import { render, screen } from '@solidjs/testing-library'
+import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest } from './basic.tsx'
+import { DateInputWithField } from './field.tsx'
 
 describe('Date Input', () => {
   it('should have no a11y violations', async () => {
@@ -113,5 +114,44 @@ describe('Date Input', () => {
     expect(hiddenInputs[1]).toHaveValue('6/20/2024')
     expect(hiddenInputs[0]).toHaveAttribute('name', 'date')
     expect(hiddenInputs[1]).toHaveAttribute('name', 'date')
+  })
+})
+
+describe('Date Input / Field', () => {
+  it('should name both range groups with the field label', async () => {
+    render(() => <DateInputWithField />)
+    await waitFor(() => expect(screen.getAllByRole('group', { name: 'Trip dates' })).toHaveLength(2))
+  })
+
+  it('should describe both range groups with the helper and error text', async () => {
+    render(() => <DateInputWithField invalid />)
+    await waitFor(() => {
+      for (const group of screen.getAllByRole('group', { name: 'Trip dates' })) {
+        expect(group).toHaveAccessibleDescription('Additional Info Error Info')
+      }
+    })
+  })
+
+  it('should mark both groups as invalid', async () => {
+    render(() => <DateInputWithField invalid />)
+    for (const group of await screen.findAllByRole('group', { name: 'Trip dates' })) {
+      expect(group).toHaveAttribute('data-invalid')
+    }
+  })
+
+  it('should disable both groups', async () => {
+    render(() => <DateInputWithField disabled />)
+    for (const group of await screen.findAllByRole('group', { name: 'Trip dates' })) {
+      expect(group).toHaveAttribute('data-disabled')
+    }
+  })
+
+  it('should set the hidden inputs as required', async () => {
+    const { container } = render(() => <DateInputWithField required />)
+    await waitFor(() => {
+      const inputs = container.querySelectorAll('input[aria-hidden="true"]')
+      expect(inputs).toHaveLength(2)
+      for (const input of inputs) expect(input).toBeRequired()
+    })
   })
 })

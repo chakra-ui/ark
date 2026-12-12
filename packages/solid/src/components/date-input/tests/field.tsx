@@ -1,0 +1,22 @@
+import { DateInput } from '@ark-ui/solid/date-input'
+import { Field } from '@ark-ui/solid/field'
+
+export const DateInputWithField = (props: Field.RootProps) => (
+  <Field.Root {...props}>
+    <Field.Label>Trip dates</Field.Label>
+    <DateInput.Root selectionMode="range">
+      <DateInput.Control>
+        <DateInput.SegmentGroup index={0}>
+          <DateInput.SegmentContext>{(segment) => <DateInput.Segment segment={segment} />}</DateInput.SegmentContext>
+        </DateInput.SegmentGroup>
+        <DateInput.SegmentGroup index={1}>
+          <DateInput.SegmentContext>{(segment) => <DateInput.Segment segment={segment} />}</DateInput.SegmentContext>
+        </DateInput.SegmentGroup>
+      </DateInput.Control>
+      <DateInput.HiddenInput index={0} />
+      <DateInput.HiddenInput index={1} />
+    </DateInput.Root>
+    <Field.HelperText>Additional Info</Field.HelperText>
+    <Field.ErrorText>Error Info</Field.ErrorText>
+  </Field.Root>
+)
