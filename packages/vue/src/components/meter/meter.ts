@@ -1,9 +1,4 @@
-export type {
-  IntlTranslations,
-  MeterValueState as ValueState,
-  ValueChangeDetails,
-  ValueTranslationDetails,
-} from '@zag-js/meter'
+export type { IntlTranslations, MeterValueState as ValueState, ValueTranslationDetails } from '@zag-js/meter'
 export { default as Context, type MeterContextProps as ContextProps } from './meter-context.vue'
 export {
   default as Indicator,
@@ -23,7 +18,6 @@ export {
 export {
   default as Root,
   type MeterRootBaseProps as RootBaseProps,
-  type MeterRootEmits as RootEmits,
   type MeterRootProps as RootProps,
 } from './meter-root.vue'
 export {

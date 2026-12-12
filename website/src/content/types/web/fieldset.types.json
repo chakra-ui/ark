@@ -5,8 +5,9 @@
       "disabled": { "type": "boolean", "isRequired": false },
       "invalid": {
         "type": "boolean",
+        "defaultValue": "false",
         "isRequired": false,
-        "description": "Indicates whether the fieldset is invalid."
+        "description": "Whether the fieldset is invalid. Not inherited by descendant fields,\nbut their controls are described by the fieldset's error text."
       },
       "as-child": {
         "type": "boolean",

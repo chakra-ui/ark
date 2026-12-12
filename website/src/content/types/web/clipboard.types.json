@@ -33,7 +33,7 @@
       "statuschange": {
         "type": "CustomEvent<CopyStatusDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "The function to be called when the value is copied to the clipboard"
+        "description": "The function to be called when the copied status changes, or copying fails"
       },
       "valuechange": {
         "type": "CustomEvent<ValueChangeDetails & { source: InputSource; }>",

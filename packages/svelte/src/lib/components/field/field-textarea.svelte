@@ -14,7 +14,7 @@
 </script>
 
 <script lang="ts">
-  import { autoresizeTextarea } from '@zag-js/auto-resize'
+  import { autoresizeTextarea } from '@zag-js/dom-query/auto-resize'
   import { mergeProps } from '@zag-js/svelte'
   import { Ark } from '../factory/index.ts'
   import { useFieldContext } from './use-field-context.ts'

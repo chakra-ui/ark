@@ -15,7 +15,7 @@
   },
   "Handle": {
     "props": {
-      "placement": { "type": "HandlePosition", "isRequired": true, "description": "The placement of the handle" },
+      "placement": { "type": "CompassDirection", "isRequired": true, "description": "The placement of the handle" },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -92,6 +92,11 @@
         "isRequired": false,
         "description": "The shape of the crop area."
       },
+      "defaultCrop": {
+        "type": "Rect",
+        "isRequired": false,
+        "description": "The initial rectangle of the crop area.\nIf not provided, a smart default will be computed based on viewport size and aspect ratio."
+      },
       "defaultFlip": {
         "type": "FlipState",
         "defaultValue": "{ horizontal: false, vertical: false }",
@@ -119,11 +124,6 @@
       "flip": { "type": "FlipState", "isRequired": false, "description": "The controlled flip state of the image." },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": { "type": "ElementIds", "isRequired": false, "description": "The ids of the image cropper elements" },
-      "initialCrop": {
-        "type": "Rect",
-        "isRequired": false,
-        "description": "The initial rectangle of the crop area.\nIf not provided, a smart default will be computed based on viewport size and aspect ratio."
-      },
       "maxHeight": {
         "type": "number",
         "defaultValue": "Infinity",

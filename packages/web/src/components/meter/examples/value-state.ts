@@ -9,7 +9,7 @@ const servers = [
 ]
 
 const server = ({ name, load }: { name: string; load: number }) => /* html */ `
-  <ark-meter class="${styles.Root} ${styles.Graded}" default-value="${load}" low="50" high="80" optimum="0">
+  <ark-meter class="${styles.Root} ${styles.Graded}" value="${load}" low="50" high="80" optimum="0">
     <ark-meter-label class="${styles.Label}">${name}</ark-meter-label>
     <ark-meter-value-text class="${styles.ValueText}"></ark-meter-value-text>
     <ark-meter-track class="${styles.Track}">

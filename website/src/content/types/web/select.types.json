@@ -37,7 +37,12 @@
         "isRequired": false,
         "description": "Whether the select is required"
       },
-      "align-item-with-trigger": { "type": "boolean", "isRequired": false },
+      "align-item-with-trigger": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the positioner overlaps the trigger so the selected item's text is\naligned with the trigger's value text. Only applies to mouse/keyboard input\nand is automatically disabled for touch or when there is not enough space."
+      },
       "fit-viewport": {
         "type": "boolean",
         "isRequired": false,
@@ -96,21 +101,6 @@
         "type": "CustomEvent<OpenChangeDetails & { source: InputSource; }>",
         "isRequired": false,
         "description": "Fired when the popup is opened"
-      },
-      "pointerdownoutside": {
-        "type": "CustomEvent<PointerDownOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the pointer is pressed down outside the component"
-      },
-      "focusoutside": {
-        "type": "CustomEvent<FocusOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the focus is moved outside the component"
-      },
-      "interactoutside": {
-        "type": "CustomEvent<InteractOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when an interaction happens outside the component"
       }
     },
     "properties": {
@@ -120,9 +110,20 @@
         "description": "Function to scroll to a specific index"
       },
       "initialFocusEl": {
-        "type": "() => HTMLElement | null",
+        "type": "false | (() => HTMLElement | null | false)",
         "isRequired": false,
-        "description": "Element to receive focus when the select is opened. Defaults to the first\ntabbable element inside the content (typically the list)."
+        "description": "The element to focus when the select opens. Set or return `false` to leave focus where it is, or return\n`null` to focus the first tabbable element in the content, usually the list."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the select closes. Set `false` to leave focus where it is, or return `null` to\nfocus the trigger."
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "isRequired": false,
+        "defaultValue": "true",
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "ids": {
         "type": "Partial<{ root: string; content: string; list: string; input: string; control: string; trigger: string; clearTrigger: string; label: string; hiddenSelect: string; positioner: string; item: (id: string | number) => string; itemGroup: (id: string | number) => string; itemGroupLabel: (id: string | number) => string; }>",
@@ -472,10 +473,9 @@
     "tag": "ark-select-scroll-arrow",
     "props": {
       "placement": {
-        "type": "Placement",
+        "type": "'top' | 'bottom'",
         "isRequired": false,
-        "defaultValue": "\"bottom\"",
-        "description": "The placement of the floating element relative to its anchor."
+        "description": "Where the scroll arrow is placed.\n- `\"top\"`: the arrow shown at the top of the popup (scrolls content up)\n- `\"bottom\"`: the arrow shown at the bottom of the popup (scrolls content down)"
       },
       "as-child": {
         "type": "boolean",

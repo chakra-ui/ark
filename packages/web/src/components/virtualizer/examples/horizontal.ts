@@ -6,7 +6,7 @@ const items = Array.from({ length: 10000 }, (_, index) => `${index + 1}`)
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-    <ark-list-virtualizer class="${styles.RootHorizontal}" count="${items.length}" orientation="horizontal" estimated-size="80">
+    <ark-list-virtualizer class="${styles.RootHorizontal}" count="${items.length}" orientation="horizontal" item-size="80">
       <ark-list-virtualizer-content>
         <template><ark-list-virtualizer-item class="${styles.ItemHorizontal}"></ark-list-virtualizer-item></template>
       </ark-list-virtualizer-content>

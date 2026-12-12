@@ -28,8 +28,8 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
-    "element": "HTMLDivElement",
-    "tag": "div"
+    "element": "HTMLLIElement",
+    "tag": "li"
   },
   "Item": {
     "props": {

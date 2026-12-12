@@ -18,15 +18,12 @@
 
   const [useStepsProps, localProps] = $derived(
     createSplitProps<Optional<UseStepsProps, 'id'>>()(props, [
-      'completedValues',
-      'defaultCompletedValues',
       'defaultValue',
       'id',
       'ids',
       'items',
       'linear',
       'onComplete',
-      'onCompletedChange',
       'onNavigationBlocked',
       'onValueChange',
       'orientation',

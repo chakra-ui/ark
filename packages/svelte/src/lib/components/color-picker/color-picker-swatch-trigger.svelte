@@ -20,7 +20,7 @@
   let { ref = $bindable(null), ...props }: ColorPickerSwatchTriggerProps = $props()
 
   const [swatchTriggerProps, localProps] = $derived(
-    createSplitProps<SwatchTriggerProps>()(props, ['value', 'disabled']),
+    createSplitProps<SwatchTriggerProps>()(props, ['value', 'label', 'disabled']),
   )
 
   const colorPicker = useColorPickerContext()

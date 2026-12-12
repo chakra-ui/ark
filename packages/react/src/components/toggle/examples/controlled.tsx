@@ -6,7 +6,7 @@ import styles from 'styles/toggle.module.css'
 export const Controlled = () => {
   const [pressed, setPressed] = useState(false)
   return (
-    <Toggle.Root className={styles.Root} pressed={pressed} onPressedChange={setPressed}>
+    <Toggle.Root className={styles.Root} pressed={pressed} onPressedChange={(details) => setPressed(details.pressed)}>
       <Toggle.Indicator className={styles.Indicator} fallback={<HeartIcon />}>
         <HeartIcon fill="currentColor" />
       </Toggle.Indicator>

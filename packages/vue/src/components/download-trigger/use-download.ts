@@ -1,4 +1,4 @@
-import { type FileMimeType, downloadFile } from '@zag-js/file-utils'
+import { type FileMimeType, downloadFile } from '@zag-js/utils/file'
 import { type MaybeRefOrGetter, toValue } from 'vue'
 import { DEFAULT_ENVIRONMENT, useEnvironmentContext } from '../../providers/index.ts'
 import type { MaybePromise } from '../../types.ts'

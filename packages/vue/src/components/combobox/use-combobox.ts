@@ -9,7 +9,7 @@ import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './combobox.ts'
 
 export interface UseComboboxProps<T extends CollectionItem> extends Optional<
-  Omit<combobox.Props<T>, 'dir' | 'getRootNode'>,
+  Omit<combobox.Props<T>, 'dir' | 'field' | 'getRootNode'>,
   'id'
 > {
   /**
@@ -42,14 +42,11 @@ export const useCombobox = <T extends CollectionItem>(
       readOnly: field?.value.readOnly,
       required: field?.value.required,
       invalid: field?.value.invalid,
+      field: field?.value,
       dir: locale.value.dir,
       value: localeProps.modelValue,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localeProps.onFocusOutside?.(details)
-      },
       onHighlightChange: (details) => {
         emit?.('highlightChange', details)
         emit?.('update:highlightedValue', details.highlightedValue)
@@ -59,14 +56,6 @@ export const useCombobox = <T extends CollectionItem>(
         emit?.('inputValueChange', details)
         emit?.('update:inputValue', details.inputValue)
         localeProps.onInputValueChange?.(details)
-      },
-      onInteractOutside: (details) => {
-        emit?.('interactOutside', details)
-        localeProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localeProps.onPointerDownOutside?.(details)
       },
       onSelect: (details) => {
         emit?.('select', details)

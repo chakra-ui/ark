@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { BooleanDefaults } from '../../types.ts'
-import type { ItemProps, ItemState } from '@zag-js/radio-group'
-import type { LabelHTMLAttributes } from 'vue'
+import type { ItemProps, ItemState } from '@zag-js/segmented-control'
+import type { ButtonHTMLAttributes } from 'vue'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
 
 export interface SegmentGroupItemState extends ItemState {}
@@ -12,7 +12,7 @@ export interface SegmentGroupItemProps
     /**
      * @vue-ignore
      */
-    LabelHTMLAttributes {}
+    Omit<ButtonHTMLAttributes, 'disabled' | 'value'> {}
 </script>
 
 <script setup lang="ts">
@@ -38,12 +38,12 @@ useForwardExpose()
 </script>
 
 <template>
-  <ark.label v-bind="segmentGroup.getItemProps(props)" :state="segmentGroup.getItemState(props)" :as-child="asChild">
+  <ark.button v-bind="segmentGroup.getItemProps(props)" :state="segmentGroup.getItemState(props)" :as-child="asChild">
     <template v-if="$slots.render" #render="scope">
       <slot name="render" v-bind="scope" />
     </template>
     <template v-else #default>
       <slot />
     </template>
-  </ark.label>
+  </ark.button>
 </template>

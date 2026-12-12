@@ -1,9 +1,7 @@
 <script module lang="ts">
-  import type { RootState } from '@zag-js/editable'
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types'
 
-  export interface EditableInputState extends RootState {}
-  export interface EditableInputBaseProps extends PolymorphicProps<'input', EditableInputState>, RefAttribute {}
+  export interface EditableInputBaseProps extends PolymorphicProps<'input'>, RefAttribute {}
   export interface EditableInputProps extends Assign<HTMLProps<'input'>, EditableInputBaseProps> {}
 </script>
 
@@ -24,6 +22,7 @@
   as="input"
   bind:ref
   aria-describedby={field?.()?.ariaDescribedby}
+  aria-invalid={field?.()?.invalid || undefined}
+  aria-required={field?.()?.required || undefined}
   {...mergedProps}
-  state={editable().getRootState()}
 />

@@ -2,15 +2,11 @@ import type * as tour from '@zag-js/tour'
 
 export interface RootProps {
   /**
-   * Whether to close the tour when the user presses the escape key
+   * Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each
+   * attempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes.
    * @default true
    */
-  closeOnEscape?: boolean
-  /**
-   * Whether to close the tour when the user clicks outside the tour
-   * @default true
-   */
-  closeOnInteractOutside?: boolean
+  dismissable?: tour.Dismissable
   /**
    * The unique identifier of the machine.
    */
@@ -45,13 +41,15 @@ export interface RootProps {
    */
   spotlightRadius?: number
   /**
-   * The id of the currently highlighted step
-   */
-  stepId?: string | null
-  /**
    * The steps of the tour
    */
   steps?: tour.StepDetails[]
+  /**
+   * How long to wait, in milliseconds, for a step's target to appear before the tour
+   * ends with the `not-found` status. Pass `Infinity` to wait indefinitely.
+   * @default 3000
+   */
+  targetTimeout?: number
   /**
    * The translations for the tour
    */
@@ -59,18 +57,6 @@ export interface RootProps {
 }
 
 export type RootEmits = {
-  /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: tour.FocusOutsideEvent]
-  /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: tour.InteractOutsideEvent]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: tour.PointerDownOutsideEvent]
   /**
    * Callback when the tour is opened or closed
    */

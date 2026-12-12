@@ -15,12 +15,12 @@
       "multiple": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether to allow multiple toggles to be selected."
+        "description": "Whether several items can be pressed at once."
       },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether the toggle is disabled."
+        "description": "Whether the toggle group and all its items are disabled."
       },
       "orientation": {
         "type": "Orientation",
@@ -44,7 +44,7 @@
         "type": "boolean",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the toggle group allows empty selection.\n**Note:** This is ignored if `multiple` is `true`."
+        "description": "Whether the last pressed item can be unpressed, leaving the selection empty."
       },
       "as-child": {
         "type": "boolean",
@@ -61,14 +61,14 @@
       "valuechange": {
         "type": "CustomEvent<ValueChangeDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "Fired when the toggle is clicked."
+        "description": "Fired when the pressed items change."
       }
     },
     "properties": {
       "ids": {
         "type": "ElementIds",
         "isRequired": false,
-        "description": "The ids of the elements in the toggle. Useful for composition."
+        "description": "The ids of the elements in the toggle group. Useful for composition."
       },
       "value": {
         "type": "string[]",
@@ -95,8 +95,16 @@
   "Item": {
     "tag": "ark-toggle-group-item",
     "props": {
-      "value": { "type": "string", "isRequired": false },
-      "disabled": { "type": "boolean", "isRequired": false },
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The value of the item."
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the item is disabled."
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,

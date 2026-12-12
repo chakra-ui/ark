@@ -1,4 +1,4 @@
-import { mergeProps, normalizeProps } from '@zag-js/solid'
+import { mergeProps } from '@zag-js/solid'
 import type { Assign } from '../../types.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useGridVirtualizerContext } from './use-grid-virtualizer-context.ts'
@@ -8,7 +8,7 @@ export interface GridVirtualizerContentProps extends Assign<HTMLProps<'div'>, Gr
 
 export const GridVirtualizerContent = (props: GridVirtualizerContentProps) => {
   const virtualizer = useGridVirtualizerContext()
-  const mergedProps = mergeProps(() => ({ style: normalizeProps.style(virtualizer.getContentStyle()) }), props)
+  const mergedProps = mergeProps(() => virtualizer.getContentProps(), props)
 
   return <ark.div {...mergedProps} />
 }

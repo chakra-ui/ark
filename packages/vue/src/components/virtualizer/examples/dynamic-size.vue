@@ -11,7 +11,7 @@ const items = Array.from({ length: 10000 }, (_, index) => ({
 const virtualizer = useListVirtualizer(
   computed(() => ({
     count: items.length,
-    estimatedSize: () => 64,
+    estimatedItemSize: 64,
   })),
 )
 </script>
@@ -23,7 +23,6 @@ const virtualizer = useListVirtualizer(
         v-for="item in virtualizer.getVirtualItems()"
         :key="item.key"
         :item="item"
-        measure
         :class="[styles.ItemDynamic, item.index % 2 ? styles.ItemAlt : '']"
       >
         <strong>{{ items[item.index].title }}</strong>

@@ -17,7 +17,7 @@ const loadPage = async ({ cursor }: { cursor?: string }) => {
 export const InfiniteLoading = () => {
   const list = useAsyncList<string>({ autoReload: true, load: loadPage })
 
-  const virtualizer = useListVirtualizer({ count: list.items.length, estimatedSize: () => 48 })
+  const virtualizer = useListVirtualizer({ count: list.items.length, itemSize: 48 })
   const count = list.items.length
   useLayoutEffect(() => {
     virtualizer.updateOptions({ count })

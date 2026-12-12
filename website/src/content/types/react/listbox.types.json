@@ -207,7 +207,7 @@
       "deselectable": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether to disallow empty selection"
+        "description": "Whether the selection can be cleared: clicking the selected item in single mode deselects it,\nand Escape clears the selection"
       },
       "disabled": {
         "type": "boolean",
@@ -260,6 +260,12 @@
         "defaultValue": "\"vertical\"",
         "isRequired": false,
         "description": "The orientation of the listbox."
+      },
+      "pageSize": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "Number of items Page Up / Page Down moves the highlight by"
       },
       "render": {
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",

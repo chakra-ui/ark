@@ -7,7 +7,7 @@ import styles from 'styles/popover.module.css'
 </script>
 
 <template>
-  <Popover.Root closeOnEscape closeOnInteractOutside>
+  <Popover.Root :dismissable="false">
     <Popover.Trigger :class="button.Root">Click Me</Popover.Trigger>
     <Teleport to="body">
       <Popover.Positioner :class="styles.Positioner">
@@ -17,7 +17,7 @@ import styles from 'styles/popover.module.css'
           </Popover.CloseTrigger>
           <Popover.Title :class="styles.Title">Quick Actions</Popover.Title>
           <Popover.Description :class="styles.Description">
-            Press Escape or click outside to close this popover.
+            Escape and outside clicks are ignored. Use the close button to dismiss.
           </Popover.Description>
         </Popover.Content>
       </Popover.Positioner>

@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldsetContext } from '../fieldset/index.ts'
 
-export interface UseRadioGroupProps extends Optional<Omit<radio.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseRadioGroupProps extends Optional<Omit<radio.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseRadioGroupReturn extends radio.Api<PropTypes> {}
 
 export const useRadioGroup = (props?: UseRadioGroupProps): UseRadioGroupReturn => {

@@ -4,7 +4,8 @@
   import styles from 'styles/number-flow.module.css'
 
   const id = $props.id()
-  const numberFlow = useNumberFlow({ id, defaultValue: 6800 })
+  let value = $state(6800)
+  const numberFlow = useNumberFlow(() => ({ id, value }))
 </script>
 
 <div class={styles.Card}>
@@ -14,11 +15,7 @@
     <NumberFlow.HiddenValueText />
   </NumberFlow.RootProvider>
   <div class={styles.Actions}>
-    <button type="button" class={button.Root} onclick={() => numberFlow().setValue(numberFlow().value - 500)}>
-      -500
-    </button>
-    <button type="button" class={button.Root} onclick={() => numberFlow().setValue(numberFlow().value + 500)}>
-      +500
-    </button>
+    <button type="button" class={button.Root} onclick={() => (value -= 500)}>-500</button>
+    <button type="button" class={button.Root} onclick={() => (value += 500)}>+500</button>
   </div>
 </div>

@@ -75,7 +75,7 @@ const Command = defineRoot<combobox.Api>({
       inline: true,
       value: [],
       allowCustomValue: true,
-      inputBehavior: 'autohighlight',
+      autoHighlight: true,
       selectionBehavior: 'preserve',
       inputValue: str(el, 'input-value'),
       defaultInputValue: queryOf(el),

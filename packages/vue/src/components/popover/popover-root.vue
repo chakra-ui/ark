@@ -17,14 +17,13 @@ import { usePopover } from './use-popover.ts'
 import { PopoverProvider } from './use-popover-context.ts'
 
 const props = withDefaults(defineProps<PopoverRootProps>(), {
-  autoFocus: undefined,
-  closeOnEscape: undefined,
-  closeOnInteractOutside: undefined,
   defaultOpen: undefined,
+  dismissable: undefined,
+  finalFocusEl: undefined,
+  initialFocusEl: undefined,
   modal: undefined,
   open: undefined,
-  restoreFocus: undefined,
-} satisfies BooleanDefaults<RootProps>)
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'initialFocusEl' | 'finalFocusEl'>)
 
 const emits = defineEmits<PopoverRootEmits>()
 

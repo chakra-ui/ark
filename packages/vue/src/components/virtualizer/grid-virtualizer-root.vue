@@ -36,16 +36,11 @@ const bindRoot = (element: Element | ComponentPublicInstance | null) => {
   virtualizer.value.ref(element)
 }
 
-const rootProps = computed(() => ({
-  ...virtualizer.value.getContainerAriaAttrs(),
-  style: virtualizer.value.getContainerStyle(),
-}))
-
-const handleScroll = (event: Event) => virtualizer.value.getScrollHandler()(event)
+const rootProps = computed(() => virtualizer.value.getRootProps())
 </script>
 
 <template>
-  <ark.div :ref="bindRoot" v-bind="rootProps" :as-child="asChild" @scroll="handleScroll">
+  <ark.div :ref="bindRoot" v-bind="rootProps" :as-child="asChild">
     <slot />
   </ark.div>
 </template>

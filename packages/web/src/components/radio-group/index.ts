@@ -4,7 +4,6 @@ import './parts.js'
 import type { Api, Props } from '@zag-js/radio-group'
 import type { RootElement, StateProperties } from '../../utils/define.js'
 import type {
-  RadioGroupIndicator,
   RadioGroupItem,
   RadioGroupItemControl,
   RadioGroupItemHiddenInput,
@@ -20,7 +19,6 @@ declare global {
   interface HTMLElementTagNameMap {
     'ark-radio-group': RadioGroupElement
     'ark-radio-group-label': InstanceType<typeof RadioGroupLabel>
-    'ark-radio-group-indicator': InstanceType<typeof RadioGroupIndicator>
     'ark-radio-group-item': InstanceType<typeof RadioGroupItem>
     'ark-radio-group-item-text': InstanceType<typeof RadioGroupItemText>
     'ark-radio-group-item-control': InstanceType<typeof RadioGroupItemControl>

@@ -6,7 +6,7 @@ import { listOf, root } from './shared.js'
 import { withField } from '../../utils/field.js'
 
 defineRoot<tagsInput.Api>({
-  properties: ['validate', 'sanitizeValue', 'ids', 'translations', 'delimiter'],
+  properties: ['validate', 'normalizeValue', 'ids', 'translations', 'delimiter'],
 
   tag: root,
   machine: tagsInput.machine,
@@ -45,10 +45,11 @@ defineRoot<tagsInput.Api>({
   },
   actions: {
     addValue: (api, value: string) => api.addValue(value),
-    clearValue: (api, id?: string) => api.clearValue(id),
+    removeValue: (api, value: string) => api.removeValue(value),
+    clearValue: (api) => api.clearValue(),
   },
   props: (el) => {
-    const { validate, sanitizeValue, delimiter, translations } = el as TagsInputElement
+    const { validate, normalizeValue, delimiter, translations } = el as TagsInputElement
     return withField(el, 'hiddenInput', {
       value: listOf(el, 'value'),
       defaultValue: listOf(el, 'default-value'),
@@ -71,7 +72,7 @@ defineRoot<tagsInput.Api>({
       form: str(el, 'form'),
       placeholder: str(el, 'placeholder'),
       validate,
-      sanitizeValue,
+      normalizeValue,
       translations,
     })
   },
@@ -80,8 +81,6 @@ defineRoot<tagsInput.Api>({
     onInputValueChange: 'inputvaluechange',
     onHighlightChange: 'highlightchange',
     onValueInvalid: 'valueinvalid',
-    onPointerDownOutside: 'pointerdownoutside',
-    onFocusOutside: 'focusoutside',
     onInteractOutside: 'interactoutside',
   },
   rootProps: (api) => api.getRootProps(),

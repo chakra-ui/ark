@@ -7,38 +7,69 @@ import { mount } from '../../../test-utils.js'
 
 const user = userEvent.setup()
 
-const checkedLabel = () => document.querySelector('label[data-state=checked]')
+const item = (name: string) => screen.getByRole('radio', { name })
 
-const radio = (value: string) => document.querySelector<HTMLInputElement>(`input[value=${value}]`)
+const checkedItem = () => document.querySelector('button[aria-checked=true]')
+
+test('items render as radio buttons in a horizontal group', async () => {
+  mount(Controlled)
+  await waitFor(() => expect(screen.getAllByRole('radio')).toHaveLength(4))
+
+  expect(item('Solid').tagName).toBe('BUTTON')
+  expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-orientation', 'horizontal')
+})
 
 test('clicking an item selects it and reports the change', async () => {
   mount(Controlled)
   const group = document.querySelector('ark-segment-group')!
-  await waitFor(() => expect(document.querySelectorAll('input[type=radio]')).toHaveLength(4))
+  await waitFor(() => expect(screen.getAllByRole('radio')).toHaveLength(4))
 
-  await user.click(screen.getByText('Solid', { exact: true }))
+  await user.click(item('Solid'))
 
   await waitFor(() => expect(document.querySelector('output')).toHaveTextContent('value: Solid'))
   expect(group).toHaveAttribute('value', 'Solid')
-  await waitFor(() => expect(radio('Solid')).toBeChecked())
-  expect(checkedLabel()).toHaveTextContent('Solid')
-  expect(document.querySelector('input[name=framework]:checked')).toHaveAttribute('value', 'Solid')
+  await waitFor(() => expect(item('Solid')).toHaveAttribute('aria-checked', 'true'))
+  expect(checkedItem()).toHaveTextContent('Solid')
 })
 
-test('arrow keys move the selection and skip disabled items', async () => {
+test('the value submits through one hidden input', async () => {
+  const form = document.createElement('form')
+  const root = mount(Controlled)
+  form.append(root)
+  document.body.append(form)
+  await waitFor(() => expect(form.querySelector('input[name=framework]')).not.toBeNull())
+
+  expect(form.querySelectorAll('input')).toHaveLength(1)
+  expect(new FormData(form).get('framework')).toBe('')
+
+  await user.click(item('Vue'))
+
+  await waitFor(() => expect(new FormData(form).get('framework')).toBe('Vue'))
+  form.remove()
+})
+
+test('arrow keys, Home and End move the selection and skip disabled items', async () => {
   mount(Disabled)
-  await waitFor(() => expect(checkedLabel()).toHaveTextContent('React'))
-  radio('React')!.focus()
+  await waitFor(() => expect(checkedItem()).toHaveTextContent('React'))
+  item('React').focus()
 
   await user.keyboard('{ArrowRight}')
 
-  await waitFor(() => expect(checkedLabel()).toHaveTextContent('Solid'))
+  await waitFor(() => expect(checkedItem()).toHaveTextContent('Solid'))
 
   await user.keyboard('{ArrowRight}')
 
-  await waitFor(() => expect(checkedLabel()).toHaveTextContent('Vue'))
+  await waitFor(() => expect(checkedItem()).toHaveTextContent('Vue'))
 
   await user.keyboard('{ArrowLeft}')
 
-  await waitFor(() => expect(checkedLabel()).toHaveTextContent('Solid'))
+  await waitFor(() => expect(checkedItem()).toHaveTextContent('Solid'))
+
+  await user.keyboard('{End}')
+
+  await waitFor(() => expect(checkedItem()).toHaveTextContent('Vue'))
+
+  await user.keyboard('{Home}')
+
+  await waitFor(() => expect(checkedItem()).toHaveTextContent('React'))
 })

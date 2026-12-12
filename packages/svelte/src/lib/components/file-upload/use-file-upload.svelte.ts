@@ -6,7 +6,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseFileUploadProps extends Omit<fileUpload.Props, 'dir' | 'getRootNode'> {}
+export interface UseFileUploadProps extends Omit<fileUpload.Props, 'dir' | 'field' | 'getRootNode'> {}
 export interface UseFileUploadReturn extends Accessor<fileUpload.Api<PropTypes>> {}
 
 export const useFileUpload = (props: MaybeFunction<UseFileUploadProps>): UseFileUploadReturn => {
@@ -28,6 +28,7 @@ export const useFileUpload = (props: MaybeFunction<UseFileUploadProps>): UseFile
       readOnly: field?.()?.readOnly,
       required: field?.()?.required,
       getRootNode: env().getRootNode,
+      field: field?.(),
       ...resolvedProps,
     }
   })

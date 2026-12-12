@@ -1,7 +1,7 @@
 import { HighlightElement } from './root.js'
 
 export { HighlightElement }
-export type { HighlightChunk, HighlightWordProps as HighlightProps } from '@zag-js/highlight-word'
+export type { HighlightChunk, HighlightWordProps as HighlightProps } from '@zag-js/utils/search'
 
 declare global {
   interface HTMLElementTagNameMap {

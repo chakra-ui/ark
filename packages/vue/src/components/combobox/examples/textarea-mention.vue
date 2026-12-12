@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Combobox, useCombobox, useListCollection } from '@ark-ui/vue/combobox'
 import { useFilter } from '@ark-ui/vue/locale'
-import { getCaretPosition } from '@zag-js/dom-query'
+import { getCaretPosition } from '@zag-js/dom-query/caret'
 import { ref } from 'vue'
 import styles from 'styles/combobox.module.css'
 import field from 'styles/field.module.css'
@@ -43,7 +43,7 @@ const combobox = useCombobox(() => ({
   collection: collection.value,
   value: [],
   allowCustomValue: true,
-  inputBehavior: 'autohighlight',
+  autoHighlight: true,
   selectionBehavior: 'preserve',
   openOnKeyPress: false,
   openOnChange: () => !!textareaRef.value && getMention(textareaRef.value) !== null,

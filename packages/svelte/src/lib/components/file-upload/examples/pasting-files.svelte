@@ -2,7 +2,7 @@
   import { FileUpload, useFileUpload } from '@ark-ui/svelte/file-upload'
 
   const id = $props.id()
-  const fileUpload = useFileUpload({ id, maxFiles: 3, accept: 'image/*' })
+  const fileUpload = useFileUpload({ id, multiple: true, maxFiles: 3, accept: 'image/*' })
 </script>
 
 <FileUpload.RootProvider value={fileUpload}>
@@ -18,7 +18,7 @@
         </FileUpload.ItemPreview>
         <FileUpload.ItemName />
         <FileUpload.ItemSizeText />
-        <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+        <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
       </FileUpload.Item>
     {/each}
   </FileUpload.ItemGroup>

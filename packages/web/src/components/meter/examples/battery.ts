@@ -10,7 +10,7 @@ export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
   <ark-meter
     class="${styles.Battery} ${styles.Graded}"
-    default-value="18"
+    value="18"
     low="20"
     high="50"
     optimum="100"

@@ -39,7 +39,6 @@ export const RatingGroupItemIndicator = definePart<rating.Api, rating.ItemState>
     const state = api.getItemState({ index: indexOf(el) })
     return {
       'data-highlighted': dataAttr(state.highlighted),
-      'data-half': dataAttr(state.half),
       'data-checked': dataAttr(state.checked),
     }
   },

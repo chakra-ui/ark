@@ -1,6 +1,6 @@
 'use client'
 
-import type { ColorStringFormat } from '@zag-js/color-utils'
+import type { ColorStringFormat } from '@zag-js/utils/color'
 import { mergeProps } from '@zag-js/react'
 import { forwardRef } from 'react'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'

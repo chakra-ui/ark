@@ -82,7 +82,7 @@ export function mount(root: HTMLElement) {
   <button class="${button.Root}" type="submit">Submit</button>
   <output></output>`
   const datePicker = form.querySelector('ark-date-picker')!
-  datePicker.isDateUnavailable = isWeekend
+  datePicker.unavailable = isWeekend
   form.addEventListener('submit', (event) => {
     event.preventDefault()
     form.querySelector('output')!.textContent = `Selected date: ${new FormData(form).get('date')}`

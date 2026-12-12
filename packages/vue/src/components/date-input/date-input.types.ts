@@ -43,7 +43,7 @@ export interface RootProps {
    * Determines the smallest unit that is displayed in the date input.
    * @default "day"
    */
-  granularity?: import('@zag-js/date-utils').DateGranularity
+  granularity?: import('@zag-js/utils/date').DateGranularity
   /**
    * Whether to hide the time zone segment when the value is a `ZonedDateTime`.
    * Has no effect for values without a time zone.
@@ -67,11 +67,6 @@ export interface RootProps {
    * Whether the date input is invalid
    */
   invalid?: boolean
-  /**
-   * Returns whether a date is unavailable.
-   * When a committed date matches, the input is marked as invalid.
-   */
-  isDateUnavailable?: (date: dateInput.DateValue, locale: string) => boolean
   /**
    * The locale (BCP 47 language tag) to use when formatting the date.
    * @default "en-US"
@@ -127,14 +122,19 @@ export interface RootProps {
    */
   shouldForceLeadingZeros?: boolean
   /**
-   * The time zone to use
-   * @default "UTC"
+   * The time zone `valueAsDate` uses, and the one that says what day today is when a
+   * segment is first stepped. Defaults to the browser's.
    */
   timeZone?: string
   /**
    * The localized messages to use.
    */
   translations?: dateInput.IntlTranslations
+  /**
+   * The dates that can't be entered: a date, a `{ start, end }` span, `{ weekday: [0, 6] }`
+   * (0 is Sunday), a function, or a list of these. A matching date marks the input invalid.
+   */
+  unavailable?: import('@zag-js/utils/date').DateMatchers
   /**
    * The controlled selected date(s).
    */

@@ -31,13 +31,15 @@ const props = withDefaults(defineProps<ColorPickerRootProps>(), {
   closeOnSelect: undefined,
   defaultOpen: undefined,
   disabled: undefined,
+  dismissable: undefined,
   invalid: undefined,
   open: undefined,
-  openAutoFocus: undefined,
   readOnly: undefined,
   required: undefined,
   inline: undefined,
-} satisfies BooleanDefaults<RootProps>)
+  initialFocusEl: undefined,
+  finalFocusEl: undefined,
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'finalFocusEl' | 'initialFocusEl'>)
 
 defineSlots<PolymorphicSlots<ColorPickerRootState>>()
 

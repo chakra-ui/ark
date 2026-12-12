@@ -22,7 +22,7 @@ export interface CarouselElement
     ActionMethods<Api, 'scrollNext' | 'scrollPrevious'>,
     RootElement<Api, Props>,
     Pick<Props, 'ids' | 'translations'>,
-    StateProperties<Props, 'page'> {}
+    StateProperties<Props, 'page' | 'playing'> {}
 
 declare global {
   interface HTMLElementTagNameMap {

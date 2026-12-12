@@ -37,7 +37,7 @@ const fragment = (html: string) => {
 export function mount(root: HTMLElement) {
   const host = trackSections(
     fragment(/* html */ `
-      <ark-file-upload max-files="2" class="${styles.Root}">
+      <ark-file-upload multiple max-files="2" class="${styles.Root}">
         <ark-file-upload-label class="${styles.Label}">Upload Files (Max 2)</ark-file-upload-label>
         <ark-file-upload-dropzone class="${styles.Dropzone}">
           ${createElement(Upload, { 'aria-hidden': 'true', class: `${styles.DropzoneIcon}` }).outerHTML}
@@ -56,7 +56,7 @@ export function mount(root: HTMLElement) {
                 </ark-file-upload-item-preview>
                 <ark-file-upload-item-name class="${styles.ItemName}"></ark-file-upload-item-name>
                 <ark-file-upload-item-size-text class="${styles.ItemSizeText}"></ark-file-upload-item-size-text>
-                <ark-file-upload-item-delete-trigger><button class="${styles.ItemDeleteTrigger}">${createElement(X, { 'aria-hidden': 'true' }).outerHTML}</button></ark-file-upload-item-delete-trigger>
+                <ark-file-upload-item-remove-trigger><button class="${styles.ItemDeleteTrigger}">${createElement(X, { 'aria-hidden': 'true' }).outerHTML}</button></ark-file-upload-item-remove-trigger>
               </ark-file-upload-item>
             </template>
           </ark-file-upload-item-group>

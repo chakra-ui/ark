@@ -66,16 +66,7 @@
     "vite": "8.2.2"
   },
   "patchedDependencies": {
-    "@zag-js/solid@2.0.0-next.4": "patches/@zag-js%2Fsolid@2.0.0-next.4.patch",
-    "@zag-js/vanilla@2.0.0-next.4": "patches/@zag-js%2Fvanilla@2.0.0-next.4.patch",
-    "@zag-js/tree-view@2.0.0-next.4": "patches/@zag-js%2Ftree-view@2.0.0-next.4.patch",
-    "@zag-js/menu@2.0.0-next.4": "patches/@zag-js%2Fmenu@2.0.0-next.4.patch",
-    "@zag-js/combobox@2.0.0-next.4": "patches/@zag-js%2Fcombobox@2.0.0-next.4.patch",
-    "@zag-js/menubar@2.0.0-next.4": "patches/@zag-js%2Fmenubar@2.0.0-next.4.patch",
-    "@zag-js/field@2.0.0-next.4": "patches/@zag-js%2Ffield@2.0.0-next.4.patch",
-    "@zag-js/fieldset@2.0.0-next.4": "patches/@zag-js%2Ffieldset@2.0.0-next.4.patch",
-    "@zag-js/hotkeys@2.0.0-next.4": "patches/@zag-js%2Fhotkeys@2.0.0-next.4.patch",
-    "@zag-js/virtualizer@2.0.0-next.4": "patches/@zag-js%2Fvirtualizer@2.0.0-next.4.patch",
-    "@zag-js/toc@2.0.0-next.4": "patches/@zag-js%2Ftoc@2.0.0-next.4.patch"
+    "@zag-js/dom-query@2.0.0-next.5": "patches/@zag-js%2Fdom-query@2.0.0-next.5.patch",
+    "@zag-js/menubar@2.0.0-next.5": "patches/@zag-js%2Fmenubar@2.0.0-next.5.patch"
   }
 }

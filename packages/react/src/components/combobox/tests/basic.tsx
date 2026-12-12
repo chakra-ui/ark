@@ -23,6 +23,7 @@ export const ComponentUnderTest = (props: Optional<Combobox.RootProps<Item>, 'co
       <Combobox.Label>Framework</Combobox.Label>
       <Combobox.Control>
         <Combobox.Input />
+        <Combobox.HiddenInput data-testid="hidden-input" />
         <Combobox.Trigger>Open</Combobox.Trigger>
         <Combobox.ClearTrigger>Clear</Combobox.ClearTrigger>
       </Combobox.Control>

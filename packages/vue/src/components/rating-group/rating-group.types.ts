@@ -2,10 +2,6 @@ import type * as ratingGroup from '@zag-js/rating-group'
 
 export interface RootProps {
   /**
-   * Whether to allow half stars.
-   */
-  allowHalf?: boolean
-  /**
    * Whether to autofocus the rating.
    */
   autoFocus?: boolean
@@ -36,6 +32,10 @@ export interface RootProps {
    */
   ids?: ratingGroup.ElementIds
   /**
+   * Whether the rating is invalid.
+   */
+  invalid?: boolean
+  /**
    * The v-model value of the rating group
    */
   modelValue?: number
@@ -51,6 +51,11 @@ export interface RootProps {
    * Whether the rating is required.
    */
   required?: boolean
+  /**
+   * The amount the rating changes by. Use `0.5` for half stars.
+   * @default 1
+   */
+  step?: number
   /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */

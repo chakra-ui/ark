@@ -82,6 +82,12 @@
         "description": "The initial trigger value when rendered.\nUse when you don't need to control the trigger value."
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the hover card is disabled" },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "ElementIds",
@@ -109,25 +115,10 @@
         "isRequired": false,
         "description": "Function called when the animation ends in the closed state"
       },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
-      },
-      "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
       "onOpenChange": {
         "type": "(details: OpenChangeDetails) => void",
         "isRequired": false,
         "description": "Function called when the hover card opens or closes."
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
       },
       "onTriggerValueChange": {
         "type": "(details: TriggerValueChangeDetails) => void",

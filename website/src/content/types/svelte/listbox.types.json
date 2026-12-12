@@ -192,7 +192,11 @@
         "isRequired": false,
         "description": "The initial default value of the listbox when rendered.\nUse when you don't need to control the value of the listbox."
       },
-      "deselectable": { "type": "boolean", "isRequired": false, "description": "Whether to disallow empty selection" },
+      "deselectable": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the selection can be cleared: clicking the selected item in single mode deselects it,\nand Escape clears the selection"
+      },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the listbox is disabled" },
       "disallowSelectAll": {
         "type": "boolean",
@@ -236,6 +240,12 @@
         "defaultValue": "\"vertical\"",
         "isRequired": false,
         "description": "The orientation of the listbox."
+      },
+      "pageSize": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "Number of items Page Up / Page Down moves the highlight by"
       },
       "render": {
         "type": "Snippet<[PropsFn<'div'>, EmptyState]>",

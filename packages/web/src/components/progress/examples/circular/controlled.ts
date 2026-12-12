@@ -1,5 +1,7 @@
 import type { ProgressElement } from '@ark-ui/web/progress'
 
+import button from 'styles/button.module.css'
+
 import '@ark-ui/web/progress'
 
 import styles from 'styles/progress-circular.module.css'
@@ -23,9 +25,9 @@ export function mount(root: HTMLElement) {
       <ark-progress-value-text class="${styles.ValueText}"></ark-progress-value-text>
     </div>
   </ark-progress>`) as ProgressElement
-  progressEl.addEventListener('valuechange', (event) => {
-    const { value } = event.detail
-    progressEl.setAttribute('value', value == null ? '' : String(value))
-  })
-  root.replaceChildren(progressEl)
+  const setButton = element(/* html */ `<button class="${button.Root}">Set to 50</button>`)
+  setButton.addEventListener('click', () => progressEl.setAttribute('value', '50'))
+  const stack = element(/* html */ `<div class="stack"></div>`)
+  stack.append(setButton, progressEl)
+  root.replaceChildren(stack)
 }

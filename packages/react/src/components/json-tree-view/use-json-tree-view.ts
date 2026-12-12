@@ -1,6 +1,6 @@
 'use client'
 
-import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/json-tree-utils'
+import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/utils/json-tree'
 import { useMemo } from 'react'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type UseTreeViewProps, type UseTreeViewReturn, createTreeCollection, useTreeView } from '../tree-view/index.ts'

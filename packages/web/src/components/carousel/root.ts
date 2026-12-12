@@ -1,6 +1,6 @@
 import * as carousel from '@zag-js/carousel'
-import { createSharedMutationObserver } from '@zag-js/dom-query'
-import { num, numbers, str } from '../../utils/attrs.js'
+import { createSharedMutationObserver } from '@zag-js/dom-query/observe'
+import { controlled, num, numbers, str } from '../../utils/attrs.js'
 import { defineRoot } from '../../utils/define.js'
 import { itemTag, ownParts, root } from './shared.js'
 
@@ -34,10 +34,11 @@ defineRoot<carousel.Api>({
     'slides-per-move',
     'auto-size',
     'auto-play',
+    'playing',
+    'default-playing',
     'allow-mouse-drag',
     'loop',
     'spacing',
-    'item-spacing',
     'snap-type',
     'in-view-threshold',
   ],
@@ -45,6 +46,10 @@ defineRoot<carousel.Api>({
     page: {
       get: (api) => api.page,
       set: (api, value) => api.scrollTo(Number(value)),
+    },
+    playing: {
+      get: (api) => api.isPlaying,
+      set: (api, value) => (value ? api.play() : api.pause()),
     },
   },
 
@@ -64,10 +69,11 @@ defineRoot<carousel.Api>({
       slidesPerMove: slidesPerMove(el),
       autoSize: el.hasAttribute('auto-size'),
       autoPlay: autoPlay(el),
+      playing: controlled(el, 'playing'),
+      defaultPlaying: controlled(el, 'default-playing'),
       allowMouseDrag: el.hasAttribute('allow-mouse-drag'),
       loop: el.hasAttribute('loop'),
       spacing: str(el, 'spacing'),
-      itemSpacing: str(el, 'item-spacing'),
       snapType: str<'proximity' | 'mandatory'>(el, 'snap-type'),
       inViewThreshold: threshold?.length === 1 ? threshold[0] : threshold,
     }
@@ -75,7 +81,7 @@ defineRoot<carousel.Api>({
   events: {
     onPageChange: 'pagechange',
     onDragStatusChange: 'dragstatuschange',
-    onAutoplayStatusChange: 'autoplaystatuschange',
+    onPlayingChange: 'playingchange',
   },
   setup: (el) => {
     let last = count(el)

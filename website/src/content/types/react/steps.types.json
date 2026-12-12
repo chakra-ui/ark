@@ -149,16 +149,6 @@
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
       },
-      "completedValues": {
-        "type": "string[]",
-        "isRequired": false,
-        "description": "The controlled values of the completed steps"
-      },
-      "defaultCompletedValues": {
-        "type": "string[]",
-        "isRequired": false,
-        "description": "The initial values of the completed steps when rendered.\nUse when you don't need to control the completed steps."
-      },
       "defaultValue": {
         "type": "string",
         "isRequired": false,
@@ -183,11 +173,6 @@
         "type": "(details: CompleteDetails) => void",
         "isRequired": false,
         "description": "Callback to be called when the user moves past the last step.\nWith a controlled value, it fires on each request, whether or not you apply it."
-      },
-      "onCompletedChange": {
-        "type": "(details: CompletedChangeDetails) => void",
-        "isRequired": false,
-        "description": "Callback to be called when the completed steps change.\nAlso fires on `goToNext`, which marks the step it leaves as completed."
       },
       "onNavigationBlocked": {
         "type": "(details: NavigationBlockedDetails) => void",

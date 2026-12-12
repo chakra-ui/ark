@@ -4,7 +4,7 @@ import styles from 'styles/progress-circular.module.css'
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-  <ark-progress class="${styles.Root}" default-value="">
+  <ark-progress class="${styles.Root}" value="">
     <div class="${styles.CircleContainer}">
       <ark-progress-circle>
         <svg class="${styles.Circle}">

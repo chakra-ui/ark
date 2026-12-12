@@ -157,7 +157,7 @@
       },
       "closeDelay": {
         "type": "number",
-        "defaultValue": "300",
+        "defaultValue": "50",
         "isRequired": false,
         "description": "The delay before the menu closes"
       },
@@ -196,15 +196,20 @@
       },
       "openDelay": {
         "type": "number",
-        "defaultValue": "200",
+        "defaultValue": "50",
         "isRequired": false,
-        "description": "The delay before the menu opens"
+        "description": "How long the pointer rests on a trigger before the menu opens"
       },
       "orientation": {
         "type": "'horizontal' | 'vertical'",
         "defaultValue": "\"horizontal\"",
         "isRequired": false,
         "description": "The orientation of the element."
+      },
+      "positioning": {
+        "type": "PositioningOptions",
+        "isRequired": false,
+        "description": "How the shared viewport is placed against the open item's trigger.\nDefaults to below the trigger in a horizontal menu, and beside it in a vertical menu."
       },
       "render": {
         "type": "RenderFn<'nav', EmptyState>",
@@ -287,7 +292,7 @@
       "align": {
         "type": "'start' | 'center' | 'end'",
         "isRequired": false,
-        "description": "Placement of the viewport for css variables `(--viewport-x, --viewport-y)`."
+        "description": "How the viewport aligns with the trigger. `positioning.placement` takes precedence."
       },
       "asChild": {
         "type": "(props: PropsFn<'div'>) => Element",

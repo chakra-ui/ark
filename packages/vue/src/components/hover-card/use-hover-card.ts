@@ -35,18 +35,6 @@ export const useHoverCard = (
         emit?.('update:triggerValue', details.value)
         localeProps.onTriggerValueChange?.(details)
       },
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localeProps.onFocusOutside?.(details)
-      },
-      onInteractOutside: (details) => {
-        emit?.('interactOutside', details)
-        localeProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localeProps.onPointerDownOutside?.(details)
-      },
     }
   })
 

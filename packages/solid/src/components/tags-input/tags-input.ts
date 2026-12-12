@@ -1,9 +1,7 @@
 export type {
-  FocusOutsideEvent,
   HighlightChangeDetails,
   InputValueChangeDetails,
-  InteractOutsideEvent,
-  PointerDownOutsideEvent,
+  InteractOutsideDetails,
   ValidityChangeDetails,
   ValueChangeDetails,
 } from '@zag-js/tags-input'
@@ -39,10 +37,10 @@ export {
   type TagsInputItemContextProps as ItemContextProps,
 } from './tags-input-item-context.tsx'
 export {
-  TagsInputItemDeleteTrigger as ItemDeleteTrigger,
-  type TagsInputItemDeleteTriggerBaseProps as ItemDeleteTriggerBaseProps,
-  type TagsInputItemDeleteTriggerProps as ItemDeleteTriggerProps,
-} from './tags-input-item-delete-trigger.tsx'
+  TagsInputItemRemoveTrigger as ItemRemoveTrigger,
+  type TagsInputItemRemoveTriggerBaseProps as ItemRemoveTriggerBaseProps,
+  type TagsInputItemRemoveTriggerProps as ItemRemoveTriggerProps,
+} from './tags-input-item-remove-trigger.tsx'
 export {
   TagsInputItemInput as ItemInput,
   type TagsInputItemInputBaseProps as ItemInputBaseProps,

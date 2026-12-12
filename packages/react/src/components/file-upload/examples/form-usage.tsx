@@ -17,7 +17,7 @@ export const FormUsage = () => {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="stack">
-      <FileUpload.Root maxFiles={5} className={styles.Root}>
+      <FileUpload.Root multiple maxFiles={5} className={styles.Root}>
         <FileUpload.Label className={styles.Label}>File Upload</FileUpload.Label>
         <FileUpload.Dropzone className={styles.Dropzone}>
           <UploadIcon className={styles.DropzoneIcon} />
@@ -39,9 +39,9 @@ export const FormUsage = () => {
                   </FileUpload.ItemPreview>
                   <FileUpload.ItemName className={styles.ItemName} />
                   <FileUpload.ItemSizeText className={styles.ItemSizeText} />
-                  <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+                  <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
                     <XIcon />
-                  </FileUpload.ItemDeleteTrigger>
+                  </FileUpload.ItemRemoveTrigger>
                 </FileUpload.Item>
               ))
             }

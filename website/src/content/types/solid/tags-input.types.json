@@ -149,34 +149,6 @@
       }
     }
   },
-  "ItemDeleteTrigger": {
-    "props": {
-      "asChild": {
-        "type": "(props: PropsFn<'button'>) => Element",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
-      },
-      "id": { "type": "string", "isRequired": false },
-      "prop:command": { "type": "string | number", "isRequired": false },
-      "prop:commandForElement": { "type": "Element", "isRequired": false },
-      "prop:disabled": { "type": "boolean", "isRequired": false },
-      "prop:formAction": { "type": "string | number", "isRequired": false },
-      "prop:formEnctype": { "type": "string | number", "isRequired": false },
-      "prop:formMethod": { "type": "string | number", "isRequired": false },
-      "prop:formNoValidate": { "type": "boolean", "isRequired": false },
-      "prop:formTarget": { "type": "string | number", "isRequired": false },
-      "prop:name": { "type": "string | number", "isRequired": false },
-      "prop:popoverTargetAction": { "type": "string | number", "isRequired": false },
-      "prop:popoverTargetElement": { "type": "Element", "isRequired": false },
-      "prop:type": { "type": "'button' | 'reset' | 'submit'", "isRequired": false },
-      "prop:value": { "type": "string | number", "isRequired": false },
-      "render": {
-        "type": "RenderFn<'button', EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
-      }
-    }
-  },
   "ItemInput": {
     "props": {
       "asChild": {
@@ -260,6 +232,34 @@
       "prop:align": { "type": "string | number", "isRequired": false },
       "render": {
         "type": "RenderFn<'div', TagsInputItemState>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
+      }
+    }
+  },
+  "ItemRemoveTrigger": {
+    "props": {
+      "asChild": {
+        "type": "(props: PropsFn<'button'>) => Element",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
+      },
+      "id": { "type": "string", "isRequired": false },
+      "prop:command": { "type": "string | number", "isRequired": false },
+      "prop:commandForElement": { "type": "Element", "isRequired": false },
+      "prop:disabled": { "type": "boolean", "isRequired": false },
+      "prop:formAction": { "type": "string | number", "isRequired": false },
+      "prop:formEnctype": { "type": "string | number", "isRequired": false },
+      "prop:formMethod": { "type": "string | number", "isRequired": false },
+      "prop:formNoValidate": { "type": "boolean", "isRequired": false },
+      "prop:formTarget": { "type": "string | number", "isRequired": false },
+      "prop:name": { "type": "string | number", "isRequired": false },
+      "prop:popoverTargetAction": { "type": "string | number", "isRequired": false },
+      "prop:popoverTargetElement": { "type": "Element", "isRequired": false },
+      "prop:type": { "type": "'button' | 'reset' | 'submit'", "isRequired": false },
+      "prop:value": { "type": "string | number", "isRequired": false },
+      "render": {
+        "type": "RenderFn<'button', EmptyState>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
       }
@@ -380,12 +380,13 @@
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The name attribute for the input. Useful for form submissions"
+        "description": "The `name` each tag submits under. Render one `getHiddenInputProps({ value })` per tag."
       },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
+      "normalizeValue": {
+        "type": "(value: string) => string",
+        "defaultValue": "(value) => value.trim()",
         "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
+        "description": "Function to normalize a tag before it's validated and added, such as trimming or lowercasing it."
       },
       "onHighlightChange": {
         "type": "(details: HighlightChangeDetails) => void",
@@ -398,14 +399,9 @@
         "description": "Callback fired when the input value is updated"
       },
       "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
+        "type": "(details: InteractOutsideDetails) => void",
         "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
+        "description": "Called when a press or focus happens outside, before the input blurs. Call `preventDefault()` to keep it focused."
       },
       "onValueChange": {
         "type": "(details: ValueChangeDetails) => void",
@@ -430,12 +426,6 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
       },
       "required": { "type": "boolean", "isRequired": false, "description": "Whether the tags input is required" },
-      "sanitizeValue": {
-        "type": "(value: string) => string",
-        "defaultValue": "(value) => value.trim()",
-        "isRequired": false,
-        "description": "Function to sanitize the tag value before adding.\nUseful for trimming whitespace, normalizing case, or stripping special characters."
-      },
       "translations": {
         "type": "IntlTranslations",
         "isRequired": false,

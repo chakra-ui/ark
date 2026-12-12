@@ -1,4 +1,4 @@
-import { isFocusVisible, trackFocusVisible } from '@zag-js/focus-visible'
+import { isFocusVisible, trackFocusVisible } from '@zag-js/dom-query/focus-visible'
 import { useSyncExternalStore } from '@zag-js/vue'
 import type { ShallowRef } from 'vue'
 import { DEFAULT_ENVIRONMENT, useEnvironmentContext } from '../environment/index.ts'

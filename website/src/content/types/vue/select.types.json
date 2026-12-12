@@ -182,6 +182,17 @@
         "description": "Whether the value can be cleared by clicking the selected item.\n\n**Note:** this is only applicable for single selection"
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the select is disabled" },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus. A function is asked on each attempt with\nits `reason` and `target`; return `false` to keep it open."
+      },
+      "finalFocusEl": {
+        "type": "() => HTMLElement | null",
+        "isRequired": false,
+        "description": "The element to focus when the select closes. Return `null` to focus the trigger."
+      },
       "form": { "type": "string", "isRequired": false, "description": "The associate form of the underlying select." },
       "highlightedValue": {
         "type": "string",
@@ -195,9 +206,9 @@
         "description": "The ids of the elements in the select. Useful for composition."
       },
       "initialFocusEl": {
-        "type": "() => HTMLElement | null",
+        "type": "() => false | HTMLElement | null",
         "isRequired": false,
-        "description": "Element to receive focus when the select is opened. Defaults to the first\ntabbable element inside the content (typically the list)."
+        "description": "Element to receive focus when the select is opened. Defaults to the first\ntabbable element inside the content (typically the list). Return `false` to skip moving focus."
       },
       "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the select is invalid" },
       "lazyMount": {
@@ -212,6 +223,11 @@
         "isRequired": false,
         "description": "Whether to loop the keyboard navigation through the options"
       },
+      "maxSelected": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The most items `multiple` can select. Once reached, the other items are disabled."
+      },
       "modelValue": { "type": "string[]", "isRequired": false, "description": "The model value of the select" },
       "multiple": { "type": "boolean", "isRequired": false, "description": "Whether to allow multiple selection" },
       "name": {
@@ -220,6 +236,12 @@
         "description": "The `name` attribute of the underlying select."
       },
       "open": { "type": "boolean", "isRequired": false, "description": "Whether the select menu is open" },
+      "pageSize": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "How many items Page Up and Page Down move the highlight by."
+      },
       "popupType": {
         "type": "'dialog' | 'listbox'",
         "defaultValue": "\"listbox\"",

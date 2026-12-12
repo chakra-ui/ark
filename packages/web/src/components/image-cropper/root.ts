@@ -32,7 +32,7 @@ defineRoot<imageCropper.Api>({
     'fixed-crop-area',
     'dir',
   ],
-  properties: ['ids', 'translations', 'initialCrop'],
+  properties: ['ids', 'translations', 'defaultCrop'],
   state: {
     zoom: {
       get: (api) => api.zoom,
@@ -52,7 +52,7 @@ defineRoot<imageCropper.Api>({
     rotateBy: (api, degrees: number) => api.rotateBy(degrees),
     flipHorizontally: (api, value?: boolean) => api.flipHorizontally(value),
     flipVertically: (api, value?: boolean) => api.flipVertically(value),
-    resize: (api, placement: imageCropper.HandlePosition, delta: number) => api.resize(placement, delta),
+    resize: (api, placement: imageCropper.HandlePlacement, delta: number) => api.resize(placement, delta),
     setCrop: (api, crop: imageCropper.CropChangeDetails['crop']) => api.setCrop(crop),
     reset: (api) => api.reset(),
   },

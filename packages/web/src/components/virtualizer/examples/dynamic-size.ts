@@ -9,9 +9,9 @@ const items = Array.from({ length: 10000 }, (_, index) => ({
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-    <ark-list-virtualizer class="${styles.Root}" data-testid="list" count="${items.length}" estimated-size="64">
+    <ark-list-virtualizer class="${styles.Root}" data-testid="list" count="${items.length}" estimated-item-size="64">
       <ark-list-virtualizer-content>
-        <template><ark-list-virtualizer-item class="${styles.ItemDynamic}" measure></ark-list-virtualizer-item></template>
+        <template><ark-list-virtualizer-item class="${styles.ItemDynamic}"></ark-list-virtualizer-item></template>
       </ark-list-virtualizer-content>
     </ark-list-virtualizer>`
 

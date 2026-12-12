@@ -1,6 +1,6 @@
 'use client'
 
-import { formatTime, type FormatTimeOptions } from '@zag-js/i18n-utils'
+import { formatTime, type FormatTimeOptions } from '@zag-js/utils/i18n'
 import { useMemo } from 'react'
 import { useLocaleContext } from '../../providers/locale/index.ts'
 

@@ -4,13 +4,9 @@
     "props": {
       "value": {
         "type": "number",
+        "defaultValue": "min",
         "isRequired": false,
-        "description": "The controlled value of the meter."
-      },
-      "default-value": {
-        "type": "number",
-        "isRequired": false,
-        "description": "The initial value of the meter when rendered.\nUse when you don't need to control the value of the meter."
+        "description": "The value of the meter. Values outside `min` and `max` are clamped."
       },
       "min": {
         "type": "number",
@@ -59,13 +55,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Log state transitions, events and prop changes to the console. Applies to descendants too."
-      }
-    },
-    "emits": {
-      "valuechange": {
-        "type": "CustomEvent<ValueChangeDetails & { source: InputSource; }>",
-        "isRequired": false,
-        "description": "Fired when the value changes."
       }
     },
     "properties": {

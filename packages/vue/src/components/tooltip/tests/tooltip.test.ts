@@ -30,11 +30,7 @@ describe('Tooltip', () => {
   })
 
   it('should hide the tooltip when escape is pressed', async () => {
-    render(ComponentUnderTest, {
-      props: {
-        closeOnEscape: true,
-      },
-    })
+    render(ComponentUnderTest)
 
     const tooltipTrigger = screen.getByText('hover me')
     await user.hover(tooltipTrigger)
@@ -46,21 +42,35 @@ describe('Tooltip', () => {
     await waitFor(() => expect(screen.queryByText('content')).not.toBeVisible())
   })
 
-  it('should not hide the tooltip when escape is pressed if closeOnEsc is set to false', async () => {
+  it('should hide the tooltip when the trigger is clicked', async () => {
+    const pointer = user.setup()
+    render(ComponentUnderTest)
+
+    const tooltipTrigger = screen.getByText('hover me')
+    await pointer.hover(tooltipTrigger)
+
+    await screen.findByRole('tooltip')
+
+    await pointer.click(tooltipTrigger)
+    await waitFor(() => expect(screen.queryByText('content')).not.toBeVisible())
+  })
+
+  it('should not hide the tooltip when the trigger is clicked if closeOnClick is set to false', async () => {
+    const pointer = user.setup()
     render(ComponentUnderTest, {
       props: {
-        closeOnEscape: false,
+        closeOnClick: false,
       },
     })
 
     const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await pointer.hover(tooltipTrigger)
 
     await screen.findByRole('tooltip')
-    expect(screen.getByText('content')).toBeInTheDocument()
 
-    await user.keyboard('[Escape]')
+    await pointer.click(tooltipTrigger)
     expect(screen.getByRole('tooltip')).toBeInTheDocument()
+    expect(screen.getByText('content')).toBeVisible()
   })
 
   it('should have pointer-events none style if interactive is set to false', async () => {

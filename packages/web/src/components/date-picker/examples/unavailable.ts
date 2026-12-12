@@ -91,5 +91,5 @@ export function mount(root: HTMLElement) {
   </ark-date-picker-view></ark-date-picker-content>
   </ark-date-picker-positioner>
   </ark-date-picker>`
-  root.querySelector('ark-date-picker')!.isDateUnavailable = isWeekend
+  root.querySelector('ark-date-picker')!.unavailable = isWeekend
 }

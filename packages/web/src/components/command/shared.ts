@@ -1,5 +1,11 @@
-import { type CollectionItem, isPageListCollection, type ListCollection, PageListCollection } from '@zag-js/collection'
-import { createFuzzySearch, type FuzzySearch } from '@zag-js/fuzzy'
+import {
+  type CollectionItem,
+  createPageListCollection,
+  isPageListCollection,
+  type ListCollection,
+  type PageListCollection,
+} from '@zag-js/collection'
+import { createFuzzySearch, type FuzzySearch } from '@zag-js/utils/search'
 
 import { defineCollection, grouping, type CollectionConfig, type Item } from '../../utils/collection.js'
 
@@ -37,7 +43,7 @@ export const collection = defineCollection<Source>({
   itemGroupLabel: 'ark-command-item-group-label',
   attributes: ['keywords', 'parent'],
   readMarkup,
-  create: (items: Item[]) => new PageListCollection({ items, ...grouping(items) }),
+  create: (items: Item[]) => createPageListCollection({ items, ...grouping(items) }),
 })
 
 export const queries = new WeakMap<HTMLElement, string>()

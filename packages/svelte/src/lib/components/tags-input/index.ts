@@ -1,9 +1,7 @@
 export type {
-  FocusOutsideEvent as TagsInputFocusOutsideEvent,
   HighlightChangeDetails as TagsInputHighlightChangeDetails,
   InputValueChangeDetails as TagsInputInputValueChangeDetails,
-  InteractOutsideEvent as TagsInputInteractOutsideEvent,
-  PointerDownOutsideEvent as TagsInputPointerDownOutsideEvent,
+  InteractOutsideDetails as TagsInputInteractOutsideDetails,
   ValidityChangeDetails as TagsInputValidityChangeDetails,
   ValueChangeDetails as TagsInputValueChangeDetails,
 } from '@zag-js/tags-input'
@@ -36,10 +34,10 @@ export {
 } from './tags-input-item.svelte'
 export { default as TagsInputItemContext, type TagsInputItemContextProps } from './tags-input-item-context.svelte'
 export {
-  default as TagsInputItemDeleteTrigger,
-  type TagsInputItemDeleteTriggerBaseProps,
-  type TagsInputItemDeleteTriggerProps,
-} from './tags-input-item-delete-trigger.svelte'
+  default as TagsInputItemRemoveTrigger,
+  type TagsInputItemRemoveTriggerBaseProps,
+  type TagsInputItemRemoveTriggerProps,
+} from './tags-input-item-remove-trigger.svelte'
 export {
   default as TagsInputItemInput,
   type TagsInputItemInputBaseProps,

@@ -15,6 +15,7 @@ export const SplitterRoot = (props: SplitterRootProps) => {
     'id',
     'ids',
     'keyboardResizeBy',
+    'largeStep',
     'nonce',
     'onCollapse',
     'onExpand',

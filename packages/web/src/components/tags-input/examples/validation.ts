@@ -20,7 +20,7 @@ export function mount(root: HTMLElement) {
         <ark-tags-input-item class="${styles.Item}">
           <ark-tags-input-item-preview class="${styles.ItemPreview}">
             <ark-tags-input-item-text class="${styles.ItemText}"></ark-tags-input-item-text>
-            <ark-tags-input-item-delete-trigger><button class="${styles.ItemDeleteTrigger}">${createElement(X, { 'aria-hidden': 'true' }).outerHTML}</button></ark-tags-input-item-delete-trigger>
+            <ark-tags-input-item-remove-trigger><button class="${styles.ItemRemoveTrigger}">${createElement(X, { 'aria-hidden': 'true' }).outerHTML}</button></ark-tags-input-item-remove-trigger>
           </ark-tags-input-item-preview>
           <ark-tags-input-item-input><input class="${styles.ItemInput}" /></ark-tags-input-item-input>
         </ark-tags-input-item>

@@ -28,6 +28,7 @@
   const [useTabsProps, localProps] = $derived.by(() => {
     const props = { ...tabsProps, value }
     return createSplitProps<Optional<UseTabsProps, 'id'>>()(props, [
+      'previewOnHover',
       'value',
       'onValueChange',
       'onFocusChange',

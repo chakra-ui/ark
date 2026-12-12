@@ -8,7 +8,7 @@
 </script>
 
 <script lang="ts">
-  import { formatNumber } from '@zag-js/i18n-utils'
+  import { formatNumber } from '@zag-js/utils/i18n'
   import { useLocaleContext } from '$lib/providers/locale'
 
   const { value, ...props }: FormatNumberProps = $props()

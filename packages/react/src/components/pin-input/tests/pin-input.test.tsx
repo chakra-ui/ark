@@ -68,7 +68,9 @@ describe('PinInput', () => {
     await user.type(input2, '2')
     await user.type(input3, '3')
 
-    await waitFor(() => expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123' }))
+    await waitFor(() =>
+      expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123', reason: 'input-change' }),
+    )
   })
 
   it('should set one-time-code for autocomplete on the first field', async () => {
@@ -91,14 +93,18 @@ describe('PinInput', () => {
     await user.type(input2, '2')
     await user.type(input3, '3')
 
-    await waitFor(() => expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123' }))
+    await waitFor(() =>
+      expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123', reason: 'input-change' }),
+    )
     onComplete.mockClear()
 
     await user.type(input3, '{selectall}{backspace}')
     await waitFor(() => expect(input3).toHaveValue(''))
 
     await user.type(input3, '3')
-    await waitFor(() => expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123' }))
+    await waitFor(() =>
+      expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123', reason: 'input-change' }),
+    )
   })
 })
 

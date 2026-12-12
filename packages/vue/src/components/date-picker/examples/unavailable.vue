@@ -7,7 +7,7 @@ import styles from 'styles/date-picker.module.css'
 </script>
 
 <template>
-  <DatePicker.Root :is-date-unavailable="isWeekend" :class="styles.Root">
+  <DatePicker.Root :unavailable="isWeekend" :class="styles.Root">
     <DatePicker.Label :class="styles.Label">Label</DatePicker.Label>
     <DatePicker.Control :class="styles.Control">
       <DatePicker.Input :class="styles.Input" />

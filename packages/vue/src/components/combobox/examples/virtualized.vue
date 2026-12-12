@@ -90,8 +90,9 @@ const { collection, filter, reset } = useListCollection({
 const virtualizer = useListVirtualizer(
   computed(() => ({
     count: collection.value.size,
-    estimatedSize: () => 36,
+    itemSize: 36,
     overscan: 10,
+    aria: false,
   })),
 )
 
@@ -121,19 +122,14 @@ const handleInputChange = (details: Combobox.InputValueChangeDetails) => {
     <Teleport to="body">
       <Combobox.Positioner :class="styles.Positioner">
         <Combobox.Content :class="styles.Content">
-          <Combobox.List
-            :ref="virtualizer.ref"
-            :class="styles.Scroller"
-            :style="{ ...virtualizer.getContainerStyle(), '--total-size': `${virtualizer.getTotalSize()}px` }"
-            @scroll="virtualizer.handleScroll"
-          >
-            <div :style="virtualizer.getContentStyle()">
+          <Combobox.List :ref="virtualizer.ref" :class="styles.Scroller" :style="virtualizer.getRootProps().style">
+            <div v-bind="virtualizer.getContentProps()">
               <Combobox.Item
                 v-for="virtualItem in virtualizer.getVirtualItems()"
                 :key="virtualItem.key as PropertyKey"
                 :class="styles.Item"
                 :item="collection.items[virtualItem.index]"
-                :style="virtualizer.getItemStyle(virtualItem)"
+                v-bind="virtualizer.getItemProps(virtualItem)"
                 :aria-setsize="collection.size"
                 :aria-posinset="virtualItem.index + 1"
               >

@@ -14,11 +14,21 @@ export const WithTimer = () => {
     <Timer.RootProvider value={timer} class={styles.Card}>
       <span class={styles.Label}>Offer ends in</span>
       <Timer.Area class={`${timerStyles.Area} ${styles.Display}`}>
-        <NumberFlow.Root value={timer().time.minutes} formatOptions={formatOptions} trend={-1} class={styles.Root}>
+        <NumberFlow.Root
+          value={timer().time.minutes}
+          formatOptions={formatOptions}
+          spinMode="decreasing"
+          class={styles.Root}
+        >
           <NumberFlow.Segments />
         </NumberFlow.Root>
         <Timer.Separator class={timerStyles.Separator}>:</Timer.Separator>
-        <NumberFlow.Root value={timer().time.seconds} formatOptions={formatOptions} trend={-1} class={styles.Root}>
+        <NumberFlow.Root
+          value={timer().time.seconds}
+          formatOptions={formatOptions}
+          spinMode="decreasing"
+          class={styles.Root}
+        >
           <NumberFlow.Segments />
         </NumberFlow.Root>
       </Timer.Area>

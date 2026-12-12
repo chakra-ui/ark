@@ -8,7 +8,7 @@ import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 import { useCheckboxGroupContext } from './use-checkbox-group-context.tsx'
 
-export interface UseCheckboxProps extends Optional<Omit<checkbox.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseCheckboxProps extends Optional<Omit<checkbox.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseCheckboxReturn extends checkbox.Api<PropTypes> {}
 
 export const useCheckbox = (ownProps: UseCheckboxProps = {}): UseCheckboxReturn => {
@@ -35,6 +35,7 @@ export const useCheckbox = (ownProps: UseCheckboxProps = {}): UseCheckboxReturn 
     invalid: field?.invalid,
     required: field?.required,
     getRootNode,
+    field,
     ...props,
   }
 

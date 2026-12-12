@@ -64,6 +64,7 @@ describe('PinInput', () => {
       expect(onValueComplete).toHaveBeenCalledWith({
         value: ['1', '2', '3'],
         valueAsString: '123',
+        reason: 'input-change',
       }),
     )
   })
@@ -92,6 +93,7 @@ describe('PinInput', () => {
       expect(onValueComplete).toHaveBeenCalledWith({
         value: ['1', '2', '3'],
         valueAsString: '123',
+        reason: 'input-change',
       }),
     )
     onValueComplete.mockClear()
@@ -104,6 +106,7 @@ describe('PinInput', () => {
       expect(onValueComplete).toHaveBeenCalledWith({
         value: ['1', '2', '3'],
         valueAsString: '123',
+        reason: 'input-change',
       }),
     )
   })

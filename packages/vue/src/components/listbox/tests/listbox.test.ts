@@ -36,6 +36,7 @@ describe('Listbox', () => {
     expect(onValueChange).toHaveBeenNthCalledWith(1, {
       items: [{ label: 'React', value: 'react' }],
       value: ['react'],
+      reason: 'item-select',
     })
   })
 
@@ -77,6 +78,7 @@ describe('Listbox', () => {
         { label: 'Solid', value: 'solid' },
       ],
       value: ['react', 'solid'],
+      reason: 'item-select',
     })
   })
 

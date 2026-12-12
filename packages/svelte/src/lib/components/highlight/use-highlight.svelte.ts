@@ -1,6 +1,6 @@
 import type { Accessor } from '$lib/types'
 import { runIfFn } from '$lib/utils/run-if-fn'
-import { type HighlightChunk, type HighlightWordProps, highlightWord } from '@zag-js/highlight-word'
+import { type HighlightChunk, type HighlightWordProps, highlightWord } from '@zag-js/utils/search'
 import type { MaybeFunction } from '@zag-js/utils'
 
 export interface UseHighlightProps extends HighlightWordProps {}

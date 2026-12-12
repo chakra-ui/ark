@@ -19,6 +19,7 @@ import { HoverCardProvider } from './use-hover-card-context.ts'
 const props = withDefaults(defineProps<HoverCardRootProps>(), {
   defaultOpen: undefined,
   disabled: undefined,
+  dismissable: undefined,
   open: undefined,
 } satisfies BooleanDefaults<RootProps>)
 

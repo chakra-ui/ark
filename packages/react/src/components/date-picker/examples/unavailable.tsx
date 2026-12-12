@@ -7,7 +7,7 @@ import styles from 'styles/date-picker.module.css'
 
 export const Unavailable = () => {
   return (
-    <DatePicker.Root className={styles.Root} isDateUnavailable={isWeekend}>
+    <DatePicker.Root className={styles.Root} unavailable={isWeekend}>
       <DatePicker.Label className={styles.Label}>Label</DatePicker.Label>
       <DatePicker.Control className={styles.Control}>
         <DatePicker.Input className={styles.Input} />

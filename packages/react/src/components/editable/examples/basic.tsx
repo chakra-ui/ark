@@ -1,18 +1,19 @@
 import { Editable } from '@ark-ui/react/editable'
-import { PencilIcon } from 'lucide-react'
+import { useState } from 'react'
 import styles from 'styles/editable.module.css'
 
-export const Basic = () => (
-  <Editable.Root className={styles.Root} placeholder="Enter text..." defaultValue="Hello World">
-    <Editable.Label className={styles.Label}>Label</Editable.Label>
-    <Editable.Area className={styles.Area}>
-      <Editable.Input className={styles.Input} />
-      <Editable.Preview className={styles.Preview} />
-    </Editable.Area>
-    <Editable.Control className={styles.Control}>
-      <Editable.EditTrigger className={styles.EditTrigger}>
-        <PencilIcon />
-      </Editable.EditTrigger>
-    </Editable.Control>
-  </Editable.Root>
-)
+export const Basic = () => {
+  const [value, setValue] = useState('Hello World')
+
+  return (
+    <Editable.Root getValueText={() => value} onCommit={(details) => setValue(details.text)}>
+      <div className={styles.Root}>
+        <span className={styles.Label}>Title</span>
+        <div className={styles.Area}>
+          <Editable.Input className={styles.Input} aria-label="Title" placeholder="Enter text..." />
+          <Editable.Preview className={styles.Preview}>{value || 'Enter text...'}</Editable.Preview>
+        </div>
+      </div>
+    </Editable.Root>
+  )
+}

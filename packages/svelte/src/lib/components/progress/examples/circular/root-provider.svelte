@@ -4,11 +4,12 @@
   import styles from 'styles/progress-circular.module.css'
 
   const id = $props.id()
-  const progress = useProgress({ id })
+  let value = $state<number | null>(42)
+  const progress = useProgress(() => ({ id, value }))
 </script>
 
 <div class="stack">
-  <button class={button.Root} onclick={() => progress().setToMax()}>Set to Max</button>
+  <button class={button.Root} onclick={() => (value = 100)}>Set to Max</button>
   <Progress.RootProvider class={styles.Root} value={progress}>
     <div class={styles.CircleContainer}>
       <Progress.Circle class={styles.Circle}>

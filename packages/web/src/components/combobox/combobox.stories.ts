@@ -9,7 +9,6 @@ import { mount as DynamicExample } from './examples/dynamic.js'
 import { mount as FromJsonExample } from './examples/from-json.js'
 import { mount as GroupingExample } from './examples/grouping.js'
 import { mount as HighlightMatchingTextExample } from './examples/highlight-matching-text.js'
-import { mount as InlineAutocompleteExample } from './examples/inline-autocomplete.js'
 import { mount as LimitResultsExample } from './examples/limit-results.js'
 import { mount as LinksExample } from './examples/links.js'
 import { mount as MultipleExample } from './examples/multiple.js'
@@ -38,11 +37,6 @@ export const Grouping: StoryObj = { name: 'Grouping', render: renderExample(Grou
 export const HighlightMatchingText: StoryObj = {
   name: 'Highlight Matching Text',
   render: renderExample(HighlightMatchingTextExample),
-}
-
-export const InlineAutocomplete: StoryObj = {
-  name: 'Inline Autocomplete',
-  render: renderExample(InlineAutocompleteExample),
 }
 
 export const LimitResults: StoryObj = { name: 'Limit Results', render: renderExample(LimitResultsExample) }

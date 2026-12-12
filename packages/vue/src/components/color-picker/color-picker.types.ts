@@ -28,9 +28,26 @@ export interface RootProps {
    */
   disabled?: boolean
   /**
+   * Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each
+   * attempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes.
+   * @default true
+   */
+  dismissable?: colorPicker.Dismissable
+  /**
+   * The element to focus when the color picker closes. Set `false` to leave focus where it is, or return `null` to
+   * focus the trigger.
+   */
+  finalFocusEl?: false | (() => HTMLElement | null)
+  /**
    * The controlled color format to use
    */
   format?: colorPicker.ColorFormat
+  /**
+   * The colors the value can hold. A color outside it becomes the closest one inside, with the same lightness and hue.
+   * `false` allows any color.
+   * @default false
+   */
+  gamut?: false | import('@zag-js/utils/color').ColorGamut
   /**
    * The unique identifier of the machine.
    */
@@ -40,10 +57,10 @@ export interface RootProps {
    */
   ids?: colorPicker.ElementIds
   /**
-   * The initial focus element when the color picker is opened.
-   * Return `false` to skip moving focus, or `null` to use the default.
+   * The element to focus when the color picker opens. Set or return `false` to leave focus where it is, or return
+   * `null` to focus the first tabbable element in the content.
    */
-  initialFocusEl?: (() => HTMLElement | null | false) | null
+  initialFocusEl?: false | (() => HTMLElement | null | false) | null
   /**
    * Whether to render the color picker inline
    */
@@ -70,10 +87,12 @@ export interface RootProps {
    */
   open?: boolean
   /**
-   * Whether to auto focus the color picker when it is opened
-   * @default true
+   * The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger
+   * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
    */
-  openAutoFocus?: boolean
+  parentId?: string | null
+  /** Elements that keep pointer events and don't trigger a dismiss. */
+  persistentElements?: (() => Element | null)[]
   /**
    * The positioning options for the color picker
    */
@@ -86,29 +105,21 @@ export interface RootProps {
    * Whether the color picker is required
    */
   required?: boolean
+  /**
+   * The localized labels of the color picker's parts, for assistive technology
+   */
+  translations?: colorPicker.IntlTranslations
 }
 
 export type RootEmits = {
-  /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: colorPicker.FocusOutsideEvent]
   /**
    * Function called when the color format changes
    */
   formatChange: [details: colorPicker.FormatChangeDetails]
   /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: colorPicker.InteractOutsideEvent]
-  /**
    * Handler that is called when the user opens or closes the color picker.
    */
   openChange: [details: colorPicker.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: colorPicker.PointerDownOutsideEvent]
   /**
    * Handler that is called when the value changes, as the user drags.
    */

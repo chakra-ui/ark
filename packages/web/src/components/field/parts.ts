@@ -1,4 +1,4 @@
-import { autoresizeTextarea } from '@zag-js/auto-resize'
+import { autoresizeTextarea } from '@zag-js/dom-query/auto-resize'
 import type * as field from '@zag-js/field'
 
 import { definePart, wrapped } from '../../utils/define.js'

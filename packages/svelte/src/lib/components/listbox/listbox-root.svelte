@@ -49,6 +49,7 @@
       'onSelect',
       'onValueChange',
       'orientation',
+      'pageSize',
       'scrollToIndexFn',
       'selectionMode',
       'selectOnHighlight',

@@ -5,6 +5,7 @@ export type {
   DateView as DatePickerDateView,
   FocusChangeDetails as DatePickerFocusChangeDetails,
   OpenChangeDetails as DatePickerOpenChangeDetails,
+  OpenChangeReason as DatePickerOpenChangeReason,
   SelectionMode as DatePickerSelectionMode,
   ValueChangeDetails as DatePickerValueChangeDetails,
   ViewChangeDetails as DatePickerViewChangeDetails,

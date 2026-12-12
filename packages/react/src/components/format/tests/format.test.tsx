@@ -37,7 +37,7 @@ describe('Format', () => {
     const { container } = render(<ByteSizes />)
 
     expect(Array.from(container.querySelectorAll('span'), (el) => el.textContent)).toEqual([
-      '50 byte',
+      '50 B',
       '5 kB',
       '5 MB',
       '5 GB',

@@ -9,7 +9,7 @@ import { useFieldContext } from '../field/index.tsx'
 export interface UseEditableProps extends Optional<Omit<editable.Props, 'dir' | 'getRootNode'>, 'id'> {}
 export interface UseEditableReturn extends Accessor<editable.Api<PropTypes>> {}
 
-export const useEditable = (props?: MaybeAccessor<UseEditableProps>) => {
+export const useEditable = (props: MaybeAccessor<UseEditableProps>) => {
   const id = createUniqueId()
   const locale = useLocaleContext()
   const environment = useEnvironmentContext()
@@ -18,14 +18,11 @@ export const useEditable = (props?: MaybeAccessor<UseEditableProps>) => {
   const machineProps = createMemo<editable.Props>(() => ({
     id,
     ids: {
-      label: field?.().ids.label,
       input: field?.().ids.control,
     },
     dir: locale().dir,
     disabled: field?.().disabled,
-    invalid: field?.().invalid,
-    readOnly: field?.().readOnly,
-    required: field?.().required,
+    canEdit: field?.().readOnly ? () => false : undefined,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),
   }))

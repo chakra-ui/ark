@@ -16,7 +16,7 @@ export const Form = () => {
         alert(`Selected date: ${date}`)
       }}
     >
-      <DatePicker.Root className={styles.Root} name="date" isDateUnavailable={isWeekend}>
+      <DatePicker.Root className={styles.Root} name="date" unavailable={isWeekend}>
         <DatePicker.Label className={styles.Label}>Appointment date</DatePicker.Label>
         <DatePicker.Control className={styles.Control}>
           <DatePicker.Input className={styles.Input} />

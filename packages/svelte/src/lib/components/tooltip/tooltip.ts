@@ -1,4 +1,4 @@
-export type { OpenChangeDetails, TriggerValueChangeDetails } from '@zag-js/tooltip'
+export type { OpenChangeDetails, OpenChangeReason, TriggerValueChangeDetails } from '@zag-js/tooltip'
 export {
   default as Arrow,
   type TooltipArrowBaseProps as ArrowBaseProps,

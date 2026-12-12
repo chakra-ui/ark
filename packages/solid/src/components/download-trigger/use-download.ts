@@ -1,4 +1,4 @@
-import { type FileMimeType, downloadFile } from '@zag-js/file-utils'
+import { type FileMimeType, downloadFile } from '@zag-js/utils/file'
 import { isFunction } from '@zag-js/utils'
 import { useEnvironmentContext } from '../../providers/index.tsx'
 import type { MaybeAccessor, MaybePromise } from '../../types.ts'

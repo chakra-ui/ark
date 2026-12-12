@@ -22,18 +22,6 @@ export const useTour = (props: MaybeRefOrGetter<UseTourProps> = {}, emit?: EmitF
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localProps),
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localProps.onFocusOutside?.(details)
-      },
-      onInteractOutside: (details) => {
-        emit?.('interactOutside', details)
-        localProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localProps.onPointerDownOutside?.(details)
-      },
       onStatusChange: (details) => {
         emit?.('statusChange', details)
         localProps.onStatusChange?.(details)

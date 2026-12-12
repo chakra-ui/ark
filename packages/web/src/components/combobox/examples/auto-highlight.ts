@@ -31,7 +31,7 @@ const departments: Item[] = [
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-  <ark-combobox class="${styles.Root}" input-behavior="autohighlight">
+  <ark-combobox class="${styles.Root}" auto-highlight>
     <ark-combobox-label class="${styles.Label}">Department</ark-combobox-label>
     <ark-combobox-control class="${styles.Control}">
       <ark-combobox-input><input class="${styles.Input}" placeholder="e.g. Engineering" /></ark-combobox-input>

@@ -39,15 +39,15 @@
         "isRequired": true,
         "description": "Function called when the marquee completes one loop iteration."
       },
-      "pauseChange": {
-        "type": "[details: PauseStatusDetails]",
+      "playingChange": {
+        "type": "[details: PlayingChangeDetails]",
         "isRequired": true,
-        "description": "Function called when the pause status changes."
+        "description": "Function called when the marquee starts or stops playing."
       },
-      "update:paused": {
-        "type": "[paused: boolean]",
+      "update:playing": {
+        "type": "[playing: boolean]",
         "isRequired": true,
-        "description": "The callback fired when the paused state changes."
+        "description": "The callback fired when the playing state changes."
       }
     },
     "props": {
@@ -62,11 +62,11 @@
         "isRequired": false,
         "description": "Whether to automatically duplicate content to fill the container."
       },
-      "defaultPaused": {
+      "defaultPlaying": {
         "type": "boolean",
-        "defaultValue": "false",
+        "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the marquee is paused by default."
+        "description": "Whether the marquee is playing by default."
       },
       "delay": {
         "type": "number",
@@ -86,12 +86,16 @@
         "isRequired": false,
         "description": "The number of times to loop the animation (0 = infinite)."
       },
-      "paused": { "type": "boolean", "isRequired": false, "description": "Whether the marquee is paused." },
       "pauseOnInteraction": {
         "type": "boolean",
         "defaultValue": "false",
         "isRequired": false,
         "description": "Whether to pause the marquee on user interaction (hover, focus)."
+      },
+      "playing": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the marquee is playing. Hover and focus hold it without changing this."
       },
       "reverse": {
         "type": "boolean",

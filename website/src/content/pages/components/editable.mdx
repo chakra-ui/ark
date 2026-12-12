@@ -12,26 +12,25 @@ description: A component that allows users to edit text in place.
 
 ```tsx
 <Editable.Root>
-  <Editable.Label />
-  <Editable.Area>
-    <Editable.Input />
-    <Editable.Preview />
-  </Editable.Area>
-  <Editable.Control>
-    <Editable.EditTrigger />
-    <Editable.SubmitTrigger />
-    <Editable.CancelTrigger />
-  </Editable.Control>
+  <Editable.Input />
+  <Editable.Preview />
 </Editable.Root>
 ```
 
+`Editable.Root` renders no element. Wrap the parts in your own element, and render your own buttons for edit, save and
+cancel.
+
 ## Examples
+
+Keep the text in your own state. `getValueText` fills the input when editing starts, and `onCommit` hands you the new
+text. Render the text, with your own fallback, inside `Editable.Preview`, and name the input with `aria-label`.
 
 <Example id="basic" />
 
 ### Controlled
 
-Use `value` and `onValueChange` to control the value.
+Use `editingValue` and `onEditingValueChange` to control when editing starts and ends. A single field uses `""` while
+editing and `null` otherwise.
 
 <Example id="controlled" />
 
@@ -50,13 +49,15 @@ editing.
 
 ### Controls
 
-Build custom controls to toggle edit and read mode. A render prop exposes the internal state.
+Render your own buttons that call `edit()`, `commit()` and `cancel()`. Pressing a button counts as an interaction
+outside the input, which commits the edit, so call `preventDefault()` in `onInteractOutside` when the target is one of
+your buttons.
 
 <Example id="controls" />
 
 ### Textarea
 
-Use `asChild` on `Editable.Input` to render a textarea for multi-line editing.
+Use `render` on `Editable.Input` to render a textarea for multi-line editing. `Cmd + Enter` (or `Ctrl + Enter`) commits.
 
 <Example id="textarea" />
 
@@ -68,36 +69,31 @@ Wrap the editable in `Field` to wire up the label, helper text, error text, and 
 
 ## Guides
 
-### Auto-resizing
-
-Set `autoResize` to grow the editable with its content.
-
-```tsx
-<Editable.Root placeholder="Placeholder" autoResize>
-  {/*...*/}
-</Editable.Root>
-```
-
-### Max Length
-
-Use `maxLength` to cap the number of characters.
-
-```tsx
-<Editable.Root placeholder="Placeholder" autoResize maxLength={10}>
-  {/*...*/}
-</Editable.Root>
-```
-
 ### Double Click
 
-By default, edit mode starts when the preview is focused (by pointer or keyboard). Set `activationMode="dblclick"` to
-start it on double-click instead.
+By default, a click on the preview starts editing. Set `activationMode="dblclick"` to start on double-click instead, or
+`"manual"` to start only from `edit()` or `editingValue`.
+
+<Example id="double-click" />
+
+### Validation
+
+Return `false` from `validate` to keep the input open when the text is rejected.
 
 ```tsx
-<Editable.Root placeholder="Placeholder" activationMode="dblclick">
+<Editable.Root getValueText={() => title} validate={({ text }) => text.trim() !== ''} onCommit={save}>
   {/*...*/}
 </Editable.Root>
 ```
+
+### Auto-resizing
+
+Add `field-sizing: content` to the input to grow it with its content.
+
+### Read-only and Forms
+
+Return `false` from `canEdit` to show the text without editing it. Set `maxLength`, `aria-required` and `aria-invalid`
+on `Editable.Input` yourself, and render your own hidden input to submit the value with a form.
 
 ## API Reference
 

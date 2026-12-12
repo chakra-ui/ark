@@ -13,7 +13,7 @@ export const ComponentUnderTest = (props: TagsInput.RootProps) => {
                 <TagsInput.Item key={index} index={index} value={value}>
                   <TagsInput.ItemPreview>
                     <TagsInput.ItemText>{value}</TagsInput.ItemText>
-                    <TagsInput.ItemDeleteTrigger>Delete</TagsInput.ItemDeleteTrigger>
+                    <TagsInput.ItemRemoveTrigger>Delete</TagsInput.ItemRemoveTrigger>
                   </TagsInput.ItemPreview>
                   <TagsInput.ItemInput />
                 </TagsInput.Item>
@@ -42,7 +42,7 @@ export const TagsInputWithField = (props: Field.RootProps) => {
                   <TagsInput.Item key={index} index={index} value={value}>
                     <TagsInput.ItemPreview>
                       <TagsInput.ItemText>{value}</TagsInput.ItemText>
-                      <TagsInput.ItemDeleteTrigger>Delete</TagsInput.ItemDeleteTrigger>
+                      <TagsInput.ItemRemoveTrigger>Delete</TagsInput.ItemRemoveTrigger>
                     </TagsInput.ItemPreview>
                     <TagsInput.ItemInput />
                   </TagsInput.Item>

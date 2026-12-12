@@ -30,9 +30,8 @@
       },
       "time-zone": {
         "type": "string",
-        "defaultValue": "\"UTC\"",
         "isRequired": false,
-        "description": "The time zone to use"
+        "description": "The time zone that says what day today is, and the one `valueAsDate` uses.\nDefaults to the browser's. Pass the reader's when rendering on the server, so\ntoday is marked in the server HTML; otherwise it's marked once mounted."
       },
       "selection-mode": {
         "type": "SelectionMode",
@@ -77,11 +76,11 @@
         "isRequired": false,
         "description": "Whether to open the calendar when the input is clicked."
       },
-      "outside-day-selectable": {
+      "allow-outside-day-selection": {
         "type": "boolean",
         "defaultValue": "false",
         "isRequired": false,
-        "description": "Whether day outside the visible range can be selected."
+        "description": "Whether days from the months around the visible one can be selected."
       },
       "view": {
         "type": "DateView",
@@ -135,7 +134,7 @@
       "invalid": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether the date picker is invalid"
+        "description": "Whether the date picker is invalid. Defaults to whether the value holds a date\nthat `unavailable` refuses."
       },
       "name": {
         "type": "string",
@@ -214,10 +213,10 @@
         "isRequired": false,
         "description": "A function that creates a Calendar object for a given calendar identifier.\nEnables non-Gregorian calendar support (Persian, Buddhist, Islamic, etc.)\nwithout bundling all calendars by default."
       },
-      "isDateUnavailable": {
-        "type": "(date: DateValue, locale: string) => boolean",
+      "unavailable": {
+        "type": "DateMatchers",
         "isRequired": false,
-        "description": "Returns whether a date of the calendar is available."
+        "description": "The dates that can't be picked: a date, a `{ start, end }` span, `{ weekday: [0, 6] }`\n(0 is Sunday), a function, or a list of these."
       },
       "format": {
         "type": "(date: DateValue, details: LocaleDetails) => string",
@@ -379,6 +378,28 @@
     "tag": "ark-date-picker-label",
     "props": {
       "index": { "type": "number", "isRequired": false },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "RootState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "MonthSelect": {
+    "tag": "ark-date-picker-month-select",
+    "props": {
       "as-child": {
         "type": "boolean",
         "isRequired": false,
@@ -690,6 +711,39 @@
       }
     }
   },
+  "ValueText": {
+    "tag": "ark-date-picker-value-text",
+    "props": {
+      "placeholder": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Text to display when no date is selected."
+      },
+      "separator": {
+        "type": "string",
+        "defaultValue": "\", \"",
+        "isRequired": false,
+        "description": "The separator to use between multiple date values when using default rendering."
+      },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "RootState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
   "View": {
     "tag": "ark-date-picker-view",
     "props": {
@@ -737,6 +791,72 @@
   },
   "ViewTrigger": {
     "tag": "ark-date-picker-view-trigger",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "RootState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "WeekNumberCell": {
+    "tag": "ark-date-picker-week-number-cell",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "RootState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "WeekNumberHeaderCell": {
+    "tag": "ark-date-picker-week-number-header-cell",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "RootState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "YearSelect": {
+    "tag": "ark-date-picker-year-select",
     "props": {
       "as-child": {
         "type": "boolean",

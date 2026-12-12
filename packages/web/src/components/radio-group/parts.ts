@@ -37,12 +37,6 @@ export const RadioGroupLabel = definePart<radio.Api>({
   props: (api) => api.getLabelProps(),
 })
 
-export const RadioGroupIndicator = definePart<radio.Api>({
-  tag: 'ark-radio-group-indicator',
-  root,
-  props: (api) => api.getIndicatorProps(),
-})
-
 export const RadioGroupItem = itemPart(itemTag, (api, item) => api.getItemProps(item), wrapped('label'), [
   'value',
   'disabled',

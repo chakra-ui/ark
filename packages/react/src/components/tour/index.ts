@@ -1,12 +1,11 @@
 export { waitForElement, waitForElementValue, waitForPromise, type WaitOptions } from '@zag-js/tour'
 export { waitForEvent, type WaitForEventOptions } from './wait-for-event.ts'
 export type {
+  DismissDetails as TourDismissDetails,
+  Dismissable as TourDismissable,
   ElementIds as TourElementIds,
-  FocusOutsideEvent as TourFocusOutsideEvent,
-  InteractOutsideEvent as TourInteractOutsideEvent,
   IntlTranslations as TourIntlTranslations,
   Point as TourPoint,
-  PointerDownOutsideEvent as TourPointerDownOutsideEvent,
   ProgressTextDetails as TourProgressTextDetails,
   StatusChangeDetails as TourStatusChangeDetails,
   StepAction as TourStepAction,
@@ -19,9 +18,9 @@ export type {
   StepEffectArgs as TourStepEffectArgs,
   StepEffectCleanup as TourStepEffectCleanup,
   StepPlacement as TourStepPlacement,
-  StepsChangeDetails as TourStepsChangeDetails,
   StepStatus as TourStepStatus,
   StepType as TourStepType,
+  StepsChangeDetails as TourStepsChangeDetails,
 } from '@zag-js/tour'
 export {
   TourActionTrigger,

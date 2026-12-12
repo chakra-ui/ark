@@ -32,6 +32,6 @@
 
   <div class="hstack">
     <button class={button.Root} onclick={() => marquee().pause()}>Pause</button>
-    <button class={button.Root} onclick={() => marquee().resume()}>Resume</button>
+    <button class={button.Root} onclick={() => marquee().play()}>Play</button>
   </div>
 </div>

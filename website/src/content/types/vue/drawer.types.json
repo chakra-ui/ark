@@ -86,6 +86,164 @@
       }
     }
   },
+  "Root": {
+    "emits": {
+      "enterComplete": {
+        "type": "[]",
+        "isRequired": true,
+        "description": "Function called when the animation ends in the open state"
+      },
+      "exitComplete": {
+        "type": "[]",
+        "isRequired": true,
+        "description": "Function called when the animation ends in the closed state"
+      },
+      "openChange": {
+        "type": "[details: OpenChangeDetails]",
+        "isRequired": true,
+        "description": "Function called when the open state changes."
+      },
+      "snapPointChange": {
+        "type": "[details: SnapPointChangeDetails]",
+        "isRequired": true,
+        "description": "Callback fired when the snap point changes."
+      },
+      "triggerValueChange": {
+        "type": "[details: TriggerValueChangeDetails]",
+        "isRequired": true,
+        "description": "Callback when the active trigger value changes."
+      },
+      "update:open": {
+        "type": "[open: boolean]",
+        "isRequired": true,
+        "description": "The callback fired when the open state changes."
+      },
+      "update:snapPoint": {
+        "type": "[snapPoint: SnapPoint | null]",
+        "isRequired": true,
+        "description": "The callback fired when the snap point changes."
+      },
+      "update:triggerValue": {
+        "type": "[triggerValue: string | null]",
+        "isRequired": true,
+        "description": "The callback fired when the trigger value changes."
+      }
+    },
+    "props": {
+      "closeThreshold": {
+        "type": "number",
+        "defaultValue": "0.25",
+        "isRequired": false,
+        "description": "The threshold distance for dismissing the drawer."
+      },
+      "defaultOpen": { "type": "boolean", "isRequired": false, "description": "The initial open state of the drawer." },
+      "defaultSnapPoint": { "type": "SnapPoint", "isRequired": false },
+      "defaultTriggerValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The default trigger value (uncontrolled)."
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "`true`, or Escape and swipe only when `modal` is `false` or the role is `alertdialog`",
+        "isRequired": false,
+        "description": "Whether the user can dismiss the drawer with Escape, an outside press or a swipe. A function is asked on each\nattempt with its `reason`; return `false` to keep it open."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the drawer closes. Set `false` to leave focus where it is, or return `null` to focus\nthe trigger."
+      },
+      "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
+      "ids": {
+        "type": "ElementIds",
+        "isRequired": false,
+        "description": "The ids of the elements in the drawer. Useful for composition."
+      },
+      "initialFocusEl": {
+        "type": "false | (() => false | HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the drawer opens. Set or return `false` to leave focus where it is, or return `null` to\nfocus the first tabbable element in the content. A modal drawer focuses its content instead."
+      },
+      "lazyMount": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to enable lazy mounting"
+      },
+      "modal": {
+        "type": "ModalMode",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "How the drawer blocks the rest of the page while open:\n- `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers\n- `\"trap-focus\"`: traps focus, but the page stays usable\n- `false`: none of these"
+      },
+      "open": { "type": "boolean", "isRequired": false, "description": "Whether the drawer is open." },
+      "parentId": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
+      },
+      "persistentElements": {
+        "type": "(() => Element | null)[]",
+        "isRequired": false,
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
+      },
+      "preventDragOnScroll": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether to prevent dragging on scrollable elements.\nWhen enabled, the sheet will not start dragging if the user is interacting with a scrollable element."
+      },
+      "role": {
+        "type": "'dialog' | 'alertdialog'",
+        "defaultValue": "\"dialog\"",
+        "isRequired": false,
+        "description": "The sheet's role"
+      },
+      "snapPoint": { "type": "SnapPoint", "isRequired": false, "description": "The currently active snap point." },
+      "snapPoints": {
+        "type": "SnapPoint[]",
+        "defaultValue": "[1]",
+        "isRequired": false,
+        "description": "The snap points of the drawer.\nArray of numbers or strings representing the snap points."
+      },
+      "snapToSequentialPoints": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the drawer should snap to sequential points when swiping."
+      },
+      "stack": {
+        "type": "DrawerStack",
+        "isRequired": false,
+        "description": "Optional external store for coordinating app-level drawer stack visuals\n(e.g. indent and background layers)."
+      },
+      "swipeDirection": {
+        "type": "SwipeDirection",
+        "defaultValue": "\"down\"",
+        "isRequired": false,
+        "description": "The direction in which the drawer can be swiped."
+      },
+      "swipeVelocityThreshold": {
+        "type": "number",
+        "defaultValue": "700",
+        "isRequired": false,
+        "description": "The threshold velocity (in pixels/s) for closing the drawer."
+      },
+      "translations": { "type": "IntlTranslations", "isRequired": false, "description": "Localized text" },
+      "triggerValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The value of the trigger that currently controls the drawer."
+      },
+      "unmountOnExit": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to unmount on exit."
+      }
+    }
+  },
   "RootProvider": {
     "props": {
       "value": { "type": "DrawerApi<PropTypes>", "isRequired": true },

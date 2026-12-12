@@ -10,7 +10,7 @@ import type {
   TagsInputHiddenInput,
   TagsInputInput,
   TagsInputItem,
-  TagsInputItemDeleteTrigger,
+  TagsInputItemRemoveTrigger,
   TagsInputItemInput,
   TagsInputItemPreview,
   TagsInputItemText,
@@ -20,7 +20,7 @@ import type {
 export type { Api as TagsInputApi } from '@zag-js/tags-input'
 export interface TagsInputElement
   extends
-    ActionMethods<Api, 'addValue' | 'clearValue'>,
+    ActionMethods<Api, 'addValue' | 'removeValue' | 'clearValue'>,
     RootElement<Api, Props>,
     FunctionProperties<Props>,
     Pick<Props, 'ids' | 'translations' | 'delimiter'>,
@@ -37,7 +37,7 @@ declare global {
     'ark-tags-input-item-preview': InstanceType<typeof TagsInputItemPreview>
     'ark-tags-input-item-text': InstanceType<typeof TagsInputItemText>
     'ark-tags-input-item-input': InstanceType<typeof TagsInputItemInput>
-    'ark-tags-input-item-delete-trigger': InstanceType<typeof TagsInputItemDeleteTrigger>
+    'ark-tags-input-item-remove-trigger': InstanceType<typeof TagsInputItemRemoveTrigger>
     'ark-tags-input-label': InstanceType<typeof TagsInputLabel>
   }
 }

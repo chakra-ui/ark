@@ -198,30 +198,15 @@
         "isRequired": true,
         "description": "Function called when the animation ends in the closed state"
       },
-      "focusOutside": {
-        "type": "[event: FocusOutsideEvent]",
-        "isRequired": true,
-        "description": "Function called when the focus is moved outside the component"
-      },
       "formatChange": {
         "type": "[details: FormatChangeDetails]",
         "isRequired": true,
         "description": "Function called when the color format changes"
       },
-      "interactOutside": {
-        "type": "[event: InteractOutsideEvent]",
-        "isRequired": true,
-        "description": "Function called when an interaction happens outside the component"
-      },
       "openChange": {
         "type": "[details: OpenChangeDetails]",
         "isRequired": true,
         "description": "Handler that is called when the user opens or closes the color picker."
-      },
-      "pointerDownOutside": {
-        "type": "[event: PointerDownOutsideEvent]",
-        "isRequired": true,
-        "description": "Function called when the pointer is pressed down outside the component"
       },
       "update:format": {
         "type": "[format: ColorFormat]",
@@ -229,7 +214,7 @@
         "description": "The callback fired when the format changes."
       },
       "update:modelValue": {
-        "type": "[value: Color]",
+        "type": "[value: ColorType]",
         "isRequired": true,
         "description": "The callback fired when the model value changes."
       },
@@ -273,12 +258,23 @@
         "description": "The initial open state of the color picker when rendered.\nUse when you don't need to control the open state of the color picker."
       },
       "defaultValue": {
-        "type": "Color",
+        "type": "ColorType",
         "defaultValue": "#000000",
         "isRequired": false,
         "description": "The initial color value when rendered.\nUse when you don't need to control the color value of the color picker."
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the color picker is disabled" },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus. A function is asked on each attempt with\nits `reason` and `target`; return `false` to keep it open."
+      },
+      "finalFocusEl": {
+        "type": "() => HTMLElement | null",
+        "isRequired": false,
+        "description": "The element to focus when the color picker closes. Return `null` to focus the trigger."
+      },
       "format": { "type": "ColorFormat", "isRequired": false, "description": "The controlled color format to use" },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
@@ -305,18 +301,16 @@
         "isRequired": false,
         "description": "The current locale. Based on the BCP 47 definition."
       },
-      "modelValue": { "type": "Color", "isRequired": false, "description": "The v-model value of the color picker" },
+      "modelValue": {
+        "type": "ColorType",
+        "isRequired": false,
+        "description": "The v-model value of the color picker"
+      },
       "name": { "type": "string", "isRequired": false, "description": "The name for the form input" },
       "open": {
         "type": "boolean",
         "isRequired": false,
         "description": "The controlled open state of the color picker"
-      },
-      "openAutoFocus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to auto focus the color picker when it is opened"
       },
       "positioning": {
         "type": "PositioningOptions",
@@ -387,7 +381,7 @@
   },
   "Swatch": {
     "props": {
-      "value": { "type": "string | Color", "isRequired": true, "description": "The color value" },
+      "value": { "type": "string | ColorType", "isRequired": true, "description": "The color value" },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -402,13 +396,18 @@
   },
   "SwatchTrigger": {
     "props": {
-      "value": { "type": "string | Color", "isRequired": true, "description": "The color value" },
+      "value": { "type": "string | ColorType", "isRequired": true, "description": "The color value" },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
       },
-      "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the swatch trigger is disabled" }
+      "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the swatch trigger is disabled" },
+      "label": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The swatch's accessible name. Defaults to `translations.swatchTriggerLabel`"
+      }
     }
   },
   "TransparencyGrid": {

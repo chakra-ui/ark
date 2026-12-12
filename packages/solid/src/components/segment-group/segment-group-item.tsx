@@ -1,6 +1,7 @@
-import type { ItemProps, ItemState } from '@zag-js/radio-group'
+import type { ItemProps, ItemState } from '@zag-js/segmented-control'
 import { mergeProps } from '@zag-js/solid'
 import { createMemo } from 'solid-js'
+import type { Assign } from '../../types.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useSegmentGroupContext } from './use-segment-group-context.ts'
@@ -9,8 +10,8 @@ import { SegmentGroupItemPropsProvider } from './use-segment-group-item-props-co
 
 export interface SegmentGroupItemState extends ItemState {}
 
-export interface SegmentGroupItemBaseProps extends ItemProps, PolymorphicProps<'label', SegmentGroupItemState> {}
-export interface SegmentGroupItemProps extends HTMLProps<'label'>, SegmentGroupItemBaseProps {}
+export interface SegmentGroupItemBaseProps extends ItemProps, PolymorphicProps<'button', SegmentGroupItemState> {}
+export interface SegmentGroupItemProps extends Assign<HTMLProps<'button'>, SegmentGroupItemBaseProps> {}
 
 export const SegmentGroupItem = (props: SegmentGroupItemProps) => {
   const [itemProps, localProps] = createSplitProps<ItemProps>()(props, ['value', 'disabled', 'invalid'])
@@ -23,7 +24,7 @@ export const SegmentGroupItem = (props: SegmentGroupItemProps) => {
   return (
     <SegmentGroupItemPropsProvider value={itemProps}>
       <SegmentGroupItemProvider value={itemState}>
-        <ark.label {...mergedProps} state={segmentGroup().getItemState(itemProps)} />
+        <ark.button {...mergedProps} state={segmentGroup().getItemState(itemProps)} />
       </SegmentGroupItemProvider>
     </SegmentGroupItemPropsProvider>
   )

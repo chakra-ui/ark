@@ -3,7 +3,7 @@ import { useLocaleContext } from '$lib/providers/locale'
 import type { Accessor } from '$lib/types'
 import { isPageListCollection, type PageListCollection } from '@zag-js/collection'
 import * as combobox from '@zag-js/combobox'
-import { createFuzzySearch } from '@zag-js/fuzzy'
+import { createFuzzySearch } from '@zag-js/utils/search'
 import { type PropTypes, mergeProps, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import type { CollectionItem, ListCollection } from '../collection/index.ts'
@@ -162,7 +162,7 @@ export const useCommand = <T extends CollectionItem>(props: MaybeFunction<UseCom
       collection: filteredCollection,
       inline: true,
       allowCustomValue: true,
-      inputBehavior: 'autohighlight',
+      autoHighlight: true,
       selectionBehavior: 'preserve',
       value: noValue,
       onInputValueChange(details) {

@@ -32,7 +32,7 @@ test('the locale comes from the closest lang attribute', () => {
 test('byte sizes pick a unit for each value', () => {
   mount(ByteSizes)
 
-  expect(texts('ark-format-byte')).toEqual(['50 byte', '5 kB', '5 MB', '5 GB'])
+  expect(texts('ark-format-byte')).toEqual(['50 B', '5 kB', '5 MB', '5 GB'])
 })
 
 test('each byte value follows the language around it', () => {

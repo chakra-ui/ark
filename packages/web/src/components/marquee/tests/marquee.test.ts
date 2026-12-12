@@ -33,16 +33,19 @@ test('marquee keeps one copy of the content per content count, hidden from assis
   }
 })
 
-test('marquee pauses and resumes through the paused property', async () => {
+test('marquee pauses and plays through the playing property', async () => {
   mount(ProgrammaticControl)
   const root = document.querySelector('ark-marquee')!
   await waitFor(() => expect(root.api).toBeDefined())
-  expect(root.paused).toBe(false)
+  expect(root.playing).toBe(true)
+  expect(root).toHaveAttribute('data-playing')
   await user.click(screen.getByRole('button', { name: 'Pause' }))
-  await waitFor(() => expect(root.paused).toBe(true))
+  await waitFor(() => expect(root.playing).toBe(false))
   expect(root).toHaveAttribute('data-paused')
-  await user.click(screen.getByRole('button', { name: 'Resume' }))
-  await waitFor(() => expect(root.paused).toBe(false))
+  expect(root).not.toHaveAttribute('data-playing')
+  await user.click(screen.getByRole('button', { name: 'Play' }))
+  await waitFor(() => expect(root.playing).toBe(true))
+  expect(root).not.toHaveAttribute('data-paused')
 })
 
 test('marquee edges get their side', async () => {

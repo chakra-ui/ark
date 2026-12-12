@@ -87,9 +87,15 @@ export interface RootProps {
    */
   modelValue?: string[]
   /**
-   * The name attribute for the input. Useful for form submissions
+   * The `name` each tag submits under. Render one `getHiddenInputProps({ value })` per tag.
    */
   name?: string
+  /**
+   * Function to normalize a tag before it's validated and added, such as trimming or lowercasing it.
+   * @default (value) => value.trim()
+   * @example (value) => value.toLowerCase().trim()
+   */
+  normalizeValue?: (value: string) => string
   /**
    * The placeholder text for the input
    */
@@ -103,13 +109,6 @@ export interface RootProps {
    */
   required?: boolean
   /**
-   * Function to sanitize the tag value before adding.
-   * Useful for trimming whitespace, normalizing case, or stripping special characters.
-   * @default (value) => value.trim()
-   * @example (value) => value.toLowerCase().trim()
-   */
-  sanitizeValue?: (value: string) => string
-  /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */
   translations?: tagsInput.IntlTranslations
@@ -122,10 +121,6 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: tagsInput.FocusOutsideEvent]
-  /**
    * Callback fired when a tag is highlighted by pointer or keyboard navigation
    */
   highlightChange: [details: tagsInput.HighlightChangeDetails]
@@ -134,13 +129,9 @@ export type RootEmits = {
    */
   inputValueChange: [details: tagsInput.InputValueChangeDetails]
   /**
-   * Function called when an interaction happens outside the component
+   * Called when a press or focus happens outside, before the input blurs. Call `preventDefault()` to keep it focused.
    */
-  interactOutside: [event: tagsInput.InteractOutsideEvent]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: tagsInput.PointerDownOutsideEvent]
+  interactOutside: [details: tagsInput.InteractOutsideDetails]
   /**
    * Callback fired when the tag values is updated
    */

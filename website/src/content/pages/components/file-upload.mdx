@@ -23,7 +23,7 @@ description: A component that is used to upload multiple files.
       </FileUpload.ItemPreview>
       <FileUpload.ItemName />
       <FileUpload.ItemSizeText />
-      <FileUpload.ItemDeleteTrigger />
+      <FileUpload.ItemRemoveTrigger />
     </FileUpload.Item>
   </FileUpload.ItemGroup>
   <FileUpload.ClearTrigger />
@@ -34,6 +34,17 @@ description: A component that is used to upload multiple files.
 ## Examples
 
 <Example id="basic" />
+
+### Multiple Files
+
+Set `multiple` to choose more than one file. `maxFiles` caps the list. Without `multiple`, a new file replaces the
+current one.
+
+```tsx
+<FileUpload.Root multiple maxFiles={5}>
+  {/* ... */}
+</FileUpload.Root>
+```
 
 ### Initial Files
 
@@ -59,7 +70,8 @@ Set `directory` to upload whole folders. Read file paths from `file.webkitRelati
 
 <Example id="directory-upload" />
 
-> For directories with many files, raise or remove `maxFiles` to avoid rejections.
+> `directory` turns on `multiple`. For directories with many files, raise or remove `maxFiles` to keep files from being
+> rejected.
 
 ### Accepted File Types
 
@@ -69,8 +81,9 @@ Use `accept` to restrict file types by MIME type (`image/png`) or extension (`.p
 
 ### Error Handling
 
-Set constraints with `maxFiles`, `maxFileSize`, `minFileSize`, and `accept`. Rejected files include error codes like
-`TOO_MANY_FILES`, `FILE_INVALID_TYPE`, `FILE_TOO_LARGE`, or `FILE_EXISTS`.
+Set constraints with `maxFiles`, `maxFileSize`, `minFileSize`, and `accept`. When more files arrive than fit, the first
+valid ones are kept and the rest are rejected. Rejected files include error codes like `TOO_MANY_FILES`,
+`FILE_INVALID_TYPE`, `FILE_TOO_LARGE`, `FILE_EXISTS`, or `TRANSFORM_FAILED`.
 
 <Example id="error-handling" />
 
@@ -147,13 +160,13 @@ Set `allowDrop={false}` to disable drag-and-drop.
 <FileUpload.Root allowDrop={false}>{/* ... */}</FileUpload.Root>
 ```
 
-### Prevent Document Drop
+### Page Drop Behavior
 
-Dropping files outside the dropzone doesn't navigate away by default. Set `preventDocumentDrop={false}` to turn this
-off.
+Dropping files outside the dropzone doesn't navigate away by default. Set `pageDropBehavior` to `"accept"` to add files
+dropped anywhere on the page, or to `"allow"` to leave them to the browser.
 
 ```tsx
-<FileUpload.Root preventDocumentDrop={false}>{/* ... */}</FileUpload.Root>
+<FileUpload.Root pageDropBehavior="accept">{/* ... */}</FileUpload.Root>
 ```
 
 ### Prevent Double Open

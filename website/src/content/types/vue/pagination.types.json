@@ -104,6 +104,11 @@
         "isRequired": false,
         "description": "The initial number of data items per page when rendered.\nUse when you don't need to control the page size of the pagination."
       },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether pressing the items and triggers does nothing. The API still changes the page."
+      },
       "getPageUrl": {
         "type": "(details: PageUrlDetails) => string",
         "isRequired": false,

@@ -43,6 +43,11 @@ const picker = () => document.querySelector('ark-date-picker')!
 
 const day = (label: RegExp | string) => screen.getByRole('button', { name: label })
 
+const describedAs = (description: RegExp | string) => (_name: string, el: Element) => {
+  const value = el.getAttribute('aria-description') ?? ''
+  return typeof description === 'string' ? value === description : description.test(value)
+}
+
 const input = (index = 0) => document.querySelectorAll<HTMLInputElement>('ark-date-picker-input input')[index]
 
 const setup = async (example: (root: HTMLElement) => void) => {
@@ -71,7 +76,7 @@ test('the trigger opens and closes the calendar', async () => {
   expect(trigger).toHaveAccessibleName('Close calendar')
   await waitFor(() => expect(day('Choose Saturday, March 15, 2025')).toHaveFocus())
   expect(day('Choose Saturday, March 15, 2025')).toHaveAttribute('data-today', '')
-  expect(screen.getByRole('button', { name: 'Switch to month view' })).toHaveTextContent('March 2025')
+  expect(screen.getByRole('button', { name: describedAs('Switch to month view') })).toHaveTextContent('March 2025')
 
   await user.click(trigger)
 
@@ -126,7 +131,7 @@ test('arrow keys, Page Up/Down, Home and End move focus through the grid and Ent
 
   await user.keyboard('{PageDown}')
   await waitFor(() => expect(day(/April 15, 2025/)).toHaveFocus())
-  expect(screen.getByRole('button', { name: 'Switch to month view' })).toHaveTextContent('April 2025')
+  expect(screen.getByRole('button', { name: describedAs('Switch to month view') })).toHaveTextContent('April 2025')
 
   await user.keyboard('{PageUp}')
   await waitFor(() => expect(day(/March 15, 2025/)).toHaveFocus())
@@ -152,7 +157,7 @@ test('the previous and next triggers change the visible month', async () => {
   await user.click(screen.getByRole('button', { name: 'Switch to next month' }))
 
   await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'Switch to month view' })).toHaveTextContent('April 2025'),
+    expect(screen.getByRole('button', { name: describedAs('Switch to month view') })).toHaveTextContent('April 2025'),
   )
   expect(visiblerangechange).toHaveBeenCalled()
 
@@ -160,7 +165,9 @@ test('the previous and next triggers change the visible month', async () => {
   await user.click(screen.getByRole('button', { name: 'Switch to previous month' }))
 
   await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'Switch to month view' })).toHaveTextContent('February 2025'),
+    expect(screen.getByRole('button', { name: describedAs('Switch to month view') })).toHaveTextContent(
+      'February 2025',
+    ),
   )
 })
 
@@ -279,7 +286,7 @@ test('the view trigger switches from days to months to years and picking drills 
   picker().addEventListener('viewchange', viewchange)
   await open()
 
-  await user.click(screen.getByRole('button', { name: 'Switch to month view' }))
+  await user.click(screen.getByRole('button', { name: describedAs('Switch to month view') }))
 
   await waitFor(() => expect(picker().view).toBe('month'))
   expect(viewchange.mock.lastCall?.[0].detail.view).toBe('month')
@@ -287,7 +294,7 @@ test('the view trigger switches from days to months to years and picking drills 
   expect(months).toBeVisible()
   expect(document.querySelector('ark-date-picker-view[view="day"]')).not.toBeVisible()
 
-  await user.click(within(months).getByRole('button', { name: 'Switch to year view' }))
+  await user.click(within(months).getByRole('button', { name: describedAs('Switch to year view') }))
 
   await waitFor(() => expect(picker().view).toBe('year'))
   const years = document.querySelector<HTMLElement>('ark-date-picker-view[view="year"]')!
@@ -298,7 +305,7 @@ test('the view trigger switches from days to months to years and picking drills 
   await user.click(within(months).getByRole('button', { name: /^June/ }))
 
   await waitFor(() => expect(picker().view).toBe('day'))
-  expect(screen.getByRole('button', { name: 'Switch to month view' })).toHaveTextContent('June 2027')
+  expect(screen.getByRole('button', { name: describedAs('Switch to month view') })).toHaveTextContent('June 2027')
 })
 
 test('the locale formats the input and orders the week', async () => {
@@ -307,7 +314,7 @@ test('the locale formats the input and orders the week', async () => {
 
   const headers = document.querySelectorAll('ark-date-picker-view[view="day"] ark-date-picker-table-header')
   expect(headers[0]).toHaveTextContent('Mo')
-  expect(screen.getByRole('button', { name: /^Switch to month view/ })).toHaveTextContent('März 2025')
+  expect(screen.getByRole('button', { name: describedAs(/^Switch to month view/) })).toHaveTextContent('März 2025')
 
   await user.click(day(/20\. März 2025/))
 

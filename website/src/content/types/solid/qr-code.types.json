@@ -94,6 +94,17 @@
         "isRequired": false,
         "description": "The qr code encoding options."
       },
+      "excavate": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether to clear the modules under the overlay, so a logo doesn't sit on top of data.\nRaise `encoding.ecc` to keep the code scannable."
+      },
+      "finderMode": {
+        "type": "FinderMode",
+        "defaultValue": "\"merged\"",
+        "isRequired": false,
+        "description": "Where to draw the corner markers. `merged` draws them in the pattern; `separate` draws them in the\nfinder and finder dot parts, so they can be styled on their own."
+      },
       "id": { "type": "string", "isRequired": false },
       "ids": { "type": "ElementIds", "isRequired": false, "description": "The element ids." },
       "onValueChange": {
@@ -107,6 +118,11 @@
         "type": "RenderFn<'div', EmptyState>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
+      },
+      "shape": {
+        "type": "QrCodeShapes",
+        "isRequired": false,
+        "description": "The shapes of the data modules and the corner markers."
       },
       "value": { "type": "string", "isRequired": false, "description": "The controlled value to encode." }
     }

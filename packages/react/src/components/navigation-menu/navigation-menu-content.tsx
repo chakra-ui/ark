@@ -42,8 +42,8 @@ export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuCo
     </PresenceProvider>
   )
 
-  const viewportNode = api.isViewportRendered ? api.getViewportNode() : null
-  if (api.isViewportRendered && viewportNode) {
+  const viewportNode = api.hasViewport ? api.getViewportNode() : null
+  if (api.hasViewport && viewportNode) {
     return (
       <>
         <div {...api.getViewportProxyProps(contentProps)} />

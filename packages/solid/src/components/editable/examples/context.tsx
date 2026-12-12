@@ -1,30 +1,26 @@
 import { Editable } from '@ark-ui/solid/editable'
-import { PencilIcon } from 'lucide-solid'
-import { Show } from 'solid-js'
+import { createSignal } from 'solid-js'
 import styles from 'styles/editable.module.css'
 
-export const Context = () => (
-  <Editable.Root class={styles.Root} placeholder="Enter text..." defaultValue="Hello World">
-    <Editable.Label class={styles.Label}>Label</Editable.Label>
-    <Editable.Area class={styles.Area}>
-      <Editable.Input class={styles.Input} />
-      <Editable.Preview class={styles.Preview} />
-    </Editable.Area>
-    <Editable.Context>
-      {(editable) => (
-        <Show
-          when={editable().editing}
-          fallback={
-            <Editable.Control class={styles.Control}>
-              <Editable.EditTrigger class={styles.EditTrigger}>
-                <PencilIcon />
-              </Editable.EditTrigger>
-            </Editable.Control>
-          }
-        >
-          <span class={styles.HelperText}>Enter to save, Esc to cancel</span>
-        </Show>
-      )}
-    </Editable.Context>
-  </Editable.Root>
-)
+export const Context = () => {
+  const [value, setValue] = createSignal('Hello World')
+
+  return (
+    <Editable.Root getValueText={() => value()} onCommit={(details) => setValue(details.text)}>
+      <div class={styles.Root}>
+        <span class={styles.Label}>Title</span>
+        <div class={styles.Area}>
+          <Editable.Input class={styles.Input} aria-label="Title" placeholder="Enter text..." />
+          <Editable.Preview class={styles.Preview}>{value() || 'Enter text...'}</Editable.Preview>
+        </div>
+        <Editable.Context>
+          {(editable) => (
+            <span class={styles.HelperText}>
+              {editable().editing ? 'Enter to save, Esc to cancel' : 'Click the text to edit'}
+            </span>
+          )}
+        </Editable.Context>
+      </div>
+    </Editable.Root>
+  )
+}

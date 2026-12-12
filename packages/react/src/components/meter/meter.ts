@@ -1,9 +1,4 @@
-export type {
-  IntlTranslations,
-  MeterValueState as ValueState,
-  ValueChangeDetails,
-  ValueTranslationDetails,
-} from '@zag-js/meter'
+export type { IntlTranslations, MeterValueState as ValueState, ValueTranslationDetails } from '@zag-js/meter'
 export { MeterContext as Context, type MeterContextProps as ContextProps } from './meter-context.tsx'
 export {
   MeterIndicator as Indicator,

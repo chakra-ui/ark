@@ -62,6 +62,11 @@
         "isRequired": false,
         "description": "The orientation of the tabs. Can be `horizontal` or `vertical`\n- `horizontal`: only left and right arrow key navigation will work.\n- `vertical`: only up and down arrow key navigation will work."
       },
+      "previewOnHover": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the indicator moves to the hovered tab as a preview. It goes back to the selected tab\nwhen the pointer leaves the list. Hovering doesn't change the value."
+      },
       "ref": { "type": "Element", "isRequired": false },
       "render": {
         "type": "Snippet<[PropsFn<'div'>, EmptyState]>",
@@ -84,7 +89,7 @@
         "type": "boolean",
         "defaultValue": "false",
         "isRequired": false,
-        "description": "Whether the tabs use virtual focus instead of roving tabindex.\n\nWhen `true`, triggers receive no DOM focus — arrow keys update `focusedValue`\nand all triggers remain `tabIndex: -1`. Useful when tabs live inside another\nwidget that manages focus (e.g. a combobox)."
+        "description": "Whether the tabs use virtual focus instead of roving tabindex.\n\nWhen `true`, triggers receive no DOM focus: arrow keys update `focusedValue`\nand all triggers remain `tabIndex: -1`. Useful when tabs live inside another\nwidget that manages focus (e.g. a combobox)."
       }
     }
   },

@@ -10,7 +10,8 @@ export type {
   DigitSegment as NumberFlowDigitSegment,
   Segment as NumberFlowSegment,
   SymbolSegment as NumberFlowSymbolSegment,
-  ValueChangeDetails as NumberFlowValueChangeDetails,
+  SpinDetails as NumberFlowSpinDetails,
+  SpinMode as NumberFlowSpinMode,
 } from '@zag-js/number-flow'
 export interface NumberFlowElement
   extends

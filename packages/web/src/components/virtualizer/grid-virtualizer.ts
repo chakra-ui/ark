@@ -1,9 +1,9 @@
-import type { GridVirtualizerOptions, VirtualColumn, VirtualRow } from '@zag-js/virtualizer'
+import type { VirtualColumn, VirtualRow } from '@zag-js/virtualizer'
 
-import { createGridVirtualizer, type CreateGridVirtualizerReturn } from './create.js'
+import { createGridVirtualizer, type CreateGridVirtualizerOptions, type CreateGridVirtualizerReturn } from './create.js'
 import { adoptDisplay, asChild } from '../../utils/define.js'
 
-import { composed, contentOf, defined, number, reuse, templateOf } from './dom.js'
+import { composed, contentOf, defined, number, reuse, templateOf, withoutSemantics } from './dom.js'
 import { renderVirtualItems, spreadVirtualizerProps } from './render.js'
 
 export interface VirtualCell {
@@ -18,7 +18,7 @@ export class GridVirtualizerElement extends HTMLElement {
 
   renderCell?: (element: HTMLElement, cell: VirtualCell) => void
 
-  #options: Partial<GridVirtualizerOptions> = {}
+  #options: Partial<CreateGridVirtualizerOptions> = {}
   #virtualizer: CreateGridVirtualizerReturn | undefined
   #cleanup: VoidFunction | undefined
 
@@ -26,16 +26,16 @@ export class GridVirtualizerElement extends HTMLElement {
     return this.#virtualizer
   }
 
-  get options(): Partial<GridVirtualizerOptions> {
+  get options(): Partial<CreateGridVirtualizerOptions> {
     return this.#options
   }
 
-  set options(value: Partial<GridVirtualizerOptions>) {
+  set options(value: Partial<CreateGridVirtualizerOptions>) {
     this.#options = value
     this.#update()
   }
 
-  #resolve(): GridVirtualizerOptions {
+  #resolve(): CreateGridVirtualizerOptions {
     const rowSize = number(this, 'estimated-row-size') ?? 40
     const columnSize = number(this, 'estimated-column-size') ?? 120
 
@@ -50,7 +50,7 @@ export class GridVirtualizerElement extends HTMLElement {
         gap: number(this, 'gap'),
       }),
       ...this.#options,
-    } as GridVirtualizerOptions
+    } as CreateGridVirtualizerOptions
   }
 
   connectedCallback() {
@@ -68,32 +68,24 @@ export class GridVirtualizerElement extends HTMLElement {
         const target = asChild(nextCell.element) ?? nextCell.element
         if (nextCell.fresh) this.renderCell?.(target, { row: row.row, column: column.column })
 
-        spreadVirtualizerProps(target, {
-          ...(target === nextCell.element ? virtualizer.getCellAriaAttrs(row.row, column.column) : {}),
-          style: virtualizer.getCellStyleInRow(column),
-        })
+        const cellProps = virtualizer.getCellProps(row, column)
+        spreadVirtualizerProps(target, target === nextCell.element ? cellProps : withoutSemantics(cellProps))
 
         return nextCell.element
       }
 
-      spreadVirtualizerProps(next, {
-        ...virtualizer.getRowAriaAttrs(row.row),
-        style: virtualizer.getRowStyle(row),
-      })
+      spreadVirtualizerProps(next, virtualizer.getRowProps(row))
       renderVirtualItems(next, row.columns, (column) => column.column, renderCell)
 
       return next
     }
 
     const render = () => {
-      spreadVirtualizerProps(content, { style: virtualizer.getContentStyle() })
+      const rootProps = virtualizer.getRootProps()
+      spreadVirtualizerProps(this, composed(this) ? withoutSemantics(rootProps) : rootProps)
+      spreadVirtualizerProps(content, virtualizer.getContentProps())
       renderVirtualItems(content, virtualizer.getVirtualRows(), (row) => row.row, renderRow)
     }
-
-    spreadVirtualizerProps(this, {
-      ...(composed(this) ? {} : virtualizer.getContainerAriaAttrs()),
-      style: virtualizer.getContainerStyle(),
-    })
 
     this.#virtualizer = virtualizer
     const unsubscribe = virtualizer.subscribe(render)

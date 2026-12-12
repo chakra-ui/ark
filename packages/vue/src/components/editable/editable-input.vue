@@ -1,9 +1,7 @@
 <script lang="ts">
-import type { RootState } from '@zag-js/editable'
 import type { InputHTMLAttributes } from 'vue'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
 
-export interface EditableInputState extends RootState {}
 export interface EditableInputBaseProps extends PolymorphicProps {}
 export interface EditableInputProps
   extends
@@ -22,7 +20,7 @@ import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
 defineProps<EditableInputProps>()
 
-defineSlots<PolymorphicSlots<EditableInputState>>()
+defineSlots<PolymorphicSlots>()
 const editable = useEditableContext()
 const field = useFieldContext()
 
@@ -32,8 +30,9 @@ useForwardExpose()
 <template>
   <ark.input
     :aria-describedby="field?.ariaDescribedby"
+    :aria-invalid="field?.invalid || undefined"
+    :aria-required="field?.required || undefined"
     v-bind="editable.getInputProps()"
-    :state="editable.getRootState()"
     :as-child="asChild"
   >
     <template v-if="$slots.render" #render="scope">

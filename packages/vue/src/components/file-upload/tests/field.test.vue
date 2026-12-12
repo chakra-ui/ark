@@ -7,7 +7,7 @@ const props = defineProps<FieldRootProps>()
 
 <template>
   <Field.Root v-bind="props">
-    <FileUpload.Root :maxFiles="5">
+    <FileUpload.Root multiple :maxFiles="5">
       <FileUpload.Label>Label</FileUpload.Label>
       <FileUpload.Dropzone>Drag your files here</FileUpload.Dropzone>
       <FileUpload.Trigger>Select</FileUpload.Trigger>

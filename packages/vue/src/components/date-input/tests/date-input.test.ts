@@ -56,7 +56,7 @@ describe('Date Input', () => {
 
   it('should sync hidden input value when date is entered', async () => {
     render(ComponentUnderTest, { props: { name: 'date', defaultValue: [parseDate('2024-06-15')] } })
-    const hiddenInput = document.querySelector('input[type="hidden"]')
+    const hiddenInput = document.querySelector('input[data-date-input-hidden-input]')
     expect(hiddenInput).toHaveValue('6/15/2024')
   })
 
@@ -112,9 +112,11 @@ describe('Date Input', () => {
       },
     })
 
-    const hiddenInputs = document.querySelectorAll<HTMLInputElement>('input[type="hidden"]')
+    const hiddenInputs = document.querySelectorAll<HTMLInputElement>('input[data-date-input-hidden-input]')
     expect(hiddenInputs).toHaveLength(2)
     expect(hiddenInputs[0]).toHaveValue('6/15/2024')
     expect(hiddenInputs[1]).toHaveValue('6/20/2024')
+    expect(hiddenInputs[0]).toHaveAttribute('name', 'date')
+    expect(hiddenInputs[1]).toHaveAttribute('name', 'date')
   })
 })

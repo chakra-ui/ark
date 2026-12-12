@@ -175,6 +175,18 @@
   },
   "Root": {
     "props": {
+      "allowOutsideDaySelection": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether days from the months around the visible one can be selected."
+      },
+      "allowUnavailableInRange": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether a range can span unavailable dates. They can never be its start or end."
+      },
       "asChild": {
         "type": "Snippet<[PropsFn<'div'>]>",
         "isRequired": false,
@@ -213,6 +225,11 @@
         "description": "The default view of the calendar"
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the calendar is disabled." },
+      "finalFocusEl": {
+        "type": "false | (() => HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the date picker closes. Set `false` to leave focus where it is, or return `null` to\nfocus the trigger or input."
+      },
       "fixedWeeks": {
         "type": "boolean",
         "isRequired": false,
@@ -235,12 +252,16 @@
         "isRequired": false,
         "description": "Whether to synchronize the present change immediately or defer it to the next frame"
       },
-      "inline": { "type": "boolean", "isRequired": false, "description": "Whether to render the date picker inline" },
-      "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the date picker is invalid" },
-      "isDateUnavailable": {
-        "type": "(date: DateValue, locale: string) => boolean",
+      "initialFocusEl": {
+        "type": "false | (() => false | HTMLElement | null)",
         "isRequired": false,
-        "description": "Returns whether a date of the calendar is available."
+        "description": "The element to focus when the date picker opens. Set or return `false` to leave focus where it is, or return\n`null` to focus the focused date's cell."
+      },
+      "inline": { "type": "boolean", "isRequired": false, "description": "Whether to render the date picker inline" },
+      "invalid": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the date picker is invalid. Defaults to whether the value holds a date\nthat `unavailable` refuses."
       },
       "lazyMount": {
         "type": "boolean",
@@ -317,16 +338,20 @@
         "isRequired": false,
         "description": "Whether to open the calendar when the input is clicked."
       },
-      "outsideDaySelectable": {
-        "type": "boolean",
-        "defaultValue": "false",
+      "parentId": {
+        "type": "string",
         "isRequired": false,
-        "description": "Whether day outside the visible range can be selected."
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
       },
       "parse": {
         "type": "(value: string, details: LocaleDetails) => DateValue | undefined",
         "isRequired": false,
         "description": "Function to parse the date from the input back to a DateValue."
+      },
+      "persistentElements": {
+        "type": "(() => Element | null)[]",
+        "isRequired": false,
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
       },
       "placeholder": {
         "type": "string",
@@ -375,14 +400,18 @@
       },
       "timeZone": {
         "type": "string",
-        "defaultValue": "\"UTC\"",
         "isRequired": false,
-        "description": "The time zone to use"
+        "description": "The time zone that says what day today is, and the one `valueAsDate` uses.\nDefaults to the browser's. Pass the reader's when rendering on the server, so\ntoday is marked in the server HTML; otherwise it's marked once mounted."
       },
       "translations": {
         "type": "IntlTranslations",
         "isRequired": false,
         "description": "The localized messages to use."
+      },
+      "unavailable": {
+        "type": "DateMatchers",
+        "isRequired": false,
+        "description": "The dates that can't be picked: a date, a `{ start, end }` span, `{ weekday: [0, 6] }`\n(0 is Sunday), a function, or a list of these."
       },
       "unmountOnExit": {
         "type": "boolean",

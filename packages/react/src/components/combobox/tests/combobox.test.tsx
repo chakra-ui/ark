@@ -31,6 +31,17 @@ describe('Combobox', () => {
     await waitFor(() => expect(screen.getByRole('combobox')).toHaveValue('React'))
   })
 
+  it('should submit the selected value with the hidden input', async () => {
+    render(<ComponentUnderTest name="framework" />)
+
+    fireEvent.click(screen.getByText('Open'))
+    await waitFor(() => expect(screen.getByRole('option', { name: 'React' })).toBeVisible())
+
+    fireEvent.click(screen.getByRole('option', { name: 'React' }))
+    await waitFor(() => expect(screen.getByTestId('hidden-input')).toHaveValue('react'))
+    expect(screen.getByTestId('hidden-input')).toHaveAttribute('name', 'framework')
+  })
+
   it('should call onValueChange when item is selected', async () => {
     const onValueChange = vi.fn()
     render(<ComponentUnderTest onValueChange={onValueChange} />)

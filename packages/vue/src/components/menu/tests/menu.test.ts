@@ -119,13 +119,15 @@ describe('Menu', () => {
     expect(separator).toHaveAttribute('data-menu-separator')
   })
 
-  it('should emit requestDismiss when the parent layer closes', async () => {
-    const onRequestDismiss = vi.fn()
-    const { rerender } = render(NestedComponentUnderTest, { props: { dialogOpen: true, onRequestDismiss } })
+  it('should close with the parent-close reason when the parent layer closes', async () => {
+    const onOpenChange = vi.fn()
+    const { rerender } = render(NestedComponentUnderTest, { props: { dialogOpen: true, onOpenChange } })
     await user.click(screen.getByText('click me'))
     await waitFor(() => expect(screen.getByText('Edit')).toBeVisible())
 
     await rerender({ dialogOpen: false })
-    await waitFor(() => expect(onRequestDismiss).toHaveBeenCalledTimes(1))
+    await waitFor(() =>
+      expect(onOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
+    )
   })
 })

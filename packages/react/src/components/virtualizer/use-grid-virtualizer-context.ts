@@ -1,10 +1,11 @@
 'use client'
 
+import type { PropTypes } from '@zag-js/react'
 import type { GridVirtualizer } from '@zag-js/virtualizer'
 import { useSyncExternalStore } from 'react'
 import { createContext } from '../../utils/create-context.ts'
 
-export interface UseGridVirtualizerContext extends GridVirtualizer {}
+export interface UseGridVirtualizerContext extends GridVirtualizer<PropTypes> {}
 
 const [GridVirtualizerProvider, useBaseGridVirtualizerContext] = createContext<UseGridVirtualizerContext>({
   name: 'GridVirtualizerContext',

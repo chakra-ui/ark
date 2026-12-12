@@ -1,40 +1,25 @@
 import { Editable } from '@ark-ui/solid/editable'
-import { Field } from '@ark-ui/solid/field'
+import { createSignal } from 'solid-js'
 
-export const ControlledComponentUnderTest = (props: Editable.RootProps) => (
-  <Editable.Root placeholder="Placeholder" {...props}>
-    <Editable.Label>Label</Editable.Label>
-    <Editable.Area>
-      <Editable.Input />
-      <Editable.Preview />
-    </Editable.Area>
-    <Editable.Context>
-      {(context) => (
-        <Editable.Control>
-          {context().editing ? (
-            <>
-              <Editable.SubmitTrigger>Save</Editable.SubmitTrigger>
-              <Editable.CancelTrigger>Cancel</Editable.CancelTrigger>
-            </>
-          ) : (
-            <Editable.EditTrigger>Edit</Editable.EditTrigger>
-          )}
-        </Editable.Control>
-      )}
-    </Editable.Context>
-  </Editable.Root>
-)
+export const ControlledComponentUnderTest = () => {
+  const [value, setValue] = createSignal('React')
+  const [editingValue, setEditingValue] = createSignal<string | null>(null)
 
-export const EditableWithField = (props: Field.RootProps) => (
-  <Field.Root {...props}>
-    <Editable.Root placeholder="Placeholder" activationMode="dblclick">
-      <Editable.Label>Label</Editable.Label>
-      <Editable.Area>
-        <Editable.Input />
-        <Editable.Preview />
-      </Editable.Area>
-    </Editable.Root>
-    <Field.HelperText>Additional Info</Field.HelperText>
-    <Field.ErrorText>Error Info</Field.ErrorText>
-  </Field.Root>
-)
+  return (
+    <>
+      <Editable.Root
+        getValueText={() => value()}
+        onCommit={(details) => setValue(details.text)}
+        editingValue={editingValue()}
+        onEditingValueChange={(details) => setEditingValue(details.editingValue)}
+      >
+        <Editable.Input aria-label="Label" />
+        <Editable.Preview>{value()}</Editable.Preview>
+      </Editable.Root>
+      <output data-testid="editing">{String(editingValue())}</output>
+      <button type="button" onClick={() => setEditingValue('')}>
+        Start
+      </button>
+    </>
+  )
+}

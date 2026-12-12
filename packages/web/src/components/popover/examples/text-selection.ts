@@ -13,7 +13,7 @@ const tools = [
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-  <ark-popover auto-focus="false">
+  <ark-popover initial-focus="false">
     <p>
       Ark UI is a headless component library for building reusable, scalable design systems. Select any part of this
       text to show a formatting toolbar above it.

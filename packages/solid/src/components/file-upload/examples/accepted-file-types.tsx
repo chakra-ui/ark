@@ -15,7 +15,7 @@ export const AcceptedFileTypes = () => (
               <FileUpload.Item file={file}>
                 <FileUpload.ItemName />
                 <FileUpload.ItemSizeText />
-                <FileUpload.ItemDeleteTrigger>Remove</FileUpload.ItemDeleteTrigger>
+                <FileUpload.ItemRemoveTrigger>Remove</FileUpload.ItemRemoveTrigger>
               </FileUpload.Item>
             )}
           </For>

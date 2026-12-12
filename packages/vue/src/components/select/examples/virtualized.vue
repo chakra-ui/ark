@@ -12,7 +12,8 @@ const collection = createListCollection({
 const virtualizer = useListVirtualizer(
   computed(() => ({
     count: collection.size,
-    estimatedSize: () => 36,
+    itemSize: 36,
+    aria: false,
     overscan: 10,
   })),
 )
@@ -38,19 +39,14 @@ const virtualizer = useListVirtualizer(
     <Teleport to="body">
       <Select.Positioner :class="styles.Positioner">
         <Select.Content :class="styles.Content">
-          <Select.List
-            :ref="virtualizer.ref"
-            :class="styles.Scroller"
-            :style="{ ...virtualizer.getContainerStyle(), '--total-size': `${virtualizer.getTotalSize()}px` }"
-            @scroll="virtualizer.handleScroll"
-          >
-            <div :style="virtualizer.getContentStyle()">
+          <Select.List :ref="virtualizer.ref" :class="styles.Scroller" :style="virtualizer.getRootProps().style">
+            <div v-bind="virtualizer.getContentProps()">
               <Select.Item
                 v-for="virtualItem in virtualizer.getVirtualItems()"
                 :key="virtualItem.key as PropertyKey"
                 :item="collection.items[virtualItem.index]"
                 :class="styles.Item"
-                :style="virtualizer.getItemStyle(virtualItem)"
+                v-bind="virtualizer.getItemProps(virtualItem)"
                 :aria-setsize="collection.size"
                 :aria-posinset="virtualItem.index + 1"
               >

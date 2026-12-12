@@ -9,7 +9,7 @@ import type { CollectionItem, ListCollection } from '../collection/index.ts'
 import { useFieldContext } from '../field/index.ts'
 
 export interface UseSelectProps<T extends CollectionItem> extends Optional<
-  Omit<select.Props<T>, 'dir' | 'getRootNode' | 'collection'>,
+  Omit<select.Props<T>, 'dir' | 'field' | 'getRootNode' | 'collection'>,
   'id'
 > {
   /**
@@ -38,6 +38,7 @@ export const useSelect = <T extends CollectionItem>(props: UseSelectProps<T>): U
     required: field?.required,
     dir,
     getRootNode,
+    field,
     ...props,
   }
 

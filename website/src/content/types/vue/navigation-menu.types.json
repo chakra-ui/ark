@@ -138,6 +138,11 @@
         "isRequired": false,
         "description": "The orientation of the element."
       },
+      "positioning": {
+        "type": "PositioningOptions",
+        "isRequired": false,
+        "description": "How the shared viewport is placed against the open item's trigger.\nDefaults to below the trigger in a horizontal menu, and beside it in a vertical menu."
+      },
       "translations": {
         "type": "IntlTranslations",
         "isRequired": false,
@@ -184,7 +189,7 @@
       "align": {
         "type": "'start' | 'center' | 'end'",
         "isRequired": false,
-        "description": "Placement of the viewport for css variables `(--viewport-x, --viewport-y)`."
+        "description": "How the viewport aligns with the trigger. `positioning.placement` takes precedence."
       },
       "asChild": {
         "type": "boolean",

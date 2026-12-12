@@ -3,7 +3,7 @@
   import { FileUpload } from '@ark-ui/svelte'
 </script>
 
-<FileUpload.Root maxFiles={2} onFileReject={(fileRejection) => console.log(fileRejection)}>
+<FileUpload.Root multiple maxFiles={2} onFileReject={(fileRejection) => console.log(fileRejection)}>
   <FileUpload.Dropzone>Drag and drop your images here</FileUpload.Dropzone>
 
   <!-- Accepted Files -->
@@ -17,9 +17,9 @@
               <FileUpload.ItemPreviewImage />
             </FileUpload.ItemPreview>
             <FileUpload.ItemName />
-            <FileUpload.ItemDeleteTrigger>
+            <FileUpload.ItemRemoveTrigger>
               <XIcon />
-            </FileUpload.ItemDeleteTrigger>
+            </FileUpload.ItemRemoveTrigger>
           </FileUpload.Item>
         {/each}
       {/snippet}
@@ -36,9 +36,9 @@
             <FileUpload.ItemName />
             {errors.join(', ')}
             <FileUpload.ItemSizeText />
-            <FileUpload.ItemDeleteTrigger>
+            <FileUpload.ItemRemoveTrigger>
               <XIcon />
-            </FileUpload.ItemDeleteTrigger>
+            </FileUpload.ItemRemoveTrigger>
           </FileUpload.Item>
         {/each}
       {/snippet}

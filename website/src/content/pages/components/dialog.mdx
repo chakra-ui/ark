@@ -70,7 +70,8 @@ Use `finalFocusEl` to choose the element focused on close. Defaults to the trigg
 
 ### Non-Modal
 
-Set `modal={false}` to allow interaction outside the dialog. This disables focus trapping and scroll locking.
+Set `modal={false}` to allow interaction outside the dialog. This disables focus trapping and scroll locking. Set
+`modal="trap-focus"` to keep focus inside the dialog while the page stays usable.
 
 <Example id="non-modal" />
 
@@ -128,10 +129,19 @@ Intercept close attempts to confirm before discarding unsaved changes.
 
 ### Close Behavior
 
-- `closeOnEscape={false}` - Prevent closing on <kbd>Escape</kbd>
-- `closeOnInteractOutside={false}` - Prevent closing on outside click
+The dialog closes on <kbd>Escape</kbd> and on a click outside. Use `dismissable` to change that:
 
-For conditional control, use `onEscapeKeyDown` or `onInteractOutside` with `e.preventDefault()`.
+- `dismissable={false}` keeps it open until a close trigger or `setOpen(false)` closes it
+- a function decides on each attempt from its `reason` (`escape-key`, `interact-outside`, `focus-outside` or
+  `parent-close`). Return `false` to keep it open.
+
+To close on <kbd>Escape</kbd> but not on an outside click or focus, pass `isDismissedFromInside`:
+
+```tsx
+import { Dialog, isDismissedFromInside } from '@ark-ui/react/dialog'
+
+<Dialog.Root dismissable={isDismissedFromInside}>{/* ... */}</Dialog.Root>
+```
 
 ### Conditional Rendering
 
@@ -169,19 +179,13 @@ const Do = () => {
 
 ### Z-Index Stacking
 
-Use a shared overlay z-index with `--layer-index` to keep stacked overlays in order:
+Ark doesn't set a `z-index` on the dialog. Set one on the backdrop and positioner, offset by `--layer-index` to keep
+stacked overlays in order:
 
 ```css
-[data-dialog-content] {
-  z-index: calc(var(--z-index-overlay) + var(--layer-index, 0));
-}
-
+[data-dialog-backdrop],
 [data-dialog-positioner] {
-  z-index: var(--z-index, var(--z-index-overlay));
-}
-
-[data-dialog-backdrop] {
-  z-index: calc(var(--z-index, var(--z-index-overlay)) - 1);
+  z-index: calc(var(--z-index-overlay) + var(--layer-index, 0));
 }
 ```
 

@@ -1,9 +1,11 @@
 import { NumberFlow, useNumberFlow } from '@ark-ui/solid/number-flow'
+import { createSignal } from 'solid-js'
 import button from 'styles/button.module.css'
 import styles from 'styles/number-flow.module.css'
 
 export const RootProvider = () => {
-  const numberFlow = useNumberFlow({ defaultValue: 6800 })
+  const [value, setValue] = createSignal(6800)
+  const numberFlow = useNumberFlow(() => ({ value: value() }))
 
   return (
     <div class={styles.Card}>
@@ -13,10 +15,10 @@ export const RootProvider = () => {
         <NumberFlow.HiddenValueText />
       </NumberFlow.RootProvider>
       <div class={styles.Actions}>
-        <button type="button" class={button.Root} onClick={() => numberFlow().setValue(numberFlow().value - 500)}>
+        <button type="button" class={button.Root} onClick={() => setValue((v) => v - 500)}>
           -500
         </button>
-        <button type="button" class={button.Root} onClick={() => numberFlow().setValue(numberFlow().value + 500)}>
+        <button type="button" class={button.Root} onClick={() => setValue((v) => v + 500)}>
           +500
         </button>
       </div>

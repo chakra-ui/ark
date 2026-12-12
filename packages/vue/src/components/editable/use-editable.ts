@@ -7,19 +7,11 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './editable.ts'
 
-export interface UseEditableProps extends Optional<Omit<editable.Props, 'dir' | 'getRootNode'>, 'id'> {
-  /**
-   * The v-model value of the editable
-   */
-  modelValue?: editable.Props['value']
-}
+export interface UseEditableProps extends Optional<Omit<editable.Props, 'dir' | 'getRootNode'>, 'id'> {}
 
 export interface UseEditableReturn extends ComputedRef<editable.Api<PropTypes>> {}
 
-export const useEditable = (
-  props: MaybeRefOrGetter<UseEditableProps> = {},
-  emit?: EmitFn<RootEmits>,
-): UseEditableReturn => {
+export const useEditable = (props: MaybeRefOrGetter<UseEditableProps>, emit?: EmitFn<RootEmits>): UseEditableReturn => {
   const id = useId()
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
   const locale = useLocaleContext(DEFAULT_LOCALE)
@@ -31,46 +23,29 @@ export const useEditable = (
     return {
       id,
       ids: {
-        label: field?.value.ids.label,
         input: field?.value.ids.control,
       },
       disabled: field?.value.disabled,
-      invalid: field?.value.invalid,
-      readOnly: field?.value.readOnly,
-      required: field?.value.required,
+      canEdit: field?.value.readOnly ? () => false : undefined,
       dir: locale.value.dir,
-      value: localeProps.modelValue,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),
-      onEditChange: (details) => {
-        emit?.('editChange', details)
-        emit?.('update:edit', details.edit)
-        localeProps.onEditChange?.(details)
+      onEditingValueChange: (details) => {
+        emit?.('editingValueChange', details)
+        emit?.('update:editingValue', details.editingValue)
+        localeProps.onEditingValueChange?.(details)
       },
-      onValueChange(details) {
-        emit?.('valueChange', details)
-        emit?.('update:modelValue', details.value)
-        localeProps.onValueChange?.(details)
+      onCommit: (details) => {
+        emit?.('commit', details)
+        localeProps.onCommit?.(details)
       },
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localeProps.onFocusOutside?.(details)
+      onCancel: (details) => {
+        emit?.('cancel', details)
+        localeProps.onCancel?.(details)
       },
       onInteractOutside: (details) => {
         emit?.('interactOutside', details)
         localeProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localeProps.onPointerDownOutside?.(details)
-      },
-      onValueCommit: (details) => {
-        emit?.('valueCommit', details)
-        localeProps.onValueCommit?.(details)
-      },
-      onValueRevert: (details) => {
-        emit?.('valueRevert', details)
-        localeProps.onValueRevert?.(details)
       },
     }
   })

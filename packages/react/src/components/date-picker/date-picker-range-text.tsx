@@ -1,7 +1,6 @@
 'use client'
 
 import { mergeProps } from '@zag-js/react'
-import { uniq } from '@zag-js/utils'
 import { forwardRef, useMemo } from 'react'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
 import { useDatePickerContext } from './use-date-picker-context.ts'
@@ -14,7 +13,9 @@ export const DatePickerRangeText = forwardRef<HTMLDivElement, DatePickerRangeTex
   const mergedProps = mergeProps(datePicker.getRangeTextProps(), props)
   const visibleRangeText = useMemo(() => {
     const { start, end } = datePicker.visibleRangeText
-    return uniq([start, end]).filter(Boolean).join(' - ')
+    return Array.from(new Set([start, end]))
+      .filter(Boolean)
+      .join(' - ')
   }, [datePicker.visibleRangeText])
 
   return (

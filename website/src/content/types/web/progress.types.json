@@ -4,14 +4,9 @@
     "props": {
       "value": {
         "type": "number",
+        "defaultValue": "min",
         "isRequired": false,
-        "description": "The controlled value of the progress bar."
-      },
-      "default-value": {
-        "type": "number",
-        "defaultValue": "50",
-        "isRequired": false,
-        "description": "The initial value of the progress bar when rendered.\nUse when you don't need to control the value of the progress bar."
+        "description": "The value of the progress bar. `null` makes it indeterminate."
       },
       "min": {
         "type": "number",
@@ -46,13 +41,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Log state transitions, events and prop changes to the console. Applies to descendants too."
-      }
-    },
-    "emits": {
-      "valuechange": {
-        "type": "CustomEvent<ValueChangeDetails & { source: InputSource; }>",
-        "isRequired": false,
-        "description": "Fired when the value changes."
       }
     },
     "properties": {

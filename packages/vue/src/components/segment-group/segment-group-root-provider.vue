@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { RootState } from '@zag-js/radio-group'
+import type { RootState } from '@zag-js/segmented-control'
 import type { HTMLAttributes, UnwrapRef } from 'vue'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
 import type { UseSegmentGroupReturn } from './use-segment-group.ts'

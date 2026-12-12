@@ -29,12 +29,7 @@ export const AutoHighlight = () => {
   }
 
   return (
-    <Combobox.Root
-      className={styles.Root}
-      collection={collection}
-      onInputValueChange={handleInputChange}
-      inputBehavior="autohighlight"
-    >
+    <Combobox.Root className={styles.Root} collection={collection} onInputValueChange={handleInputChange} autoHighlight>
       <Combobox.Label className={styles.Label}>Department</Combobox.Label>
       <Combobox.Control className={styles.Control}>
         <Combobox.Input className={styles.Input} placeholder="e.g. Engineering" />

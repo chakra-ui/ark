@@ -17,7 +17,7 @@ export function mount(root: HTMLElement) {
       <ark-listbox-label class="${styles.Label}">Item</ark-listbox-label>
       <ark-listbox-content class="${styles.Content}">
         <ark-listbox-list as-child manual>
-          <ark-list-virtualizer class="${styles.Scroller}" count="${collection.size}" estimated-size="${ROW_HEIGHT}" overscan="10">
+          <ark-list-virtualizer class="${styles.Scroller}" count="${collection.size}" item-size="${ROW_HEIGHT}" overscan="10">
             <ark-list-virtualizer-content>
               <template>
                 <ark-list-virtualizer-item as-child>

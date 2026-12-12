@@ -13,7 +13,7 @@ export interface RootProps {
    */
   deselectable?: boolean
   /**
-   * Whether the toggle is disabled.
+   * Whether the toggle group and all its items are disabled.
    */
   disabled?: boolean
   /**
@@ -21,7 +21,7 @@ export interface RootProps {
    */
   id?: string
   /**
-   * The ids of the elements in the toggle. Useful for composition.
+   * The ids of the elements in the toggle group. Useful for composition.
    */
   ids?: toggleGroup.ElementIds
   /**
@@ -34,7 +34,7 @@ export interface RootProps {
    */
   modelValue?: string[]
   /**
-   * Whether to allow multiple toggles to be selected.
+   * Whether several items can be pressed at once.
    */
   multiple?: boolean
   /**
@@ -51,7 +51,7 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function to call when the toggle is clicked.
+   * Function called when the pressed items change.
    */
   valueChange: [details: toggleGroup.ValueChangeDetails]
   /**

@@ -7,11 +7,6 @@
      * The virtual row to render.
      */
     row: VirtualRow
-    /**
-     * Whether to measure the rendered height of the row and use it instead of the estimate.
-     * @default false
-     */
-    measure?: boolean | undefined
   }
   export interface GridVirtualizerRowProps extends Assign<HTMLProps<'div'>, GridVirtualizerRowBaseProps> {}
 </script>
@@ -22,18 +17,12 @@
   import { useGridVirtualizerContext } from './use-grid-virtualizer-context.ts'
   import { GridVirtualizerRowProvider } from './use-grid-virtualizer-row-context.ts'
 
-  let { ref = $bindable(null), row, measure = false, ...props }: GridVirtualizerRowProps = $props()
+  let { ref = $bindable(null), row, ...props }: GridVirtualizerRowProps = $props()
 
   const virtualizer = useGridVirtualizerContext()
-  const mergedProps = $derived(
-    mergeProps(virtualizer().getRowAriaAttrs(row.row), { style: virtualizer().getRowStyle(row) }, props),
-  )
+  const mergedProps = $derived(mergeProps(virtualizer().getRowProps(row), props))
 
   GridVirtualizerRowProvider(() => row)
-
-  $effect(() => {
-    if (measure) row.measureRow(ref instanceof HTMLElement ? ref : null)
-  })
 </script>
 
-<Ark as="div" bind:ref data-index={row.row} {...mergedProps} />
+<Ark as="div" bind:ref {...mergedProps} />

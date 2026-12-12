@@ -27,7 +27,11 @@
         "isRequired": false,
         "description": "The width of the content when collapsed."
       },
-      "hidden-until-found": { "type": "boolean", "isRequired": false },
+      "hidden-until-found": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the closed content stays searchable with the browser's find-in-page.\nUses `hidden=\"until-found\"`, and opens the collapsible when a match is found inside it."
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,

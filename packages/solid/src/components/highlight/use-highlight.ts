@@ -1,4 +1,4 @@
-import { type HighlightChunk, type HighlightWordProps, highlightWord } from '@zag-js/highlight-word'
+import { type HighlightChunk, type HighlightWordProps, highlightWord } from '@zag-js/utils/search'
 import type { Accessor } from 'solid-js'
 import { createMemo } from 'solid-js'
 import type { MaybeAccessor } from '../../types.ts'

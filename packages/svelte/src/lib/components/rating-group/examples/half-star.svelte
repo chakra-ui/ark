@@ -4,7 +4,7 @@
   import styles from 'styles/rating-group.module.css'
 </script>
 
-<RatingGroup.Root class={styles.Root} defaultValue={2.5} allowHalf>
+<RatingGroup.Root class={styles.Root} defaultValue={2.5} step={0.5}>
   <RatingGroup.Label class={styles.Label}>Label</RatingGroup.Label>
   <RatingGroup.Control class={styles.Control}>
     <RatingGroup.Context>
@@ -13,11 +13,7 @@
           <RatingGroup.Item class={styles.Item} index={item}>
             <RatingGroup.ItemContext>
               {#snippet render(itemState)}
-                <span
-                  class={styles.ItemIndicator}
-                  data-half={itemState().half ? '' : undefined}
-                  data-highlighted={itemState().highlighted ? '' : undefined}
-                >
+                <span class={styles.ItemIndicator} data-highlighted={itemState().highlighted ? '' : undefined}>
                   <StarIcon data-bg="" />
                   <StarIcon data-fg="" fill="currentColor" />
                 </span>

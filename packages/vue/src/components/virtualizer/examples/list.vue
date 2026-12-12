@@ -8,7 +8,7 @@ const items = Array.from({ length: 10000 }, (_, index) => `Item ${index + 1}`)
 const virtualizer = useListVirtualizer(
   computed(() => ({
     count: items.length,
-    estimatedSize: () => 48,
+    itemSize: 48,
   })),
 )
 </script>

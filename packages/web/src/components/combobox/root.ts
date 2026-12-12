@@ -1,6 +1,6 @@
 import * as combobox from '@zag-js/combobox'
 
-import { positioning, positioningAttributes, str } from '../../utils/attrs.js'
+import { num, positioning, positioningAttributes, str } from '../../utils/attrs.js'
 import type { RootElement } from '../../utils/define.js'
 import { definePresenceRoot } from '../../utils/presence.js'
 import { collection, filteredOf, listOf, queries, root } from './shared.js'
@@ -22,7 +22,6 @@ function queryOf(el: HTMLElement, { inputValue, reason }: combobox.InputValueCha
   return reason === 'input-change' || assigned ? inputValue : ''
 }
 
-type InputBehavior = NonNullable<combobox.Props['inputBehavior']>
 type SelectionBehavior = NonNullable<combobox.Props['selectionBehavior']>
 
 definePresenceRoot<combobox.Api>({
@@ -46,11 +45,23 @@ definePresenceRoot<combobox.Api>({
     'allow-custom-value',
     'open-on-click',
     'open-on-key-press',
-    'input-behavior',
+    'auto-highlight',
+    'dismissable',
     'selection-behavior',
+    'max-selected',
+    'page-size',
     ...positioningAttributes,
   ],
-  properties: ['scrollToIndexFn', 'navigate', 'ids', 'translations', 'positioning', 'openOnChange'],
+  properties: [
+    'scrollToIndexFn',
+    'navigate',
+    'ids',
+    'translations',
+    'positioning',
+    'openOnChange',
+    'dismissable',
+    'onCreate',
+  ],
   ownProperties: ['collection'],
   propertyChanged: (el, name) => {
     if (name === 'collection') collection.update(el)
@@ -94,8 +105,11 @@ definePresenceRoot<combobox.Api>({
       openOnClick: el.hasAttribute('open-on-click'),
       openOnKeyPress: el.getAttribute('open-on-key-press') !== 'false',
       allowCustomValue: el.hasAttribute('allow-custom-value'),
-      inputBehavior: str<InputBehavior>(el, 'input-behavior') ?? 'none',
+      autoHighlight: el.hasAttribute('auto-highlight'),
+      dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
       selectionBehavior: str<SelectionBehavior>(el, 'selection-behavior') ?? 'replace',
+      maxSelected: num(el, 'max-selected'),
+      pageSize: num(el, 'page-size'),
       positioning: positioning(el),
       onInputValueChange: (details: combobox.InputValueChangeDetails) => setQuery(el, queryOf(el, details)),
     }),
@@ -106,9 +120,6 @@ definePresenceRoot<combobox.Api>({
     onHighlightChange: 'highlightchange',
     onSelect: 'itemselect',
     onOpenChange: 'openchange',
-    onPointerDownOutside: 'pointerdownoutside',
-    onFocusOutside: 'focusoutside',
-    onInteractOutside: 'interactoutside',
   },
 
   rootProps: (api) => api.getRootProps(),

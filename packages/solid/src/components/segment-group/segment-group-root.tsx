@@ -1,4 +1,4 @@
-import type { RootState } from '@zag-js/radio-group'
+import type { RootState } from '@zag-js/segmented-control'
 import { mergeProps } from '@zag-js/solid'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
@@ -19,9 +19,11 @@ export const SegmentGroupRoot = (props: SegmentGroupRootProps) => {
     'id',
     'ids',
     'invalid',
+    'loopFocus',
     'name',
     'onValueChange',
     'orientation',
+    'previewOnHover',
     'readOnly',
     'required',
     'value',

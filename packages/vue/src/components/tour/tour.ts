@@ -1,11 +1,9 @@
-export type { WaitForOptions as WaitOptions } from '@zag-js/dom-query'
+export type { Dismissable, WaitOptions } from '@zag-js/tour'
 export type {
   ElementIds,
-  FocusOutsideEvent,
-  InteractOutsideEvent,
+  DismissDetails,
   IntlTranslations,
   Point,
-  PointerDownOutsideEvent,
   ProgressTextDetails,
   StatusChangeDetails,
   StepAction,

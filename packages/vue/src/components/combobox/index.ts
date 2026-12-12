@@ -1,10 +1,10 @@
 export type {
-  FocusOutsideEvent as ComboboxFocusOutsideEvent,
+  DismissDetails as ComboboxDismissDetails,
+  Dismissable as ComboboxDismissable,
   HighlightChangeDetails as ComboboxHighlightChangeDetails,
   InputValueChangeDetails as ComboboxInputValueChangeDetails,
-  InteractOutsideEvent as ComboboxInteractOutsideEvent,
   OpenChangeDetails as ComboboxOpenChangeDetails,
-  PointerDownOutsideEvent as ComboboxPointerDownOutsideEvent,
+  OpenChangeReason as ComboboxOpenChangeReason,
   SelectionDetails as ComboboxSelectionDetails,
   ValueChangeDetails as ComboboxValueChangeDetails,
 } from '@zag-js/combobox'
@@ -33,6 +33,11 @@ export {
   type ComboboxControlBaseProps,
   type ComboboxControlProps,
 } from './combobox-control.vue'
+export {
+  default as ComboboxHiddenInput,
+  type ComboboxHiddenInputBaseProps,
+  type ComboboxHiddenInputProps,
+} from './combobox-hidden-input.vue'
 export { default as ComboboxInput, type ComboboxInputBaseProps, type ComboboxInputProps } from './combobox-input.vue'
 export { default as ComboboxItemContext, type ComboboxItemContextProps } from './combobox-item-context.vue'
 export {

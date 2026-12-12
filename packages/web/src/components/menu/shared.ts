@@ -1,4 +1,4 @@
-import { ListCollection } from '@zag-js/collection'
+import { createListCollection, type ListCollection } from '@zag-js/collection'
 import type * as menu from '@zag-js/menu'
 import { defineCollection, grouping, type Item } from '../../utils/collection.js'
 import { rootOf, type RootElement } from '../../utils/define.js'
@@ -10,7 +10,7 @@ export const collection = defineCollection<ListCollection>({
   list: 'ark-menu-list',
   itemGroup: 'ark-menu-item-group',
   itemGroupLabel: 'ark-menu-item-group-label',
-  create: (items: Item[]) => new ListCollection({ items, ...grouping(items) }),
+  create: (items: Item[]) => createListCollection({ items, ...grouping(items) }),
   itemType: (item: MenuCollectionItem) => item.type,
   itemTags: { checkbox: 'ark-menu-checkbox-item', radio: 'ark-menu-radio-item' },
   applyItem: (node, item: MenuCollectionItem) => {

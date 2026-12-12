@@ -10,7 +10,7 @@ export interface GridVirtualizerContentProps extends HTMLProps<'div'>, GridVirtu
 
 export const GridVirtualizerContent = forwardRef<HTMLDivElement, GridVirtualizerContentProps>((props, ref) => {
   const virtualizer = useGridVirtualizerContext()
-  const mergedProps = mergeProps({ style: virtualizer.getContentStyle() }, props)
+  const mergedProps = mergeProps(virtualizer.getContentProps(), props)
 
   return <ark.div {...mergedProps} ref={ref} />
 })

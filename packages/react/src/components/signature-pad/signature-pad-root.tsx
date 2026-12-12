@@ -22,12 +22,12 @@ export const SignaturePadRoot = forwardRef<HTMLDivElement, SignaturePadRootProps
     'defaultPaths',
     'drawing',
     'disabled',
+    'invalid',
     'readOnly',
     'name',
     'onDraw',
     'onDrawEnd',
     'paths',
-    'readOnly',
     'required',
     'translations',
   ])

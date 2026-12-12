@@ -10,23 +10,18 @@ export interface NumberFlowRootProps extends Assign<HTMLProps<'span'>, NumberFlo
 
 export const NumberFlowRoot = (props: NumberFlowRootProps) => {
   const [useNumberFlowProps, localProps] = createSplitProps<UseNumberFlowProps>()(props, [
-    'continuous',
-    'defaultValue',
+    'aria-live',
     'formatOptions',
     'id',
     'ids',
-    'live',
     'locale',
-    'onAnimationComplete',
-    'onAnimationStart',
-    'onValueChange',
+    'onSpinEnd',
+    'onSpinStart',
     'prefix',
-    'respectMotionPreference',
+    'spinMode',
     'spinTiming',
-    'stagger',
     'suffix',
     'transformTiming',
-    'trend',
     'value',
   ])
 

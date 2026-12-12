@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { JsonNode, JsonNodeHastElement } from '@zag-js/json-tree-utils'
+import type { JsonNode, JsonNodeHastElement } from '@zag-js/utils/json-tree'
 
 export interface JsonTreeViewNodeBaseProps {
   indentGuide?: boolean
@@ -12,7 +12,7 @@ export interface JsonTreeViewNodeProps extends JsonTreeViewNodeBaseProps {
 </script>
 
 <script setup lang="ts">
-import { getAccessibleDescription, jsonNodeToElement, keyPathToKey } from '@zag-js/json-tree-utils'
+import { getAccessibleDescription, jsonNodeToElement, keyPathToKey } from '@zag-js/utils/json-tree'
 import { computed, toValue } from 'vue'
 import TreeViewNodeText from '../tree-view/tree-view-node-text.vue'
 import TreeViewNode from '../tree-view/tree-view-node.vue'

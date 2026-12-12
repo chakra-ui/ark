@@ -6,7 +6,7 @@ describe('Switch / Field', () => {
   it('should describe the hidden input with the helper and error text', async () => {
     render(ComponentUnderTest)
     await waitFor(async () =>
-      expect(await screen.findByRole('checkbox', { name: 'Label' })).toHaveAccessibleDescription(
+      expect(await screen.findByRole('switch', { name: 'Label' })).toHaveAccessibleDescription(
         'Additional Info Error Info',
       ),
     )

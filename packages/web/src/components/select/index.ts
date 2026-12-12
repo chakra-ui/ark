@@ -26,7 +26,12 @@ import type {
 
 type PropTypes = Api extends Api<infer P> ? P : never
 
-export type { Api as SelectApi } from '@zag-js/select'
+export type {
+  Api as SelectApi,
+  DismissDetails as SelectDismissDetails,
+  Dismissable as SelectDismissable,
+  OpenChangeReason as SelectOpenChangeReason,
+} from '@zag-js/select'
 export {
   createListCollection,
   type CollectionItem,
@@ -39,7 +44,7 @@ export interface SelectElement<T extends CollectionItem = CollectionItem>
     ActionMethods<Api<PropTypes, T>, 'clearValue'>,
     RootElement<Api<PropTypes, T>, Props<T>>,
     FunctionProperties<Props<T>>,
-    Pick<Props<T>, 'ids' | 'translations' | 'positioning'>,
+    Pick<Props<T>, 'ids' | 'translations' | 'positioning' | 'dismissable' | 'initialFocusEl' | 'finalFocusEl'>,
     StateProperties<Props<T>, 'open' | 'value'> {
   /**
    * The items to choose from, e.g. from `createListCollection`. Assign a new collection to update the list.

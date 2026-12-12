@@ -1,4 +1,4 @@
-export type { PauseStatusDetails as MarqueePauseStatusDetails, Side as MarqueeSide } from '@zag-js/marquee'
+export type { PlayingChangeDetails as MarqueePlayingChangeDetails, Side as MarqueeSide } from '@zag-js/marquee'
 export {
   MarqueeContent,
   type MarqueeContentBaseProps,

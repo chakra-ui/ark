@@ -10,7 +10,7 @@ export interface ListVirtualizerContentProps extends HTMLProps<'div'>, ListVirtu
 
 export const ListVirtualizerContent = forwardRef<HTMLDivElement, ListVirtualizerContentProps>((props, ref) => {
   const virtualizer = useListVirtualizerContext()
-  const mergedProps = mergeProps({ style: virtualizer.getContentStyle() }, props)
+  const mergedProps = mergeProps(virtualizer.getContentProps(), props)
 
   return <ark.div {...mergedProps} ref={ref} />
 })

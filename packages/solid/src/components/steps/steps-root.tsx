@@ -9,15 +9,12 @@ export interface StepsRootProps extends HTMLProps<'div'>, StepsRootBaseProps {}
 
 export const StepsRoot = (props: StepsRootProps) => {
   const [useStepsProps, localProps] = createSplitProps<UseStepsProps>()(props, [
-    'completedValues',
-    'defaultCompletedValues',
     'defaultValue',
     'id',
     'ids',
     'items',
     'linear',
     'onComplete',
-    'onCompletedChange',
     'onNavigationBlocked',
     'onValueChange',
     'orientation',

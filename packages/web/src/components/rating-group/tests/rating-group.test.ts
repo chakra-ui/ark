@@ -21,6 +21,8 @@ const highlighted = () =>
     Number(el.getAttribute('index')),
   )
 
+const fill = (index: number) => item(index).style.getPropertyValue('--rating-group-item-fill')
+
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50))
 
 const start = (example: (root: HTMLElement) => void, attributes: Record<string, string>) =>
@@ -115,21 +117,21 @@ test('arrow keys follow the reading direction in rtl', async () => {
   await waitFor(() => expect(item(4)).toHaveAttribute('aria-checked', 'true'))
 })
 
-test('allow-half shows a half star and steps the keyboard by halves', async () => {
+test('a half step fills half a star and steps the keyboard by halves', async () => {
   mount(HalfStar)
   const hovered = vi.fn()
   group().addEventListener('hoverchange', (event) => hovered((event as CustomEvent).detail.hoveredValue))
-  await waitFor(() => expect(item(3)).toHaveAttribute('data-half', ''))
+  await waitFor(() => expect(fill(3)).toBe('50%'))
   expect(screen.getByRole('radio', { name: '2.5 stars' })).toBe(item(3))
   expect(item(3)).toHaveAttribute('aria-checked', 'true')
-  expect(item(2)).not.toHaveAttribute('data-half')
+  expect(fill(2)).toBe('100%')
   expect(input()).toHaveValue('2.5')
 
   await user.tab()
   await user.keyboard('{ArrowRight}')
 
   await waitFor(() => expect(input()).toHaveValue('3'))
-  expect(item(3)).not.toHaveAttribute('data-half')
+  expect(fill(3)).toBe('100%')
 
   await user.keyboard('{ArrowLeft}{ArrowLeft}')
 
@@ -137,16 +139,16 @@ test('allow-half shows a half star and steps the keyboard by halves', async () =
   expect(item(2)).toHaveAttribute('aria-checked', 'true')
 })
 
-test('hovering the first half of a star previews a half rating when allow-half is set', async () => {
+test('hovering the first half of a star previews a half rating with a half step', async () => {
   mount(HalfStar)
   const hovered = vi.fn()
   group().addEventListener('hoverchange', (event) => hovered((event as CustomEvent).detail.hoveredValue))
-  await waitFor(() => expect(item(3)).toHaveAttribute('data-half', ''))
+  await waitFor(() => expect(fill(3)).toBe('50%'))
   item(5).getBoundingClientRect = () => new DOMRect(100, 0, 20, 20)
 
   await user.pointer({ target: item(5), coords: { clientX: 105, clientY: 10 } })
 
-  await waitFor(() => expect(item(5)).toHaveAttribute('data-half', ''))
+  await waitFor(() => expect(fill(5)).toBe('50%'))
   expect(hovered).toHaveBeenLastCalledWith(4.5)
   expect(highlighted()).toEqual([1, 2, 3, 4, 5])
 

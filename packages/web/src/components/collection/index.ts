@@ -1,14 +1,18 @@
 import {
   type CollectionItem,
   type CollectionOptions,
+  createGridCollection as createZagGridCollection,
+  createListCollection as createZagListCollection,
+  createPageListCollection as createZagPageListCollection,
+  createTreeCollection as createZagTreeCollection,
   type FilePathTreeNode,
   filePathToTree,
-  GridCollection,
+  type GridCollection,
   type GridCollectionOptions,
-  ListCollection,
-  PageListCollection,
+  type ListCollection,
+  type PageListCollection,
   type PageListCollectionOptions,
-  TreeCollection,
+  type TreeCollection,
   type TreeCollectionOptions,
   type TreeNode,
 } from '@zag-js/collection'
@@ -29,17 +33,17 @@ export type {
 } from '@zag-js/collection'
 
 export const createListCollection = <T extends CollectionItem>(options: CollectionOptions<T>): ListCollection<T> =>
-  new ListCollection(options)
+  createZagListCollection(options)
 
 export const createGridCollection = <T extends CollectionItem>(options: GridCollectionOptions<T>): GridCollection<T> =>
-  new GridCollection(options)
+  createZagGridCollection(options)
 
 export const createPageListCollection = <T extends CollectionItem>(
   options: PageListCollectionOptions<T>,
-): PageListCollection<T> => new PageListCollection(options)
+): PageListCollection<T> => createZagPageListCollection(options)
 
 export const createTreeCollection = <T extends TreeNode>(options: TreeCollectionOptions<T>): TreeCollection<T> =>
-  new TreeCollection(options)
+  createZagTreeCollection(options)
 
 export const createFileTreeCollection = (paths: string[]): TreeCollection<FilePathTreeNode> => filePathToTree(paths)
 

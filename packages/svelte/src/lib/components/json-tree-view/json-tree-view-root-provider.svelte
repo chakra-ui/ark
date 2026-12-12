@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { JsonNode } from '@zag-js/json-tree-utils'
+  import type { JsonNode } from '@zag-js/utils/json-tree'
   import { TreeViewRootProvider, type TreeViewRootProviderProps } from '../tree-view/index.ts'
   import { JsonTreeViewPropsProvider } from './json-tree-view-props-context.ts'
   import type { UseJsonTreeViewReturn } from './use-json-tree-view.svelte.ts'

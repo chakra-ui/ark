@@ -1,29 +1,57 @@
 import { Editable } from '@ark-ui/react/editable'
 import { Field } from '@ark-ui/react/field'
+import { useRef, useState } from 'react'
 
-export const ComponentUnderTest = (props: Editable.RootProps) => (
-  <Editable.Root placeholder="Placeholder" {...props}>
-    <Editable.Label>Label</Editable.Label>
-    <Editable.Area>
-      <Editable.Input />
-      <Editable.Preview />
-    </Editable.Area>
-    <Editable.Control>
-      <Editable.SubmitTrigger>Save</Editable.SubmitTrigger>
-      <Editable.CancelTrigger>Cancel</Editable.CancelTrigger>
-      <Editable.EditTrigger>Edit</Editable.EditTrigger>
-    </Editable.Control>
-  </Editable.Root>
-)
+export interface ComponentUnderTestProps extends Omit<Editable.RootProps, 'getValueText'> {
+  initialValue?: string
+}
+
+export const ComponentUnderTest = (props: ComponentUnderTestProps) => {
+  const { initialValue = '', ...rootProps } = props
+  const [value, setValue] = useState(initialValue)
+  const controlRef = useRef<HTMLDivElement>(null)
+
+  return (
+    <Editable.Root
+      getValueText={() => value}
+      onCommit={(details) => setValue(details.text)}
+      onInteractOutside={(details) => {
+        if (details.target instanceof Node && controlRef.current?.contains(details.target)) details.preventDefault()
+      }}
+      {...rootProps}
+    >
+      <Editable.Input aria-label="Label" placeholder="Placeholder" />
+      <Editable.Preview>{value || 'Placeholder'}</Editable.Preview>
+      <Editable.Context>
+        {(editable) => (
+          <div ref={controlRef}>
+            {editable.editing ? (
+              <>
+                <button type="button" onClick={() => editable.commit()}>
+                  Save
+                </button>
+                <button type="button" onClick={() => editable.cancel()}>
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <button type="button" onClick={() => editable.edit()}>
+                Edit
+              </button>
+            )}
+          </div>
+        )}
+      </Editable.Context>
+    </Editable.Root>
+  )
+}
 
 export const EditableWithField = (props: Field.RootProps) => (
   <Field.Root {...props}>
-    <Editable.Root placeholder="Placeholder" activationMode="dblclick">
-      <Editable.Label>Label</Editable.Label>
-      <Editable.Area>
-        <Editable.Input />
-        <Editable.Preview />
-      </Editable.Area>
+    <Field.Label>Label</Field.Label>
+    <Editable.Root activationMode="dblclick" getValueText={() => ''}>
+      <Editable.Input placeholder="Placeholder" />
+      <Editable.Preview>Placeholder</Editable.Preview>
     </Editable.Root>
     <Field.HelperText>Additional Info</Field.HelperText>
     <Field.ErrorText>Error Info</Field.ErrorText>

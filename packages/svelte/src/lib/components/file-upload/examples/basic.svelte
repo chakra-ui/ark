@@ -2,7 +2,7 @@
   import { FileUpload } from '@ark-ui/svelte/file-upload'
 </script>
 
-<FileUpload.Root maxFiles={5}>
+<FileUpload.Root multiple maxFiles={5}>
   <FileUpload.Label>File Upload</FileUpload.Label>
   <FileUpload.Trigger>Choose file(s)</FileUpload.Trigger>
   <FileUpload.ItemGroup>
@@ -11,7 +11,7 @@
         {#each context().acceptedFiles as file (file.name)}
           <FileUpload.Item {file}>
             <FileUpload.ItemName />
-            <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+            <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
           </FileUpload.Item>
         {/each}
       {/snippet}
