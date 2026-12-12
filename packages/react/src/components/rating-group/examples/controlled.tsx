@@ -15,12 +15,8 @@ export const Controlled = () => {
             items.map((item) => (
               <RatingGroup.Item className={styles.Item} key={item} index={item}>
                 <RatingGroup.ItemContext>
-                  {({ half, highlighted }) => (
-                    <span
-                      className={styles.ItemIndicator}
-                      data-half={half ? '' : undefined}
-                      data-highlighted={highlighted ? '' : undefined}
-                    >
+                  {({ highlighted }) => (
+                    <span className={styles.ItemIndicator} data-highlighted={highlighted ? '' : undefined}>
                       <StarIcon data-bg="" />
                       <StarIcon data-fg="" fill="currentColor" />
                     </span>

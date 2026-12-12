@@ -17,11 +17,7 @@ export const Controlled = () => {
                 <RatingGroup.Item class={styles.Item} index={item()}>
                   <RatingGroup.ItemContext>
                     {(itemContext) => (
-                      <span
-                        class={styles.ItemIndicator}
-                        data-half={itemContext().half ? '' : undefined}
-                        data-highlighted={itemContext().highlighted ? '' : undefined}
-                      >
+                      <span class={styles.ItemIndicator} data-highlighted={itemContext().highlighted ? '' : undefined}>
                         <StarIcon data-bg="" />
                         <StarIcon data-fg="" fill="currentColor" />
                       </span>

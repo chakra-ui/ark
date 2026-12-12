@@ -22,9 +22,9 @@ import { RatingGroupProvider } from './use-rating-group-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
 const props = withDefaults(defineProps<RatingGroupRootProps>(), {
-  allowHalf: undefined,
   autoFocus: undefined,
   disabled: undefined,
+  invalid: undefined,
   readOnly: undefined,
   required: undefined,
 } satisfies BooleanDefaults<RootProps>)

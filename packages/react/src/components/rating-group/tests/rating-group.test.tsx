@@ -34,7 +34,7 @@ describe('Rating Group', () => {
     const maxStarRadio = screen.getByRole('radio', { name: '5 stars' })
     fireEvent.click(maxStarRadio)
 
-    await waitFor(() => expect(onValueChange).toHaveBeenNthCalledWith(1, { value: 5 }))
+    await waitFor(() => expect(onValueChange).toHaveBeenNthCalledWith(1, { value: 5, reason: 'item-click' }))
   })
 
   it('should update rating on click', async () => {

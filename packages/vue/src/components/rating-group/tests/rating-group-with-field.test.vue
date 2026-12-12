@@ -12,8 +12,8 @@ defineProps<FieldRootProps>()
       <RatingGroup.Control>
         <RatingGroup.Context v-slot="{ items }">
           <RatingGroup.Item v-for="item in items" :key="item" :index="item">
-            <RatingGroup.ItemContext v-slot="{ half, highlighted }">
-              <template v-if="half">half</template>
+            <RatingGroup.ItemContext v-slot="{ fill, highlighted }">
+              <template v-if="fill > 0 && fill < 1">half</template>
               <template v-else-if="highlighted">highlighted</template>
               <template v-else>empty</template>
             </RatingGroup.ItemContext>

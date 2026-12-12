@@ -46,7 +46,8 @@ Use `RootProvider` with the `useRatingGroup` hook to access the state and method
 
 ### Half Rating
 
-Set `allowHalf` to `true` to allow `0.5` steps. Render a half icon when `half` is set in the item's render callback.
+Set `step` to `0.5` to allow half ratings. Each item sets `--rating-group-item-fill`, how much of it is highlighted, so
+CSS can clip a star at any step. The item's render callback also gets `fill`, from `0` to `1`.
 
 <Example id="half-star" />
 

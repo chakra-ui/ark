@@ -10,8 +10,8 @@ export const ComponentUnderTest = (props: RatingGroup.RootProps) => (
           items.map((item) => (
             <RatingGroup.Item key={item} index={item}>
               <RatingGroup.ItemContext>
-                {({ half, highlighted }) => {
-                  if (half) return 'half'
+                {({ fill, highlighted }) => {
+                  if (fill > 0 && fill < 1) return 'half'
                   if (highlighted) return 'highlighted'
                   return 'empty'
                 }}
@@ -35,8 +35,8 @@ export const RatingGroupWithField = (props: Field.RootProps) => (
             items.map((item) => (
               <RatingGroup.Item key={item} index={item}>
                 <RatingGroup.ItemContext>
-                  {({ half, highlighted }) => {
-                    if (half) return 'half'
+                  {({ fill, highlighted }) => {
+                    if (fill > 0 && fill < 1) return 'half'
                     if (highlighted) return 'highlighted'
                     return 'empty'
                   }}
