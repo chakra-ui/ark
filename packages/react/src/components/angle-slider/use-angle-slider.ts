@@ -6,7 +6,7 @@ import { useId } from 'react'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
 import type { Optional } from '../../types.ts'
 
-export interface UseAngleSliderProps extends Optional<Omit<angleSlider.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseAngleSliderProps extends Optional<Omit<angleSlider.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseAngleSliderReturn extends angleSlider.Api<PropTypes> {}
 
 export const useAngleSlider = (props?: UseAngleSliderProps): UseAngleSliderReturn => {
