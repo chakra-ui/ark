@@ -2,10 +2,10 @@
 import type { ButtonHTMLAttributes } from 'vue'
 import type { PolymorphicProps } from '../factory.ts'
 
-export interface TagsInputItemDeleteTriggerBaseProps extends PolymorphicProps {}
-export interface TagsInputItemDeleteTriggerProps
+export interface TagsInputItemRemoveTriggerBaseProps extends PolymorphicProps {}
+export interface TagsInputItemRemoveTriggerProps
   extends
-    TagsInputItemDeleteTriggerBaseProps,
+    TagsInputItemRemoveTriggerBaseProps,
     /**
      * @vue-ignore
      */
@@ -18,7 +18,7 @@ import { useTagsInputContext } from './use-tags-input-context.ts'
 import { useTagsInputItemPropsContext } from './use-tags-input-item-props-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
-defineProps<TagsInputItemDeleteTriggerProps>()
+defineProps<TagsInputItemRemoveTriggerProps>()
 const tagsInput = useTagsInputContext()
 const itemProps = useTagsInputItemPropsContext()
 
@@ -26,7 +26,7 @@ useForwardExpose()
 </script>
 
 <template>
-  <ark.button v-bind="tagsInput.getItemDeleteTriggerProps(itemProps)" :as-child="asChild">
+  <ark.button v-bind="tagsInput.getItemRemoveTriggerProps(itemProps)" :as-child="asChild">
     <template v-if="$slots.render" #render="scope">
       <slot name="render" v-bind="scope" />
     </template>

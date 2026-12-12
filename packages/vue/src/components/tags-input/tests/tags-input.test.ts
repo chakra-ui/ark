@@ -28,6 +28,15 @@ describe('TagsInput', () => {
     expect(screen.queryByText('angular')).not.toBeInTheDocument()
   })
 
+  it('should submit each tag as its own value under name', async () => {
+    const form = document.body.appendChild(document.createElement('form'))
+    render(ComponentUnderTest, { props: { name: 'frameworks' }, container: form })
+    expect(new FormData(form).getAll('frameworks')).toEqual(['react', 'solid', 'vue'])
+
+    await user.click(screen.getByRole('button', { name: 'Remove tag solid' }))
+    await waitFor(() => expect(new FormData(form).getAll('frameworks')).toEqual(['react', 'vue']))
+  })
+
   it('should allow to modify an added item', async () => {
     render(ComponentUnderTest)
 

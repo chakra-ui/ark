@@ -16,11 +16,11 @@ export const Demo = (props: TagsInput.RootProps) => {
                 <TagsInput.Item key={index} index={index} value={value}>
                   <TagsInput.ItemPreview>
                     <TagsInput.ItemText>{value}</TagsInput.ItemText>
-                    <TagsInput.ItemDeleteTrigger asChild>
+                    <TagsInput.ItemRemoveTrigger asChild>
                       <IconButton variant="link" size="xs">
                         <XIcon />
                       </IconButton>
-                    </TagsInput.ItemDeleteTrigger>
+                    </TagsInput.ItemRemoveTrigger>
                   </TagsInput.ItemPreview>
                   <TagsInput.ItemInput />
                 </TagsInput.Item>

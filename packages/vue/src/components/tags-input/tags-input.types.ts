@@ -103,12 +103,12 @@ export interface RootProps {
    */
   required?: boolean
   /**
-   * Function to sanitize the tag value before adding.
+   * Function to normalize the tag value before adding.
    * Useful for trimming whitespace, normalizing case, or stripping special characters.
    * @default (value) => value.trim()
    * @example (value) => value.toLowerCase().trim()
    */
-  sanitizeValue?: (value: string) => string
+  normalizeValue?: (value: string) => string
   /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */
@@ -122,10 +122,6 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: tagsInput.FocusOutsideEvent]
-  /**
    * Callback fired when a tag is highlighted by pointer or keyboard navigation
    */
   highlightChange: [details: tagsInput.HighlightChangeDetails]
@@ -134,13 +130,10 @@ export type RootEmits = {
    */
   inputValueChange: [details: tagsInput.InputValueChangeDetails]
   /**
-   * Function called when an interaction happens outside the component
+   * Function called when a press or focus happens outside, before the input blurs.
+   * Call `preventDefault()` to keep it focused.
    */
-  interactOutside: [event: tagsInput.InteractOutsideEvent]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: tagsInput.PointerDownOutsideEvent]
+  interactOutside: [details: tagsInput.InteractOutsideDetails]
   /**
    * Callback fired when the tag values is updated
    */

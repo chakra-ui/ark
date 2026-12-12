@@ -3,8 +3,8 @@ import { XIcon } from 'lucide-solid'
 import { For } from 'solid-js'
 import styles from 'styles/tags-input.module.css'
 
-export const SanitizeValue = () => (
-  <TagsInput.Root class={styles.Root} sanitizeValue={(value) => value.trim().toLowerCase()}>
+export const NormalizeValue = () => (
+  <TagsInput.Root class={styles.Root} normalizeValue={(value) => value.trim().toLowerCase()}>
     <TagsInput.Context>
       {(api) => (
         <>
@@ -15,9 +15,9 @@ export const SanitizeValue = () => (
                 <TagsInput.Item index={index} value={value()} class={styles.Item}>
                   <TagsInput.ItemPreview class={styles.ItemPreview}>
                     <TagsInput.ItemText class={styles.ItemText}>{value()}</TagsInput.ItemText>
-                    <TagsInput.ItemDeleteTrigger class={styles.ItemDeleteTrigger}>
+                    <TagsInput.ItemRemoveTrigger class={styles.ItemRemoveTrigger}>
                       <XIcon />
-                    </TagsInput.ItemDeleteTrigger>
+                    </TagsInput.ItemRemoveTrigger>
                   </TagsInput.ItemPreview>
                   <TagsInput.ItemInput class={styles.ItemInput} />
                 </TagsInput.Item>

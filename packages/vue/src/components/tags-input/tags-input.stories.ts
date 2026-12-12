@@ -7,7 +7,7 @@ import ControlledExample from './examples/controlled.vue'
 import ControlledInputValueExample from './examples/controlled-input-value.vue'
 import DelimiterExample from './examples/delimiter.vue'
 import DisabledExample from './examples/disabled.vue'
-import DisabledEditingExample from './examples/disabled-editing.vue'
+import EditableExample from './examples/editable.vue'
 import InvalidExample from './examples/invalid.vue'
 import MaxTagLengthExample from './examples/max-tag-length.vue'
 import MaxWithOverflowExample from './examples/max-with-overflow.vue'
@@ -15,7 +15,7 @@ import PasteBehaviorExample from './examples/paste-behavior.vue'
 import ProgrammaticControlExample from './examples/programmatic-control.vue'
 import ReadonlyExample from './examples/readonly.vue'
 import RootProviderExample from './examples/root-provider.vue'
-import SanitizeValueExample from './examples/sanitize-value.vue'
+import NormalizeValueExample from './examples/normalize-value.vue'
 import ValidationExample from './examples/validation.vue'
 import WithComboboxExample from './examples/with-combobox.vue'
 import WithFieldExample from './examples/with-field.vue'
@@ -75,9 +75,9 @@ export const Disabled = {
   }),
 }
 
-export const DisabledEditing = {
+export const Editable = {
   render: () => ({
-    components: { Component: DisabledEditingExample },
+    components: { Component: EditableExample },
     template: '<Component />',
   }),
 }
@@ -131,9 +131,9 @@ export const RootProvider = {
   }),
 }
 
-export const SanitizeValue = {
+export const NormalizeValue = {
   render: () => ({
-    components: { Component: SanitizeValueExample },
+    components: { Component: NormalizeValueExample },
     template: '<Component />',
   }),
 }

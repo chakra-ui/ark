@@ -16,3 +16,6 @@
 </script>
 
 <Ark as="input" bind:ref {...mergedProps} />
+{#each tagsInput().value as value, index (index)}
+  <input {...tagsInput().getHiddenInputProps({ value })} />
+{/each}

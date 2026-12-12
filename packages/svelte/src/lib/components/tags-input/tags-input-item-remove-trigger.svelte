@@ -1,10 +1,10 @@
 <script module lang="ts">
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types'
 
-  export interface TagsInputItemDeleteTriggerBaseProps extends PolymorphicProps<'button'>, RefAttribute {}
-  export interface TagsInputItemDeleteTriggerProps extends Assign<
+  export interface TagsInputItemRemoveTriggerBaseProps extends PolymorphicProps<'button'>, RefAttribute {}
+  export interface TagsInputItemRemoveTriggerProps extends Assign<
     HTMLProps<'button'>,
-    TagsInputItemDeleteTriggerBaseProps
+    TagsInputItemRemoveTriggerBaseProps
   > {}
 </script>
 
@@ -14,10 +14,10 @@
   import { useTagsInputContext } from './use-tags-input-context.ts'
   import { useTagsInputItemPropsContext } from './use-tags-input-item-props-context.ts'
 
-  let { ref = $bindable(null), ...props }: TagsInputItemDeleteTriggerProps = $props()
+  let { ref = $bindable(null), ...props }: TagsInputItemRemoveTriggerProps = $props()
   const tagsInput = useTagsInputContext()
   const itemProps = useTagsInputItemPropsContext()
-  const mergedProps = $derived(mergeProps(tagsInput().getItemDeleteTriggerProps(itemProps()), props))
+  const mergedProps = $derived(mergeProps(tagsInput().getItemRemoveTriggerProps(itemProps()), props))
 </script>
 
 <Ark as="button" bind:ref {...mergedProps} />

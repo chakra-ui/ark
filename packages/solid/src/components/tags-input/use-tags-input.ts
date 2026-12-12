@@ -6,7 +6,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UseTagsInputProps extends Optional<Omit<tagsInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseTagsInputProps extends Optional<Omit<tagsInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseTagsInputReturn extends Accessor<tagsInput.Api<PropTypes>> {}
 
 export const useTagsInput = (props?: MaybeAccessor<UseTagsInputProps>): UseTagsInputReturn => {
@@ -26,6 +26,7 @@ export const useTagsInput = (props?: MaybeAccessor<UseTagsInputProps>): UseTagsI
     invalid: field?.().invalid,
     readOnly: field?.().readOnly,
     required: field?.().required,
+    field: field?.(),
     getRootNode: environment().getRootNode,
     ...runIfFn(props),
   }))

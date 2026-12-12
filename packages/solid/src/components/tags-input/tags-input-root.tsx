@@ -30,11 +30,9 @@ export const TagsInputRoot = (props: TagsInputRootProps) => {
     'max',
     'maxLength',
     'name',
-    'onFocusOutside',
     'onHighlightChange',
     'onInputValueChange',
     'onInteractOutside',
-    'onPointerDownOutside',
     'onValueChange',
     'onValueInvalid',
     'placeholder',
@@ -43,7 +41,7 @@ export const TagsInputRoot = (props: TagsInputRootProps) => {
     'translations',
     'validate',
     'value',
-    'sanitizeValue',
+    'normalizeValue',
   ])
 
   const api = useTagsInput(useTagsInputProps)

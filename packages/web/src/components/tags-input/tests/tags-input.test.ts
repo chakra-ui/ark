@@ -6,12 +6,12 @@ import { mount as Basic } from '../examples/basic.js'
 import { mount as BlurBehavior } from '../examples/blur-behavior.js'
 import { mount as Controlled } from '../examples/controlled.js'
 import { mount as Delimiter } from '../examples/delimiter.js'
-import { mount as DisabledEditing } from '../examples/disabled-editing.js'
+import { mount as Editable } from '../examples/editable.js'
 import { mount as MaxWithOverflow } from '../examples/max-with-overflow.js'
 import { mount as PasteBehavior } from '../examples/paste-behavior.js'
 import { mount as ProgrammaticControl } from '../examples/programmatic-control.js'
 import { mount as Readonly } from '../examples/readonly.js'
-import { mount as SanitizeValue } from '../examples/sanitize-value.js'
+import { mount as NormalizeValue } from '../examples/normalize-value.js'
 import { mount as Validation } from '../examples/validation.js'
 import { mount } from '../../../test-utils.js'
 
@@ -86,11 +86,11 @@ test('Backspace on an empty input highlights the last tag and a second Backspace
   await waitFor(() => expect(tags()).toEqual(['React']))
 })
 
-test('the delete trigger removes its tag and the clear trigger removes them all', async () => {
+test('the remove trigger removes its tag and the clear trigger removes them all', async () => {
   start(Basic, { 'default-value': 'React,Solid,Vue' })
   await waitFor(() => expect(tags()).toHaveLength(3))
 
-  await user.click(screen.getByRole('button', { name: 'Delete tag Solid' }))
+  await user.click(screen.getByRole('button', { name: 'Remove tag Solid' }))
 
   await waitFor(() => expect(tags()).toEqual(['React', 'Vue']))
 
@@ -139,7 +139,7 @@ test('allow-overflow adds past max and reports the overflow', async () => {
   await user.keyboard('Svelte{Enter}')
 
   await waitFor(() => expect(tags()).toEqual(['React', 'Vue', 'Solid', 'Svelte']))
-  await waitFor(() => expect(invalid).toHaveBeenCalledWith(expect.objectContaining({ reason: 'rangeOverflow' })))
+  await waitFor(() => expect(invalid).toHaveBeenCalledWith(expect.objectContaining({ reason: 'range-overflow' })))
 })
 
 test('add-on-paste turns pasted text into tags split by the delimiter', async () => {
@@ -171,7 +171,7 @@ test('validate rejects a tag and reports it through valueinvalid', async () => {
   await user.keyboard('ab{Enter}')
 
   await waitFor(() =>
-    expect(invalid).toHaveBeenCalledWith(expect.objectContaining({ reason: 'invalidTag', values: ['ab'] })),
+    expect(invalid).toHaveBeenCalledWith(expect.objectContaining({ reason: 'invalid-tag', values: ['ab'] })),
   )
   expect(tags()).toEqual([])
 
@@ -181,8 +181,8 @@ test('validate rejects a tag and reports it through valueinvalid', async () => {
   await waitFor(() => expect(tags()).toEqual(['abc']))
 })
 
-test('sanitizeValue cleans a tag before it is added', async () => {
-  mount(SanitizeValue)
+test('normalizeValue cleans a tag before it is added', async () => {
+  mount(NormalizeValue)
   await user.click(input())
 
   await user.keyboard('  Ada@Example.COM {Enter}')
@@ -191,7 +191,7 @@ test('sanitizeValue cleans a tag before it is added', async () => {
 })
 
 test('an editable tag is edited by double-click and saved with Enter', async () => {
-  start(Basic, { 'default-value': 'React,Vue', editable: '' })
+  start(Editable, { 'default-value': 'React,Vue' })
   await waitFor(() => expect(tags()).toEqual(['React', 'Vue']))
 
   await user.dblClick(preview('Vue'))
@@ -208,7 +208,7 @@ test('an editable tag is edited by double-click and saved with Enter', async () 
 })
 
 test('tags cannot be edited without the editable attribute', async () => {
-  start(DisabledEditing, { 'default-value': 'React' })
+  start(Basic, { 'default-value': 'React' })
   await waitFor(() => expect(tags()).toEqual(['React']))
 
   await user.dblClick(preview('React'))
@@ -237,7 +237,7 @@ test('a readonly tags input keeps its tags and disables its input', async () => 
   expect(root()).toHaveAttribute('data-readonly', '')
   expect(input()).toBeDisabled()
 
-  await user.click(screen.getByRole('button', { name: 'Delete tag Solid' }))
+  await user.click(screen.getByRole('button', { name: 'Remove tag Solid' }))
   await settle()
 
   expect(tags()).toEqual(['React', 'Solid', 'Vue'])
@@ -251,7 +251,7 @@ test('the disabled attribute set after mount disables the input and the triggers
 
   await waitFor(() => expect(input()).toBeDisabled())
   expect(root()).toHaveAttribute('data-disabled', '')
-  expect(screen.getByRole('button', { name: 'Delete tag React' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Remove tag React' })).toBeDisabled()
 })
 
 test('a controlled tags input keeps its value attribute in sync and follows it when set', async () => {
@@ -270,7 +270,7 @@ test('a controlled tags input keeps its value attribute in sync and follows it w
   expect(hiddenInput()).toHaveValue('Svelte')
 })
 
-test('addValue and clearValue on the element add and clear tags, before and after it starts', async () => {
+test('addValue, removeValue and clearValue on the element add and remove tags, before and after it starts', async () => {
   mount(Basic)
   const el = root()
   const changed = listenFor('valuechange')
@@ -283,9 +283,30 @@ test('addValue and clearValue on the element add and clear tags, before and afte
   expect(hiddenInput()).toHaveValue('React, Vue')
   expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ value: ['React', 'Vue'] }))
 
+  el.removeValue('React')
+
+  await waitFor(() => expect(tags()).toEqual(['Vue']))
+
   el.clearValue()
 
   await waitFor(() => expect(tags()).toEqual([]))
+})
+
+test('a form submits each tag as its own value under name', async () => {
+  mount((container) => {
+    const form = container.ownerDocument.createElement('form')
+    container.append(form)
+    Basic(form)
+    form.querySelector('ark-tags-input')!.setAttribute('name', 'frameworks')
+    form.querySelector('ark-tags-input')!.setAttribute('default-value', 'React,Vue')
+  })
+  await waitFor(() => expect(tags()).toEqual(['React', 'Vue']))
+
+  const form = document.querySelector('form')!
+  await waitFor(() => expect(new FormData(form).getAll('frameworks')).toEqual(['React', 'Vue']))
+
+  await user.click(screen.getByRole('button', { name: 'Remove tag React' }))
+  await waitFor(() => expect(new FormData(form).getAll('frameworks')).toEqual(['Vue']))
 })
 
 test('the programmatic control buttons add, set and clear tags', async () => {
