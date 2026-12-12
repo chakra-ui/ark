@@ -23,14 +23,14 @@ defineRoot<marquee.Api>({
     'auto-fill',
     'pause-on-interaction',
     'reverse',
-    'paused',
-    'default-paused',
+    'playing',
+    'default-playing',
   ],
   properties: ['ids', 'translations'],
   state: {
-    paused: {
-      get: (api) => api.paused,
-      set: (api, value) => (value ? api.pause() : api.resume()),
+    playing: {
+      get: (api) => api.playing,
+      set: (api, value) => (value ? api.play() : api.pause()),
     },
   },
   props: (el) => ({
@@ -42,8 +42,8 @@ defineRoot<marquee.Api>({
     autoFill: el.hasAttribute('auto-fill'),
     pauseOnInteraction: el.hasAttribute('pause-on-interaction'),
     reverse: el.hasAttribute('reverse'),
-    paused: bool(el, 'paused'),
-    defaultPaused: el.hasAttribute('default-paused'),
+    playing: bool(el, 'playing'),
+    defaultPlaying: bool(el, 'default-playing'),
     dir: dirOf(el),
   }),
 
@@ -52,7 +52,7 @@ defineRoot<marquee.Api>({
   },
 
   events: {
-    onPauseChange: 'pausechange',
+    onPlayingChange: 'playingchange',
     onLoopComplete: 'loopcomplete',
     onComplete: 'complete',
   },

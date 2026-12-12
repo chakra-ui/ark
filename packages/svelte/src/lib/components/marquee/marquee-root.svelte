@@ -14,22 +14,22 @@
   import { MarqueeProvider } from './use-marquee-context.ts'
   import { useMarquee } from './use-marquee.svelte.ts'
 
-  let { ref = $bindable(null), paused = $bindable<boolean>(), ...props }: MarqueeRootProps = $props()
+  let { ref = $bindable(null), playing = $bindable<boolean>(), ...props }: MarqueeRootProps = $props()
   const providedId = $props.id()
 
   const [useMarqueeProps, localProps] = $derived(
     createSplitProps<Optional<UseMarqueeProps, 'id'>>()(props, [
       'autoFill',
-      'defaultPaused',
+      'defaultPlaying',
       'delay',
       'id',
       'ids',
       'loopCount',
       'onComplete',
       'onLoopComplete',
-      'onPauseChange',
-      'paused',
+      'onPlayingChange',
       'pauseOnInteraction',
+      'playing',
       'reverse',
       'side',
       'spacing',
@@ -41,10 +41,10 @@
   const resolvedProps = $derived<UseMarqueeProps>({
     ...useMarqueeProps,
     id: useMarqueeProps.id ?? providedId,
-    paused,
-    onPauseChange(details) {
-      useMarqueeProps.onPauseChange?.(details)
-      if (paused !== undefined) paused = details.paused
+    playing,
+    onPlayingChange(details) {
+      useMarqueeProps.onPlayingChange?.(details)
+      if (playing !== undefined) playing = details.playing
     },
   })
 

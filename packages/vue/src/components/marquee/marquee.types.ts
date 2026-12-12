@@ -7,10 +7,10 @@ export interface RootProps {
    */
   autoFill?: boolean
   /**
-   * Whether the marquee is paused by default.
-   * @default false
+   * Whether the marquee is playing by default.
+   * @default true
    */
-  defaultPaused?: boolean
+  defaultPlaying?: boolean
   /**
    * The delay before the animation starts (in seconds).
    * @default 0
@@ -35,9 +35,9 @@ export interface RootProps {
    */
   pauseOnInteraction?: boolean
   /**
-   * Whether the marquee is paused.
+   * Whether the marquee is playing. Hover and focus hold it without changing this.
    */
-  paused?: boolean
+  playing?: boolean
   /**
    * Whether to reverse the animation direction.
    * @default false
@@ -75,11 +75,11 @@ export type RootEmits = {
    */
   loopComplete: []
   /**
-   * Function called when the pause status changes.
+   * Function called when the marquee starts or stops playing.
    */
-  pauseChange: [details: marquee.PauseStatusDetails]
+  playingChange: [details: marquee.PlayingChangeDetails]
   /**
-   * The callback fired when the paused state changes.
+   * The callback fired when the playing state changes.
    */
-  'update:paused': [paused: boolean]
+  'update:playing': [playing: boolean]
 }

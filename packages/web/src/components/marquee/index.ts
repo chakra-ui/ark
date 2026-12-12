@@ -5,13 +5,13 @@ import type { Api, Props } from '@zag-js/marquee'
 import type { ActionMethods, RootElement, StateProperties } from '../../utils/define.js'
 import type { MarqueeContent, MarqueeEdge, MarqueeItem, MarqueeViewport } from './parts.js'
 
-export type { Api as MarqueeApi, PauseStatusDetails as MarqueePauseStatusDetails } from '@zag-js/marquee'
+export type { Api as MarqueeApi, PlayingChangeDetails as MarqueePlayingChangeDetails } from '@zag-js/marquee'
 export interface MarqueeElement
   extends
     ActionMethods<Api, 'restart'>,
     RootElement<Api, Props>,
     Pick<Props, 'ids' | 'translations'>,
-    StateProperties<Props, 'paused'> {}
+    StateProperties<Props, 'playing'> {}
 
 declare global {
   interface HTMLElementTagNameMap {
