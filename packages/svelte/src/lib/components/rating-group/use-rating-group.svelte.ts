@@ -5,7 +5,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Accessor, Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseRatingGroupProps extends Omit<rating.Props, 'dir' | 'getRootNode'> {}
+export interface UseRatingGroupProps extends Omit<rating.Props, 'dir' | 'field' | 'getRootNode'> {}
 export interface UseRatingGroupReturn extends Accessor<rating.Api<PropTypes>> {}
 
 export const useRatingGroup = (props: MaybeFunction<UseRatingGroupProps>): UseRatingGroupReturn => {
@@ -25,6 +25,7 @@ export const useRatingGroup = (props: MaybeFunction<UseRatingGroupProps>): UseRa
       disabled: field?.()?.disabled ?? localProps.disabled,
       readOnly: field?.()?.readOnly ?? localProps.readOnly,
       required: field?.()?.required ?? localProps.required,
+      field: field?.(),
       getRootNode: env().getRootNode,
       ...localProps,
     }

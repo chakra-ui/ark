@@ -6,7 +6,7 @@ import styles from 'styles/rating-group.module.css'
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-  <ark-rating-group class="${styles.Root}" default-value="2.5" allow-half>
+  <ark-rating-group class="${styles.Root}" default-value="2.5" step="0.5">
     <ark-rating-group-label class="${styles.Label}">Label</ark-rating-group-label>
     <ark-rating-group-control class="${styles.Control}">
       <template>

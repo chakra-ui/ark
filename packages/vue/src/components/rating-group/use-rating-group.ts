@@ -7,7 +7,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './rating-group.ts'
 
-export interface UseRatingGroupProps extends Optional<Omit<ratingGroup.Props, 'dir' | 'getRootNode'>, 'id'> {
+export interface UseRatingGroupProps extends Optional<Omit<ratingGroup.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {
   /**
    * The v-model value of the rating group
    */
@@ -36,6 +36,7 @@ export const useRatingGroup = (
       disabled: field?.value.disabled,
       readOnly: field?.value.readOnly,
       required: field?.value.required,
+      field: field?.value,
       dir: locale.value.dir,
       value: localProps.modelValue,
       getRootNode: env?.value.getRootNode,
