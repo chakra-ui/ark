@@ -25,7 +25,7 @@ describe('Toggle', () => {
     await user.click(button)
     await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'false'))
     expect(button).not.toHaveAttribute('data-pressed')
-    expect(onPressedChange.mock.calls).toEqual([[true], [false]])
+    expect(onPressedChange.mock.calls).toEqual([[{ pressed: true }], [{ pressed: false }]])
   })
 
   it('should start from defaultPressed', () => {

@@ -24,7 +24,7 @@ describe('Toggle', () => {
     await user.click(button)
     await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'false'))
     expect(button).not.toHaveAttribute('data-pressed')
-    expect(emitted('pressedChange')).toEqual([[true], [false]])
+    expect(emitted('pressedChange')).toEqual([[{ pressed: true }], [{ pressed: false }]])
   })
 
   it('should start from defaultPressed', () => {
@@ -38,7 +38,7 @@ describe('Toggle', () => {
     const button = screen.getByRole('button', { name: 'Bold' })
 
     await user.click(button)
-    expect(emitted('pressedChange')).toEqual([[true]])
+    expect(emitted('pressedChange')).toEqual([[{ pressed: true }]])
     expect(button).toHaveAttribute('aria-pressed', 'false')
 
     await rerender({ pressed: true })

@@ -27,9 +27,9 @@
     ...useToggleProps,
     id: providedId,
     pressed,
-    onPressedChange(nextPressed) {
-      useToggleProps.onPressedChange?.(nextPressed)
-      pressed = nextPressed
+    onPressedChange(details) {
+      useToggleProps.onPressedChange?.(details)
+      pressed = details.pressed
     },
   }))
 
