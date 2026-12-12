@@ -15,14 +15,12 @@ const splitRootProps = createSplitProps<UseProgressProps>()
 
 export const ProgressRoot = forwardRef<HTMLDivElement, ProgressRootProps>((props, ref) => {
   const [progressProps, localProps] = splitRootProps(props, [
-    'defaultValue',
     'formatOptions',
     'id',
     'ids',
     'locale',
     'max',
     'min',
-    'onValueChange',
     'orientation',
     'translations',
     'value',

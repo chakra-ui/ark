@@ -4,7 +4,7 @@ import styles from 'styles/progress.module.css'
 </script>
 
 <template>
-  <Progress.Root :class="styles.Root" :defaultValue="42" orientation="vertical">
+  <Progress.Root :class="styles.Root" :value="42" orientation="vertical">
     <Progress.Label :class="styles.Label">Label</Progress.Label>
     <Progress.ValueText :class="styles.ValueText" />
     <Progress.Track :class="styles.Track">

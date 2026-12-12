@@ -58,17 +58,14 @@ test('an empty value makes the progress indeterminate', async () => {
   expect(range().style.width).toBe('')
 })
 
-test('a controlled progress reports api changes and follows its value attribute', async () => {
+test('a controlled progress follows its value attribute', async () => {
   mount(Controlled)
-  const changed = vi.fn()
-  progress().addEventListener('valuechange', (event) => changed((event as CustomEvent).detail.value))
   await waitFor(() => expect(bar()).toHaveAttribute('aria-valuenow', '42'))
 
-  progress().api!.setValue(65)
+  screen.getByRole('button', { name: 'Set to 50' }).click()
 
-  await waitFor(() => expect(bar()).toHaveAttribute('aria-valuenow', '65'))
-  expect(changed).toHaveBeenLastCalledWith(65)
-  expect(text()).toHaveTextContent('65%')
+  await waitFor(() => expect(bar()).toHaveAttribute('aria-valuenow', '50'))
+  expect(text()).toHaveTextContent('50%')
 
   progress().setAttribute('value', '100')
 
@@ -106,7 +103,7 @@ test('the locale formats the percentage text', async () => {
 })
 
 test('a vertical progress sizes the range by height', async () => {
-  start(Vertical, { 'default-value': '25' })
+  start(Vertical, { value: '25' })
 
   await waitFor(() => expect(bar()).toHaveAttribute('data-orientation', 'vertical'))
   expect(progress()).toHaveAttribute('data-orientation', 'vertical')

@@ -2,7 +2,7 @@ import { Progress } from '@ark-ui/solid/progress'
 import styles from 'styles/progress-circular.module.css'
 
 export const InitialValue = () => (
-  <Progress.Root class={styles.Root} defaultValue={42}>
+  <Progress.Root class={styles.Root} value={42}>
     <div class={styles.CircleContainer}>
       <Progress.Circle class={styles.Circle}>
         <Progress.CircleTrack class={styles.CircleTrack} />

@@ -10,7 +10,7 @@ const value = ref<number | null>(42)
 <template>
   <div class="stack">
     <button :class="button.Root" @click="value = 100">Set to 100</button>
-    <Progress.Root :class="styles.Root" v-model="value">
+    <Progress.Root :class="styles.Root" :value="value">
       <div :class="styles.CircleContainer">
         <Progress.Circle :class="styles.Circle">
           <Progress.CircleTrack :class="styles.CircleTrack" />

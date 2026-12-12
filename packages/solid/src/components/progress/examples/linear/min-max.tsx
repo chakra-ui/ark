@@ -2,7 +2,7 @@ import { Progress } from '@ark-ui/solid/progress'
 import styles from 'styles/progress.module.css'
 
 export const MinMax = () => (
-  <Progress.Root class={styles.Root} defaultValue={20} min={10} max={30}>
+  <Progress.Root class={styles.Root} value={20} min={10} max={30}>
     <Progress.Label class={styles.Label}>Label</Progress.Label>
     <Progress.ValueText class={styles.ValueText} />
     <Progress.Track class={styles.Track}>

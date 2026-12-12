@@ -4,7 +4,7 @@ import styles from 'styles/progress.module.css'
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-  <ark-progress class="${styles.Root}" default-value="20" min="10" max="30">
+  <ark-progress class="${styles.Root}" value="20" min="10" max="30">
     <ark-progress-label class="${styles.Label}">Label</ark-progress-label>
     <ark-progress-value-text class="${styles.ValueText}"></ark-progress-value-text>
     <ark-progress-track class="${styles.Track}">

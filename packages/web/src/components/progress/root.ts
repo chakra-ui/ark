@@ -16,15 +16,13 @@ defineRoot<progress.Api>({
   tag: root,
   machine: progress.machine,
   connect: progress.connect,
-  attributes: ['value', 'default-value', 'min', 'max', 'orientation', 'locale'],
+  attributes: ['value', 'min', 'max', 'orientation', 'locale'],
   props: (el) => ({
     value: nullable(el, 'value'),
-    defaultValue: nullable(el, 'default-value'),
     min: num(el, 'min'),
     max: num(el, 'max'),
     orientation: str<'horizontal' | 'vertical'>(el, 'orientation') ?? 'horizontal',
     locale: str(el, 'locale'),
   }),
-  events: { onValueChange: 'valuechange' },
   rootProps: (api) => api.getRootProps(),
 })

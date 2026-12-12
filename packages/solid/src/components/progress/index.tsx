@@ -1,7 +1,4 @@
-export type {
-  ValueChangeDetails as ProgressValueChangeDetails,
-  ValueTranslationDetails as ProgressValueTranslationDetails,
-} from '@zag-js/progress'
+export type { ValueTranslationDetails as ProgressValueTranslationDetails } from '@zag-js/progress'
 export { ProgressCircle, type ProgressCircleBaseProps, type ProgressCircleProps } from './progress-circle.tsx'
 export {
   ProgressCircleRange,

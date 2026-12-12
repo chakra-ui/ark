@@ -2,12 +2,6 @@ import type * as progress from '@zag-js/progress'
 
 export interface RootProps {
   /**
-   * The initial value of the progress bar when rendered.
-   * Use when you don't need to control the value of the progress bar.
-   * @default min
-   */
-  defaultValue?: number | null
-  /**
    * The options to use for formatting the value.
    * @default { style: "percent" }
    *
@@ -38,10 +32,6 @@ export interface RootProps {
    */
   min?: number
   /**
-   * The v-model value of the progress
-   */
-  modelValue?: number | null
-  /**
    * The orientation of the element.
    * @default "horizontal"
    */
@@ -50,15 +40,9 @@ export interface RootProps {
    * The localized messages to use.
    */
   translations?: progress.IntlTranslations
-}
-
-export type RootEmits = {
   /**
-   * Callback fired when the value changes.
+   * The value of the progress bar. `null` makes it indeterminate.
+   * @default min
    */
-  valueChange: [details: progress.ValueChangeDetails]
-  /**
-   * The callback fired when the model value changes.
-   */
-  'update:modelValue': [value: number | null]
+  value?: number | null
 }

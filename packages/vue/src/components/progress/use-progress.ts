@@ -2,22 +2,13 @@ import * as progress from '@zag-js/progress'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/vue'
 import { type ComputedRef, type MaybeRefOrGetter, computed, toValue, useId } from 'vue'
 import { DEFAULT_ENVIRONMENT, DEFAULT_LOCALE, useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
-import type { EmitFn, Optional } from '../../types.ts'
+import type { Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
-import type { RootEmits } from './progress.types.ts'
 
-export interface UseProgressProps extends Optional<Omit<progress.Props, 'dir' | 'getRootNode'>, 'id'> {
-  /**
-   * The v-model value of the progress
-   */
-  modelValue?: progress.Props['value']
-}
+export interface UseProgressProps extends Optional<Omit<progress.Props, 'dir' | 'getRootNode'>, 'id'> {}
 export interface UseProgressReturn extends ComputedRef<progress.Api<PropTypes>> {}
 
-export const useProgress = (
-  props: MaybeRefOrGetter<UseProgressProps> = {},
-  emit?: EmitFn<RootEmits>,
-): UseProgressReturn => {
+export const useProgress = (props: MaybeRefOrGetter<UseProgressProps> = {}): UseProgressReturn => {
   const id = useId()
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
   const locale = useLocaleContext(DEFAULT_LOCALE)
@@ -29,14 +20,8 @@ export const useProgress = (
       id,
       dir: locale.value.dir,
       locale: locale.value.locale,
-      value: localeProps.modelValue,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),
-      onValueChange: (details) => {
-        emit?.('valueChange', details)
-        emit?.('update:modelValue', details.value)
-        localeProps.onValueChange?.(details)
-      },
     }
   })
 

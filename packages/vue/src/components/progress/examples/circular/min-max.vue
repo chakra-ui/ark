@@ -4,7 +4,7 @@ import styles from 'styles/progress-circular.module.css'
 </script>
 
 <template>
-  <Progress.Root :class="styles.Root" :defaultValue="20" :min="10" :max="30">
+  <Progress.Root :class="styles.Root" :value="20" :min="10" :max="30">
     <div :class="styles.CircleContainer">
       <Progress.Circle :class="styles.Circle">
         <Progress.CircleTrack :class="styles.CircleTrack" />
