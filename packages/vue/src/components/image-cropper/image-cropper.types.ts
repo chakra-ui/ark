@@ -49,7 +49,7 @@ export interface RootProps {
    * The initial rectangle of the crop area.
    * If not provided, a smart default will be computed based on viewport size and aspect ratio.
    */
-  initialCrop?: import('@zag-js/types').Rect
+  defaultCrop?: import('@zag-js/types').Rect
   /**
    * The maximum height of the crop area
    * @default Infinity
