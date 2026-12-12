@@ -9,6 +9,7 @@ export function splitSplitterProps<T extends Optional<UseSplitterProps, 'id'>>(p
     'id',
     'ids',
     'keyboardResizeBy',
+    'largeStep',
     'nonce',
     'onCollapse',
     'onExpand',

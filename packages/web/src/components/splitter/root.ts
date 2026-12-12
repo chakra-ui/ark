@@ -1,4 +1,4 @@
-import { createSharedMutationObserver } from '@zag-js/dom-query'
+import { createSharedMutationObserver } from '@zag-js/dom-query/observe'
 import * as splitter from '@zag-js/splitter'
 import { num, str } from '../../utils/attrs.js'
 import { defineRoot } from '../../utils/define.js'
