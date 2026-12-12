@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Dialog } from '@ark-ui/vue/dialog'
-import type { Menu } from '@ark-ui/vue/menu'
+import { Menu, type MenuOpenChangeDetails } from '@ark-ui/vue/menu'
 
 defineProps<{ dialogOpen: boolean }>()
-const emit = defineEmits<{ openChange: [details: Menu.OpenChangeDetails] }>()
+const emit = defineEmits<{ openChange: [details: MenuOpenChangeDetails] }>()
 </script>
 
 <template>
