@@ -2,7 +2,6 @@ import { Portal } from '@ark-ui/react/portal'
 import { Select, createListCollection } from '@ark-ui/react/select'
 import { ListVirtualizer, useListVirtualizer } from '@ark-ui/react/virtualizer'
 import { ChevronsUpDownIcon } from 'lucide-react'
-import type { CSSProperties } from 'react'
 import styles from 'styles/select.module.css'
 
 const collection = createListCollection({
@@ -12,7 +11,7 @@ const collection = createListCollection({
 export const Virtualized = () => {
   const virtualizer = useListVirtualizer({
     count: collection.size,
-    estimatedSize: () => 36,
+    itemSize: 36,
     overscan: 10,
   })
 
@@ -36,11 +35,7 @@ export const Virtualized = () => {
       <Portal>
         <Select.Positioner className={styles.Positioner}>
           <Select.Content className={styles.Content}>
-            <Select.List
-              className={styles.Scroller}
-              style={{ '--total-size': `${virtualizer.getTotalSize()}px` } as CSSProperties}
-              render={<ListVirtualizer.Root value={virtualizer} />}
-            >
+            <Select.List className={styles.Scroller} render={<ListVirtualizer.Root value={virtualizer} />}>
               <ListVirtualizer.Content>
                 {virtualizer.getVirtualItems().map((virtualItem) => {
                   const item = collection.items[virtualItem.index]

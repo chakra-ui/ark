@@ -8,7 +8,7 @@ import { useFieldContext } from '../field/index.ts'
 
 export interface UseSelectProps<T extends CollectionItem> extends Omit<
   select.Props<T>,
-  'dir' | 'getRootNode' | 'collection'
+  'dir' | 'field' | 'getRootNode' | 'collection'
 > {
   /**
    * The collection of items
@@ -36,6 +36,7 @@ export const useSelect = <T extends CollectionItem>(props: MaybeFunction<UseSele
       required: field?.()?.required,
       dir: locale().dir,
       getRootNode: env().getRootNode,
+      field: field?.(),
       ...resolvedProps,
     }
   })

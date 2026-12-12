@@ -1,10 +1,10 @@
 export type {
-  FocusOutsideEvent as SelectFocusOutsideEvent,
+  DismissDetails as SelectDismissDetails,
+  Dismissable as SelectDismissable,
   HighlightChangeDetails as SelectHighlightChangeDetails,
-  InteractOutsideEvent as SelectInteractOutsideEvent,
   IntlTranslations as SelectIntlTranslations,
   OpenChangeDetails as SelectOpenChangeDetails,
-  PointerDownOutsideEvent as SelectPointerDownOutsideEvent,
+  OpenChangeReason as SelectOpenChangeReason,
   PositioningOptions as SelectPositioningOptions,
   ScrollToIndexDetails as SelectScrollToIndexDetails,
   SelectionDetails as SelectSelectionDetails,

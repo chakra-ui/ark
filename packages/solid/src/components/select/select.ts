@@ -1,10 +1,10 @@
 export type {
-  FocusOutsideEvent,
+  DismissDetails,
+  Dismissable,
   HighlightChangeDetails,
-  InteractOutsideEvent,
   IntlTranslations,
   OpenChangeDetails,
-  PointerDownOutsideEvent,
+  OpenChangeReason,
   PositioningOptions,
   ScrollToIndexDetails,
   SelectionDetails,

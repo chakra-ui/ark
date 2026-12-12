@@ -23,7 +23,15 @@ definePresenceRoot<select.Api>({
     'fit-viewport',
     ...positioningAttributes,
   ],
-  properties: ['scrollToIndexFn', 'initialFocusEl', 'ids', 'translations', 'positioning'],
+  properties: [
+    'scrollToIndexFn',
+    'initialFocusEl',
+    'finalFocusEl',
+    'dismissable',
+    'ids',
+    'translations',
+    'positioning',
+  ],
   ownProperties: ['collection'],
   propertyChanged: (el, name) => {
     if (name === 'collection') collection.update(el)
@@ -63,9 +71,6 @@ definePresenceRoot<select.Api>({
     onHighlightChange: 'highlightchange',
     onValueChange: 'valuechange',
     onOpenChange: 'openchange',
-    onPointerDownOutside: 'pointerdownoutside',
-    onFocusOutside: 'focusoutside',
-    onInteractOutside: 'interactoutside',
   },
 
   rootProps: (api) => api.getRootProps(),

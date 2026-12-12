@@ -11,7 +11,7 @@
 
   const virtualizer = useListVirtualizer(() => ({
     count: collection.size,
-    estimatedSize: () => 36,
+    itemSize: 36,
     overscan: 10,
   }))
 </script>
@@ -35,7 +35,7 @@
   <Portal>
     <Select.Positioner class={styles.Positioner}>
       <Select.Content class={styles.Content}>
-        <Select.List class={styles.Scroller} style={`--total-size: ${virtualizer.getTotalSize()}px`}>
+        <Select.List class={styles.Scroller}>
           {#snippet render(props)}
             <ListVirtualizer.Root {...props()} value={virtualizer}>
               <ListVirtualizer.Content>
