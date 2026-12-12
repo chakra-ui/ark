@@ -15,6 +15,8 @@ import ComponentUnderTest from './tree-view.test.vue'
 
 const row = (name: string) => screen.getByRole('row', { name })
 const queryRow = (name: string | RegExp) => screen.queryByRole('row', { name })
+const checkbox = (name: string) => screen.getByRole('checkbox', { name })
+const checkboxRow = (name: string) => checkbox(name).closest<HTMLElement>('[role="row"]')!
 
 describe('TreeView', () => {
   it('should have no a11y violations', async () => {
@@ -355,10 +357,8 @@ describe('TreeView', () => {
   it('should propagate checked state through a checkbox tree', async () => {
     render(CheckboxTree)
 
-    await user.click(row('src'))
-    await waitFor(() => expect(row('app.tsx')).toBeVisible())
-
-    const checkbox = (name: string) => within(row(name)).getByRole('checkbox')
+    await user.click(checkboxRow('src'))
+    await waitFor(() => expect(checkboxRow('app.tsx')).toBeVisible())
 
     expect(checkbox('src')).toHaveAttribute('aria-checked', 'false')
 
@@ -380,12 +380,12 @@ describe('TreeView', () => {
 
     await user.tab()
     await user.keyboard('{End}')
-    await waitFor(() => expect(row('README.md')).toHaveFocus())
+    await waitFor(() => expect(checkboxRow('README.md')).toHaveFocus())
 
     await user.keyboard(' ')
 
-    await waitFor(() => expect(within(row('README.md')).getByRole('checkbox')).toHaveAttribute('aria-checked', 'true'))
-    expect(row('README.md')).not.toHaveAttribute('aria-selected', 'true')
+    await waitFor(() => expect(checkbox('README.md')).toHaveAttribute('aria-checked', 'true'))
+    expect(checkboxRow('README.md')).not.toHaveAttribute('aria-selected', 'true')
   })
 
   it('should lazy mount children and unmount them on collapse', async () => {

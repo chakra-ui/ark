@@ -38,7 +38,7 @@ const ROW_HEIGHT = 32
 export const Virtualized = () => {
   const virtualizer = useListVirtualizer({
     count: 0,
-    estimatedSize: () => ROW_HEIGHT,
+    itemSize: ROW_HEIGHT,
     overscan: 10,
   })
 
