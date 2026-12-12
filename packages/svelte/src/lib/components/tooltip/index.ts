@@ -1,5 +1,6 @@
 export type {
   OpenChangeDetails as TooltipOpenChangeDetails,
+  OpenChangeReason as TooltipOpenChangeReason,
   TriggerValueChangeDetails as TooltipTriggerValueChangeDetails,
 } from '@zag-js/tooltip'
 export { default as TooltipArrow, type TooltipArrowBaseProps, type TooltipArrowProps } from './tooltip-arrow.svelte'

@@ -5,7 +5,7 @@ import type { Api, Props } from '@zag-js/tooltip'
 import type { RootElement, StateProperties } from '../../utils/define.js'
 import type { TooltipArrow, TooltipArrowTip, TooltipContent, TooltipPositioner, TooltipTrigger } from './parts.js'
 
-export type { Api as TooltipApi } from '@zag-js/tooltip'
+export type { Api as TooltipApi, OpenChangeReason as TooltipOpenChangeReason } from '@zag-js/tooltip'
 export interface TooltipElement
   extends RootElement<Api, Props>, Pick<Props, 'ids' | 'positioning'>, StateProperties<Props, 'open'> {}
 

@@ -2,34 +2,16 @@ import type * as tooltip from '@zag-js/tooltip'
 
 export interface RootProps {
   /**
-   * Custom label for the tooltip.
-   */
-  'aria-label'?: string
-  /**
    * The close delay of the tooltip.
    * @default 150
    */
   closeDelay?: number
   /**
-   * Whether the tooltip should close on click
+   * Whether pressing the trigger closes the tooltip, with the pointer or the keyboard.
+   * Set it to `false` to keep it open, like for a copy button whose tooltip turns into "Copied".
    * @default true
    */
   closeOnClick?: boolean
-  /**
-   * Whether to close the tooltip when the Escape key is pressed.
-   * @default true
-   */
-  closeOnEscape?: boolean
-  /**
-   * Whether to close the tooltip on pointerdown.
-   * @default true
-   */
-  closeOnPointerDown?: boolean
-  /**
-   * Whether the tooltip should close on scroll
-   * @default true
-   */
-  closeOnScroll?: boolean
   /**
    * The initial open state of the tooltip when rendered.
    * Use when you don't need to control the open state of the tooltip.
@@ -53,11 +35,11 @@ export interface RootProps {
    */
   ids?: tooltip.ElementIds
   /**
-   * Whether the tooltip's content is interactive.
-   * In this mode, the tooltip will remain open when user hovers over the content.
+   * Whether the tooltip stays open while the pointer moves onto its content.
+   * Set it to `false` to close the tooltip as soon as the pointer leaves the trigger.
    * @see https://www.w3.org/TR/WCAG21/#content-on-hover-or-focus
    *
-   * @default false
+   * @default true
    */
   interactive?: boolean
   /**
