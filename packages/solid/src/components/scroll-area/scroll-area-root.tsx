@@ -9,7 +9,12 @@ export interface ScrollAreaRootBaseProps extends UseScrollAreaProps, Polymorphic
 export interface ScrollAreaRootProps extends Assign<HTMLProps<'div'>, ScrollAreaRootBaseProps> {}
 
 export const ScrollAreaRoot = (props: ScrollAreaRootProps) => {
-  const [useScrollAreaProps, localProps] = createSplitProps<UseScrollAreaProps>()(props, ['id', 'ids'])
+  const [useScrollAreaProps, localProps] = createSplitProps<UseScrollAreaProps>()(props, [
+    'edgeThreshold',
+    'id',
+    'ids',
+    'orientation',
+  ])
   const scrollArea = useScrollArea(useScrollAreaProps)
   const mergedProps = mergeProps(() => scrollArea().getRootProps(), localProps)
 

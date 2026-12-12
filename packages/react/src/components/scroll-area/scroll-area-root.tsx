@@ -13,7 +13,7 @@ export interface ScrollAreaRootProps extends HTMLProps<'div'>, ScrollAreaRootBas
 const splitRootProps = createSplitProps<UseScrollAreaProps>()
 
 export const ScrollAreaRoot = forwardRef<HTMLDivElement, ScrollAreaRootProps>((props, ref) => {
-  const [useScrollAreaProps, localProps] = splitRootProps(props, ['id', 'ids'])
+  const [useScrollAreaProps, localProps] = splitRootProps(props, ['edgeThreshold', 'id', 'ids', 'orientation'])
   const scrollArea = useScrollArea(useScrollAreaProps)
   const mergedProps = mergeProps(scrollArea.getRootProps(), localProps)
 
