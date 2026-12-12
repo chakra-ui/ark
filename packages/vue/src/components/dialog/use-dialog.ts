@@ -32,26 +32,6 @@ export const useDialog = (props: MaybeRefOrGetter<UseDialogProps> = {}, emit?: E
         emit?.('update:triggerValue', details.value)
         localeProps.onTriggerValueChange?.(details)
       },
-      onEscapeKeyDown: (details) => {
-        emit?.('escapeKeyDown', details)
-        localeProps.onEscapeKeyDown?.(details)
-      },
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localeProps.onFocusOutside?.(details)
-      },
-      onInteractOutside: (details) => {
-        emit?.('interactOutside', details)
-        localeProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localeProps.onPointerDownOutside?.(details)
-      },
-      onRequestDismiss: (details) => {
-        emit?.('requestDismiss', details)
-        localeProps.onRequestDismiss?.(details)
-      },
     }
   })
 

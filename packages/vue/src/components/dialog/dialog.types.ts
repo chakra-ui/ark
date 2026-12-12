@@ -6,16 +6,6 @@ export interface RootProps {
    */
   'aria-label'?: string
   /**
-   * Whether to close the dialog when the escape key is pressed
-   * @default true
-   */
-  closeOnEscape?: boolean
-  /**
-   * Whether to close the dialog when the outside is clicked
-   * @default `true` for modal dialogs, `false` for non-modal dialogs
-   */
-  closeOnInteractOutside?: boolean
-  /**
    * The initial open state of the dialog when rendered.
    * Use when you don't need to control the open state of the dialog.
    * @default false
@@ -27,9 +17,16 @@ export interface RootProps {
    */
   defaultTriggerValue?: string | null
   /**
-   * Element to receive focus when the dialog is closed
+   * Whether the user can dismiss the dialog with Escape or an outside press. A function is asked on each attempt with
+   * its `reason`; return `false` to keep it open.
+   * @default `true`, or Escape only when `modal` is `false` or the role is `alertdialog`
    */
-  finalFocusEl?: () => import('@zag-js/types').MaybeElement
+  dismissable?: dialog.Dismissable
+  /**
+   * The element to focus when the dialog closes. Set `false` to leave focus where it is, or return `null` to focus
+   * the trigger.
+   */
+  finalFocusEl?: false | (() => HTMLElement | null)
   /**
    * The unique identifier of the machine.
    */
@@ -39,44 +36,36 @@ export interface RootProps {
    */
   ids?: dialog.ElementIds
   /**
-   * Element to receive focus when the dialog is opened.
-   * Return `false` to skip moving focus, or `null` to use the default.
+   * The element to focus when the dialog opens. Set or return `false` to leave focus where it is, or return `null` to
+   * focus the first tabbable element in the content. A modal dialog focuses its content instead.
    */
-  initialFocusEl?: (() => import('@zag-js/types').MaybeElement | false) | null
+  initialFocusEl?: false | (() => HTMLElement | null | false) | null
   /**
-   * Whether to prevent pointer interaction outside the element and hide all content below it
+   * How the dialog blocks the rest of the page while open:
+   * - `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers
+   * - `"trap-focus"`: traps focus, but the page stays usable
+   * - `false`: none of these
    * @default true
    */
-  modal?: boolean
+  modal?: dialog.ModalMode
   /**
    * The controlled open state of the dialog
    */
   open?: boolean
   /**
-   * Returns the persistent elements that:
-   * - should not have pointer-events disabled
-   * - should not trigger the dismiss event
+   * The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger
+   * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
+   */
+  parentId?: string | null
+  /**
+   * Elements that keep pointer events and don't trigger a dismiss.
    */
   persistentElements?: (() => Element | null)[]
-  /**
-   * Whether to prevent scrolling behind the dialog when it's opened
-   * @default true
-   */
-  preventScroll?: boolean
-  /**
-   * Whether to restore focus to the element that had focus before the dialog was opened
-   */
-  restoreFocus?: boolean
   /**
    * The dialog's role
    * @default "dialog"
    */
   role?: 'dialog' | 'alertdialog'
-  /**
-   * Whether to trap focus inside the dialog when it's opened
-   * @default true
-   */
-  trapFocus?: boolean
   /**
    * The controlled active trigger value
    */
@@ -85,29 +74,9 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the escape key is pressed
-   */
-  escapeKeyDown: [event: KeyboardEvent]
-  /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: dialog.FocusOutsideEvent]
-  /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: dialog.InteractOutsideEvent]
-  /**
    * Function to call when the dialog's open state changes
    */
   openChange: [details: dialog.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: dialog.PointerDownOutsideEvent]
-  /**
-   * Function called when this layer is closed due to a parent layer being closed
-   */
-  requestDismiss: [event: Parameters<NonNullable<dialog.Props['onRequestDismiss']>>[0]]
   /**
    * Function to call when the active trigger changes
    */
