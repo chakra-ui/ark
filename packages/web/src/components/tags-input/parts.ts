@@ -1,5 +1,5 @@
 import type * as tagsInput from '@zag-js/tags-input'
-import { definePart, ownInput, wrapped, wrappedButton } from '../../utils/define.js'
+import { definePart, wrapped, wrappedButton } from '../../utils/define.js'
 import { repeat, templateOf } from '../../utils/repeat.js'
 import { itemOf, root } from './shared.js'
 import { describedBy } from '../../utils/field.js'
@@ -46,11 +46,40 @@ export const TagsInputClearTrigger = definePart<tagsInput.Api>({
   props: (api) => api.getClearTriggerProps(),
 })
 
+const validityInput = (el: HTMLElement) => {
+  const input = el.querySelector<HTMLInputElement>(':scope > input:not([type=hidden])')
+  if (input) return input
+  const created = el.ownerDocument.createElement('input')
+  el.prepend(created)
+  return created
+}
+
+function syncTagInputs(el: HTMLElement, api: tagsInput.Api) {
+  const inputs = Array.from(el.querySelectorAll<HTMLInputElement>(':scope > input[type=hidden]'))
+  for (const input of inputs.slice(api.value.length)) input.remove()
+
+  api.value.forEach((value, index) => {
+    const input = inputs[index] ?? el.appendChild(el.ownerDocument.createElement('input'))
+    const props = api.getHiddenInputProps({ value }) as Record<string, unknown>
+    for (const [key, prop] of Object.entries(props)) {
+      if (key.startsWith('data-')) input.setAttribute(key, String(prop))
+    }
+    input.type = 'hidden'
+    input.value = value
+    input.disabled = !!props.disabled
+    if (props.name) input.name = String(props.name)
+    else input.removeAttribute('name')
+    if (props.form) input.setAttribute('form', String(props.form))
+    else input.removeAttribute('form')
+  })
+}
+
 export const TagsInputHiddenInput = definePart<tagsInput.Api>({
   tag: 'ark-tags-input-hidden-input',
   root,
-  target: ownInput,
+  target: validityInput,
   props: (api, el) => ({ ...describedBy(el), ...api.getHiddenInputProps() }),
+  render: (api, el) => syncTagInputs(el, api),
 })
 
 export const TagsInputItem = definePart<tagsInput.Api, tagsInput.ItemState>({
@@ -92,10 +121,10 @@ export const TagsInputItemInput = definePart<tagsInput.Api, tagsInput.ItemState>
   state: (api, el) => api.getItemState(itemOf(el)),
 })
 
-export const TagsInputItemDeleteTrigger = definePart<tagsInput.Api, tagsInput.ItemState>({
-  tag: 'ark-tags-input-item-delete-trigger',
+export const TagsInputItemRemoveTrigger = definePart<tagsInput.Api, tagsInput.ItemState>({
+  tag: 'ark-tags-input-item-remove-trigger',
   root,
   target: wrappedButton,
-  props: (api, el) => api.getItemDeleteTriggerProps(itemOf(el)),
+  props: (api, el) => api.getItemRemoveTriggerProps(itemOf(el)),
   state: (api, el) => api.getItemState(itemOf(el)),
 })

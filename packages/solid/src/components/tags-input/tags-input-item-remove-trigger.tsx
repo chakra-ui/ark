@@ -3,13 +3,13 @@ import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useTagsInputContext } from './use-tags-input-context.ts'
 import { useTagsInputItemPropsContext } from './use-tags-input-item-props-context.ts'
 
-export interface TagsInputItemDeleteTriggerBaseProps extends PolymorphicProps<'button'> {}
-export interface TagsInputItemDeleteTriggerProps extends HTMLProps<'button'>, TagsInputItemDeleteTriggerBaseProps {}
+export interface TagsInputItemRemoveTriggerBaseProps extends PolymorphicProps<'button'> {}
+export interface TagsInputItemRemoveTriggerProps extends HTMLProps<'button'>, TagsInputItemRemoveTriggerBaseProps {}
 
-export const TagsInputItemDeleteTrigger = (props: TagsInputItemDeleteTriggerProps) => {
+export const TagsInputItemRemoveTrigger = (props: TagsInputItemRemoveTriggerProps) => {
   const api = useTagsInputContext()
   const itemProps = useTagsInputItemPropsContext()
-  const mergedProps = mergeProps(() => api().getItemDeleteTriggerProps(itemProps), props)
+  const mergedProps = mergeProps(() => api().getItemRemoveTriggerProps(itemProps), props)
 
   return <ark.button {...mergedProps} />
 }

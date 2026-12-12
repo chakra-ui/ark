@@ -2,9 +2,9 @@ import { TagsInput } from '@ark-ui/react/tags-input'
 import { XIcon } from 'lucide-react'
 import styles from 'styles/tags-input.module.css'
 
-export const DisabledEditing = () => {
+export const Editable = () => {
   return (
-    <TagsInput.Root className={styles.Root} editable={false}>
+    <TagsInput.Root className={styles.Root} editable>
       <TagsInput.Context>
         {(tagsInput) => (
           <>
@@ -14,9 +14,9 @@ export const DisabledEditing = () => {
                 <TagsInput.Item key={index} index={index} value={value} className={styles.Item}>
                   <TagsInput.ItemPreview className={styles.ItemPreview}>
                     <TagsInput.ItemText className={styles.ItemText}>{value}</TagsInput.ItemText>
-                    <TagsInput.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+                    <TagsInput.ItemRemoveTrigger className={styles.ItemRemoveTrigger}>
                       <XIcon />
-                    </TagsInput.ItemDeleteTrigger>
+                    </TagsInput.ItemRemoveTrigger>
                   </TagsInput.ItemPreview>
                   <TagsInput.ItemInput className={styles.ItemInput} />
                 </TagsInput.Item>

@@ -4,7 +4,7 @@
   import styles from 'styles/tags-input.module.css'
 </script>
 
-<TagsInput.Root class={styles.Root} sanitizeValue={(value) => value.trim().toLowerCase()}>
+<TagsInput.Root class={styles.Root} normalizeValue={(value) => value.trim().toLowerCase()}>
   <TagsInput.Context>
     {#snippet render(tagsInput)}
       <TagsInput.Label class={styles.Label}>Email Addresses</TagsInput.Label>
@@ -13,9 +13,9 @@
           <TagsInput.Item {index} {value} class={styles.Item}>
             <TagsInput.ItemPreview class={styles.ItemPreview}>
               <TagsInput.ItemText class={styles.ItemText}>{value}</TagsInput.ItemText>
-              <TagsInput.ItemDeleteTrigger class={styles.ItemDeleteTrigger}>
+              <TagsInput.ItemRemoveTrigger class={styles.ItemRemoveTrigger}>
                 <XIcon />
-              </TagsInput.ItemDeleteTrigger>
+              </TagsInput.ItemRemoveTrigger>
             </TagsInput.ItemPreview>
             <TagsInput.ItemInput class={styles.ItemInput} />
           </TagsInput.Item>

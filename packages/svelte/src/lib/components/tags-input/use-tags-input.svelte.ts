@@ -6,7 +6,7 @@ import * as tagsInput from '@zag-js/tags-input'
 import { type MaybeFunction, ensureProps } from '@zag-js/utils'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseTagsInputProps extends Omit<tagsInput.Props, 'dir' | 'getRootNode'> {}
+export interface UseTagsInputProps extends Omit<tagsInput.Props, 'dir' | 'field' | 'getRootNode'> {}
 export interface UseTagsInputReturn extends Accessor<tagsInput.Api<PropTypes>> {}
 
 export const useTagsInput = (inProps: MaybeFunction<UseTagsInputProps>): UseTagsInputReturn => {
@@ -30,6 +30,7 @@ export const useTagsInput = (inProps: MaybeFunction<UseTagsInputProps>): UseTags
     invalid: field?.()?.invalid,
     readOnly: field?.()?.readOnly,
     required: field?.()?.required,
+    field: field?.(),
     getRootNode: env().getRootNode,
     ...props,
   })

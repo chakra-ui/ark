@@ -18,7 +18,7 @@ const frameworks = ref(['react', 'solid', 'vue'])
         <TagsInput.Item v-for="(value, index) in tagsInput.value" :key="index" :index="index" :value="value">
           <TagsInput.ItemPreview>
             <TagsInput.ItemText>{{ value }}</TagsInput.ItemText>
-            <TagsInput.ItemDeleteTrigger>Delete</TagsInput.ItemDeleteTrigger>
+            <TagsInput.ItemRemoveTrigger>Delete</TagsInput.ItemRemoveTrigger>
           </TagsInput.ItemPreview>
           <TagsInput.ItemInput />
         </TagsInput.Item>

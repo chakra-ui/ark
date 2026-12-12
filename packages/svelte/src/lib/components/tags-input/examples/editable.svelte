@@ -4,7 +4,7 @@
   import styles from 'styles/tags-input.module.css'
 </script>
 
-<TagsInput.Root defaultValue={['React', 'Svelte', 'Vue']} editable={false} class={styles.Root}>
+<TagsInput.Root defaultValue={['React', 'Svelte', 'Vue']} editable class={styles.Root}>
   <TagsInput.Context>
     {#snippet render(tagsInput)}
       <TagsInput.Label class={styles.Label}>Frameworks</TagsInput.Label>
@@ -13,9 +13,9 @@
           <TagsInput.Item {index} {value} class={styles.Item}>
             <TagsInput.ItemPreview class={styles.ItemPreview}>
               <TagsInput.ItemText class={styles.ItemText}>{value}</TagsInput.ItemText>
-              <TagsInput.ItemDeleteTrigger class={styles.ItemDeleteTrigger}>
+              <TagsInput.ItemRemoveTrigger class={styles.ItemRemoveTrigger}>
                 <XIcon />
-              </TagsInput.ItemDeleteTrigger>
+              </TagsInput.ItemRemoveTrigger>
             </TagsInput.ItemPreview>
             <TagsInput.ItemInput class={styles.ItemInput} />
           </TagsInput.Item>

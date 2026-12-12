@@ -34,10 +34,10 @@ export const Input = withContext<HTMLInputElement, Assign<HTMLStyledProps<'input
   'input',
 )
 
-export const ItemDeleteTrigger = withContext<
+export const ItemRemoveTrigger = withContext<
   HTMLButtonElement,
-  Assign<HTMLStyledProps<'button'>, TagsInput.ItemDeleteTriggerBaseProps>
->(TagsInput.ItemDeleteTrigger, 'itemDeleteTrigger')
+  Assign<HTMLStyledProps<'button'>, TagsInput.ItemRemoveTriggerBaseProps>
+>(TagsInput.ItemRemoveTrigger, 'itemRemoveTrigger')
 
 export const ItemInput = withContext<HTMLInputElement, Assign<HTMLStyledProps<'input'>, TagsInput.ItemInputBaseProps>>(
   TagsInput.ItemInput,

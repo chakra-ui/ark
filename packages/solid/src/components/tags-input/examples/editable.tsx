@@ -3,9 +3,9 @@ import { XIcon } from 'lucide-solid'
 import { For } from 'solid-js'
 import styles from 'styles/tags-input.module.css'
 
-export const DisabledEditing = () => {
+export const Editable = () => {
   return (
-    <TagsInput.Root editable={false} class={styles.Root}>
+    <TagsInput.Root editable class={styles.Root}>
       <TagsInput.Context>
         {(api) => (
           <>
@@ -16,9 +16,9 @@ export const DisabledEditing = () => {
                   <TagsInput.Item index={index} value={value()} class={styles.Item}>
                     <TagsInput.ItemPreview class={styles.ItemPreview}>
                       <TagsInput.ItemText class={styles.ItemText}>{value()}</TagsInput.ItemText>
-                      <TagsInput.ItemDeleteTrigger class={styles.ItemDeleteTrigger}>
+                      <TagsInput.ItemRemoveTrigger class={styles.ItemRemoveTrigger}>
                         <XIcon />
-                      </TagsInput.ItemDeleteTrigger>
+                      </TagsInput.ItemRemoveTrigger>
                     </TagsInput.ItemPreview>
                     <TagsInput.ItemInput class={styles.ItemInput} />
                   </TagsInput.Item>
