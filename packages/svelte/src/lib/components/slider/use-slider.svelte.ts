@@ -5,7 +5,7 @@ import * as slider from '@zag-js/slider'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 
-export interface UseSliderProps extends Omit<slider.Props, 'dir' | 'getRootNode'> {}
+export interface UseSliderProps extends Omit<slider.Props, 'dir' | 'field' | 'getRootNode'> {}
 export interface UseSliderReturn extends Accessor<slider.Api<PropTypes>> {}
 
 export const useSlider = (props: MaybeFunction<UseSliderProps>) => {

@@ -22,7 +22,6 @@ const open = ref(false)
           :open="open || slider.dragging"
           :open-delay="0"
           :close-on-click="false"
-          :close-on-pointer-down="false"
           :positioning="{ placement: 'top' }"
           @open-change="(details) => (open = details.open)"
         >

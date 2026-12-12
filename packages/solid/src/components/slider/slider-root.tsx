@@ -33,6 +33,7 @@ export const SliderRoot = (props: SliderRootProps) => {
     'orientation',
     'origin',
     'readOnly',
+    'scale',
     'step',
     'thumbAlignment',
     'thumbCollisionBehavior',

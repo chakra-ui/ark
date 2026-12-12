@@ -102,6 +102,13 @@ export interface RootProps {
    */
   readOnly?: boolean
   /**
+   * How values spread along the track. `"log"` gives each ratio the same length (for volume, frequency or zoom,
+   * with a positive `min`); pass `to` and `from` for your own curve. On a non-linear scale, arrow keys move 1% of
+   * the track and `PageUp`/`PageDown` 10%.
+   * @default "linear"
+   */
+  scale?: slider.Props['scale']
+  /**
    * The step value of the slider
    * @default 1
    */
