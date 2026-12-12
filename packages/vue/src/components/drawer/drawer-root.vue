@@ -17,17 +17,15 @@ import { computed } from 'vue'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
 
 const props = withDefaults(defineProps<DrawerRootProps>(), {
-  closeOnEscape: undefined,
-  closeOnInteractOutside: undefined,
   defaultOpen: undefined,
+  dismissable: undefined,
+  finalFocusEl: undefined,
+  initialFocusEl: undefined,
   modal: undefined,
   open: undefined,
-  preventScroll: undefined,
-  restoreFocus: undefined,
   snapToSequentialPoints: undefined,
-  trapFocus: undefined,
   preventDragOnScroll: undefined,
-} satisfies BooleanDefaults<RootProps>)
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'initialFocusEl' | 'finalFocusEl'>)
 
 const emits = defineEmits<DrawerRootEmits>()
 const drawer = useDrawer(props, emits)

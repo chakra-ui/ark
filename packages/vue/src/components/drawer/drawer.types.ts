@@ -2,16 +2,6 @@ import type * as drawer from '@zag-js/drawer'
 
 export interface RootProps {
   /**
-   * Whether to close the drawer when the escape key is pressed.
-   * @default true
-   */
-  closeOnEscape?: boolean
-  /**
-   * Whether to close the drawer when the outside is clicked.
-   * @default true
-   */
-  closeOnInteractOutside?: boolean
-  /**
    * The threshold distance for dismissing the drawer.
    * @default 0.25
    */
@@ -26,9 +16,16 @@ export interface RootProps {
    */
   defaultTriggerValue?: string | null
   /**
-   * Element to receive focus when the sheet is closed.
+   * Whether the user can dismiss the drawer with Escape, an outside press or a swipe. A function is asked on each
+   * attempt with its `reason`; return `false` to keep it open.
+   * @default `true`, or Escape and swipe only when `modal` is `false` or the role is `alertdialog`
    */
-  finalFocusEl?: () => import('@zag-js/types').MaybeElement
+  dismissable?: drawer.Dismissable
+  /**
+   * The element to focus when the drawer closes. Set `false` to leave focus where it is, or return `null` to focus
+   * the trigger.
+   */
+  finalFocusEl?: false | (() => HTMLElement | null)
   /**
    * The unique identifier of the machine.
    */
@@ -38,35 +35,37 @@ export interface RootProps {
    */
   ids?: drawer.ElementIds
   /**
-   * Element to receive focus when the sheet is opened.
-   * Return `false` to skip moving focus, or `null` to use the default.
+   * The element to focus when the drawer opens. Set or return `false` to leave focus where it is, or return `null` to
+   * focus the first tabbable element in the content. A modal drawer focuses its content instead.
    */
-  initialFocusEl?: (() => import('@zag-js/types').MaybeElement | false) | null
+  initialFocusEl?: false | (() => HTMLElement | null | false) | null
   /**
-   * Whether to prevent pointer interaction outside the element and hide all content below it.
+   * How the drawer blocks the rest of the page while open:
+   * - `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers
+   * - `"trap-focus"`: traps focus, but the page stays usable
+   * - `false`: none of these
    * @default true
    */
-  modal?: boolean
+  modal?: drawer.ModalMode
   /**
    * Whether the drawer is open.
    */
   open?: boolean
+  /**
+   * The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger
+   * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
+   */
+  parentId?: string | null
+  /**
+   * Elements that keep pointer events and don't trigger a dismiss.
+   */
+  persistentElements?: (() => Element | null)[]
   /**
    * Whether to prevent dragging on scrollable elements.
    * When enabled, the sheet will not start dragging if the user is interacting with a scrollable element.
    * @default true
    */
   preventDragOnScroll?: boolean
-  /**
-   * Whether to prevent scrolling behind the sheet when it's opened
-   * @default true
-   */
-  preventScroll?: boolean
-  /**
-   * Whether to restore focus to the element that had focus before the sheet was opened.
-   * @default true
-   */
-  restoreFocus?: boolean
   /**
    * The sheet's role
    * @default "dialog"
@@ -103,10 +102,9 @@ export interface RootProps {
    */
   swipeVelocityThreshold?: number
   /**
-   * Whether to trap focus inside the sheet when it's opened.
-   * @default true
+   * Localized text
    */
-  trapFocus?: boolean
+  translations?: drawer.IntlTranslations
   /**
    * The value of the trigger that currently controls the drawer.
    */
@@ -115,29 +113,9 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the escape key is pressed
-   */
-  escapeKeyDown: [event: KeyboardEvent]
-  /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: drawer.FocusOutsideEvent]
-  /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: drawer.InteractOutsideEvent]
-  /**
    * Function called when the open state changes.
    */
   openChange: [details: drawer.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: drawer.PointerDownOutsideEvent]
-  /**
-   * Function called when this layer is closed due to a parent layer being closed
-   */
-  requestDismiss: [event: Parameters<NonNullable<drawer.Props['onRequestDismiss']>>[0]]
   /**
    * Callback fired when the snap point changes.
    */

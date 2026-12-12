@@ -18,6 +18,10 @@ export const unlessFalse = (el: Element, name: string) => {
   return el.getAttribute(name) === 'false' ? false : undefined
 }
 
+export const modalOf = (el: Element): drawer.ModalMode | undefined => {
+  return el.getAttribute('modal') === 'trap-focus' ? 'trap-focus' : unlessFalse(el, 'modal')
+}
+
 export const swipeDirectionOf = (el: Element) => {
   return str<drawer.SwipeDirection>(el, 'swipe-direction')
 }
@@ -40,6 +44,7 @@ export const snapPointOf = (el: Element, name: string) => {
 
 export const focusEl = (el: Element, name: string) => {
   const selector = str(el, name)
+  if (selector === 'false') return false
   if (!selector) return undefined
 
   return () => {
