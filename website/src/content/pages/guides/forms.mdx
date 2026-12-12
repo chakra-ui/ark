@@ -390,7 +390,7 @@ const Demo = () => {
               collection={collection}
               value={value ? [value] : []}
               onValueChange={(e) => onChange(e.value[0])}
-              onInteractOutside={() => onBlur()}
+              onOpenChange={(e) => !e.open && onBlur()}
             >
               <Select.Label>Framework</Select.Label>
               <Select.Control>
@@ -498,7 +498,7 @@ const Demo = () => {
               collection={collection}
               value={field.state.value ? [field.state.value] : []}
               onValueChange={(e) => field.handleChange(e.value[0])}
-              onInteractOutside={() => field.handleBlur()}
+              onOpenChange={(e) => !e.open && field.handleBlur()}
             >
               <Select.Label>Username</Select.Label>
               <Select.Control>

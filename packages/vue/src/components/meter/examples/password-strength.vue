@@ -30,7 +30,7 @@ const strength = computed(() => score(password.value))
     />
     <Meter.Root
       :class="[styles.Root, styles.Graded]"
-      :modelValue="strength"
+      :value="strength"
       :max="5"
       :low="2"
       :high="3"
