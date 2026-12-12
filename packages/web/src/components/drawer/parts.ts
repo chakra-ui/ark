@@ -1,4 +1,4 @@
-import { createSharedMutationObserver } from '@zag-js/dom-query'
+import { createSharedMutationObserver } from '@zag-js/dom-query/observe'
 import type * as drawer from '@zag-js/drawer'
 import { str } from '../../utils/attrs.js'
 import { definePart, wrappedButton } from '../../utils/define.js'
