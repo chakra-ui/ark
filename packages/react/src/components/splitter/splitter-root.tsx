@@ -20,6 +20,7 @@ export const SplitterRoot = forwardRef<HTMLDivElement, SplitterRootProps>((props
     'id',
     'ids',
     'keyboardResizeBy',
+    'largeStep',
     'nonce',
     'onCollapse',
     'onExpand',

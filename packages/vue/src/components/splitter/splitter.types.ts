@@ -24,6 +24,11 @@ export interface RootProps {
    */
   keyboardResizeBy?: number | null
   /**
+   * The percentage to resize the panel by when `Shift` and an arrow key are pressed.
+   * @default 10
+   */
+  largeStep?: number
+  /**
    * The nonce for the injected splitter cursor stylesheet.
    */
   nonce?: string
