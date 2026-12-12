@@ -14,9 +14,19 @@ import type {
   DialogTrigger,
 } from './parts.js'
 
-export type { Api as DialogApi } from '@zag-js/dialog'
+export type {
+  Api as DialogApi,
+  DismissDetails as DialogDismissDetails,
+  Dismissable as DialogDismissable,
+  OpenChangeReason as DialogOpenChangeReason,
+} from '@zag-js/dialog'
+export { isDismissedFromInside } from '@zag-js/dialog'
 export interface DialogElement
-  extends RootElement<Api, Props>, FunctionProperties<Props>, Pick<Props, 'ids'>, StateProperties<Props, 'open'> {}
+  extends
+    RootElement<Api, Props>,
+    FunctionProperties<Props>,
+    Pick<Props, 'ids' | 'dismissable' | 'initialFocusEl' | 'finalFocusEl'>,
+    StateProperties<Props, 'open'> {}
 
 declare global {
   interface HTMLElementTagNameMap {
