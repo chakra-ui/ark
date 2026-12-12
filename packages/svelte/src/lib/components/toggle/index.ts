@@ -1,3 +1,4 @@
+export type { PressedChangeDetails as TogglePressedChangeDetails } from '@zag-js/toggle'
 export { default as ToggleContext, type ToggleContextProps } from './toggle-context.svelte'
 export {
   default as ToggleIndicator,

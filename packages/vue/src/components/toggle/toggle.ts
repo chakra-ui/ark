@@ -1,3 +1,4 @@
+export type { PressedChangeDetails } from '@zag-js/toggle'
 export { default as Root, type ToggleRootState as RootState } from './toggle-root.vue'
 export type {
   ToggleRootProps as RootProps,
