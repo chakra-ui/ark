@@ -8,20 +8,26 @@ const tabs = renameRun('tabs-virtual-focus')
 const popover = renameRun('popover-portalled')
 const tagsInput = renameRun('tags-input-editable')
 const pinInput = renameRun('pin-input-count')
+const datePicker = renameRun('date-picker-unavailable')
+const floatingPanelPosition = renameRun('floating-panel-default-position')
+const imageCropperCrop = renameRun('image-cropper-default-crop')
+const pinInputType = renameRun('pin-input-validation-type')
+const tagsInputNormalize = renameRun('tags-input-normalize-value')
+const itemRemoveTrigger = renameRun('item-remove-trigger')
 
 describe('carousel-props', () => {
-  it('renames slideCount, autoplay and padding on Carousel.Root', () => {
+  it('renames slideCount and autoplay on Carousel.Root, and leaves padding for the user', () => {
     const result = carousel(
       `import { Carousel } from '@ark-ui/react/carousel'
 const A = () => <Carousel.Root slideCount={5} autoplay padding="16px" />`,
       'a.tsx',
     )
-    expect(result.count).toBe(3)
+    expect(result.count).toBe(2)
     expect(result.code).toContain('count={5}')
     expect(result.code).toContain('autoPlay')
-    expect(result.code).toContain('itemSpacing="16px"')
+    expect(result.code).toContain('padding="16px"')
     expect(result.code).not.toContain('slideCount')
-    expect(result.code).not.toContain('padding')
+    expect(result.code).not.toContain('itemSpacing')
   })
 
   it('leaves padding on a different component alone', () => {
@@ -235,5 +241,95 @@ const A = () => <FieldRequiredIndicator>*</FieldRequiredIndicator>`,
       'a.tsx',
     )
     expect(result.skipped[0]).toContain('rename to Field.Indicator')
+  })
+})
+
+describe('zag next.5 renames', () => {
+  it('renames isDateUnavailable and outsideDaySelectable on a multi-line DatePicker.Root', () => {
+    const result = datePicker(
+      `import { DatePicker } from '@ark-ui/react/date-picker'
+const A = () => (
+  <DatePicker.Root
+    isDateUnavailable={(date) => date.day > 3}
+    outsideDaySelectable
+  >
+    <DatePicker.Control />
+  </DatePicker.Root>
+)`,
+      'a.tsx',
+    )
+    expect(result.count).toBe(2)
+    expect(result.code).toContain('unavailable={(date) => date.day > 3}')
+    expect(result.code).toContain('allowOutsideDaySelection')
+    expect(result.code).not.toContain('isDateUnavailable')
+    expect(result.code).not.toContain('outsideDaySelectable')
+  })
+
+  it('renames getAnchorPosition, initialCrop, type and sanitizeValue on their roots', () => {
+    const fp = floatingPanelPosition(
+      `import { FloatingPanel } from '@ark-ui/react/floating-panel'
+const A = () => <FloatingPanel.Root getAnchorPosition={() => ({ x: 0, y: 0 })} />`,
+      'a.tsx',
+    )
+    expect(fp.code).toContain('defaultPosition={() => ({ x: 0, y: 0 })}')
+    const ic = imageCropperCrop(
+      `import { ImageCropper } from '@ark-ui/react/image-cropper'
+const A = () => <ImageCropper.Root initialCrop={{ x: 0, y: 0, width: 10, height: 10 }} />`,
+      'a.tsx',
+    )
+    expect(ic.code).toContain('defaultCrop={{ x: 0, y: 0, width: 10, height: 10 }}')
+    const pi = pinInputType(
+      `import { PinInput } from '@ark-ui/react/pin-input'
+const A = () => <PinInput.Root type="alphanumeric"><PinInput.Input index={0} type="text" /></PinInput.Root>`,
+      'a.tsx',
+    )
+    expect(pi.count).toBe(1)
+    expect(pi.code).toContain('<PinInput.Root validationType="alphanumeric">')
+    expect(pi.code).toContain('<PinInput.Input index={0} type="text" />')
+    const ti = tagsInputNormalize(
+      `import { TagsInput } from '@ark-ui/react/tags-input'
+const A = () => <TagsInput.Root sanitizeValue={(v) => v.trim()} />`,
+      'a.tsx',
+    )
+    expect(ti.code).toContain('normalizeValue={(v) => v.trim()}')
+  })
+
+  it('leaves the same prop names on other components alone', () => {
+    const result = pinInputType(
+      `import { Field } from '@ark-ui/react/field'
+const A = () => <Field.Input type="email" />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+  })
+
+  it('renames ItemDeleteTrigger in FileUpload and TagsInput, opening and closing tags', () => {
+    const result = itemRemoveTrigger(
+      `import { FileUpload } from '@ark-ui/react/file-upload'
+import { TagsInput } from '@ark-ui/react/tags-input'
+const A = () => (
+  <>
+    <FileUpload.ItemDeleteTrigger aria-label="a > b">
+      <XIcon />
+    </FileUpload.ItemDeleteTrigger >
+    <TagsInput.ItemDeleteTrigger />
+  </>
+)`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('<FileUpload.ItemRemoveTrigger aria-label="a > b">')
+    expect(result.code).toContain('</FileUpload.ItemRemoveTrigger')
+    expect(result.code).toContain('<TagsInput.ItemRemoveTrigger />')
+    expect(result.code).not.toContain('ItemDeleteTrigger')
+  })
+
+  it('reports a standalone ItemDeleteTrigger import instead of guessing', () => {
+    const result = itemRemoveTrigger(
+      `import { FileUploadItemDeleteTrigger } from '@ark-ui/react/file-upload'
+const A = () => <FileUploadItemDeleteTrigger />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped).toEqual(['line 2 (FileUpload.ItemDeleteTrigger): rename to FileUpload.ItemRemoveTrigger'])
   })
 })

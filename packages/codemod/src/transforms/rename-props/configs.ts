@@ -12,7 +12,7 @@ export interface RenameTransformDef {
 export const renameTransforms: RenameTransformDef[] = [
   {
     slug: 'carousel-props',
-    description: 'Carousel.Root: slideCount → count, autoplay → autoPlay, padding → itemSpacing',
+    description: 'Carousel.Root: slideCount → count, autoplay → autoPlay',
     rules: [
       {
         component: 'Carousel',
@@ -20,9 +20,52 @@ export const renameTransforms: RenameTransformDef[] = [
         renames: [
           { from: 'slideCount', to: 'count' },
           { from: 'autoplay', to: 'autoPlay' },
-          { from: 'padding', to: 'itemSpacing' },
         ],
       },
+    ],
+  },
+  {
+    slug: 'date-picker-unavailable',
+    description: 'DatePicker.Root: isDateUnavailable → unavailable, outsideDaySelectable → allowOutsideDaySelection',
+    rules: [
+      {
+        component: 'DatePicker',
+        part: 'Root',
+        renames: [
+          { from: 'isDateUnavailable', to: 'unavailable' },
+          { from: 'outsideDaySelectable', to: 'allowOutsideDaySelection' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'floating-panel-default-position',
+    description: 'FloatingPanel.Root: getAnchorPosition → defaultPosition',
+    rules: [
+      { component: 'FloatingPanel', part: 'Root', renames: [{ from: 'getAnchorPosition', to: 'defaultPosition' }] },
+    ],
+  },
+  {
+    slug: 'image-cropper-default-crop',
+    description: 'ImageCropper.Root: initialCrop → defaultCrop',
+    rules: [{ component: 'ImageCropper', part: 'Root', renames: [{ from: 'initialCrop', to: 'defaultCrop' }] }],
+  },
+  {
+    slug: 'pin-input-validation-type',
+    description: 'PinInput.Root: type → validationType',
+    rules: [{ component: 'PinInput', part: 'Root', renames: [{ from: 'type', to: 'validationType' }] }],
+  },
+  {
+    slug: 'tags-input-normalize-value',
+    description: 'TagsInput.Root: sanitizeValue → normalizeValue',
+    rules: [{ component: 'TagsInput', part: 'Root', renames: [{ from: 'sanitizeValue', to: 'normalizeValue' }] }],
+  },
+  {
+    slug: 'item-remove-trigger',
+    description: 'FileUpload and TagsInput: ItemDeleteTrigger → ItemRemoveTrigger',
+    rules: [
+      { component: 'FileUpload', part: 'ItemDeleteTrigger', renamePart: 'ItemRemoveTrigger' },
+      { component: 'TagsInput', part: 'ItemDeleteTrigger', renamePart: 'ItemRemoveTrigger' },
     ],
   },
   {

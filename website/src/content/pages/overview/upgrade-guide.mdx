@@ -29,17 +29,23 @@ npx @ark-ui/codemod react/as-child-to-render "src/**/*.tsx" --dry
 
 Each transform exists for `react/*`, `solid/*`, `svelte/*` and `vue/*`:
 
-| Transform                  | Change                                                                     |
-| -------------------------- | -------------------------------------------------------------------------- |
-| `as-child-to-render`       | `asChild` → `render` (optional)                                            |
-| `carousel-props`           | `slideCount` → `count`, `autoplay` → `autoPlay`, `padding` → `itemSpacing` |
-| `floating-panel-placement` | `resizeTriggerAxes` → `resizeTriggerPlacements`, `axis` → `placement`      |
-| `image-cropper-placement`  | `handles` → `placements`, `position` → `placement`                         |
-| `tabs-virtual-focus`       | `composite` → `virtualFocus` (value inverted)                              |
-| `popover-portalled`        | removes `portalled`                                                        |
-| `tags-input-editable`      | adds `editable` to keep the old default                                    |
-| `pin-input-count`          | `length` → `count`, or flags a missing `count`                             |
-| `field-indicator`          | `Field.RequiredIndicator` → `Field.Indicator type="required"`              |
+| Transform                         | Change                                                                                   |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| `as-child-to-render`              | `asChild` → `render` (optional)                                                          |
+| `carousel-props`                  | `slideCount` → `count`, `autoplay` → `autoPlay`                                          |
+| `floating-panel-placement`        | `resizeTriggerAxes` → `resizeTriggerPlacements`, `axis` → `placement`                    |
+| `image-cropper-placement`         | `handles` → `placements`, `position` → `placement`                                       |
+| `tabs-virtual-focus`              | `composite` → `virtualFocus` (value inverted)                                            |
+| `popover-portalled`               | removes `portalled`                                                                      |
+| `tags-input-editable`             | adds `editable` to keep the old default                                                  |
+| `pin-input-count`                 | `length` → `count`, or flags a missing `count`                                           |
+| `field-indicator`                 | `Field.RequiredIndicator` → `Field.Indicator type="required"`                            |
+| `date-picker-unavailable`         | `isDateUnavailable` → `unavailable`, `outsideDaySelectable` → `allowOutsideDaySelection` |
+| `floating-panel-default-position` | `getAnchorPosition` → `defaultPosition`                                                  |
+| `image-cropper-default-crop`      | `initialCrop` → `defaultCrop`                                                            |
+| `pin-input-validation-type`       | `type` → `validationType`                                                                |
+| `tags-input-normalize-value`      | `sanitizeValue` → `normalizeValue`                                                       |
+| `item-remove-trigger`             | `FileUpload.ItemDeleteTrigger` and `TagsInput.ItemDeleteTrigger` → `ItemRemoveTrigger`   |
 
 Stylesheets and selectors have their own transform:
 
@@ -191,8 +197,8 @@ Some parts were renamed:
 | Toc nav                      | `[data-toc-root]`                       | `[data-toc-nav]`                                                 |
 | SegmentGroup                 | `segment-group` scope                   | `segmented-control` (`[data-segmented-control-item]`)            |
 
-- The codemod renames all of these except `item-indicator`, `node-checkbox-indicator`, the Toc nav and SegmentGroup. It renames
-  `data-position` and `data-axis` only right after the handle or resize trigger selector.
+- The codemod renames all of these except `item-indicator`, `node-checkbox-indicator`, the Toc nav and SegmentGroup. It
+  renames `data-position` and `data-axis` only right after the handle or resize trigger selector.
 - A v5 `item` or `branch-control` selector becomes two attribute selectors, which raises specificity. Check overrides
   that relied on order.
 - JsonTreeView uses the tree view's attributes: `[data-scope="json-tree-view"][data-part="branch"]` →

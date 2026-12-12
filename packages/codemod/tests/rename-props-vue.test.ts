@@ -6,6 +6,8 @@ const tabs = renameRun('tabs-virtual-focus', 'vue')
 const popover = renameRun('popover-portalled', 'vue')
 const tagsInput = renameRun('tags-input-editable', 'vue')
 const pinInput = renameRun('pin-input-count', 'vue')
+const datePicker = renameRun('date-picker-unavailable', 'vue')
+const itemRemoveTrigger = renameRun('item-remove-trigger', 'vue')
 
 const wrap = (component: string, markup: string) =>
   `<script setup>import { ${component} } from '@ark-ui/vue/${component.toLowerCase()}'</script>\n<template>\n  ${markup}\n</template>`
@@ -16,10 +18,10 @@ describe('vue carousel-props', () => {
       wrap('Carousel', `<Carousel.Root slide-count="5" autoplay :padding="p">x</Carousel.Root>`),
       'a.vue',
     )
-    expect(result.count).toBe(3)
+    expect(result.count).toBe(2)
     expect(result.code).toContain('count="5"')
     expect(result.code).toContain('auto-play')
-    expect(result.code).toContain(':item-spacing="p"')
+    expect(result.code).toContain(':padding="p"')
     expect(result.code).not.toContain('slide-count')
   })
 
@@ -113,5 +115,31 @@ describe('vue field-indicator closing tags', () => {
     )
     expect(result.code).toContain('</Field.Indicator >')
     expect(result.code).not.toContain('RequiredIndicator')
+  })
+})
+
+describe('vue zag next.5 renames', () => {
+  it('renames bound kebab-case DatePicker props', () => {
+    const result = datePicker(
+      wrap(
+        'DatePicker',
+        `<DatePicker.Root :is-date-unavailable="isWeekend" outside-day-selectable>x</DatePicker.Root>`,
+      ),
+      'a.vue',
+    )
+    expect(result.count).toBe(2)
+    expect(result.code).toContain(':unavailable="isWeekend"')
+    expect(result.code).toContain('allow-outside-day-selection')
+    expect(result.code).not.toContain('is-date-unavailable')
+  })
+
+  it('renames ItemDeleteTrigger opening and closing tags', () => {
+    const result = itemRemoveTrigger(
+      wrap('TagsInput', `<TagsInput.ItemDeleteTrigger>\n    x\n  </TagsInput.ItemDeleteTrigger>`),
+      'a.vue',
+    )
+    expect(result.code).toContain('<TagsInput.ItemRemoveTrigger>')
+    expect(result.code).toContain('</TagsInput.ItemRemoveTrigger>')
+    expect(result.code).not.toContain('ItemDeleteTrigger')
   })
 })
