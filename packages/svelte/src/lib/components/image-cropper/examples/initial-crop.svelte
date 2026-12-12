@@ -6,7 +6,7 @@
 <div class={styles.Layout}>
   <p class={styles.Description}>Starts with a pre-defined crop area</p>
 
-  <ImageCropper.Root class={styles.Root} initialCrop={{ x: 50, y: 30, width: 200, height: 120 }}>
+  <ImageCropper.Root class={styles.Root} defaultCrop={{ x: 50, y: 30, width: 200, height: 120 }}>
     <ImageCropper.Viewport class={styles.Viewport}>
       <ImageCropper.Image
         class={styles.Image}

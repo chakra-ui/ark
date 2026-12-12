@@ -26,7 +26,7 @@ export const ImageCropperRoot = forwardRef<HTMLDivElement, ImageCropperRootProps
     'flip',
     'id',
     'ids',
-    'initialCrop',
+    'defaultCrop',
     'maxHeight',
     'maxWidth',
     'maxZoom',

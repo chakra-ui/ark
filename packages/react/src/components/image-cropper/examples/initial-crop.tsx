@@ -6,7 +6,7 @@ export const InitialCrop = () => {
     <div className={styles.Layout}>
       <p className={styles.Description}>Starts with a pre-defined crop area</p>
 
-      <ImageCropper.Root className={styles.Root} initialCrop={{ x: 50, y: 30, width: 200, height: 120 }}>
+      <ImageCropper.Root className={styles.Root} defaultCrop={{ x: 50, y: 30, width: 200, height: 120 }}>
         <ImageCropper.Viewport className={styles.Viewport}>
           <ImageCropper.Image
             className={styles.Image}

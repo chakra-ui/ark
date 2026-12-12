@@ -22,7 +22,7 @@ export const ImageCropperRoot = (props: ImageCropperRootProps) => {
     'flip',
     'id',
     'ids',
-    'initialCrop',
+    'defaultCrop',
     'maxHeight',
     'maxWidth',
     'maxZoom',
