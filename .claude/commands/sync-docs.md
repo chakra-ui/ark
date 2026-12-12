@@ -7,7 +7,7 @@ work. Then update the following files as needed:
 
 ## Files to Update
 
-1. **`@.claude/docs/component_patterns.md`**
+1. **`@design-notes/component-patterns.md`**
    - Add new component patterns discovered
    - Document common pitfalls and solutions
    - Add best practices for component API usage

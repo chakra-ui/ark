@@ -5,14 +5,18 @@ on top of Zag.js state machines, it provides unstyled, accessible UI components.
 
 ## Documentation Structure
 
-This guide is split into focused documents for better navigation:
+This guide is split into focused documents in [design-notes/](design-notes/README.md). The decision notes come first;
+where an older guide disagrees with one, the decision note wins:
 
-- **[Overview](@.claude/docs/overview.md)** - Project overview, architecture, and available components
-- **[Development](@.claude/docs/development.md)** - Development workflows, commands, and processes
-- **[Component Patterns](@.claude/docs/component_patterns.md)** - Component development patterns, examples, and testing
-- **[Framework Patterns](@.claude/docs/framework_patterns.md)** - Framework-specific patterns and advanced
+- **[Zag Alignment](@design-notes/zag-alignment.md)** - How Ark follows Zag's API, where it differs, and patching Zag
+- **[Composition](@design-notes/composition.md)** - `render`, `asChild`, and `as-child` on web
+- **[Changelog Guide](@design-notes/changelog-guide.md)** - Changeset format and wording
+- **[Overview](@design-notes/overview.md)** - Project overview, architecture, and available components
+- **[Development](@design-notes/development.md)** - Development workflows, commands, and processes
+- **[Component Patterns](@design-notes/component-patterns.md)** - Component development patterns, examples, and testing
+- **[Framework Patterns](@design-notes/framework-patterns.md)** - Framework-specific patterns and advanced
   implementations
-- **[Documentation Patterns](@.claude/docs/documentation-patterns.md)** - Website documentation structure, Examples vs
+- **[Documentation Patterns](@design-notes/documentation-patterns.md)** - Website documentation structure, Examples vs
   Guides, and writing guidelines
 
 ## Quick Start

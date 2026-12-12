@@ -12,9 +12,9 @@ When using icons from Lucide in examples, follow these framework-specific import
 import { XIcon } from 'lucide-react'
 
 // Usage
-;<TagsInput.ItemDeleteTrigger>
+;<TagsInput.ItemRemoveTrigger>
   <XIcon />
-</TagsInput.ItemDeleteTrigger>
+</TagsInput.ItemRemoveTrigger>
 ```
 
 ### Solid Icon Imports
@@ -23,9 +23,9 @@ import { XIcon } from 'lucide-react'
 import { XIcon } from 'lucide-solid'
 
 // Usage
-;<TagsInput.ItemDeleteTrigger>
+;<TagsInput.ItemRemoveTrigger>
   <XIcon />
-</TagsInput.ItemDeleteTrigger>
+</TagsInput.ItemRemoveTrigger>
 ```
 
 ### Vue Icon Imports
@@ -36,9 +36,9 @@ import { XIcon } from 'lucide-vue-next'
 </script>
 
 <template>
-  <TagsInput.ItemDeleteTrigger>
+  <TagsInput.ItemRemoveTrigger>
     <XIcon />
-  </TagsInput.ItemDeleteTrigger>
+  </TagsInput.ItemRemoveTrigger>
 </template>
 ```
 
@@ -49,9 +49,9 @@ import { XIcon } from 'lucide-vue-next'
   import { XIcon } from 'lucide-svelte'
 </script>
 
-<TagsInput.ItemDeleteTrigger>
+<TagsInput.ItemRemoveTrigger>
   <XIcon />
-</TagsInput.ItemDeleteTrigger>
+</TagsInput.ItemRemoveTrigger>
 ```
 
 **Icon Naming Convention:**
