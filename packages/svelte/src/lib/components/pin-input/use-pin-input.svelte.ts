@@ -6,7 +6,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UsePinInputProps extends Omit<pinInput.Props, 'dir' | 'getRootNode'> {}
+export interface UsePinInputProps extends Omit<pinInput.Props, 'dir' | 'field' | 'getRootNode'> {}
 export interface UsePinInputReturn extends Accessor<pinInput.Api<PropTypes>> {}
 
 export const usePinInput = (props: MaybeFunction<UsePinInputProps>): UsePinInputReturn => {
@@ -26,6 +26,7 @@ export const usePinInput = (props: MaybeFunction<UsePinInputProps>): UsePinInput
       readOnly: field?.()?.readOnly,
       invalid: field?.()?.invalid,
       required: field?.()?.required,
+      field: field?.(),
       getRootNode: env().getRootNode,
       ...resolvedProps,
     }

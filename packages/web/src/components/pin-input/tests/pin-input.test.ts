@@ -106,13 +106,14 @@ test('mask renders password inputs', async () => {
   expect(inputs()[2]).toHaveAttribute('type', 'password')
 })
 
-test('a custom placeholder shows on every input except the focused one', async () => {
+test('a custom placeholder set on each input stays when the input is focused', async () => {
   mount(CustomPlaceholder)
   await waitFor(() => expect(pin(1)).toHaveAttribute('placeholder', '*'))
 
   await user.click(pin(1))
 
-  await waitFor(() => expect(pin(1)).toHaveAttribute('placeholder', ''))
+  await waitFor(() => expect(pin(1)).toHaveFocus())
+  expect(pin(1)).toHaveAttribute('placeholder', '*')
   expect(pin(2)).toHaveAttribute('placeholder', '*')
 })
 
