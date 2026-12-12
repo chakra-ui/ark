@@ -126,6 +126,10 @@
   &[data-state='closed'] {
     animation: fade-out 150ms ease;
   }
+
+  &[data-instant] {
+    transition: none;
+  }
 }
 
 .Arrow {
@@ -141,21 +145,24 @@
 }
 
 .ViewportPositioner {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
+  z-index: calc(var(--layer-index, 0) + 50);
+  transition: transform var(--duration) var(--easing);
+
+  &[data-side='top'] > .Viewport {
+    top: auto;
+    bottom: 0;
+  }
+
+  &[data-instant] {
+    transition: none;
+  }
 }
 
 .Viewport {
-  position: relative;
-  flex: none;
-  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
   box-sizing: border-box;
-  margin-top: var(--indicator-size);
   overflow: hidden;
   background: var(--demo-bg-popover);
   border: 1px solid var(--demo-border-emphasized);
@@ -175,6 +182,10 @@
   &[data-state='closed'] {
     animation: scale-out 150ms ease;
   }
+
+  &[data-instant] {
+    transition: none;
+  }
 }
 
 .Content {
@@ -191,19 +202,19 @@
     opacity calc(var(--duration) * 0.5) ease,
     transform var(--duration) var(--easing);
 
-  &[data-motion='from-start'] {
-    animation: from-left 250ms var(--easing);
-  }
-
-  &[data-motion='from-end'] {
+  &[data-state='open'][data-activation-direction='right'] {
     animation: from-right 250ms var(--easing);
   }
 
-  &[data-motion='to-start'] {
+  &[data-state='open'][data-activation-direction='left'] {
+    animation: from-left 250ms var(--easing);
+  }
+
+  &[data-state='closed'][data-activation-direction='right'] {
     animation: to-left 250ms var(--easing);
   }
 
-  &[data-motion='to-end'] {
+  &[data-state='closed'][data-activation-direction='left'] {
     animation: to-right 250ms var(--easing);
   }
 }

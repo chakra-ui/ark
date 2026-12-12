@@ -189,8 +189,9 @@ Some parts were renamed:
 | Field                        | `input`, `textarea`, `select`           | `control`                                                        |
 | Field                        | `required-indicator`                    | `indicator`                                                      |
 | Toc nav                      | `[data-toc-root]`                       | `[data-toc-nav]`                                                 |
+| SegmentGroup                 | `segment-group` scope                   | `segmented-control` (`[data-segmented-control-item]`)            |
 
-- The codemod renames all of these except `item-indicator`, `node-checkbox-indicator` and the Toc nav. It renames
+- The codemod renames all of these except `item-indicator`, `node-checkbox-indicator`, the Toc nav and SegmentGroup. It renames
   `data-position` and `data-axis` only right after the handle or resize trigger selector.
 - A v5 `item` or `branch-control` selector becomes two attribute selectors, which raises specificity. Check overrides
   that relied on order.
@@ -225,7 +226,7 @@ Now `span`:
 - `Accordion.ItemIndicator`, `Collapsible.Indicator`, `Popover.Indicator`, `Toggle.Indicator`
 - `Select.Indicator`, `Select.ItemIndicator`, `Combobox.ItemIndicator`, `Listbox.ItemIndicator`, `Listbox.ItemText`
 - `Menu.Indicator`, `Menu.ItemIndicator`, `NavigationMenu.ItemIndicator`
-- `Checkbox.Control`, `Checkbox.Indicator`, `RadioGroup.ItemControl`, `SegmentGroup.ItemControl`
+- `Checkbox.Control`, `Checkbox.Indicator`, `RadioGroup.ItemControl`
 - `Clipboard.Indicator`, `Steps.Indicator`, `Splitter.ResizeTriggerIndicator`
 - `Avatar.Root`, `Avatar.RootProvider`, `Tabs.Indicator`, `NumberInput.Scrubber`
 - `AngleSlider.Marker`, `AngleSlider.ValueText`
@@ -310,6 +311,73 @@ with `role="status"`, so screen readers announce it. Put its message in a child 
 
 For loading and error states, use the new `Status` part.
 
+### Dialog, Drawer, Popover, HoverCard and Menu
+
+One `dismissable` prop replaces the close and outside-interaction props and events. Pass `false` to keep the overlay
+open until something inside closes it, or a function that gets the `reason` (`escape-key`, `interact-outside`,
+`focus-outside`, `swipe` or `parent-close`) and `target` and returns `false` to keep it open.
+
+| v5                                                                               | v6                                        |
+| -------------------------------------------------------------------------------- | ----------------------------------------- |
+| `closeOnEscape`, `closeOnInteractOutside`                                        | `dismissable`                             |
+| `onEscapeKeyDown`, `onInteractOutside`, `onPointerDownOutside`, `onFocusOutside` | `dismissable` function                    |
+| `onRequestDismiss`                                                               | `onOpenChange` with reason `parent-close` |
+| `FocusOutsideEvent`, `InteractOutsideEvent`, `PointerDownOutsideEvent`           | `DismissDetails`                          |
+
+**Before**
+
+```tsx
+<Dialog.Root
+  closeOnInteractOutside={false}
+  onEscapeKeyDown={(event) => {
+    if (dirty) event.preventDefault()
+  }}
+>
+```
+
+**After**
+
+```tsx
+<Dialog.Root dismissable={(details) => !dirty && details.reason === 'escape-key'}>
+```
+
+Focus and modality:
+
+| v5                                            | v6                       |
+| --------------------------------------------- | ------------------------ |
+| `trapFocus`, `preventScroll` (Dialog, Drawer) | `modal="trap-focus"`     |
+| `restoreFocus={false}`                        | `finalFocusEl={false}`   |
+| `autoFocus={false}` (Popover)                 | `initialFocusEl={false}` |
+
+`modal` takes `true` (trap focus, lock scroll, make the page inert), `"trap-focus"` (trap focus only) or `false`.
+
+### Editable
+
+Editable is now just the preview and the input. `Editable.Root` renders no element, and you keep the text in your own
+state.
+
+```diff
+- <Editable.Root defaultValue="Hello" onValueCommit={(e) => save(e.value)}>
+-   <Editable.Label>Title</Editable.Label>
+-   <Editable.Area>
+-     <Editable.Input />
+-     <Editable.Preview />
+-   </Editable.Area>
+- </Editable.Root>
++ <Editable.Root getValueText={() => title} onCommit={(e) => setTitle(e.text)}>
++   <Editable.Input aria-label="Title" />
++   <Editable.Preview>{title}</Editable.Preview>
++ </Editable.Root>
+```
+
+- `Label`, `Area`, `Control`, `EditTrigger`, `SubmitTrigger` and `CancelTrigger` are removed. Render your own elements
+  and call `edit()`, `commit()` and `cancel()` from `Editable.Context`.
+- `value`, `defaultValue`, `onValueChange`, `onValueCommit` and `onValueRevert` become `getValueText`, `onCommit` and
+  `onCancel`. `edit`, `defaultEdit` and `onEditChange` become `editingValue`, `defaultEditingValue` and
+  `onEditingValueChange`.
+- `placeholder`, `submitMode`, `selectOnFocus`, `autoResize`, `maxLength`, `name`, `form`, `readOnly`, `required`,
+  `invalid` and `translations` are removed. `activationMode` defaults to `"click"`, and `"none"` is now `"manual"`.
+
 ### Field and Fieldset
 
 `Field` and `Fieldset` now run on `@zag-js/field` and `@zag-js/fieldset`, with native validation, a `validate` function,
@@ -342,6 +410,9 @@ Codemods: `<framework>/field-indicator` and `css/data-attributes`.
 ### Menu
 
 `composite` is replaced by `popupType`.
+
+Items must sit inside `Menu.List`, which is what scrolls, so a filter input, header or footer stays in place. `modal`
+blocks outside pointers and locks scroll while a root menu is open.
 
 ### NumberInput
 
@@ -402,6 +473,45 @@ Codemod: `<framework>/popover-portalled` removes the prop. Add the `Portal` your
     </Popover.Positioner>
   </Portal>
 </Popover.Root>
+```
+
+`autoFocus={false}` is now `initialFocusEl={false}`. See
+[Dialog, Drawer, Popover, HoverCard and Menu](#dialog-drawer-popover-hovercard-and-menu) for `dismissable` and `modal`.
+
+### SegmentGroup
+
+SegmentGroup is built on zag's segmented control instead of the radio group. Items are `button`s with the `radio` role,
+and the value submits through one hidden input instead of one per item.
+
+- `SegmentGroup.Item` renders a `button`, not a `label`. In React, the ref is `HTMLButtonElement`.
+- `SegmentGroup.ItemControl` is removed.
+- `SegmentGroup.ItemHiddenInput` is replaced by `SegmentGroup.HiddenInput`, rendered once inside the root.
+- `orientation` defaults to `horizontal`.
+- New props: `loopFocus` (on by default) and `previewOnHover`. `Home` and `End` move to the first and last item.
+
+**Before**
+
+```tsx
+<SegmentGroup.Root name="framework">
+  <SegmentGroup.Indicator />
+  <SegmentGroup.Item value="react">
+    <SegmentGroup.ItemText>React</SegmentGroup.ItemText>
+    <SegmentGroup.ItemControl />
+    <SegmentGroup.ItemHiddenInput />
+  </SegmentGroup.Item>
+</SegmentGroup.Root>
+```
+
+**After**
+
+```tsx
+<SegmentGroup.Root name="framework">
+  <SegmentGroup.Indicator />
+  <SegmentGroup.Item value="react">
+    <SegmentGroup.ItemText>React</SegmentGroup.ItemText>
+  </SegmentGroup.Item>
+  <SegmentGroup.HiddenInput />
+</SegmentGroup.Root>
 ```
 
 ### Slider
@@ -489,6 +599,15 @@ Codemod: `<framework>/tags-input-editable`.
 
 The `"prev"` action is now `"previous"`.
 
+### Tooltip
+
+- `closeOnEscape` is removed. <kbd>Escape</kbd> always closes the tooltip.
+- `closeOnScroll` is removed. Scrolling closes only a tooltip the pointer opened.
+- `closeOnPointerDown` is removed. `closeOnClick` covers a pointer press and keyboard activation.
+- `aria-label` is removed. Set `aria-label` on `Tooltip.Content` instead.
+- `interactive` defaults to `true`, so the tooltip stays open while the pointer moves onto it. Pass
+  `interactive={false}` to close it as soon as the pointer leaves the trigger.
+
 ### "Previous" is spelled out
 
 Context and hook APIs use `previous` instead of `prev`. Part names like `Pagination.PrevTrigger` don't change.
@@ -504,9 +623,8 @@ Context and hook APIs use `previous` instead of `prev`. Part names like `Paginat
 
 ### Part state types
 
-These keep their names but now describe the root state: `CollapsibleTriggerState`, `EditableAreaState`,
-`EditableInputState`, `EditableLabelState`, `EditablePreviewState`, `DateInputControlState`, `PasswordInputInputState`,
-`PasswordInputVisibilityTriggerState`, `PinInputLabelState` and `RatingGroupControlState`.
+These keep their names but now describe the root state: `CollapsibleTriggerState`, `DateInputControlState`,
+`PasswordInputInputState`, `PasswordInputVisibilityTriggerState`, `PinInputLabelState` and `RatingGroupControlState`.
 
 ## Frameworks
 

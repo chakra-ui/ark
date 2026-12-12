@@ -59,8 +59,8 @@ identity when the list is filtered.
 
 ### Sizing the List
 
-The list needs a height to scroll within. In a popover, setting `--total-size` from `getTotalSize()` lets the list
-shrink to fit a short result and stop at a maximum height for a long one:
+The list needs a height to scroll within. `Root` sets `--total-size` to the list's full size. In a popover, using it
+lets the list shrink to fit a short result and stop at a maximum height for a long one:
 
 ```css
 .list {
@@ -93,7 +93,7 @@ useLayoutEffect(() => {
 Pass the options as a function so the virtualizer tracks the collection:
 
 ```ts
-const virtualizer = useListVirtualizer(() => ({ count: collection().size, estimatedSize: () => 36 }))
+const virtualizer = useListVirtualizer(() => ({ count: collection().size, itemSize: 36 }))
 ```
 
 </FrameworkOnly>
@@ -103,7 +103,7 @@ const virtualizer = useListVirtualizer(() => ({ count: collection().size, estima
 Pass the options as a computed so the virtualizer tracks the collection:
 
 ```ts
-const virtualizer = useListVirtualizer(computed(() => ({ count: collection.value.size, estimatedSize: () => 36 })))
+const virtualizer = useListVirtualizer(computed(() => ({ count: collection.value.size, itemSize: 36 })))
 ```
 
 </FrameworkOnly>
@@ -122,9 +122,9 @@ To start a new search at the top, call `virtualizer.scrollToIndex(0)` when the f
 
 ## Items of Different Heights
 
-The virtualizer positions items using `estimatedSize` until it has measured them. When items vary in height, set
-`measure` on `ListVirtualizer.Item` so each one is measured after it renders. Keep `estimatedSize` close to the average
-height so the scrollbar doesn't jump.
+When items vary in height, set `estimatedItemSize` instead of `itemSize`. The virtualizer positions items using the
+estimate until it has measured them, and measures each rendered item automatically. Keep `estimatedItemSize` close to
+the average height so the scrollbar doesn't jump.
 
 Use the virtualizer's `gap`, `paddingStart` and `paddingEnd` options for spacing. Margins on items aren't included in
 their measured size, so items drift out of place.
@@ -166,11 +166,11 @@ with the size you expect the container to have, and the virtualizer renders the 
 measure:
 
 ```ts
-useListVirtualizer({ count: items.length, estimatedSize: () => 48, initialRect: { width: 320, height: 400 } })
+useListVirtualizer({ count: items.length, itemSize: 48, initialRect: { width: 320, height: 400 } })
 ```
 
 ## Performance
 
 - Raise `overscan` (default `3`) if fast scrolling shows blank space; lower it if items are expensive to render.
 - Keep item components light. Every scroll mounts new ones.
-- Prefer a fixed `estimatedSize` when every item is the same height. Measuring has a cost.
+- Prefer `itemSize` when every item is the same height. Items with a fixed size aren't measured.
