@@ -14,7 +14,7 @@
   import { CarouselProvider } from './use-carousel-context.ts'
   import { createSplitProps } from '$lib/utils/create-split-props'
 
-  let { ref = $bindable(null), page = $bindable(), ...props }: CarouselRootProps = $props()
+  let { ref = $bindable(null), page = $bindable(), playing = $bindable(), ...props }: CarouselRootProps = $props()
   const providedId = $props.id()
 
   const [useCarouselProps, localProps] = $derived(
@@ -24,16 +24,17 @@
       'autoSize',
       'count',
       'defaultPage',
+      'defaultPlaying',
       'id',
       'ids',
       'inViewThreshold',
-      'itemSpacing',
       'loop',
-      'onAutoplayStatusChange',
       'onDragStatusChange',
       'onPageChange',
+      'onPlayingChange',
       'orientation',
       'page',
+      'playing',
       'slidesPerMove',
       'slidesPerPage',
       'snapType',
@@ -49,6 +50,11 @@
     onPageChange(details) {
       useCarouselProps.onPageChange?.(details)
       if (page !== undefined) page = details.page
+    },
+    playing,
+    onPlayingChange(details) {
+      useCarouselProps.onPlayingChange?.(details)
+      if (playing !== undefined) playing = details.playing
     },
   })
 

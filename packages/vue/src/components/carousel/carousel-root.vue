@@ -26,6 +26,8 @@ const props = withDefaults(defineProps<CarouselRootProps>(), {
   loop: undefined,
   autoPlay: undefined,
   autoSize: undefined,
+  defaultPlaying: undefined,
+  playing: undefined,
 } satisfies BooleanDefaults<RootProps>)
 
 const emits = defineEmits<CarouselRootEmits>()

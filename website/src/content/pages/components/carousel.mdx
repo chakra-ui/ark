@@ -43,13 +43,15 @@ Use `RootProvider` with the `useCarousel` hook to access the state and methods f
 
 ### Autoplay
 
-Set `autoplay` and `loop` on `Carousel.Root` to play the slides automatically.
+Set `autoPlay` and `loop` on `Carousel.Root` to play the slides automatically. Pass `playing` and `onPlayingChange` to
+control whether autoplay is running.
 
 <Example id="autoplay" />
 
 ### Pause on Hover
 
-Pause on hover isn't built in. Call `play()` and `pause()` from `Carousel.Context` to add it.
+Autoplay pauses while a mouse or pen is over the carousel. Set `autoPlay={{ pauseOnHover: false }}` to turn it off. This
+example calls `pause()` and `play()` from `Carousel.Context` so the status text follows the pointer.
 
 <Example id="pause-on-hover" />
 
