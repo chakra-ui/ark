@@ -1,4 +1,4 @@
-import * as segmentGroup from '@zag-js/radio-group'
+import * as segmentGroup from '@zag-js/segmented-control'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/vue'
 import { type ComputedRef, type MaybeRefOrGetter, computed, toValue, useId } from 'vue'
 import { DEFAULT_ENVIRONMENT, DEFAULT_LOCALE, useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
@@ -6,7 +6,10 @@ import type { EmitFn, Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
 import type { RootEmits } from './segment-group.types.ts'
 
-export interface UseSegmentGroupProps extends Optional<Omit<segmentGroup.Props, 'dir' | 'getRootNode'>, 'id'> {
+export interface UseSegmentGroupProps extends Optional<
+  Omit<segmentGroup.Props, 'dir' | 'field' | 'getRootNode'>,
+  'id'
+> {
   /**
    * The v-model value of the segment group
    */

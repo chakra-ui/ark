@@ -17,8 +17,7 @@
   {#each items as item (item.value)}
     <SegmentGroup.Item value={item.value} disabled={item.disabled} data-testid={`item-${item.value}`}>
       <SegmentGroup.ItemText>{item.label}</SegmentGroup.ItemText>
-      <SegmentGroup.ItemControl />
-      <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
   {/each}
+  <SegmentGroup.HiddenInput />
 </SegmentGroup.Root>

@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import type { RootState } from '@zag-js/radio-group'
+  import type { RootState } from '@zag-js/segmented-control'
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types'
   import type { UseSegmentGroupReturn } from './use-segment-group.svelte.ts'
 

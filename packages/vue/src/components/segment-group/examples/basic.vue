@@ -10,8 +10,6 @@ const frameworks = ['React', 'Solid', 'Svelte', 'Vue']
     <SegmentGroup.Indicator :class="styles.Indicator" />
     <SegmentGroup.Item v-for="framework in frameworks" :key="framework" :class="styles.Item" :value="framework">
       <SegmentGroup.ItemText :class="styles.ItemText">{{ framework }}</SegmentGroup.ItemText>
-      <SegmentGroup.ItemControl :class="styles.ItemControl" />
-      <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
   </SegmentGroup.Root>
 </template>

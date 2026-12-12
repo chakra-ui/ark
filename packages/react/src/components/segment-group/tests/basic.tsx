@@ -14,10 +14,9 @@ export const ComponentUnderTest = (props: SegmentGroup.RootProps) => {
       {items.map((item) => (
         <SegmentGroup.Item key={item.value} value={item.value} disabled={item.disabled}>
           <SegmentGroup.ItemText>{item.label}</SegmentGroup.ItemText>
-          <SegmentGroup.ItemControl />
-          <SegmentGroup.ItemHiddenInput />
         </SegmentGroup.Item>
       ))}
+      <SegmentGroup.HiddenInput data-testid="hidden-input" />
     </SegmentGroup.Root>
   )
 }

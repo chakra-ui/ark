@@ -1,11 +1,11 @@
 <script module lang="ts">
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types'
-  import type { ItemProps, ItemState } from '@zag-js/radio-group'
+  import type { ItemProps, ItemState } from '@zag-js/segmented-control'
 
   export interface SegmentGroupItemState extends ItemState {}
   export interface SegmentGroupItemBaseProps
-    extends ItemProps, PolymorphicProps<'label', SegmentGroupItemState>, RefAttribute {}
-  export interface SegmentGroupItemProps extends Assign<HTMLProps<'label'>, SegmentGroupItemBaseProps> {}
+    extends ItemProps, PolymorphicProps<'button', SegmentGroupItemState>, RefAttribute {}
+  export interface SegmentGroupItemProps extends Assign<HTMLProps<'button'>, SegmentGroupItemBaseProps> {}
 </script>
 
 <script lang="ts">
@@ -29,4 +29,4 @@
   SegmentGroupItemPropsProvider(() => itemProps)
 </script>
 
-<Ark as="label" bind:ref {...mergedProps} state={itemState} />
+<Ark as="button" bind:ref {...mergedProps} state={itemState} />

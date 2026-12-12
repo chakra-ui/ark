@@ -6,7 +6,7 @@ import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
 import type { UseSegmentGroupReturn } from './use-segment-group.ts'
 import { SegmentGroupProvider } from './use-segment-group-context.ts'
-import type { RootState } from '@zag-js/radio-group'
+import type { RootState } from '@zag-js/segmented-control'
 
 interface RootProviderProps {
   value: UseSegmentGroupReturn

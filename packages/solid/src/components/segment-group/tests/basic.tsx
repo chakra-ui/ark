@@ -16,11 +16,10 @@ export const ComponentUnderTest = (props: SegmentGroup.RootProps) => {
         {(item) => (
           <SegmentGroup.Item value={item.value} disabled={item.disabled}>
             <SegmentGroup.ItemText>{item.label}</SegmentGroup.ItemText>
-            <SegmentGroup.ItemControl />
-            <SegmentGroup.ItemHiddenInput />
           </SegmentGroup.Item>
         )}
       </For>
+      <SegmentGroup.HiddenInput />
     </SegmentGroup.Root>
   )
 }

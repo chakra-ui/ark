@@ -1,21 +1,16 @@
-export type { ValueChangeDetails as SegmentGroupValueChangeDetails } from '@zag-js/radio-group'
+export type { ValueChangeDetails as SegmentGroupValueChangeDetails } from '@zag-js/segmented-control'
 export { default as SegmentGroupContext, type SegmentGroupContextProps } from './segment-group-context.vue'
+export {
+  default as SegmentGroupHiddenInput,
+  type SegmentGroupHiddenInputBaseProps,
+  type SegmentGroupHiddenInputProps,
+} from './segment-group-hidden-input.vue'
 export {
   default as SegmentGroupIndicator,
   type SegmentGroupIndicatorBaseProps,
   type SegmentGroupIndicatorProps,
 } from './segment-group-indicator.vue'
 export { default as SegmentGroupItemContext, type SegmentGroupItemContextProps } from './segment-group-item-context.vue'
-export {
-  default as SegmentGroupItemControl,
-  type SegmentGroupItemControlBaseProps,
-  type SegmentGroupItemControlProps,
-} from './segment-group-item-control.vue'
-export {
-  default as SegmentGroupItemHiddenInput,
-  type SegmentGroupItemHiddenInputBaseProps,
-  type SegmentGroupItemHiddenInputProps,
-} from './segment-group-item-hidden-input.vue'
 export {
   default as SegmentGroupItemText,
   type SegmentGroupItemTextBaseProps,
