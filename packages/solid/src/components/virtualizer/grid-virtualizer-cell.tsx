@@ -1,4 +1,4 @@
-import { mergeProps, normalizeProps } from '@zag-js/solid'
+import { mergeProps } from '@zag-js/solid'
 import type { VirtualColumn } from '@zag-js/virtualizer'
 import type { Assign } from '../../types.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
@@ -22,13 +22,7 @@ export const GridVirtualizerCell = (props: GridVirtualizerCellProps) => {
   const [cellProps, localProps] = splitCellProps(props, ['column'])
   const virtualizer = useGridVirtualizerContext()
   const row = useGridVirtualizerRowContext()
-  const mergedProps = mergeProps(
-    () => ({
-      ...virtualizer.getCellAriaAttrs(row().row, cellProps.column.column),
-      style: normalizeProps.style(virtualizer.getCellStyleInRow(cellProps.column)),
-    }),
-    localProps,
-  )
+  const mergedProps = mergeProps(() => virtualizer.getCellProps(row(), cellProps.column), localProps)
 
-  return <ark.div {...mergedProps} data-index={cellProps.column.column} />
+  return <ark.div {...mergedProps} />
 }

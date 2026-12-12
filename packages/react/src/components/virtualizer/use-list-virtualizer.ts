@@ -1,11 +1,17 @@
 'use client'
 
+import { type PropTypes, normalizeProps } from '@zag-js/react'
 import { ListVirtualizer, type ListVirtualizerOptions } from '@zag-js/virtualizer'
+import { useId } from 'react'
 import { type VirtualizerRef, useVirtualizerStore } from './use-virtualizer-store.ts'
 
-export interface UseListVirtualizerProps extends ListVirtualizerOptions {}
-export type UseListVirtualizerReturn = ListVirtualizer & { ref: VirtualizerRef }
+export interface UseListVirtualizerProps extends Omit<ListVirtualizerOptions, 'normalizeProps'> {}
+export type UseListVirtualizerReturn = ListVirtualizer<PropTypes> & { ref: VirtualizerRef }
 
 export function useListVirtualizer(props: UseListVirtualizerProps): UseListVirtualizerReturn {
-  return useVirtualizerStore(() => new ListVirtualizer({ observeScrollElementSize: true, ...props }))
+  const id = useId()
+  return useVirtualizerStore(
+    () =>
+      new ListVirtualizer<PropTypes>({ observeScrollElementSize: true, ...props, id: props.id ?? id, normalizeProps }),
+  )
 }

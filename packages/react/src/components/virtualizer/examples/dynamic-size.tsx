@@ -9,7 +9,7 @@ const items = Array.from({ length: 10000 }, (_, index) => ({
 export const DynamicSize = () => {
   const virtualizer = useListVirtualizer({
     count: items.length,
-    estimatedSize: () => 64,
+    estimatedItemSize: 64,
   })
 
   return (
@@ -19,7 +19,6 @@ export const DynamicSize = () => {
           <ListVirtualizer.Item
             key={item.key}
             item={item}
-            measure
             className={`${styles.ItemDynamic} ${item.index % 2 ? styles.ItemAlt : ''}`}
           >
             <strong>{items[item.index].title}</strong>

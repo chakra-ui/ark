@@ -10,7 +10,7 @@ export interface WindowVirtualizerContentProps extends HTMLProps<'div'>, WindowV
 
 export const WindowVirtualizerContent = forwardRef<HTMLDivElement, WindowVirtualizerContentProps>((props, ref) => {
   const virtualizer = useWindowVirtualizerContext()
-  const mergedProps = mergeProps({ style: virtualizer.getContentStyle() }, props)
+  const mergedProps = mergeProps(virtualizer.getContentProps(), props)
 
   return <ark.div {...mergedProps} ref={ref} />
 })

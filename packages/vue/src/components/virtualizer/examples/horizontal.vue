@@ -9,7 +9,7 @@ const virtualizer = useListVirtualizer(
   computed(() => ({
     count: items.length,
     orientation: 'horizontal',
-    estimatedSize: () => 80,
+    itemSize: 80,
   })),
 )
 </script>

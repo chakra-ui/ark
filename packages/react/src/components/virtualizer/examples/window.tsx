@@ -6,7 +6,7 @@ const items = Array.from({ length: 10000 }, (_, index) => `Item ${index + 1}`)
 export const Window = () => {
   const virtualizer = useWindowVirtualizer({
     count: items.length,
-    estimatedSize: () => 48,
+    itemSize: 48,
   })
 
   return (

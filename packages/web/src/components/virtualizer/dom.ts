@@ -37,3 +37,6 @@ export function reuse(
 }
 
 export const composed = (el: HTMLElement) => el.parentElement?.hasAttribute('as-child') ?? false
+
+export const withoutSemantics = (props: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(props).filter(([key]) => key !== 'role' && !key.startsWith('aria-')))
