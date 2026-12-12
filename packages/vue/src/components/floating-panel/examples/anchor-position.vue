@@ -1,21 +1,9 @@
 <script setup lang="ts">
-import { FloatingPanel } from '@ark-ui/vue/floating-panel'
+import { FloatingPanel, type FloatingPanelOpenPositionDetails } from '@ark-ui/vue/floating-panel'
 import { ArrowDownLeft, GripVertical, Maximize2, Minus, XIcon } from 'lucide-vue-next'
 import styles from 'styles/floating-panel.module.css'
 
-interface Rect {
-  x: number
-  y: number
-  width: number
-  height: number
-}
-
-interface AnchorPositionDetails {
-  triggerRect: Rect | null
-  boundaryRect: Rect | null
-}
-
-const getAnchorPosition = ({ triggerRect }: AnchorPositionDetails) => {
+const defaultPosition = ({ triggerRect }: FloatingPanelOpenPositionDetails) => {
   if (!triggerRect) return { x: 0, y: 0 }
   return {
     x: triggerRect.x + triggerRect.width / 2,
@@ -25,7 +13,7 @@ const getAnchorPosition = ({ triggerRect }: AnchorPositionDetails) => {
 </script>
 
 <template>
-  <FloatingPanel.Root :get-anchor-position="getAnchorPosition">
+  <FloatingPanel.Root :default-position="defaultPosition">
     <FloatingPanel.Trigger :class="styles.Trigger">Toggle Panel</FloatingPanel.Trigger>
     <Teleport to="body">
       <FloatingPanel.Positioner :class="styles.Positioner">

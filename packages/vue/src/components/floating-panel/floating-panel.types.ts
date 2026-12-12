@@ -19,8 +19,11 @@ export interface RootProps {
   /**
    * The initial position of the panel when rendered.
    * Use when you don't need to control the position of the panel.
+   * Pass a function to compute it on each open from the trigger, boundary and panel size; return `undefined` to center
+   * the panel.
    */
-  defaultPosition?: floatingPanel.Point
+  defaultPosition?:
+    floatingPanel.Point | ((details: floatingPanel.OpenPositionDetails) => floatingPanel.Point | undefined)
   /**
    * The default size of the panel
    */
@@ -40,15 +43,10 @@ export interface RootProps {
    */
   draggable?: boolean
   /**
-   * Element to receive focus when the panel is closed.
-   * By default, the trigger element is focused.
+   * The element to focus when the panel closes. Set `false` to leave focus where it is, or return `null` to focus the
+   * trigger.
    */
-  finalFocusEl?: () => HTMLElement | null
-  /**
-   * Function that returns the initial position of the panel when it is opened.
-   * If provided, will be used instead of the default position.
-   */
-  getAnchorPosition?: (details: floatingPanel.AnchorPositionDetails) => floatingPanel.Point
+  finalFocusEl?: false | (() => HTMLElement | null)
   /**
    * The boundary of the panel. Useful for recalculating the boundary rect when
    * the it is resized.
@@ -101,11 +99,6 @@ export interface RootProps {
    * @default true
    */
   resizable?: boolean
-  /**
-   * Whether to restore focus to the trigger when the panel is closed.
-   * @default true
-   */
-  restoreFocus?: boolean
   /**
    * The size of the panel
    */
