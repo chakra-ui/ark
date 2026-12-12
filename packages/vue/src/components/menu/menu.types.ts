@@ -42,10 +42,16 @@ export interface RootProps {
    */
   defaultTriggerValue?: string | null
   /**
-   * The element to focus when the menu closes.
-   * Return `null` to use the default (the trigger, or the element focused before a context menu opened).
+   * Whether the user can dismiss the menu with Escape or an outside press. A function is asked on each attempt with
+   * its `reason`; return `false` to keep it open.
+   * @default true
    */
-  finalFocusEl?: () => import('@zag-js/types').MaybeElement
+  dismissable?: menu.Dismissable
+  /**
+   * The element to focus when the menu closes. Set `false` to leave focus where it is, or return `null` to focus the
+   * trigger, or the element focused before a context menu opened.
+   */
+  finalFocusEl?: false | (() => HTMLElement | null)
   /**
    * The controlled highlighted value of the menu item.
    */
@@ -59,15 +65,20 @@ export interface RootProps {
    */
   ids?: menu.ElementIds
   /**
-   * The element to focus when the menu opens.
-   * Return `false` to skip moving focus, or `null` to use the default.
+   * The element to focus when the menu opens. Set or return `false` to leave focus where it is, or return `null` to
+   * focus the content.
    */
-  initialFocusEl?: () => import('@zag-js/types').MaybeElement | false
+  initialFocusEl?: false | (() => HTMLElement | null | false) | null
   /**
    * Whether to loop the keyboard navigation.
    * @default false
    */
   loopFocus?: boolean
+  /**
+   * Whether the menu blocks outside pointers and locks scroll while open. Applies to a root menu outside a menubar.
+   * @default false
+   */
+  modal?: boolean
   /**
    * Function to navigate to the selected item if it's an anchor element
    */
@@ -76,6 +87,20 @@ export interface RootProps {
    * The controlled open state of the menu
    */
   open?: boolean
+  /**
+   * Number of items Page Up / Page Down moves the highlight by
+   * @default 10
+   */
+  pageSize?: number
+  /**
+   * The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger
+   * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
+   */
+  parentId?: string | null
+  /**
+   * Elements that keep pointer events and don't trigger a dismiss.
+   */
+  persistentElements?: (() => Element | null)[]
   /**
    * The type of popup the trigger opens.
    * - `"menu"`: the content is the menu and manages keyboard focus across its items.
@@ -104,33 +129,13 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the escape key is pressed
-   */
-  escapeKeyDown: [event: KeyboardEvent]
-  /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: menu.FocusOutsideEvent]
-  /**
    * Function called when the highlighted menu item changes.
    */
   highlightChange: [details: menu.HighlightChangeDetails]
   /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: menu.InteractOutsideEvent]
-  /**
    * Function called when the menu opens or closes
    */
   openChange: [details: menu.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: menu.PointerDownOutsideEvent]
-  /**
-   * Function called when this layer is closed due to a parent layer being closed
-   */
-  requestDismiss: [event: Parameters<NonNullable<menu.Props['onRequestDismiss']>>[0]]
   /**
    * Function called when a menu item is selected.
    */

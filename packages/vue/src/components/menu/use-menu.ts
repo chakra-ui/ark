@@ -42,30 +42,10 @@ export const useMenu = (props: MaybeRefOrGetter<UseMenuProps> = {}, emit?: EmitF
         emit?.('update:triggerValue', details.value)
         localeProps.onTriggerValueChange?.(details)
       },
-      onEscapeKeyDown: (details) => {
-        emit?.('escapeKeyDown', details)
-        localeProps.onEscapeKeyDown?.(details)
-      },
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localeProps.onFocusOutside?.(details)
-      },
       onHighlightChange: (details) => {
         emit?.('highlightChange', details)
         emit?.('update:highlightedValue', details.highlightedValue)
         localeProps.onHighlightChange?.(details)
-      },
-      onInteractOutside: (details) => {
-        emit?.('interactOutside', details)
-        localeProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localeProps.onPointerDownOutside?.(details)
-      },
-      onRequestDismiss: (details) => {
-        emit?.('requestDismiss', details)
-        localeProps.onRequestDismiss?.(details)
       },
       onSelect: (details) => {
         emit?.('select', details)
