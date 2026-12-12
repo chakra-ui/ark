@@ -15,19 +15,17 @@ export const HoverCardRoot = (props: HoverCardRootProps) => {
   const [useHoverCardProps, localProps] = createSplitProps<UseHoverCardProps>()(hoverCardProps, [
     'closeDelay',
     'defaultOpen',
+    'defaultTriggerValue',
     'disabled',
+    'dismissable',
     'id',
     'ids',
-    'onFocusOutside',
-    'onInteractOutside',
     'onOpenChange',
-    'onPointerDownOutside',
+    'onTriggerValueChange',
     'open',
     'openDelay',
     'positioning',
     'triggerValue',
-    'defaultTriggerValue',
-    'onTriggerValueChange',
   ])
   const api = useHoverCard(useHoverCardProps)
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))

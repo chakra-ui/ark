@@ -21,6 +21,12 @@ export interface RootProps {
    */
   disabled?: boolean
   /**
+   * Whether the user can dismiss the hover card with an outside press or focus. A function is asked on each attempt
+   * with its `reason`; return `false` to keep it open.
+   * @default true
+   */
+  dismissable?: hoverCard.Dismissable
+  /**
    * The unique identifier of the machine.
    */
   id?: string
@@ -49,21 +55,9 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: hoverCard.FocusOutsideEvent]
-  /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: hoverCard.InteractOutsideEvent]
-  /**
    * Function called when the hover card opens or closes.
    */
   openChange: [details: hoverCard.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: hoverCard.PointerDownOutsideEvent]
   /**
    * Function called when the trigger value changes.
    */
