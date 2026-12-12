@@ -44,6 +44,7 @@ export interface RootProps<T extends CollectionItem> {
   ids?: Partial<{
     root: string
     content: string
+    list: string
     label: string
     item(id: string | number): string
     itemGroup(id: string | number): string
@@ -63,6 +64,11 @@ export interface RootProps<T extends CollectionItem> {
    * @default "horizontal"
    */
   orientation?: 'horizontal' | 'vertical'
+  /**
+   * The number of items to move the highlight by when pressing Page Up or Page Down.
+   * @default 10
+   */
+  pageSize?: number
   /**
    * Function to scroll to a specific index
    */

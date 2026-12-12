@@ -11,7 +11,7 @@ const collection = createListCollection({
 export const Virtualized = () => {
   const virtualizer = useListVirtualizer({
     count: collection.size,
-    estimatedSize: () => 32,
+    itemSize: 32,
     overscan: 10,
   })
 
@@ -25,7 +25,6 @@ export const Virtualized = () => {
       <Listbox.Content class={styles.Content}>
         <Listbox.List
           class={styles.Scroller}
-          style={{ '--total-size': `${virtualizer.getTotalSize()}px` }}
           render={(props) => <ListVirtualizer.Root {...props()} value={virtualizer} />}
         >
           <ListVirtualizer.Content>

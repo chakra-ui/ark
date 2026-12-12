@@ -1,7 +1,6 @@
 import { Listbox, createListCollection } from '@ark-ui/react/listbox'
 import { ListVirtualizer, useListVirtualizer } from '@ark-ui/react/virtualizer'
 import { CheckIcon } from 'lucide-react'
-import type { CSSProperties } from 'react'
 import styles from 'styles/listbox.module.css'
 
 const collection = createListCollection({
@@ -11,7 +10,7 @@ const collection = createListCollection({
 export const Virtualized = () => {
   const virtualizer = useListVirtualizer({
     count: collection.size,
-    estimatedSize: () => 32,
+    itemSize: 32,
     overscan: 10,
   })
 
@@ -23,11 +22,7 @@ export const Virtualized = () => {
     >
       <Listbox.Label className={styles.Label}>Items</Listbox.Label>
       <Listbox.Content className={styles.Content}>
-        <Listbox.List
-          className={styles.Scroller}
-          style={{ '--total-size': `${virtualizer.getTotalSize()}px` } as CSSProperties}
-          render={<ListVirtualizer.Root value={virtualizer} />}
-        >
+        <Listbox.List className={styles.Scroller} render={<ListVirtualizer.Root value={virtualizer} />}>
           <ListVirtualizer.Content>
             {virtualizer.getVirtualItems().map((virtualItem) => {
               const item = collection.items[virtualItem.index]
