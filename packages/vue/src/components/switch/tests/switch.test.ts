@@ -9,7 +9,7 @@ describe('Switch', () => {
 
     render(ComponentUnderTest, { props: { onCheckedChange } })
 
-    const switchControl = screen.getByRole('checkbox')
+    const switchControl = screen.getByRole('switch')
     await user.click(switchControl)
 
     expect(onCheckedChange).toHaveBeenCalledWith({ checked: true })
@@ -19,9 +19,9 @@ describe('Switch', () => {
     const onCheckedChange = vi.fn()
 
     render(ComponentUnderTest, { props: { onCheckedChange, disabled: true } })
-    expect(screen.getByRole('checkbox')).toBeDisabled()
+    expect(screen.getByRole('switch')).toBeDisabled()
 
-    const switchControl = screen.getByRole('checkbox')
+    const switchControl = screen.getByRole('switch')
     await user.click(switchControl)
 
     expect(onCheckedChange).not.toHaveBeenCalled()
@@ -29,14 +29,14 @@ describe('Switch', () => {
 
   it('should show invalid attribute when invalid', async () => {
     render(ComponentUnderTest, { props: { invalid: true } })
-    const switchControl = screen.getByRole('checkbox')
+    const switchControl = screen.getByRole('switch')
 
     expect(switchControl).toHaveAttribute('aria-invalid', 'true')
   })
 
   it('should be required when required is true', async () => {
     render(ComponentUnderTest, { props: { required: true } })
-    const switchControl = screen.getByRole('checkbox')
+    const switchControl = screen.getByRole('switch')
 
     expect(switchControl).toBeRequired()
   })
@@ -45,12 +45,12 @@ describe('Switch', () => {
 describe('Switch / Field', () => {
   it('should set switch as required', async () => {
     render(SwitchWithField, { props: { required: true } })
-    expect(screen.getByRole('checkbox', { name: /label/i })).toBeRequired()
+    expect(screen.getByRole('switch', { name: /label/i })).toBeRequired()
   })
 
   it('should set switch as disabled', async () => {
     render(SwitchWithField, { props: { disabled: true } })
-    expect(screen.getByRole('checkbox', { name: /label/i })).toBeDisabled()
+    expect(screen.getByRole('switch', { name: /label/i })).toBeDisabled()
   })
 
   it('should display helper text', async () => {
@@ -66,7 +66,7 @@ describe('Switch / Field', () => {
   it('should focus on switch when label is clicked', async () => {
     render(SwitchWithField)
     await user.click(screen.getByText(/label/i))
-    expect(screen.getByRole('checkbox', { name: /label/i })).toHaveFocus()
+    expect(screen.getByRole('switch', { name: /label/i })).toHaveFocus()
   })
 
   it('should not display error text when no error is present', async () => {
