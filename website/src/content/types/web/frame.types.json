@@ -1,0 +1,17 @@
+{
+  "Root": {
+    "tag": "ark-frame",
+    "props": { "srcdoc": { "type": "string", "isRequired": false } },
+    "emits": {
+      "mount": { "type": "CustomEvent", "isRequired": false },
+      "unmount": { "type": "CustomEvent", "isRequired": false }
+    },
+    "properties": {
+      "head": { "type": "string | Node", "isRequired": false },
+      "srcdoc": { "type": "string", "isRequired": false },
+      "iframe": { "type": "HTMLIFrameElement", "isRequired": false },
+      "contentDocument": { "type": "Document", "isRequired": false },
+      "mountNode": { "type": "HTMLElement", "isRequired": false }
+    }
+  }
+}

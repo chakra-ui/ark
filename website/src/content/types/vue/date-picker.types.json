@@ -165,6 +165,18 @@
       }
     },
     "props": {
+      "allowOutsideDaySelection": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether days outside the visible month can be selected."
+      },
+      "allowUnavailableInRange": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether a range can span unavailable dates. They can never be its start or end."
+      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -222,11 +234,6 @@
       },
       "inline": { "type": "boolean", "isRequired": false, "description": "Whether to render the date picker inline" },
       "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the date picker is invalid" },
-      "isDateUnavailable": {
-        "type": "(date: DateValue, locale: string) => boolean",
-        "isRequired": false,
-        "description": "Returns whether a date of the calendar is available."
-      },
       "lazyMount": {
         "type": "boolean",
         "defaultValue": "false",
@@ -272,12 +279,6 @@
         "isRequired": false,
         "description": "Whether to open the calendar when the input is clicked."
       },
-      "outsideDaySelectable": {
-        "type": "boolean",
-        "defaultValue": "false",
-        "isRequired": false,
-        "description": "Whether day outside the visible range can be selected."
-      },
       "parse": {
         "type": "(value: string, details: LocaleDetails) => DateValue | undefined",
         "isRequired": false,
@@ -313,14 +314,18 @@
       },
       "timeZone": {
         "type": "string",
-        "defaultValue": "\"UTC\"",
         "isRequired": false,
-        "description": "The time zone to use"
+        "description": "The time zone to use. Defaults to the browser's time zone."
       },
       "translations": {
         "type": "IntlTranslations",
         "isRequired": false,
         "description": "The localized messages to use."
+      },
+      "unavailable": {
+        "type": "DateMatchers",
+        "isRequired": false,
+        "description": "The dates that can't be picked: a date, a `{ start, end }` span, `{ weekday: [0, 6] }` (0 is Sunday), a function,\nor a list of these."
       },
       "unmountOnExit": {
         "type": "boolean",

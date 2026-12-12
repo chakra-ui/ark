@@ -2,12 +2,38 @@
   "Root": {
     "tag": "ark-command",
     "props": {
-      "input-value": { "type": "string", "isRequired": false },
-      "default-input-value": { "type": "string", "isRequired": false },
-      "disabled": { "type": "boolean", "isRequired": false },
-      "loading": { "type": "boolean", "isRequired": false },
-      "loop-focus": { "type": "boolean", "isRequired": false },
-      "placeholder": { "type": "string", "isRequired": false },
+      "input-value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The controlled value of the combobox's input"
+      },
+      "default-input-value": {
+        "type": "string",
+        "defaultValue": "\"\"",
+        "isRequired": false,
+        "description": "The initial value of the combobox's input when rendered.\nUse when you don't need to control the value of the combobox's input."
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the combobox is disabled"
+      },
+      "loading": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the results are being loaded (e.g. fetched from a server).\n\nWhile loading, the listbox is marked with `aria-busy`, the loading message is\nannounced instead of the result count, and \"no results\" is never announced."
+      },
+      "loop-focus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether to loop the keyboard navigation through the items"
+      },
+      "placeholder": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The placeholder text of the combobox's input"
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,
@@ -22,11 +48,13 @@
     "emits": {
       "inputvaluechange": {
         "type": "CustomEvent<InputValueChangeDetails & { source: InputSource; }>",
-        "isRequired": false
+        "isRequired": false,
+        "description": "Fired when the input's value changes"
       },
       "highlightchange": {
         "type": "CustomEvent<HighlightChangeDetails<any> & { source: InputSource; }>",
-        "isRequired": false
+        "isRequired": false,
+        "description": "Fired when an item is highlighted using the pointer\nor keyboard navigation."
       }
     },
     "properties": {
@@ -41,7 +69,7 @@
         "description": "Function to scroll to a specific index"
       },
       "ids": {
-        "type": "Partial<{ root: string; label: string; control: string; input: string; content: string; list: string; trigger: string; clearTrigger: string; item: (id: string, index?: number) => string; positioner: string; itemGroup: (id: string | number) => string; itemGroupLabel: (id: string | number) => string; }>",
+        "type": "Partial<{ root: string; label: string; control: string; input: string; content: string; list: string; trigger: string; clearTrigger: string; item: (id: string, index?: number) => string; positioner: string; hiddenInput: string; itemGroup: (id: string | number) => string; itemGroupLabel: (id: string | number) => string; chip: (value: string) => string; }>",
         "isRequired": false,
         "description": "The ids of the elements in the combobox. Useful for composition."
       },

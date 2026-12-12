@@ -2,10 +2,16 @@
   "Root": {
     "tag": "ark-steps",
     "props": {
-      "value": { "type": "string", "isRequired": false },
-      "default-value": { "type": "string", "isRequired": false },
-      "completed-values": { "type": "string[]", "isRequired": false },
-      "default-completed-values": { "type": "string[]", "isRequired": false },
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The controlled value of the stepper. `COMPLETE` is the position past the last step."
+      },
+      "default-value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The initial value of the stepper when rendered.\nUse when you don't need to control the value of the stepper."
+      },
       "orientation": {
         "type": "'horizontal' | 'vertical'",
         "defaultValue": "\"horizontal\"",
@@ -31,19 +37,18 @@
     "emits": {
       "valuechange": {
         "type": "CustomEvent<ValueChangeDetails & { source: InputSource; }>",
-        "isRequired": false
-      },
-      "completedchange": {
-        "type": "CustomEvent<CompletedChangeDetails & { source: InputSource; }>",
-        "isRequired": false
+        "isRequired": false,
+        "description": "Fired when the value changes"
       },
       "navigationblocked": {
         "type": "CustomEvent<NavigationBlockedDetails & { source: InputSource; }>",
-        "isRequired": false
+        "isRequired": false,
+        "description": "Fired when navigation is blocked"
       },
       "complete": {
         "type": "CustomEvent<CompleteDetails & { source: InputSource; }>",
-        "isRequired": false
+        "isRequired": false,
+        "description": "Fired when the user moves past the last step.\nWith a controlled value, it fires on each request, whether or not you apply it."
       }
     },
     "properties": {
@@ -62,11 +67,10 @@
         "isRequired": false,
         "description": "The localized messages to use"
       },
-      "value": { "type": "string", "isRequired": false },
-      "completedValues": {
-        "type": "string[]",
+      "value": {
+        "type": "string",
         "isRequired": false,
-        "description": "The controlled values of the completed steps"
+        "description": "The controlled value of the stepper. `COMPLETE` is the position past the last step."
       },
       "state": {
         "type": "RootState",
@@ -110,7 +114,11 @@
   "Content": {
     "tag": "ark-steps-content",
     "props": {
-      "value": { "type": "string", "isRequired": false },
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The value of the step item"
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,
@@ -155,11 +163,16 @@
   "Item": {
     "tag": "ark-steps-item",
     "props": {
-      "value": { "type": "string", "isRequired": false },
-      "disabled": { "type": "boolean", "isRequired": false },
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The value of the step item"
+      },
+      "hidden": { "type": "boolean | \"until-found\"", "isRequired": false },
       "optional": { "type": "boolean", "isRequired": false },
-      "editable": { "type": "string", "isRequired": false },
+      "locked": { "type": "boolean", "isRequired": false },
       "invalid": { "type": "boolean", "isRequired": false },
+      "completed": { "type": "boolean", "isRequired": false },
       "as-child": {
         "type": "boolean",
         "isRequired": false,

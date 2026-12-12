@@ -10,7 +10,7 @@
       },
       "collapsible": {
         "type": "boolean",
-        "defaultValue": "false",
+        "defaultValue": "true",
         "isRequired": false,
         "description": "Whether an accordion item can be closed after it has been expanded."
       },

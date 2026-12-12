@@ -179,6 +179,12 @@
         "description": "The origin of the slider range. The track is filled from the origin to the thumb.\n- `\"start\"` / `\"end\"`: fill from `min` / `max`\n- `\"center\"`: fill from the midpoint of `min`/`max`\n- a `number`: fill from that value instead, for when the neutral point isn't the midpoint"
       },
       "readOnly": { "type": "boolean", "isRequired": false, "description": "Whether the slider is read-only" },
+      "scale": {
+        "type": "NumberScale",
+        "defaultValue": "\"linear\"",
+        "isRequired": false,
+        "description": "How values spread along the track. `\"log\"` gives each ratio the same length (for volume, frequency or zoom,\nwith a positive `min`); pass `to` and `from` for your own curve. On a non-linear scale, arrow keys move 1% of\nthe track and `PageUp`/`PageDown` 10%."
+      },
       "step": {
         "type": "number",
         "defaultValue": "1",

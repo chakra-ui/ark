@@ -35,15 +35,6 @@
       }
     }
   },
-  "ItemDeleteTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
   "ItemInput": {
     "props": {
       "asChild": {
@@ -74,6 +65,15 @@
       "disabled": { "type": "boolean", "isRequired": false }
     }
   },
+  "ItemRemoveTrigger": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      }
+    }
+  },
   "ItemText": {
     "props": {
       "asChild": {
@@ -94,11 +94,6 @@
   },
   "Root": {
     "emits": {
-      "focusOutside": {
-        "type": "[event: FocusOutsideEvent]",
-        "isRequired": true,
-        "description": "Function called when the focus is moved outside the component"
-      },
       "highlightChange": {
         "type": "[details: HighlightChangeDetails]",
         "isRequired": true,
@@ -110,14 +105,9 @@
         "description": "Callback fired when the input value is updated"
       },
       "interactOutside": {
-        "type": "[event: InteractOutsideEvent]",
+        "type": "[details: InteractOutsideDetails]",
         "isRequired": true,
-        "description": "Function called when an interaction happens outside the component"
-      },
-      "pointerDownOutside": {
-        "type": "[event: PointerDownOutsideEvent]",
-        "isRequired": true,
-        "description": "Function called when the pointer is pressed down outside the component"
+        "description": "Function called when a press or focus happens outside, before the input blurs.\nCall `preventDefault()` to keep it focused."
       },
       "update:inputValue": {
         "type": "[value: string]",
@@ -226,6 +216,12 @@
         "isRequired": false,
         "description": "The name attribute for the input. Useful for form submissions"
       },
+      "normalizeValue": {
+        "type": "(value: string) => string",
+        "defaultValue": "(value) => value.trim()",
+        "isRequired": false,
+        "description": "Function to normalize the tag value before adding.\nUseful for trimming whitespace, normalizing case, or stripping special characters."
+      },
       "placeholder": { "type": "string", "isRequired": false, "description": "The placeholder text for the input" },
       "readOnly": {
         "type": "boolean",
@@ -233,12 +229,6 @@
         "description": "Whether the tags input should be read-only"
       },
       "required": { "type": "boolean", "isRequired": false, "description": "Whether the tags input is required" },
-      "sanitizeValue": {
-        "type": "(value: string) => string",
-        "defaultValue": "(value) => value.trim()",
-        "isRequired": false,
-        "description": "Function to sanitize the tag value before adding.\nUseful for trimming whitespace, normalizing case, or stripping special characters."
-      },
       "translations": {
         "type": "IntlTranslations",
         "isRequired": false,

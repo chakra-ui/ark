@@ -150,7 +150,12 @@
   "Toaster": {
     "tag": "ark-toaster",
     "props": {
-      "label": { "type": "string", "isRequired": false },
+      "label": {
+        "type": "string",
+        "defaultValue": "\"Notifications\"",
+        "isRequired": false,
+        "description": "The human-readable label for the toast region."
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,

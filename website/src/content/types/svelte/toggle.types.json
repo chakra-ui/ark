@@ -35,7 +35,7 @@
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the toggle is disabled." },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "onPressedChange": {
-        "type": "(pressed: boolean) => void",
+        "type": "(details: PressedChangeDetails) => void",
         "isRequired": false,
         "description": "Event handler called when the pressed state of the toggle changes."
       },

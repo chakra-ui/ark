@@ -1,23 +1,14 @@
 {
+  "HiddenInput": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      }
+    }
+  },
   "Indicator": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
-  "ItemControl": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      }
-    }
-  },
-  "ItemHiddenInput": {
     "props": {
       "asChild": {
         "type": "boolean",
@@ -28,14 +19,14 @@
   },
   "Item": {
     "props": {
-      "value": { "type": "string", "isRequired": true },
+      "value": { "type": "string", "isRequired": true, "description": "The value of the item" },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
       },
-      "disabled": { "type": "boolean", "isRequired": false },
-      "invalid": { "type": "boolean", "isRequired": false }
+      "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the item is disabled" },
+      "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the item is invalid" }
     }
   },
   "ItemText": {
@@ -66,7 +57,7 @@
       "valueChange": {
         "type": "[details: ValueChangeDetails]",
         "isRequired": true,
-        "description": "Function called once a radio is checked"
+        "description": "Function called once an item is checked"
       }
     },
     "props": {
@@ -78,47 +69,67 @@
       "defaultValue": {
         "type": "string",
         "isRequired": false,
-        "description": "The initial value of the checked radio when rendered.\nUse when you don't need to control the value of the radio group."
+        "description": "The initial value of the checked item when rendered.\nUse when you don't need to control the value of the segment group."
       },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the radio group will be disabled"
+        "description": "If `true`, the segment group will be disabled"
       },
-      "form": { "type": "string", "isRequired": false, "description": "The associate form of the underlying input." },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the form the hidden input belongs to"
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "ElementIds",
         "isRequired": false,
-        "description": "The ids of the elements in the radio. Useful for composition."
+        "description": "The ids of the elements in the segment group. Useful for composition."
       },
       "invalid": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the radio group is marked as invalid."
+        "description": "If `true`, the segment group is marked as invalid."
+      },
+      "loopFocus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether arrow keys wrap from the last item to the first"
       },
       "modelValue": { "type": "string", "isRequired": false, "description": "The v-model value of the segment group" },
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The name of the input fields in the radio\n(Useful for form submission)."
+        "description": "The name of the hidden input, for form submission"
       },
       "orientation": {
         "type": "'horizontal' | 'vertical'",
+        "defaultValue": "\"horizontal\"",
         "isRequired": false,
-        "description": "Orientation of the radio group"
+        "description": "Orientation of the segment group"
       },
-      "readOnly": { "type": "boolean", "isRequired": false, "description": "Whether the radio group is read-only" },
+      "previewOnHover": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the indicator moves to the hovered item as a preview. It goes back to the checked item\nwhen the pointer leaves the control. Hovering doesn't change the value."
+      },
+      "readOnly": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the segment group is read-only. Arrow keys still move focus, but nothing changes the value."
+      },
       "required": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the radio group is marked as required."
+        "description": "If `true`, the segment group is marked as required."
       }
     }
   },
   "RootProvider": {
     "props": {
-      "value": { "type": "RadioGroupApi<PropTypes>", "isRequired": true },
+      "value": { "type": "SegmentedControlApi<PropTypes>", "isRequired": true },
       "asChild": {
         "type": "boolean",
         "isRequired": false,

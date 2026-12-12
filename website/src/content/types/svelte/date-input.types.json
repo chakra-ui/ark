@@ -110,11 +110,6 @@
         "description": "The ids of the elements in the date input. Useful for composition."
       },
       "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the date input is invalid" },
-      "isDateUnavailable": {
-        "type": "(date: DateValue, locale: string) => boolean",
-        "isRequired": false,
-        "description": "Returns whether a date is unavailable.\nWhen a committed date matches, the input is marked as invalid."
-      },
       "locale": {
         "type": "string",
         "defaultValue": "\"en-US\"",
@@ -172,14 +167,18 @@
       },
       "timeZone": {
         "type": "string",
-        "defaultValue": "\"UTC\"",
         "isRequired": false,
-        "description": "The time zone to use"
+        "description": "The time zone `valueAsDate` uses, and the one that says what day today is when a\nsegment is first stepped. Defaults to the browser's."
       },
       "translations": {
         "type": "IntlTranslations",
         "isRequired": false,
         "description": "The localized messages to use."
+      },
+      "unavailable": {
+        "type": "DateMatchers",
+        "isRequired": false,
+        "description": "The dates that can't be entered: a date, a `{ start, end }` span, `{ weekday: [0, 6] }`\n(0 is Sunday), a function, or a list of these. A matching date marks the input invalid."
       },
       "value": { "type": "DateValue[]", "isRequired": false, "description": "The controlled selected date(s)." }
     }

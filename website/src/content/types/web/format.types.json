@@ -76,10 +76,28 @@
         "description": "The time to format"
       },
       "locale": { "type": "string", "isRequired": false },
-      "format": { "type": "TimeFormat", "isRequired": false },
-      "am-label": { "type": "string", "isRequired": false },
-      "pm-label": { "type": "string", "isRequired": false },
-      "with-seconds": { "type": "boolean", "isRequired": false }
+      "format": {
+        "type": "TimeFormat",
+        "defaultValue": "\"24h\"",
+        "isRequired": false,
+        "description": "Whether to use a 12-hour or 24-hour clock"
+      },
+      "am-label": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Replaces the locale's AM label in 12-hour format"
+      },
+      "pm-label": {
+        "type": "string",
+        "isRequired": false,
+        "description": "Replaces the locale's PM label in 12-hour format"
+      },
+      "with-seconds": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to show seconds"
+      }
     },
     "properties": {}
   }

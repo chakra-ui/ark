@@ -30,7 +30,24 @@
         "isRequired": false,
         "description": "Whether the pressing printable characters should trigger typeahead navigation"
       },
-      "popup-type": { "type": "string", "isRequired": false },
+      "popup-type": {
+        "type": "'dialog' | 'menu'",
+        "defaultValue": "\"menu\"",
+        "isRequired": false,
+        "description": "The type of popup the trigger opens.\n- `\"menu\"`: the content is the menu and manages keyboard focus across its items.\n- `\"dialog\"`: the content is a dialog holding the menu list, for widgets that keep focus such as a filter input."
+      },
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the menu blocks outside pointers and locks scroll while open. Applies to a root menu outside a menubar."
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
       "placement": {
         "type": "Placement",
         "isRequired": false,
@@ -84,31 +101,6 @@
         "type": "CustomEvent<TriggerValueChangeDetails & { source: InputSource; }>",
         "isRequired": false,
         "description": "Fired when the trigger value changes."
-      },
-      "escapekeydown": {
-        "type": "CustomEvent<KeyboardEvent>",
-        "isRequired": false,
-        "description": "Fired when the escape key is pressed"
-      },
-      "requestdismiss": {
-        "type": "CustomEvent<LayerDismissEvent>",
-        "isRequired": false,
-        "description": "Fired when this layer is closed due to a parent layer being closed"
-      },
-      "pointerdownoutside": {
-        "type": "CustomEvent<PointerDownOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the pointer is pressed down outside the component"
-      },
-      "focusoutside": {
-        "type": "CustomEvent<FocusOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the focus is moved outside the component"
-      },
-      "interactoutside": {
-        "type": "CustomEvent<InteractOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when an interaction happens outside the component"
       }
     },
     "properties": {
@@ -118,14 +110,14 @@
         "description": "Scrolls the item at an index into view, for virtualized items. Used with `collection`."
       },
       "initialFocusEl": {
-        "type": "() => MaybeElement | false",
+        "type": "false | (() => HTMLElement | null | false)",
         "isRequired": false,
-        "description": "The element to focus when the menu opens.\nReturn `false` to skip moving focus, or `null` to use the default."
+        "description": "The element to focus when the menu opens. Set or return `false` to leave focus where it is, or return `null` to\nfocus the content."
       },
       "finalFocusEl": {
-        "type": "() => MaybeElement",
+        "type": "false | (() => HTMLElement | null)",
         "isRequired": false,
-        "description": "The element to focus when the menu closes.\nReturn `null` to use the default (the trigger, or the element focused before a context menu opened)."
+        "description": "The element to focus when the menu closes. Set `false` to leave focus where it is, or return `null` to focus the\ntrigger, or the element focused before a context menu opened."
       },
       "navigate": {
         "type": "(details: NavigateDetails) => void",
@@ -141,6 +133,22 @@
         "type": "PositioningOptions",
         "isRequired": false,
         "description": "The options used to dynamically position the menu"
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "isRequired": false,
+        "defaultValue": "true",
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
+      "persistentElements": {
+        "type": "(() => Element | null)[]",
+        "isRequired": false,
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
+      },
+      "collection": {
+        "type": "ListCollection<any, never>",
+        "isRequired": false,
+        "description": "Items to render into the list, e.g. from `createListCollection`. Assign a new collection to update the list.\nItems with `type: 'checkbox'` or `type: 'radio'` render as checkbox or radio items, checked by `checked`."
       },
       "open": {
         "type": "boolean",

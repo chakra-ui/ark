@@ -29,6 +29,12 @@
         "isRequired": false,
         "description": "Whether the hover card is disabled"
       },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
       "trigger-value": {
         "type": "string",
         "isRequired": false,
@@ -83,21 +89,6 @@
         "type": "CustomEvent<TriggerValueChangeDetails & { source: InputSource; }>",
         "isRequired": false,
         "description": "Fired when the trigger value changes."
-      },
-      "pointerdownoutside": {
-        "type": "CustomEvent<PointerDownOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the pointer is pressed down outside the component"
-      },
-      "focusoutside": {
-        "type": "CustomEvent<FocusOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the focus is moved outside the component"
-      },
-      "interactoutside": {
-        "type": "CustomEvent<InteractOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when an interaction happens outside the component"
       }
     },
     "properties": {
@@ -110,6 +101,12 @@
         "type": "PositioningOptions",
         "isRequired": false,
         "description": "The user provided options used to position the popover content"
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "isRequired": false,
+        "defaultValue": "true",
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "open": {
         "type": "boolean",

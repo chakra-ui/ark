@@ -67,10 +67,26 @@
         "isRequired": false,
         "description": "The qr code encoding options."
       },
+      "excavate": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether to clear the modules under the overlay, so a logo doesn't sit on top of data.\nRaise `encoding.ecc` to keep the code scannable."
+      },
+      "finderMode": {
+        "type": "FinderMode",
+        "defaultValue": "\"merged\"",
+        "isRequired": false,
+        "description": "Where to draw the corner markers. `merged` draws them in the pattern; `separate` draws them in the\nfinder and finder dot parts, so they can be styled on their own."
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": { "type": "ElementIds", "isRequired": false, "description": "The element ids." },
       "modelValue": { "type": "string", "isRequired": false, "description": "The v-model value of the qr code" },
-      "pixelSize": { "type": "number", "isRequired": false, "description": "The pixel size of the qr code." }
+      "pixelSize": { "type": "number", "isRequired": false, "description": "The pixel size of the qr code." },
+      "shape": {
+        "type": "QrCodeShapes",
+        "isRequired": false,
+        "description": "The shapes of the data modules and the corner markers."
+      }
     }
   },
   "RootProvider": {

@@ -250,6 +250,12 @@
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
       },
+      "scale": {
+        "type": "NumberScale",
+        "defaultValue": "\"linear\"",
+        "isRequired": false,
+        "description": "How values spread along the track. `\"log\"` gives each ratio the same length (for volume, frequency or zoom,\nwith a positive `min`); pass `to` and `from` for your own curve. On a non-linear scale, arrow keys move 1% of\nthe track and `PageUp`/`PageDown` 10%."
+      },
       "step": {
         "type": "number",
         "defaultValue": "1",

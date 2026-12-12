@@ -43,12 +43,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      },
-      "measure": {
-        "type": "boolean",
-        "defaultValue": "false",
-        "isRequired": false,
-        "description": "Whether to measure the rendered height of the row and use it instead of the estimate."
       }
     }
   },
@@ -68,12 +62,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      },
-      "measure": {
-        "type": "boolean",
-        "defaultValue": "false",
-        "isRequired": false,
-        "description": "Whether to measure the rendered size of the item and use it instead of the estimate."
       }
     }
   },
@@ -107,12 +95,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
-      },
-      "measure": {
-        "type": "boolean",
-        "defaultValue": "false",
-        "isRequired": false,
-        "description": "Whether to measure the rendered size of the item and use it instead of the estimate."
       }
     }
   },

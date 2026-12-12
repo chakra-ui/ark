@@ -233,6 +233,12 @@
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       },
+      "scale": {
+        "type": "NumberScale",
+        "defaultValue": "\"linear\"",
+        "isRequired": false,
+        "description": "How values spread along the track. `\"log\"` gives each ratio the same length (for volume, frequency or zoom,\nwith a positive `min`); pass `to` and `from` for your own curve. On a non-linear scale, arrow keys move 1% of\nthe track and `PageUp`/`PageDown` 10%."
+      },
       "step": {
         "type": "number",
         "defaultValue": "1",

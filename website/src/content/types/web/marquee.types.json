@@ -50,16 +50,16 @@
         "isRequired": false,
         "description": "Whether to reverse the animation direction."
       },
-      "paused": {
+      "playing": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether the marquee is paused."
+        "description": "Whether the marquee is playing. Hover and focus hold it without changing this."
       },
-      "default-paused": {
+      "default-playing": {
         "type": "boolean",
-        "defaultValue": "false",
+        "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the marquee is paused by default."
+        "description": "Whether the marquee is playing by default."
       },
       "as-child": {
         "type": "boolean",
@@ -73,10 +73,10 @@
       }
     },
     "emits": {
-      "pausechange": {
-        "type": "CustomEvent<PauseStatusDetails & { source: InputSource; }>",
+      "playingchange": {
+        "type": "CustomEvent<PlayingChangeDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "Fired when the pause status changes."
+        "description": "Fired when the marquee starts or stops playing."
       },
       "loopcomplete": {
         "type": "CustomEvent<undefined>",
@@ -100,10 +100,10 @@
         "isRequired": false,
         "description": "The localized messages to use."
       },
-      "paused": {
+      "playing": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether the marquee is paused."
+        "description": "Whether the marquee is playing. Hover and focus hold it without changing this."
       },
       "state": {
         "type": "RootState",

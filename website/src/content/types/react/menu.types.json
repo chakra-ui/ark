@@ -387,10 +387,16 @@
         "isRequired": false,
         "description": "The initial trigger value when rendered.\nUse when you don't need to control the trigger value."
       },
-      "finalFocusEl": {
-        "type": "() => MaybeElement",
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
         "isRequired": false,
-        "description": "The element to focus when the menu closes.\nReturn `null` to use the default (the trigger, or the element focused before a context menu opened)."
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the menu closes. Set `false` to leave focus where it is, or return `null` to focus the\ntrigger, or the element focused before a context menu opened."
       },
       "hideMode": {
         "type": "HideMode",
@@ -419,9 +425,9 @@
         "description": "Whether to synchronize the present change immediately or defer it to the next frame"
       },
       "initialFocusEl": {
-        "type": "() => false | MaybeElement",
+        "type": "false | (() => false | HTMLElement | null)",
         "isRequired": false,
-        "description": "The element to focus when the menu opens.\nReturn `false` to skip moving focus, or `null` to use the default."
+        "description": "The element to focus when the menu opens. Set or return `false` to leave focus where it is, or return `null` to\nfocus the content."
       },
       "lazyMount": {
         "type": "boolean",
@@ -435,6 +441,12 @@
         "isRequired": false,
         "description": "Whether to loop the keyboard navigation."
       },
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the menu blocks outside pointers and locks scroll while open. Applies to a root menu outside a menubar."
+      },
       "navigate": {
         "type": "(details: NavigateDetails) => void",
         "isRequired": false,
@@ -445,45 +457,20 @@
         "isRequired": false,
         "description": "Function called when the animation ends in the open state"
       },
-      "onEscapeKeyDown": {
-        "type": "(event: KeyboardEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the escape key is pressed"
-      },
       "onExitComplete": {
         "type": "VoidFunction",
         "isRequired": false,
         "description": "Function called when the animation ends in the closed state"
-      },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
       },
       "onHighlightChange": {
         "type": "(details: HighlightChangeDetails) => void",
         "isRequired": false,
         "description": "Function called when the highlighted menu item changes."
       },
-      "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
       "onOpenChange": {
         "type": "(details: OpenChangeDetails) => void",
         "isRequired": false,
         "description": "Function called when the menu opens or closes"
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
-      },
-      "onRequestDismiss": {
-        "type": "(event: LayerDismissEvent) => void",
-        "isRequired": false,
-        "description": "Function called when this layer is closed due to a parent layer being closed"
       },
       "onSelect": {
         "type": "(details: SelectionDetails) => void",
@@ -499,6 +486,22 @@
         "type": "boolean",
         "isRequired": false,
         "description": "The controlled open state of the menu"
+      },
+      "pageSize": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "Number of items Page Up / Page Down moves the highlight by"
+      },
+      "parentId": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
+      },
+      "persistentElements": {
+        "type": "(() => Element | null)[]",
+        "isRequired": false,
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
       },
       "popupType": {
         "type": "'dialog' | 'menu'",

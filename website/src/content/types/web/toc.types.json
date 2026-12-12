@@ -12,7 +12,12 @@
         "isRequired": false,
         "description": "The default active heading ids when rendered.\nUse when you don't need to control the active headings."
       },
-      "multiple": { "type": "boolean", "isRequired": false },
+      "multiple": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether every visible heading can be active at once.\nWhen `false`, only the topmost visible heading is active."
+      },
       "auto-scroll": {
         "type": "boolean",
         "defaultValue": "true",

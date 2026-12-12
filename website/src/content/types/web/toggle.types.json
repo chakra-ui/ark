@@ -26,7 +26,7 @@
     },
     "emits": {
       "pressedchange": {
-        "type": "CustomEvent<{ pressed: boolean; } & { source: InputSource; }>",
+        "type": "CustomEvent<PressedChangeDetails & { source: InputSource; }>",
         "isRequired": false,
         "description": "Event handler called when the pressed state of the toggle changes."
       }

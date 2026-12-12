@@ -7,11 +7,17 @@
         "isRequired": false,
         "description": "The accept file types"
       },
+      "multiple": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether more than one file can be chosen"
+      },
       "max-files": {
         "type": "number",
-        "defaultValue": "1",
+        "defaultValue": "Infinity",
         "isRequired": false,
-        "description": "The maximum number of files"
+        "description": "The most files the list can hold, when `multiple` is set"
       },
       "max-file-size": {
         "type": "number",
@@ -31,11 +37,11 @@
         "isRequired": false,
         "description": "Whether to allow drag and drop in the dropzone element"
       },
-      "prevent-document-drop": {
-        "type": "boolean",
-        "defaultValue": "true",
+      "page-drop-behavior": {
+        "type": "PageDropBehavior",
+        "defaultValue": "\"prevent\"",
         "isRequired": false,
-        "description": "Whether to prevent the drop event on the document"
+        "description": "What happens to files dropped on the page outside the dropzone:\n- `prevent`: they're ignored, so the browser doesn't open them\n- `accept`: they're added, so the whole page works as a dropzone; the dropzone only shows the drag\n- `allow`: they're left to the browser\n\nDrops on file inputs, editable fields, other dropzones, or ones another handler took are left alone."
       },
       "capture": {
         "type": "'user' | 'environment'",
@@ -68,6 +74,11 @@
         "isRequired": false,
         "description": "The name of the underlying file input"
       },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the form the file input belongs to, when it isn't inside it"
+      },
       "locale": {
         "type": "string",
         "defaultValue": "\"en-US\"",
@@ -89,17 +100,22 @@
       "filechange": {
         "type": "CustomEvent<FileChangeDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "Fired when the value changes, whether accepted or rejected"
+        "description": "Function called with the new accepted and rejected files when either changes"
       },
       "fileaccept": {
         "type": "CustomEvent<FileAcceptDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "Fired when the file is accepted"
+        "description": "Function called with the files just accepted"
       },
       "filereject": {
         "type": "CustomEvent<FileRejectDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "Fired when the file is rejected"
+        "description": "Function called with the files just rejected"
+      },
+      "fileremove": {
+        "type": "CustomEvent<FileRemoveDetails & { source: InputSource; }>",
+        "isRequired": false,
+        "description": "Function called with the files just removed from the accepted files"
       }
     },
     "properties": {
@@ -109,9 +125,9 @@
         "description": "Function to validate a file"
       },
       "transformFiles": {
-        "type": "(files: File[]) => Promise<File[]>",
+        "type": "(files: File[], details: TransformFilesDetails) => Promise<File[]>",
         "isRequired": false,
-        "description": "Function to transform the accepted files to apply transformations"
+        "description": "Function to transform the accepted files before they're added.\n`signal` aborts when the transform is superseded, cleared or unmounted."
       },
       "ids": {
         "type": "ElementIds",
@@ -255,28 +271,6 @@
       }
     }
   },
-  "ItemDeleteTrigger": {
-    "tag": "ark-file-upload-item-delete-trigger",
-    "props": {
-      "as-child": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Apply the props to the first child element instead of this element."
-      },
-      "for": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The id of the root this part belongs to, when it is not a descendant."
-      }
-    },
-    "properties": {
-      "state": {
-        "type": "ItemState",
-        "isRequired": false,
-        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
-      }
-    }
-  },
   "ItemGroup": {
     "tag": "ark-file-upload-item-group",
     "props": {
@@ -352,6 +346,28 @@
   },
   "ItemPreviewImage": {
     "tag": "ark-file-upload-item-preview-image",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "ItemState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "ItemRemoveTrigger": {
+    "tag": "ark-file-upload-item-remove-trigger",
     "props": {
       "as-child": {
         "type": "boolean",

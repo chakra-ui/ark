@@ -190,7 +190,11 @@
         "description": "Function to determine if a node can be renamed"
       },
       "checkedValue": { "type": "string[]", "isRequired": false, "description": "The controlled checked node value" },
-      "collection": { "type": "TreeCollection<T>", "isRequired": false, "description": "The tree collection data" },
+      "collection": {
+        "type": "TreeCollection<T>",
+        "isRequired": false,
+        "description": "The indexed tree snapshot. Create a new collection when the tree structure changes."
+      },
       "defaultCheckedValue": {
         "type": "string[]",
         "isRequired": false,

@@ -168,6 +168,11 @@
         "type": "(value?: string[] | undefined) => void",
         "isRequired": false,
         "description": "Function to collapse nodes\nIf no value is provided, all nodes will be collapsed"
+      },
+      "getVisibleNodes": {
+        "type": "() => VisibleNode<any>[]",
+        "isRequired": false,
+        "description": "The nodes a user can see, with their index paths, in display order. Collapsed branches hide their children.\nEmpty until the element connects. Use it to render a virtualized tree."
       }
     }
   },
@@ -348,7 +353,11 @@
   "NodeIndicator": {
     "tag": "ark-tree-view-node-indicator",
     "props": {
-      "type": { "type": "string", "isRequired": false },
+      "type": {
+        "type": "NodeIndicatorType",
+        "isRequired": false,
+        "description": "The type of indicator\n- \"expanded\": always visible, reflects open/closed state\n- \"selected\": shown when the node is selected\n- \"checked\": shown when the node is checked\n- \"indeterminate\": shown when the node is indeterminate (partially checked)"
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,

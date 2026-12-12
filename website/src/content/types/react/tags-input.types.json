@@ -63,22 +63,6 @@
     "element": "HTMLInputElement",
     "tag": "input"
   },
-  "ItemDeleteTrigger": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLButtonElement",
-    "tag": "button"
-  },
   "ItemInput": {
     "props": {
       "asChild": {
@@ -138,6 +122,22 @@
     },
     "element": "HTMLDivElement",
     "tag": "div"
+  },
+  "ItemRemoveTrigger": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
+      },
+      "render": {
+        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
+      }
+    },
+    "element": "HTMLButtonElement",
+    "tag": "button"
   },
   "ItemText": {
     "props": {
@@ -271,12 +271,13 @@
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The name attribute for the input. Useful for form submissions"
+        "description": "The `name` each tag submits under. Render one `getHiddenInputProps({ value })` per tag."
       },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
+      "normalizeValue": {
+        "type": "(value: string) => string",
+        "defaultValue": "(value) => value.trim()",
         "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
+        "description": "Function to normalize a tag before it's validated and added, such as trimming or lowercasing it."
       },
       "onHighlightChange": {
         "type": "(details: HighlightChangeDetails) => void",
@@ -289,14 +290,9 @@
         "description": "Callback fired when the input value is updated"
       },
       "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
+        "type": "(details: InteractOutsideDetails) => void",
         "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
+        "description": "Called when a press or focus happens outside, before the input blurs. Call `preventDefault()` to keep it focused."
       },
       "onValueChange": {
         "type": "(details: ValueChangeDetails) => void",
@@ -327,12 +323,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Whether the tags input is required"
-      },
-      "sanitizeValue": {
-        "type": "(value: string) => string",
-        "defaultValue": "(value) => value.trim()",
-        "isRequired": false,
-        "description": "Function to sanitize the tag value before adding.\nUseful for trimming whitespace, normalizing case, or stripping special characters."
       },
       "translations": {
         "type": "IntlTranslations",

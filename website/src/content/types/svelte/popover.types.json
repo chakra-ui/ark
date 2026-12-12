@@ -122,24 +122,6 @@
   },
   "Root": {
     "props": {
-      "autoFocus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to automatically set focus on the first focusable\ncontent within the popover when opened."
-      },
-      "closeOnEscape": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to close the popover when the escape key is pressed."
-      },
-      "closeOnInteractOutside": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to close the popover when the user clicks outside of the popover."
-      },
       "defaultOpen": {
         "type": "boolean",
         "isRequired": false,
@@ -150,10 +132,16 @@
         "isRequired": false,
         "description": "The initial trigger value when rendered.\nUse when you don't need to control the trigger value."
       },
-      "finalFocusEl": {
-        "type": "() => MaybeElement",
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
         "isRequired": false,
-        "description": "Element to receive focus when the popover is closed."
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => MaybeElement)",
+        "isRequired": false,
+        "description": "The element to focus when the popover closes. Set `false` to leave focus where it is, or return `null` to focus\nthe trigger."
       },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
@@ -167,9 +155,9 @@
         "description": "Whether to synchronize the present change immediately or defer it to the next frame"
       },
       "initialFocusEl": {
-        "type": "() => false | HTMLElement | null",
+        "type": "false | (() => false | HTMLElement | null)",
         "isRequired": false,
-        "description": "The element to focus on when the popover is opened.\nReturn `false` to skip moving focus, or `null` to use the default."
+        "description": "The element to focus when the popover opens. Set or return `false` to leave focus where it is, or return `null`\nto focus the first tabbable element in the content. The content is focused instead in a fully modal popover."
       },
       "lazyMount": {
         "type": "boolean",
@@ -178,50 +166,25 @@
         "description": "Whether to enable lazy mounting"
       },
       "modal": {
-        "type": "boolean",
+        "type": "ModalMode",
         "defaultValue": "false",
         "isRequired": false,
-        "description": "Whether the popover should be modal. When set to `true`:\n- interaction with outside elements will be disabled\n- only popover content will be visible to screen readers\n- scrolling is blocked\n- focus is trapped within the popover"
+        "description": "How the popover blocks the rest of the page while open:\n- `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers\n- `\"trap-focus\"`: traps focus, but the page stays usable\n- `false`: none of these"
       },
       "onEnterComplete": {
         "type": "VoidFunction",
         "isRequired": false,
         "description": "Function called when the animation ends in the open state"
       },
-      "onEscapeKeyDown": {
-        "type": "(event: KeyboardEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the escape key is pressed"
-      },
       "onExitComplete": {
         "type": "VoidFunction",
         "isRequired": false,
         "description": "Function called when the animation ends in the closed state"
       },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
-      },
-      "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
       "onOpenChange": {
         "type": "(details: OpenChangeDetails) => void",
         "isRequired": false,
         "description": "Function invoked when the popover opens or closes"
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
-      },
-      "onRequestDismiss": {
-        "type": "(event: LayerDismissEvent) => void",
-        "isRequired": false,
-        "description": "Function called when this layer is closed due to a parent layer being closed"
       },
       "onTriggerValueChange": {
         "type": "(details: TriggerValueChangeDetails) => void",
@@ -229,10 +192,15 @@
         "description": "Function called when the trigger value changes."
       },
       "open": { "type": "boolean", "isRequired": false, "description": "The controlled open state of the popover" },
+      "parentId": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
+      },
       "persistentElements": {
         "type": "(() => Element | null)[]",
         "isRequired": false,
-        "description": "Returns the persistent elements that:\n- should not have pointer-events disabled\n- should not trigger the dismiss event"
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
       },
       "positioning": {
         "type": "PositioningOptions",
@@ -243,12 +211,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Whether the node is present (controlled by the user)"
-      },
-      "restoreFocus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to restore focus to the element that had focus before the popover was opened."
       },
       "skipAnimationOnMount": {
         "type": "boolean",

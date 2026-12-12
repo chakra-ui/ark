@@ -65,11 +65,11 @@
         "isRequired": false,
         "description": "Whether to automatically duplicate content to fill the container."
       },
-      "defaultPaused": {
+      "defaultPlaying": {
         "type": "boolean",
-        "defaultValue": "false",
+        "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the marquee is paused by default."
+        "description": "Whether the marquee is playing by default."
       },
       "delay": {
         "type": "number",
@@ -98,21 +98,21 @@
         "isRequired": false,
         "description": "Function called when the marquee completes one loop iteration."
       },
-      "onPauseChange": {
-        "type": "(details: PauseStatusDetails) => void",
+      "onPlayingChange": {
+        "type": "(details: PlayingChangeDetails) => void",
         "isRequired": false,
-        "description": "Function called when the pause status changes."
-      },
-      "paused": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether the marquee is paused."
+        "description": "Function called when the marquee starts or stops playing."
       },
       "pauseOnInteraction": {
         "type": "boolean",
         "defaultValue": "false",
         "isRequired": false,
         "description": "Whether to pause the marquee on user interaction (hover, focus)."
+      },
+      "playing": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the marquee is playing. Hover and focus hold it without changing this."
       },
       "render": {
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",

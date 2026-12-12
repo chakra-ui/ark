@@ -194,6 +194,196 @@
       }
     }
   },
+  "Root": {
+    "emits": {
+      "enterComplete": {
+        "type": "[]",
+        "isRequired": true,
+        "description": "Function called when the animation ends in the open state"
+      },
+      "exitComplete": {
+        "type": "[]",
+        "isRequired": true,
+        "description": "Function called when the animation ends in the closed state"
+      },
+      "highlightChange": {
+        "type": "[details: HighlightChangeDetails]",
+        "isRequired": true,
+        "description": "Function called when the highlighted menu item changes."
+      },
+      "openChange": {
+        "type": "[details: OpenChangeDetails]",
+        "isRequired": true,
+        "description": "Function called when the menu opens or closes"
+      },
+      "select": {
+        "type": "[details: SelectionDetails]",
+        "isRequired": true,
+        "description": "Function called when a menu item is selected."
+      },
+      "triggerValueChange": {
+        "type": "[details: TriggerValueChangeDetails]",
+        "isRequired": true,
+        "description": "Function called when the trigger value changes."
+      },
+      "update:highlightedValue": {
+        "type": "[highlightedValue: string | null]",
+        "isRequired": true,
+        "description": "Function called when the highlighted menu item changes."
+      },
+      "update:open": {
+        "type": "[open: boolean]",
+        "isRequired": true,
+        "description": "Function called when the menu is opened or closed."
+      },
+      "update:triggerValue": {
+        "type": "[triggerValue: string | null]",
+        "isRequired": true,
+        "description": "The callback fired when the trigger value changes."
+      }
+    },
+    "props": {
+      "anchorPoint": {
+        "type": "Point",
+        "isRequired": false,
+        "description": "The positioning point for the menu. Can be set by the context menu trigger or the button trigger."
+      },
+      "aria-label": { "type": "string", "isRequired": false, "description": "The accessibility label for the menu" },
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      },
+      "autoHighlight": {
+        "type": "boolean | 'always'",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether a filter input highlights the first item when its query changes.\n- `true`: highlight it while the query is not empty\n- `\"always\"`: highlight it even when the query is empty, and keep a highlight when the pointer leaves"
+      },
+      "closeOnSelect": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether to close the menu when an option is selected"
+      },
+      "collection": {
+        "type": "ListCollection<any, never>",
+        "isRequired": false,
+        "description": "The menu's items, in order. Set it when the items are virtualized, so the keyboard\nand typeahead can reach items that aren't rendered."
+      },
+      "defaultHighlightedValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The initial highlighted value of the menu item when rendered.\nUse when you don't need to control the highlighted value of the menu item."
+      },
+      "defaultOpen": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "The initial open state of the menu when rendered.\nUse when you don't need to control the open state of the menu."
+      },
+      "defaultTriggerValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The initial trigger value when rendered.\nUse when you don't need to control the trigger value."
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss the menu with Escape or an outside press. A function is asked on each attempt with\nits `reason`; return `false` to keep it open."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the menu closes. Set `false` to leave focus where it is, or return `null` to focus the\ntrigger, or the element focused before a context menu opened."
+      },
+      "highlightedValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The controlled highlighted value of the menu item."
+      },
+      "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
+      "ids": {
+        "type": "ElementIds",
+        "isRequired": false,
+        "description": "The ids of the elements in the menu. Useful for composition."
+      },
+      "initialFocusEl": {
+        "type": "false | (() => false | HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the menu opens. Set or return `false` to leave focus where it is, or return `null` to\nfocus the content."
+      },
+      "lazyMount": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to enable lazy mounting"
+      },
+      "loopFocus": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to loop the keyboard navigation."
+      },
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the menu blocks outside pointers and locks scroll while open. Applies to a root menu outside a menubar."
+      },
+      "navigate": {
+        "type": "(details: NavigateDetails) => void",
+        "isRequired": false,
+        "description": "Function to navigate to the selected item if it's an anchor element"
+      },
+      "open": { "type": "boolean", "isRequired": false, "description": "The controlled open state of the menu" },
+      "pageSize": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "Number of items Page Up / Page Down moves the highlight by"
+      },
+      "parentId": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
+      },
+      "persistentElements": {
+        "type": "(() => Element | null)[]",
+        "isRequired": false,
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
+      },
+      "popupType": {
+        "type": "'dialog' | 'menu'",
+        "defaultValue": "\"menu\"",
+        "isRequired": false,
+        "description": "The type of popup the trigger opens.\n- `\"menu\"`: the content is the menu and manages keyboard focus across its items.\n- `\"dialog\"`: the content is a dialog holding the menu list, for widgets that keep focus such as a filter input."
+      },
+      "positioning": {
+        "type": "PositioningOptions",
+        "isRequired": false,
+        "description": "The options used to dynamically position the menu"
+      },
+      "scrollToIndexFn": {
+        "type": "(details: ScrollToIndexDetails) => void",
+        "isRequired": false,
+        "description": "Scrolls the item at an index into view, for virtualized items. Used with `collection`."
+      },
+      "triggerValue": { "type": "string", "isRequired": false, "description": "The controlled trigger value" },
+      "typeahead": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the pressing printable characters should trigger typeahead navigation"
+      },
+      "unmountOnExit": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to unmount on exit."
+      }
+    }
+  },
   "RootProvider": {
     "emits": {
       "enterComplete": {

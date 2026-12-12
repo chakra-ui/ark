@@ -3,12 +3,12 @@
     "tag": "ark-color-picker",
     "props": {
       "value": {
-        "type": "Color",
+        "type": "ColorType",
         "isRequired": false,
         "description": "The controlled color value of the color picker"
       },
       "default-value": {
-        "type": "Color",
+        "type": "ColorType",
         "defaultValue": "#000000",
         "isRequired": false,
         "description": "The initial color value when rendered.\nUse when you don't need to control the color value of the color picker."
@@ -45,12 +45,6 @@
         "isRequired": false,
         "description": "Whether to close the color picker when a swatch is selected"
       },
-      "open-auto-focus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to auto focus the color picker when it is opened"
-      },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
@@ -72,7 +66,12 @@
         "isRequired": false,
         "description": "The name for the form input"
       },
-      "locale": { "type": "string", "isRequired": false },
+      "locale": {
+        "type": "string",
+        "defaultValue": "\"en-US\"",
+        "isRequired": false,
+        "description": "The current locale. Based on the BCP 47 definition."
+      },
       "placement": {
         "type": "Placement",
         "isRequired": false,
@@ -127,21 +126,6 @@
         "type": "CustomEvent<FormatChangeDetails & { source: InputSource; }>",
         "isRequired": false,
         "description": "Fired when the color format changes"
-      },
-      "pointerdownoutside": {
-        "type": "CustomEvent<PointerDownOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the pointer is pressed down outside the component"
-      },
-      "focusoutside": {
-        "type": "CustomEvent<FocusOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the focus is moved outside the component"
-      },
-      "interactoutside": {
-        "type": "CustomEvent<InteractOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when an interaction happens outside the component"
       }
     },
     "properties": {
@@ -156,9 +140,20 @@
         "description": "The positioning options for the color picker"
       },
       "initialFocusEl": {
-        "type": "() => HTMLElement | null | false",
+        "type": "false | (() => HTMLElement | null | false)",
         "isRequired": false,
-        "description": "The initial focus element when the color picker is opened.\nReturn `false` to skip moving focus, or `null` to use the default."
+        "description": "The element to focus when the color picker opens. Set or return `false` to leave focus where it is, or return\n`null` to focus the first tabbable element in the content."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the color picker closes. Set `false` to leave focus where it is, or return `null` to\nfocus the trigger."
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "isRequired": false,
+        "defaultValue": "true",
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "value": {
         "type": "string",
@@ -576,7 +571,7 @@
     "tag": "ark-color-picker-swatch",
     "props": {
       "value": {
-        "type": "string | Color",
+        "type": "string | ColorType",
         "isRequired": false,
         "description": "The color value"
       },
@@ -652,7 +647,7 @@
     "tag": "ark-color-picker-swatch-trigger",
     "props": {
       "value": {
-        "type": "string | Color",
+        "type": "string | ColorType",
         "isRequired": false,
         "description": "The color value"
       },

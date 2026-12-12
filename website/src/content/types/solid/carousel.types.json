@@ -243,10 +243,10 @@
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
       },
       "autoPlay": {
-        "type": "boolean | { delay: number }",
+        "type": "boolean | { delay?: number | undefined; pauseOnHover?: boolean | undefined }",
         "defaultValue": "false",
         "isRequired": false,
-        "description": "Whether to scroll automatically. The default delay is 4000ms."
+        "description": "Autoplay settings. `true` uses the defaults: a 4000ms delay, paused while the pointer is over the carousel.\nSetting it also makes autoplay start, unless `defaultPlaying` or `playing` says otherwise."
       },
       "autoSize": {
         "type": "boolean",
@@ -260,6 +260,12 @@
         "isRequired": false,
         "description": "The initial page to scroll to when rendered.\nUse when you don't need to control the page of the carousel."
       },
+      "defaultPlaying": {
+        "type": "boolean",
+        "defaultValue": "!!autoPlay",
+        "isRequired": false,
+        "description": "Whether autoplay starts rotating, when uncontrolled.\nIt doesn't start when the user prefers reduced motion; the autoplay trigger still starts it."
+      },
       "id": { "type": "string", "isRequired": false },
       "ids": {
         "type": "ElementIds",
@@ -272,21 +278,11 @@
         "isRequired": false,
         "description": "The threshold for determining if an item is in view."
       },
-      "itemSpacing": {
-        "type": "string",
-        "isRequired": false,
-        "description": "Defines the extra space added around the scrollable area,\nenabling nearby items to remain partially in view."
-      },
       "loop": {
         "type": "boolean",
         "defaultValue": "false",
         "isRequired": false,
         "description": "Whether the carousel should loop around."
-      },
-      "onAutoplayStatusChange": {
-        "type": "(details: AutoplayStatusDetails) => void",
-        "isRequired": false,
-        "description": "Function called when the autoplay status changes."
       },
       "onDragStatusChange": {
         "type": "(details: DragStatusDetails) => void",
@@ -298,6 +294,11 @@
         "isRequired": false,
         "description": "Function called when the page changes."
       },
+      "onPlayingChange": {
+        "type": "(details: PlayingChangeDetails) => void",
+        "isRequired": false,
+        "description": "Function called when autoplay starts or stops.\nEach page autoplay turns is reported by `onPageChange` with `reason: \"autoplay\"`."
+      },
       "orientation": {
         "type": "'horizontal' | 'vertical'",
         "defaultValue": "\"horizontal\"",
@@ -305,6 +306,11 @@
         "description": "The orientation of the element."
       },
       "page": { "type": "number", "isRequired": false, "description": "The controlled page of the carousel." },
+      "playing": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether autoplay is rotating, when controlled."
+      },
       "prop:align": { "type": "string | number", "isRequired": false },
       "render": {
         "type": "RenderFn<'div', EmptyState>",

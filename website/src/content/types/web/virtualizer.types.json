@@ -15,7 +15,8 @@
     "tag": "ark-list-virtualizer",
     "props": {
       "count": { "type": "number", "isRequired": false },
-      "estimated-size": { "type": "number", "isRequired": false },
+      "item-size": { "type": "number", "isRequired": false },
+      "estimated-item-size": { "type": "number", "isRequired": false },
       "overscan": { "type": "number", "isRequired": false },
       "gap": { "type": "number", "isRequired": false },
       "orientation": { "type": "string", "isRequired": false },
@@ -28,7 +29,8 @@
     "tag": "ark-window-virtualizer",
     "props": {
       "count": { "type": "number", "isRequired": false },
-      "estimated-size": { "type": "number", "isRequired": false },
+      "item-size": { "type": "number", "isRequired": false },
+      "estimated-item-size": { "type": "number", "isRequired": false },
       "overscan": { "type": "number", "isRequired": false },
       "gap": { "type": "number", "isRequired": false },
       "orientation": { "type": "string", "isRequired": false },

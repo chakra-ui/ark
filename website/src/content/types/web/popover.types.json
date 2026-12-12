@@ -13,28 +13,16 @@
         "description": "The initial open state of the popover when rendered.\nUse when you don't need to control the open state of the popover."
       },
       "modal": {
-        "type": "boolean",
+        "type": "ModalMode",
         "defaultValue": "false",
         "isRequired": false,
-        "description": "Whether the popover should be modal. When set to `true`:\n- interaction with outside elements will be disabled\n- only popover content will be visible to screen readers\n- scrolling is blocked\n- focus is trapped within the popover"
+        "description": "How the popover blocks the rest of the page while open:\n- `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers\n- `\"trap-focus\"`: traps focus, but the page stays usable\n- `false`: none of these"
       },
-      "auto-focus": {
-        "type": "boolean",
+      "dismissable": {
+        "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether to automatically set focus on the first focusable\ncontent within the popover when opened."
-      },
-      "close-on-escape": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to close the popover when the escape key is pressed."
-      },
-      "close-on-interact-outside": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to close the popover when the user clicks outside of the popover."
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "initial-focus": { "type": "string", "isRequired": false },
       "final-focus": { "type": "string", "isRequired": false },
@@ -84,43 +72,18 @@
         "type": "CustomEvent<TriggerValueChangeDetails & { source: InputSource; }>",
         "isRequired": false,
         "description": "Fired when the trigger value changes."
-      },
-      "escapekeydown": {
-        "type": "CustomEvent<KeyboardEvent>",
-        "isRequired": false,
-        "description": "Fired when the escape key is pressed"
-      },
-      "requestdismiss": {
-        "type": "CustomEvent<LayerDismissEvent>",
-        "isRequired": false,
-        "description": "Fired when this layer is closed due to a parent layer being closed"
-      },
-      "pointerdownoutside": {
-        "type": "CustomEvent<PointerDownOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the pointer is pressed down outside the component"
-      },
-      "focusoutside": {
-        "type": "CustomEvent<FocusOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the focus is moved outside the component"
-      },
-      "interactoutside": {
-        "type": "CustomEvent<InteractOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when an interaction happens outside the component"
       }
     },
     "properties": {
       "initialFocusEl": {
-        "type": "() => HTMLElement | null | false",
+        "type": "false | (() => HTMLElement | null | false)",
         "isRequired": false,
-        "description": "The element to focus on when the popover is opened.\nReturn `false` to skip moving focus, or `null` to use the default."
+        "description": "The element to focus when the popover opens. Set or return `false` to leave focus where it is, or return `null`\nto focus the first tabbable element in the content. The content is focused instead in a fully modal popover."
       },
       "finalFocusEl": {
-        "type": "() => MaybeElement",
+        "type": "false | (() => MaybeElement)",
         "isRequired": false,
-        "description": "Element to receive focus when the popover is closed."
+        "description": "The element to focus when the popover closes. Set `false` to leave focus where it is, or return `null` to focus\nthe trigger."
       },
       "ids": {
         "type": "ElementIds",
@@ -136,6 +99,12 @@
         "type": "PositioningOptions",
         "isRequired": false,
         "description": "The user provided options used to position the popover content"
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "isRequired": false,
+        "defaultValue": "true",
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "open": {
         "type": "boolean",

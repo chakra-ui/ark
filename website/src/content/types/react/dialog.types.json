@@ -86,18 +86,6 @@
         "isRequired": false,
         "description": "Human readable label for the dialog, in event the dialog title is not rendered"
       },
-      "closeOnEscape": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to close the dialog when the escape key is pressed"
-      },
-      "closeOnInteractOutside": {
-        "type": "boolean",
-        "defaultValue": "`true` for modal dialogs, `false` for non-modal dialogs",
-        "isRequired": false,
-        "description": "Whether to close the dialog when the outside is clicked"
-      },
       "defaultOpen": {
         "type": "boolean",
         "defaultValue": "false",
@@ -109,10 +97,16 @@
         "isRequired": false,
         "description": "The initial active trigger value when rendered.\nUse when you don't need to control the active trigger value."
       },
-      "finalFocusEl": {
-        "type": "() => MaybeElement",
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "`true`, or Escape only when `modal` is `false` or the role is `alertdialog`",
         "isRequired": false,
-        "description": "Element to receive focus when the dialog is closed"
+        "description": "Whether the user can dismiss the dialog with Escape or an outside press. A function is asked on each attempt with\nits `reason`; return `false` to keep it open."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the dialog closes. Set `false` to leave focus where it is, or return `null` to focus\nthe trigger."
       },
       "hideMode": {
         "type": "HideMode",
@@ -136,9 +130,9 @@
         "description": "Whether to synchronize the present change immediately or defer it to the next frame"
       },
       "initialFocusEl": {
-        "type": "() => false | MaybeElement",
+        "type": "false | (() => false | HTMLElement | null)",
         "isRequired": false,
-        "description": "Element to receive focus when the dialog is opened.\nReturn `false` to skip moving focus, or `null` to use the default."
+        "description": "The element to focus when the dialog opens. Set or return `false` to leave focus where it is, or return `null` to\nfocus the first tabbable element in the content. A modal dialog focuses its content instead."
       },
       "lazyMount": {
         "type": "boolean",
@@ -147,50 +141,25 @@
         "description": "Whether to enable lazy mounting"
       },
       "modal": {
-        "type": "boolean",
+        "type": "ModalMode",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether to prevent pointer interaction outside the element and hide all content below it"
+        "description": "How the dialog blocks the rest of the page while open:\n- `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers\n- `\"trap-focus\"`: traps focus, but the page stays usable\n- `false`: none of these"
       },
       "onEnterComplete": {
         "type": "VoidFunction",
         "isRequired": false,
         "description": "Function called when the animation ends in the open state"
       },
-      "onEscapeKeyDown": {
-        "type": "(event: KeyboardEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the escape key is pressed"
-      },
       "onExitComplete": {
         "type": "VoidFunction",
         "isRequired": false,
         "description": "Function called when the animation ends in the closed state"
       },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
-      },
-      "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
       "onOpenChange": {
         "type": "(details: OpenChangeDetails) => void",
         "isRequired": false,
         "description": "Function to call when the dialog's open state changes"
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
-      },
-      "onRequestDismiss": {
-        "type": "(event: LayerDismissEvent) => void",
-        "isRequired": false,
-        "description": "Function called when this layer is closed due to a parent layer being closed"
       },
       "onTriggerValueChange": {
         "type": "(details: TriggerValueChangeDetails) => void",
@@ -202,26 +171,20 @@
         "isRequired": false,
         "description": "The controlled open state of the dialog"
       },
+      "parentId": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
+      },
       "persistentElements": {
         "type": "(() => Element | null)[]",
         "isRequired": false,
-        "description": "Returns the persistent elements that:\n- should not have pointer-events disabled\n- should not trigger the dismiss event"
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
       },
       "present": {
         "type": "boolean",
         "isRequired": false,
         "description": "Whether the node is present (controlled by the user)"
-      },
-      "preventScroll": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to prevent scrolling behind the dialog when it's opened"
-      },
-      "restoreFocus": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether to restore focus to the element that had focus before the dialog was opened"
       },
       "role": {
         "type": "'dialog' | 'alertdialog'",
@@ -234,12 +197,6 @@
         "defaultValue": "false",
         "isRequired": false,
         "description": "Whether to allow the initial presence animation."
-      },
-      "trapFocus": {
-        "type": "boolean",
-        "defaultValue": "true",
-        "isRequired": false,
-        "description": "Whether to trap focus inside the dialog when it's opened"
       },
       "triggerValue": {
         "type": "string",

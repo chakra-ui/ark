@@ -2,7 +2,11 @@
   "Root": {
     "tag": "ark-carousel",
     "props": {
-      "count": { "type": "number", "isRequired": false },
+      "count": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The total number of slides.\nUseful for SSR to render the initial snap points."
+      },
       "page": {
         "type": "number",
         "isRequired": false,
@@ -38,7 +42,23 @@
         "isRequired": false,
         "description": "Whether to enable variable width slides."
       },
-      "auto-play": { "type": "number", "isRequired": false },
+      "auto-play": {
+        "type": "boolean | { delay?: number | undefined; pauseOnHover?: boolean | undefined }",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Autoplay settings. `true` uses the defaults: a 4000ms delay, paused while the pointer is over the carousel.\nSetting it also makes autoplay start, unless `defaultPlaying` or `playing` says otherwise."
+      },
+      "playing": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether autoplay is rotating, when controlled."
+      },
+      "default-playing": {
+        "type": "boolean",
+        "defaultValue": "!!autoPlay",
+        "isRequired": false,
+        "description": "Whether autoplay starts rotating, when uncontrolled.\nIt doesn't start when the user prefers reduced motion; the autoplay trigger still starts it."
+      },
       "allow-mouse-drag": {
         "type": "boolean",
         "defaultValue": "false",
@@ -57,7 +77,6 @@
         "isRequired": false,
         "description": "The amount of space between items."
       },
-      "item-spacing": { "type": "string", "isRequired": false },
       "snap-type": {
         "type": "'proximity' | 'mandatory'",
         "defaultValue": "\"mandatory\"",
@@ -92,10 +111,10 @@
         "isRequired": false,
         "description": "Fired when the drag status changes."
       },
-      "autoplaystatuschange": {
-        "type": "CustomEvent<AutoplayStatusDetails & { source: InputSource; }>",
+      "playingchange": {
+        "type": "CustomEvent<PlayingChangeDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "Fired when the autoplay status changes."
+        "description": "Fired when autoplay starts or stops.\nEach page autoplay turns is reported by `onPageChange` with `reason: \"autoplay\"`."
       }
     },
     "properties": {
@@ -113,6 +132,11 @@
         "type": "number",
         "isRequired": false,
         "description": "The controlled page of the carousel."
+      },
+      "playing": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether autoplay is rotating, when controlled."
       },
       "ready": {
         "type": "Promise<void>",

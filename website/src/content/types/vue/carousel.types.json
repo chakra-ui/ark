@@ -110,11 +110,6 @@
   },
   "Root": {
     "emits": {
-      "autoplayStatusChange": {
-        "type": "[details: AutoplayStatusDetails]",
-        "isRequired": true,
-        "description": "Function called when the autoplay status changes."
-      },
       "dragStatusChange": {
         "type": "[details: DragStatusDetails]",
         "isRequired": true,
@@ -125,10 +120,20 @@
         "isRequired": true,
         "description": "Function called when the page changes."
       },
+      "playingChange": {
+        "type": "[details: PlayingChangeDetails]",
+        "isRequired": true,
+        "description": "Function called when autoplay starts or stops.\nEach page autoplay turns is reported by `onPageChange` with `reason: \"autoplay\"`."
+      },
       "update:page": {
         "type": "[page: number]",
         "isRequired": true,
         "description": "The callback fired when the carousel page changes."
+      },
+      "update:playing": {
+        "type": "[playing: boolean]",
+        "isRequired": true,
+        "description": "The callback fired when autoplay starts or stops."
       }
     },
     "props": {
@@ -149,10 +154,10 @@
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
       },
       "autoPlay": {
-        "type": "boolean | { delay: number }",
+        "type": "boolean | { delay?: number | undefined; pauseOnHover?: boolean | undefined }",
         "defaultValue": "false",
         "isRequired": false,
-        "description": "Whether to scroll automatically. The default delay is 4000ms."
+        "description": "Autoplay settings. `true` uses the defaults: a 4000ms delay, paused while the pointer is over the carousel.\nSetting it also makes autoplay start, unless `defaultPlaying` or `playing` says otherwise."
       },
       "autoSize": {
         "type": "boolean",
@@ -166,6 +171,12 @@
         "isRequired": false,
         "description": "The initial page to scroll to when rendered.\nUse when you don't need to control the page of the carousel."
       },
+      "defaultPlaying": {
+        "type": "boolean",
+        "defaultValue": "!!autoPlay",
+        "isRequired": false,
+        "description": "Whether autoplay starts rotating, when uncontrolled.\nIt doesn't start when the user prefers reduced motion; the autoplay trigger still starts it."
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "ElementIds",
@@ -177,11 +188,6 @@
         "defaultValue": "0.6",
         "isRequired": false,
         "description": "The threshold for determining if an item is in view."
-      },
-      "itemSpacing": {
-        "type": "string",
-        "isRequired": false,
-        "description": "Defines the extra space added around the scrollable area,\nenabling nearby items to remain partially in view."
       },
       "loop": {
         "type": "boolean",
@@ -196,6 +202,11 @@
         "description": "The orientation of the element."
       },
       "page": { "type": "number", "isRequired": false, "description": "The controlled page of the carousel." },
+      "playing": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether autoplay is rotating, when controlled."
+      },
       "slidesPerMove": {
         "type": "number | 'auto'",
         "defaultValue": "\"auto\"",
