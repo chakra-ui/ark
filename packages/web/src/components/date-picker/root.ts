@@ -5,7 +5,7 @@ import { parseDateValues } from '../../utils/date-value.js'
 import { date, dates, root } from './shared.js'
 
 definePresenceRoot<datePicker.Api>({
-  properties: ['createCalendar', 'isDateUnavailable', 'format', 'parse', 'ids', 'translations', 'positioning'],
+  properties: ['createCalendar', 'unavailable', 'format', 'parse', 'ids', 'translations', 'positioning'],
 
   tag: root,
   machine: datePicker.machine,
@@ -26,7 +26,7 @@ definePresenceRoot<datePicker.Api>({
     'show-week-numbers',
     'close-on-select',
     'open-on-click',
-    'outside-day-selectable',
+    'allow-outside-day-selection',
     'view',
     'default-view',
     'min-view',
@@ -71,7 +71,7 @@ definePresenceRoot<datePicker.Api>({
     showWeekNumbers: el.hasAttribute('show-week-numbers'),
     closeOnSelect: el.getAttribute('close-on-select') !== 'false',
     openOnClick: el.hasAttribute('open-on-click'),
-    outsideDaySelectable: el.hasAttribute('outside-day-selectable'),
+    allowOutsideDaySelection: el.hasAttribute('allow-outside-day-selection'),
     view: str<datePicker.DateView>(el, 'view'),
     defaultView: str<datePicker.DateView>(el, 'default-view'),
     minView: str<datePicker.DateView>(el, 'min-view'),

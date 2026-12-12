@@ -7,7 +7,6 @@
 
 <script lang="ts">
   import { mergeProps } from '@zag-js/svelte'
-  import { uniq } from '@zag-js/utils'
   import { Ark } from '../factory/index.js'
   import { useDatePickerContext } from './use-date-picker-context.js'
 
@@ -18,7 +17,9 @@
 
   const visibleRangeText = $derived.by(() => {
     const { start, end } = datePicker().visibleRangeText
-    return uniq([start, end]).filter(Boolean).join(' - ')
+    return Array.from(new Set([start, end]))
+      .filter(Boolean)
+      .join(' - ')
   })
 </script>
 

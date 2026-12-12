@@ -4,6 +4,7 @@ export type {
   DateView,
   FocusChangeDetails,
   OpenChangeDetails,
+  OpenChangeReason,
   SelectionMode,
   ValueChangeDetails,
   ViewChangeDetails,

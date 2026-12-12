@@ -2,6 +2,16 @@ import type * as datePicker from '@zag-js/date-picker'
 
 export interface RootProps {
   /**
+   * Whether days outside the visible month can be selected.
+   * @default false
+   */
+  allowOutsideDaySelection?: boolean
+  /**
+   * Whether a range can span unavailable dates. They can never be its start or end.
+   * @default false
+   */
+  allowUnavailableInRange?: boolean
+  /**
    * Whether the calendar should close after the date selection is complete.
    * This is ignored when the selection mode is `multiple`.
    * @default true
@@ -71,10 +81,6 @@ export interface RootProps {
    */
   invalid?: boolean
   /**
-   * Returns whether a date of the calendar is available.
-   */
-  isDateUnavailable?: (date: datePicker.DateValue, locale: string) => boolean
-  /**
    * The locale (BCP 47 language tag) to use when formatting the date.
    * @default "en-US"
    */
@@ -124,11 +130,6 @@ export interface RootProps {
    */
   openOnClick?: boolean
   /**
-   * Whether day outside the visible range can be selected.
-   * @default false
-   */
-  outsideDaySelectable?: boolean
-  /**
    * Function to parse the date from the input back to a DateValue.
    */
   parse?: (value: string, details: datePicker.LocaleDetails) => datePicker.DateValue | undefined
@@ -173,10 +174,14 @@ export interface RootProps {
    */
   startOfWeek?: number
   /**
-   * The time zone to use
-   * @default "UTC"
+   * The time zone to use. Defaults to the browser's time zone.
    */
   timeZone?: string
+  /**
+   * The dates that can't be picked: a date, a `{ start, end }` span, `{ weekday: [0, 6] }` (0 is Sunday), a function,
+   * or a list of these.
+   */
+  unavailable?: datePicker.Props['unavailable']
   /**
    * The localized messages to use.
    */
