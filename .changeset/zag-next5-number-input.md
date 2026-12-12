@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **NumberInput**: Write `onValueInvalid` reasons in kebab-case: `range-underflow` and `range-overflow`.

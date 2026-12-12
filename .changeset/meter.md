@@ -8,7 +8,7 @@
 Add the `Meter` component, which displays a numeric value within a known range, such as disk usage or battery level.
 
 ```tsx
-<Meter.Root defaultValue={24}>
+<Meter.Root value={24}>
   <Meter.Label>Storage used</Meter.Label>
   <Meter.ValueText />
   <Meter.Track>

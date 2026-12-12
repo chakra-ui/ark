@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Listbox**: Remove `focused` from the item state. Use `highlighted`, which is set while the list has any focus, or

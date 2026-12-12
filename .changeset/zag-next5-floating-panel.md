@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **FloatingPanel**: Remove `getAnchorPosition`. Pass the function to `defaultPosition` instead; it runs on each open,
@@ -15,6 +14,5 @@
   + <FloatingPanel.Root defaultPosition={({ triggerRect }) => ({ x, y })}>
   ```
 
-- **FloatingPanel**: Remove `restoreFocus`. Use `finalFocusEl={false}` instead. In Web, the `restore-focus` attribute is
-  gone.
+- **FloatingPanel**: Remove `restoreFocus`. Use `finalFocusEl={false}` instead.
 - **FloatingPanel**: Rename the `FloatingPanelHandlePosition` type to `FloatingPanelHandlePlacement`.

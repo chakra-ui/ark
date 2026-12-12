@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **TagsInput**: Rename `ItemDeleteTrigger` to `ItemRemoveTrigger` (React, Solid, Svelte, Vue). The part attribute is
@@ -43,6 +42,3 @@
 
 - **TagsInput**: Inside `Field.Root`, the field's helper and error text now describe the input through
   `aria-describedby`.
-
-- **TagsInput (Web)**: Add the `removeValue(value)` method. `clearValue()` no longer takes an id. The
-  `pointerdownoutside` and `focusoutside` events are removed.

@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Progress**: Remove `defaultValue`, `onValueChange` and the `ValueChangeDetails` type, and remove `setValue`,
@@ -15,6 +14,5 @@
   ```
 
   In Vue, `v-model` and the `valueChange` event are gone; bind `:value`. In Svelte, `bind:value` is gone; pass `value`.
-  In `@ark-ui/web`, `default-value` and the `valuechange` event are gone; set the `value` attribute.
 
 - **Progress**: Fix a `NaN` percent when `min` equals `max`.

@@ -3,14 +3,12 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Dialog**: Replace `closeOnEscape`, `closeOnInteractOutside`, `onEscapeKeyDown`, `onInteractOutside`,
   `onPointerDownOutside`, `onFocusOutside` and `onRequestDismiss` with `dismissable`: a boolean, or a function that gets
   the `reason` and `target` and returns `false` to keep the dialog open. In Vue the `escapeKeyDown`, `interactOutside`,
-  `pointerDownOutside`, `focusOutside` and `requestDismiss` events are removed, and in Web the matching DOM events and
-  the `close-on-*` attributes.
+  `pointerDownOutside`, `focusOutside` and `requestDismiss` events are removed.
 
   ```diff
   - <Dialog.Root closeOnInteractOutside={false} onEscapeKeyDown={(event) => dirty && event.preventDefault()}>

@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Virtualizer**: Rename `estimatedSize` to `estimatedItemSize`. It also takes a number, which is refined with the
@@ -39,6 +38,3 @@
 
 - **Virtualizer**: Add the new zag options, such as `itemSize`, `stickToEnd`, `onEndReached`, `retainedIndexes` and
   `aria`, and the `scrollToEnd()`, `getItemMetrics()` and `remeasure()` methods.
-
-- **Virtualizer (Web)**: Rename the `estimated-size` attribute to `estimated-item-size`, add `item-size`, and remove the
-  `measure` attribute on items.

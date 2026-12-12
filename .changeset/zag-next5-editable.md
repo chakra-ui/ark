@@ -3,7 +3,6 @@
 '@ark-ui/solid': major
 '@ark-ui/svelte': major
 '@ark-ui/vue': major
-'@ark-ui/web': major
 ---
 
 - **Editable**: Keep the text in your own state. `getValueText` fills the input when editing starts, and `onCommit`
@@ -37,6 +36,3 @@
 - **Editable**: Add `canEdit` and `validate`. Rename the exported `EditChangeDetails` and `ValueChangeDetails` types to
   `EditingValueChangeDetails`, `CommitDetails` and `CancelDetails`, and `InteractOutsideEvent` to
   `InteractOutsideDetails`.
-- **Editable**: In `@ark-ui/web`, `<ark-editable>` reads its text from the `value` attribute (or a `getValueText`
-  property), emits `commit`, `cancel` and `editingvaluechange`, and has `edit()`, `commit()` and `cancel()` methods. The
-  `ark-editable-label`, `-area`, `-control` and trigger elements are removed.
