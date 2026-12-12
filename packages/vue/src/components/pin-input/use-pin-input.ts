@@ -7,7 +7,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './pin-input.ts'
 
-export interface UsePinInputProps extends Optional<Omit<pinInput.Props, 'dir' | 'getRootNode'>, 'id'> {
+export interface UsePinInputProps extends Optional<Omit<pinInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {
   /**
    * The v-model value of the pin input
    */
@@ -34,6 +34,7 @@ export const usePinInput = (props: MaybeRefOrGetter<UsePinInputProps>, emit?: Em
       disabled: field?.value.disabled,
       readOnly: field?.value.readOnly,
       required: field?.value.required,
+      field: field?.value,
       invalid: field?.value.invalid,
       dir: locale.value.dir,
       value: localeProps.modelValue,

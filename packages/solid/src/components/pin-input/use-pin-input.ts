@@ -6,7 +6,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UsePinInputProps extends Optional<Omit<pinInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UsePinInputProps extends Optional<Omit<pinInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UsePinInputReturn extends Accessor<pinInput.Api<PropTypes>> {}
 
 export const usePinInput = (props: MaybeAccessor<UsePinInputProps>): UsePinInputReturn => {
@@ -24,6 +24,7 @@ export const usePinInput = (props: MaybeAccessor<UsePinInputProps>): UsePinInput
     disabled: field?.().disabled,
     readOnly: field?.().readOnly,
     required: field?.().required,
+    field: field?.(),
     invalid: field?.().invalid,
     dir: locale().dir,
     getRootNode: environment().getRootNode,

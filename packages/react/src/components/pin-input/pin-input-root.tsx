@@ -26,6 +26,7 @@ export const PinInputRoot = forwardRef<HTMLDivElement, PinInputRootProps>((props
     'form',
     'id',
     'ids',
+    'inputMode',
     'invalid',
     'mask',
     'name',
@@ -34,12 +35,11 @@ export const PinInputRoot = forwardRef<HTMLDivElement, PinInputRootProps>((props
     'onValueInvalid',
     'otp',
     'pattern',
-    'placeholder',
     'readOnly',
     'required',
     'normalizeValue',
     'translations',
-    'type',
+    'validationType',
     'value',
   ])
   const pinInput = usePinInput(usePinInputProps)

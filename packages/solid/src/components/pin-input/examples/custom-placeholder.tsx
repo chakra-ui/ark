@@ -3,11 +3,11 @@ import { For } from 'solid-js'
 import styles from 'styles/pin-input.module.css'
 
 export const CustomPlaceholder = () => (
-  <PinInput.Root class={styles.Root} count={3} placeholder="*">
+  <PinInput.Root class={styles.Root} count={3}>
     <PinInput.Label class={styles.Label}>Label</PinInput.Label>
     <PinInput.Control class={styles.Control}>
       <For each={[0, 1, 2]} keyed={false}>
-        {(id) => <PinInput.Input index={id()} class={styles.Input} />}
+        {(id) => <PinInput.Input index={id()} class={styles.Input} placeholder="*" />}
       </For>
     </PinInput.Control>
     <PinInput.HiddenInput />
