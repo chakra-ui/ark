@@ -9,7 +9,10 @@
     items: Array.from({ length: 5000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` })),
   })
 
+  const id = $props.id()
+
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: collection.size,
     itemSize: 36,
     overscan: 10,

@@ -16,7 +16,10 @@
 
   const list = useAsyncList<string>({ autoReload: true, load: loadPage })
 
+  const id = $props.id()
+
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: list().items.length,
     itemSize: 48,
     onRangeChange: ({ range }) => {

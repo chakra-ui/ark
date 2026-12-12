@@ -2,7 +2,10 @@
   import { GridVirtualizer, useGridVirtualizer } from '@ark-ui/svelte/virtualizer'
   import styles from 'styles/virtualizer.module.css'
 
+  const id = $props.id()
+
   const virtualizer = useGridVirtualizer(() => ({
+    id,
     rowCount: 1000,
     columnCount: 50,
     estimatedRowSize: () => 40,

@@ -4,7 +4,10 @@
 
   const items = Array.from({ length: 10000 }, (_, index) => `${index + 1}`)
 
+  const id = $props.id()
+
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: items.length,
     orientation: 'horizontal',
     itemSize: 80,

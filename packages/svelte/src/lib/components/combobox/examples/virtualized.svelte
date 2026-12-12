@@ -89,7 +89,10 @@
     filter: startsWith,
   })
 
+  const id = $props.id()
+
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: collection().size,
     itemSize: 36,
     overscan: 10,
