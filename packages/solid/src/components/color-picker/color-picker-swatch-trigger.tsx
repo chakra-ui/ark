@@ -12,7 +12,7 @@ export interface ColorPickerSwatchTriggerBaseProps
 export interface ColorPickerSwatchTriggerProps extends Assign<HTMLProps<'button'>, ColorPickerSwatchTriggerBaseProps> {}
 
 export const ColorPickerSwatchTrigger = (props: ColorPickerSwatchTriggerProps) => {
-  const [triggerProps, localProps] = createSplitProps<SwatchTriggerProps>()(props, ['value', 'disabled'])
+  const [triggerProps, localProps] = createSplitProps<SwatchTriggerProps>()(props, ['value', 'label', 'disabled'])
   const api = useColorPickerContext()
   const mergedProps = mergeProps(() => api().getSwatchTriggerProps(triggerProps), localProps)
 

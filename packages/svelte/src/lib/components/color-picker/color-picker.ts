@@ -1,11 +1,11 @@
 export type {
   Color,
   ColorFormat,
-  FocusOutsideEvent,
+  DismissDetails,
+  Dismissable,
   FormatChangeDetails,
-  InteractOutsideEvent,
   OpenChangeDetails,
-  PointerDownOutsideEvent,
+  OpenChangeReason,
   ValueChangeDetails,
 } from '@zag-js/color-picker'
 export {

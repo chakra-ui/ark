@@ -19,7 +19,6 @@ definePresenceRoot<colorPicker.Api>({
     'default-open',
     'inline',
     'close-on-select',
-    'open-auto-focus',
     'disabled',
     'readonly',
     'required',
@@ -28,7 +27,7 @@ definePresenceRoot<colorPicker.Api>({
     'locale',
     ...positioningAttributes,
   ],
-  properties: ['ids', 'positioning', 'initialFocusEl'],
+  properties: ['ids', 'positioning', 'initialFocusEl', 'finalFocusEl', 'dismissable'],
   state: {
     value: {
       get: (api) => api.valueAsString,
@@ -53,7 +52,6 @@ definePresenceRoot<colorPicker.Api>({
       defaultOpen: el.hasAttribute('default-open'),
       inline: el.hasAttribute('inline'),
       closeOnSelect: el.hasAttribute('close-on-select'),
-      openAutoFocus: el.getAttribute('open-auto-focus') !== 'false',
       disabled: el.hasAttribute('disabled'),
       readOnly: el.hasAttribute('readonly'),
       required: el.hasAttribute('required'),
@@ -68,9 +66,6 @@ definePresenceRoot<colorPicker.Api>({
     onValueChangeEnd: 'valuechangeend',
     onOpenChange: 'openchange',
     onFormatChange: 'formatchange',
-    onPointerDownOutside: 'pointerdownoutside',
-    onFocusOutside: 'focusoutside',
-    onInteractOutside: 'interactoutside',
   },
 
   rootProps: (api) => api.getRootProps(),

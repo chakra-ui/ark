@@ -28,6 +28,16 @@ export interface RootProps {
    */
   disabled?: boolean
   /**
+   * Whether the user can dismiss it with Escape, an outside press or focus. A function is asked on each attempt with
+   * its `reason` and `target`; return `false` to keep it open.
+   * @default true
+   */
+  dismissable?: colorPicker.Dismissable
+  /**
+   * The element to focus when the color picker closes. Return `null` to focus the trigger.
+   */
+  finalFocusEl?: () => HTMLElement | null
+  /**
    * The controlled color format to use
    */
   format?: colorPicker.ColorFormat
@@ -70,11 +80,6 @@ export interface RootProps {
    */
   open?: boolean
   /**
-   * Whether to auto focus the color picker when it is opened
-   * @default true
-   */
-  openAutoFocus?: boolean
-  /**
    * The positioning options for the color picker
    */
   positioning?: colorPicker.PositioningOptions
@@ -90,25 +95,13 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: colorPicker.FocusOutsideEvent]
-  /**
    * Function called when the color format changes
    */
   formatChange: [details: colorPicker.FormatChangeDetails]
   /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: colorPicker.InteractOutsideEvent]
-  /**
    * Handler that is called when the user opens or closes the color picker.
    */
   openChange: [details: colorPicker.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: colorPicker.PointerDownOutsideEvent]
   /**
    * Handler that is called when the value changes, as the user drags.
    */

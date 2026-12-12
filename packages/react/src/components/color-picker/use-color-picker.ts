@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseColorPickerProps extends Optional<Omit<colorPicker.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseColorPickerProps extends Optional<Omit<colorPicker.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 
 export interface UseColorPickerReturn extends colorPicker.Api<PropTypes> {}
 
@@ -29,6 +29,7 @@ export const useColorPicker = (props?: UseColorPickerProps): UseColorPickerRetur
     readOnly: field?.readOnly,
     required: field?.required,
     getRootNode,
+    field,
     ...props,
   }
 
