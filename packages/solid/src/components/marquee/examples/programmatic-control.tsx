@@ -36,8 +36,8 @@ export const ProgrammaticControl = () => {
         <button class={button.Root} onClick={() => marquee().pause()}>
           Pause
         </button>
-        <button class={button.Root} onClick={() => marquee().resume()}>
-          Resume
+        <button class={button.Root} onClick={() => marquee().play()}>
+          Play
         </button>
       </div>
     </div>

@@ -23,9 +23,9 @@ import { MarqueeProvider } from './use-marquee-context.ts'
 
 const props = withDefaults(defineProps<MarqueeRootProps>(), {
   autoFill: undefined,
-  defaultPaused: undefined,
+  defaultPlaying: undefined,
   pauseOnInteraction: undefined,
-  paused: undefined,
+  playing: undefined,
   reverse: undefined,
 } satisfies BooleanDefaults<RootProps>)
 

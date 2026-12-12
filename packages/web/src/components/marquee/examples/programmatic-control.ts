@@ -39,11 +39,11 @@ export function mount(root: HTMLElement) {
     ${marquee()}
     <div class="hstack">
       <button class="${button.Root}" data-action="pause">Pause</button>
-      <button class="${button.Root}" data-action="resume">Resume</button>
+      <button class="${button.Root}" data-action="play">Play</button>
     </div>
   </div>`
 
   const el = root.querySelector('ark-marquee')!
-  root.querySelector('[data-action=pause]')!.addEventListener('click', () => (el.paused = true))
-  root.querySelector('[data-action=resume]')!.addEventListener('click', () => (el.paused = false))
+  root.querySelector('[data-action=pause]')!.addEventListener('click', () => (el.playing = false))
+  root.querySelector('[data-action=play]')!.addEventListener('click', () => (el.playing = true))
 }

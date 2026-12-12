@@ -1,10 +1,10 @@
 <script lang="ts">
   import { Marquee } from '../index.ts'
 
-  let paused = $state(false)
+  let playing = $state(true)
 </script>
 
-<Marquee.Root bind:paused>
+<Marquee.Root bind:playing>
   <Marquee.Viewport>
     <Marquee.Content>
       <Marquee.Item>Ark UI</Marquee.Item>
@@ -16,4 +16,4 @@
     {/snippet}
   </Marquee.Context>
 </Marquee.Root>
-<output data-testid="paused">{String(paused)}</output>
+<output data-testid="playing">{String(playing)}</output>

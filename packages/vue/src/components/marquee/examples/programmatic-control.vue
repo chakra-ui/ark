@@ -30,7 +30,7 @@ const marquee = useMarquee({})
 
     <div class="hstack">
       <button :class="button.Root" @click="marquee.pause()">Pause</button>
-      <button :class="button.Root" @click="marquee.resume()">Resume</button>
+      <button :class="button.Root" @click="marquee.play()">Play</button>
     </div>
   </div>
 </template>
