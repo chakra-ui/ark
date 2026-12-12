@@ -40,7 +40,7 @@ defineRoot<Api>({
     'name',
     'form',
   ],
-  properties: ['createCalendar', 'isDateUnavailable', 'format', 'formatter', 'ids', 'translations'],
+  properties: ['createCalendar', 'unavailable', 'format', 'formatter', 'ids', 'translations'],
   state: {
     value: {
       get: (api) => api.value.map(String),

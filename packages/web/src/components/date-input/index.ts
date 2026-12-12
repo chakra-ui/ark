@@ -15,7 +15,10 @@ import type {
 
 export type { Api as DateInputApi, DateSegment } from '@zag-js/date-input'
 export interface DateInputElement
-  extends RootElement<Api, Props>, FunctionProperties<Props>, Pick<Props, 'ids' | 'translations' | 'formatter'> {
+  extends
+    RootElement<Api, Props>,
+    FunctionProperties<Props>,
+    Pick<Props, 'ids' | 'translations' | 'formatter' | 'unavailable'> {
   value: string[]
 }
 

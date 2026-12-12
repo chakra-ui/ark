@@ -39,6 +39,7 @@ export const DateInputRoot = forwardRef<HTMLDivElement, DateInputRootProps>((pro
     'timeZone',
     'hideTimeZone',
     'translations',
+    'unavailable',
     'value',
     'defaultValue',
     'hourCycle',
@@ -50,7 +51,6 @@ export const DateInputRoot = forwardRef<HTMLDivElement, DateInputRootProps>((pro
     'defaultPlaceholderValue',
     'format',
     'createCalendar',
-    'isDateUnavailable',
   ])
   const dateInput = useDateInput(useDateInputProps)
   const mergedProps = mergeProps(dateInput.getRootProps(), localProps)

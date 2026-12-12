@@ -6,7 +6,7 @@ import { useId } from 'react'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
 import type { Optional } from '../../types.ts'
 
-export interface UseDateInputProps extends Optional<dateInput.Props, 'id'> {}
+export interface UseDateInputProps extends Optional<Omit<dateInput.Props, 'field'>, 'id'> {}
 export type UseDateInputReturn = ReturnType<typeof useDateInput>
 
 export const useDateInput = (props: UseDateInputProps = {}): dateInput.Api => {
