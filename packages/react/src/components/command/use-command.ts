@@ -167,7 +167,7 @@ export const useCommand = <T extends CollectionItem>(props: UseCommandProps<T>):
     collection: filteredCollection,
     inline: true,
     allowCustomValue: true,
-    inputBehavior: 'autohighlight',
+    autoHighlight: true,
     selectionBehavior: 'preserve',
     value: noValue,
     onInputValueChange(details) {

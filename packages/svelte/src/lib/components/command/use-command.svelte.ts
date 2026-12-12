@@ -162,7 +162,7 @@ export const useCommand = <T extends CollectionItem>(props: MaybeFunction<UseCom
       collection: filteredCollection,
       inline: true,
       allowCustomValue: true,
-      inputBehavior: 'autohighlight',
+      autoHighlight: true,
       selectionBehavior: 'preserve',
       value: noValue,
       onInputValueChange(details) {

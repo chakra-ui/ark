@@ -180,7 +180,7 @@ export const useCommand = <T extends CollectionItem>(
       collection: filteredCollection.value,
       inline: true,
       allowCustomValue: true,
-      inputBehavior: 'autohighlight',
+      autoHighlight: true,
       selectionBehavior: 'preserve',
       value: noValue,
       onHighlightChange: (details) => {
