@@ -20,7 +20,7 @@
   }
 </script>
 
-<FileUpload.Root accept="image/*" maxFiles={5} {transformFiles}>
+<FileUpload.Root accept="image/*" multiple maxFiles={5} {transformFiles}>
   <FileUpload.Label>Upload with Compression</FileUpload.Label>
   <FileUpload.Trigger>Choose Images</FileUpload.Trigger>
 
@@ -34,7 +34,7 @@
             </FileUpload.ItemPreview>
             <FileUpload.ItemName />
             <FileUpload.ItemSizeText />
-            <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+            <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
           </FileUpload.Item>
         {/each}
       {/snippet}

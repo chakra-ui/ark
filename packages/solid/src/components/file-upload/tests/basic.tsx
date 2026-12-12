@@ -26,9 +26,9 @@ export const ComponentUnderTest = (props: FileUpload.RootProps) => (
                     <FileUpload.ItemPreview>Any Icon</FileUpload.ItemPreview>
                     <FileUpload.ItemName>{file.name}</FileUpload.ItemName>
                     <FileUpload.ItemSizeText>{fileUpload().getFileSize(file)}</FileUpload.ItemSizeText>
-                    <FileUpload.ItemDeleteTrigger onClick={() => fileUpload().deleteFile(file)}>
+                    <FileUpload.ItemRemoveTrigger onClick={() => fileUpload().removeFile(file)}>
                       Remove
-                    </FileUpload.ItemDeleteTrigger>
+                    </FileUpload.ItemRemoveTrigger>
                   </FileUpload.Item>
                 )}
               </For>
@@ -43,7 +43,7 @@ export const ComponentUnderTest = (props: FileUpload.RootProps) => (
 
 export const FileUploadWithField = (props: Field.RootProps) => (
   <Field.Root {...props}>
-    <FileUpload.Root maxFiles={5}>
+    <FileUpload.Root multiple maxFiles={5}>
       <FileUpload.Label>Label</FileUpload.Label>
       <FileUpload.Dropzone>Drag your files here</FileUpload.Dropzone>
       <FileUpload.Trigger>Select</FileUpload.Trigger>

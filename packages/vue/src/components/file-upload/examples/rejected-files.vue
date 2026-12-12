@@ -4,7 +4,7 @@ import { FileUpload } from '@ark-ui/vue'
 </script>
 
 <template>
-  <FileUpload.Root :max-files="2" @file-reject="(fileRejection) => console.log(fileRejection)">
+  <FileUpload.Root multiple :max-files="2" @file-reject="(fileRejection) => console.log(fileRejection)">
     <FileUpload.Dropzone>Drag and drop your images here</FileUpload.Dropzone>
 
     <!-- Accepted Files -->
@@ -16,9 +16,9 @@ import { FileUpload } from '@ark-ui/vue'
             <FileUpload.ItemPreviewImage />
           </FileUpload.ItemPreview>
           <FileUpload.ItemName />
-          <FileUpload.ItemDeleteTrigger>
+          <FileUpload.ItemRemoveTrigger>
             <XIcon />
-          </FileUpload.ItemDeleteTrigger>
+          </FileUpload.ItemRemoveTrigger>
         </FileUpload.Item>
       </FileUpload.Context>
     </FileUpload.ItemGroup>
@@ -31,9 +31,9 @@ import { FileUpload } from '@ark-ui/vue'
           <FileUpload.ItemName />
           {{ errors.join(', ') }}
           <FileUpload.ItemSizeText />
-          <FileUpload.ItemDeleteTrigger>
+          <FileUpload.ItemRemoveTrigger>
             <XIcon />
-          </FileUpload.ItemDeleteTrigger>
+          </FileUpload.ItemRemoveTrigger>
         </FileUpload.Item>
       </FileUpload.Context>
     </FileUpload.ItemGroup>

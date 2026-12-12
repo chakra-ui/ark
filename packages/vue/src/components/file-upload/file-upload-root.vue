@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<FileUploadRootProps>(), {
   directory: undefined,
   disabled: undefined,
   invalid: undefined,
-  preventDocumentDrop: undefined,
+  multiple: undefined,
   readOnly: undefined,
   required: undefined,
 } satisfies BooleanDefaults<RootProps>)

@@ -8,10 +8,11 @@
     FILE_TOO_SMALL: '📐 File too small (min 1KB)',
     FILE_INVALID: '⚠️ Invalid file',
     FILE_EXISTS: '🔄 File already exists',
+    TRANSFORM_FAILED: 'Could not process file',
   }
 </script>
 
-<FileUpload.Root maxFiles={3} maxFileSize={1024 * 1024} minFileSize={1024} accept="image/*,application/pdf">
+<FileUpload.Root multiple maxFiles={3} maxFileSize={1024 * 1024} minFileSize={1024} accept="image/*,application/pdf">
   <FileUpload.Label>File Upload with Validation</FileUpload.Label>
   <FileUpload.Trigger>Select Files</FileUpload.Trigger>
 
@@ -34,7 +35,7 @@
                 </FileUpload.ItemPreview>
                 <FileUpload.ItemName />
                 <FileUpload.ItemSizeText />
-                <FileUpload.ItemDeleteTrigger>Remove</FileUpload.ItemDeleteTrigger>
+                <FileUpload.ItemRemoveTrigger>Remove</FileUpload.ItemRemoveTrigger>
               </FileUpload.Item>
             {/each}
           {/if}

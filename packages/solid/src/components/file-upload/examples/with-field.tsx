@@ -3,7 +3,7 @@ import { FileUpload } from '@ark-ui/solid/file-upload'
 
 export const WithField = (props: Field.RootProps) => (
   <Field.Root {...props}>
-    <FileUpload.Root maxFiles={5}>
+    <FileUpload.Root multiple maxFiles={5}>
       <FileUpload.Label>Label</FileUpload.Label>
       <FileUpload.Trigger>Select</FileUpload.Trigger>
       <FileUpload.ItemGroup />

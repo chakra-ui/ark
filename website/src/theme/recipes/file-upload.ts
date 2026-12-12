@@ -58,7 +58,7 @@ export const fileUpload = defineSlotRecipe({
       gridArea: 'size',
       textStyle: 'sm',
     },
-    itemDeleteTrigger: {
+    itemRemoveTrigger: {
       alignSelf: 'flex-start',
       gridArea: 'delete',
     },

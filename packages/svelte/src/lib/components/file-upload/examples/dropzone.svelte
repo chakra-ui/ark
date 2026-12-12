@@ -3,7 +3,7 @@
   import { FileIcon } from 'lucide-svelte'
 </script>
 
-<FileUpload.Root maxFiles={5}>
+<FileUpload.Root multiple maxFiles={5}>
   <FileUpload.Label>File Upload</FileUpload.Label>
   <FileUpload.Dropzone>Drag and drop files here</FileUpload.Dropzone>
 
@@ -20,7 +20,7 @@
             </FileUpload.ItemPreview>
             <FileUpload.ItemName />
             <FileUpload.ItemSizeText />
-            <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+            <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
           </FileUpload.Item>
         {/each}
       {/snippet}

@@ -25,6 +25,7 @@
   <form.Field name="files">
     {#snippet children(field)}
       <FileUpload.Root
+        multiple
         maxFiles={5}
         name={field.name}
         class={styles.Root}
@@ -47,9 +48,9 @@
                   </FileUpload.ItemPreview>
                   <FileUpload.ItemName class={styles.ItemName} />
                   <FileUpload.ItemSizeText class={styles.ItemSizeText} />
-                  <FileUpload.ItemDeleteTrigger class={styles.ItemDeleteTrigger}>
+                  <FileUpload.ItemRemoveTrigger class={styles.ItemDeleteTrigger}>
                     <XIcon />
-                  </FileUpload.ItemDeleteTrigger>
+                  </FileUpload.ItemRemoveTrigger>
                 </FileUpload.Item>
               {/each}
             {/snippet}

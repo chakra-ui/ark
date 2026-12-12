@@ -4,6 +4,7 @@ import styles from 'styles/file-upload.module.css'
 
 export const RejectedFiles = () => (
   <FileUpload.Root
+    multiple
     maxFiles={2}
     className={styles.Root}
     onFileReject={(details) => {
@@ -44,9 +45,9 @@ export const RejectedFiles = () => (
                     </FileUpload.ItemPreview>
                     <FileUpload.ItemName className={styles.ItemName} />
                     <FileUpload.ItemSizeText className={styles.ItemSizeText} />
-                    <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+                    <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
                       <XIcon />
-                    </FileUpload.ItemDeleteTrigger>
+                    </FileUpload.ItemRemoveTrigger>
                   </FileUpload.Item>
                 ))}
               </FileUpload.ItemGroup>

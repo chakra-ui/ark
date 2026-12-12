@@ -6,7 +6,7 @@ import '@ark-ui/web/file-upload'
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-  <ark-file-upload max-files="5" accept="image/png,image/jpeg" class="${styles.Root}">
+  <ark-file-upload multiple max-files="5" accept="image/png,image/jpeg" class="${styles.Root}">
     <ark-file-upload-label class="${styles.Label}">File Upload</ark-file-upload-label>
     <div class="${styles.Actions}">
       <ark-file-upload-trigger><button class="${styles.Trigger}">${createElement(Paperclip, { 'aria-hidden': 'true' }).outerHTML} Choose file(s)</button></ark-file-upload-trigger>
@@ -20,7 +20,7 @@ export function mount(root: HTMLElement) {
           </ark-file-upload-item-preview>
           <ark-file-upload-item-name class="${styles.ItemName}"></ark-file-upload-item-name>
           <ark-file-upload-item-size-text class="${styles.ItemSizeText}"></ark-file-upload-item-size-text>
-          <ark-file-upload-item-delete-trigger><button class="${styles.ItemDeleteTrigger}">${createElement(X, { 'aria-hidden': 'true' }).outerHTML}</button></ark-file-upload-item-delete-trigger>
+          <ark-file-upload-item-remove-trigger><button class="${styles.ItemDeleteTrigger}">${createElement(X, { 'aria-hidden': 'true' }).outerHTML}</button></ark-file-upload-item-remove-trigger>
         </ark-file-upload-item>
       </template>
     </ark-file-upload-item-group>

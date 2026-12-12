@@ -5,6 +5,7 @@ import { For } from 'solid-js'
 export const RejectedFiles = () => {
   return (
     <FileUpload.Root
+      multiple
       maxFiles={2}
       onFileReject={(fileRejection) => {
         console.log(fileRejection)
@@ -24,9 +25,9 @@ export const RejectedFiles = () => {
                     <FileUpload.ItemPreviewImage />
                   </FileUpload.ItemPreview>
                   <FileUpload.ItemName />
-                  <FileUpload.ItemDeleteTrigger>
+                  <FileUpload.ItemRemoveTrigger>
                     <XIcon />
-                  </FileUpload.ItemDeleteTrigger>
+                  </FileUpload.ItemRemoveTrigger>
                 </FileUpload.Item>
               )}
             </For>
@@ -44,9 +45,9 @@ export const RejectedFiles = () => {
                 <FileUpload.Item file={fileRejection.file}>
                   <FileUpload.ItemName />
                   <FileUpload.ItemSizeText />
-                  <FileUpload.ItemDeleteTrigger>
+                  <FileUpload.ItemRemoveTrigger>
                     <XIcon />
-                  </FileUpload.ItemDeleteTrigger>
+                  </FileUpload.ItemRemoveTrigger>
                 </FileUpload.Item>
               )}
             </For>

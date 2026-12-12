@@ -24,10 +24,10 @@ export const Dropzone = withContext<HTMLDivElement, Assign<HTMLStyledProps<'div'
   'dropzone',
 )
 
-export const ItemDeleteTrigger = withContext<
+export const ItemRemoveTrigger = withContext<
   HTMLButtonElement,
-  Assign<HTMLStyledProps<'button'>, FileUpload.ItemDeleteTriggerBaseProps>
->(FileUpload.ItemDeleteTrigger, 'itemDeleteTrigger')
+  Assign<HTMLStyledProps<'button'>, FileUpload.ItemRemoveTriggerBaseProps>
+>(FileUpload.ItemRemoveTrigger, 'itemRemoveTrigger')
 
 export const ItemGroup = withContext<HTMLUListElement, Assign<HTMLStyledProps<'ul'>, FileUpload.ItemGroupBaseProps>>(
   FileUpload.ItemGroup,
