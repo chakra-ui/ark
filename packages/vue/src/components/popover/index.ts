@@ -1,10 +1,11 @@
 export type {
-  FocusOutsideEvent as PopoverFocusOutsideEvent,
-  InteractOutsideEvent as PopoverInteractOutsideEvent,
+  DismissDetails as PopoverDismissDetails,
+  Dismissable as PopoverDismissable,
   OpenChangeDetails as PopoverOpenChangeDetails,
-  PointerDownOutsideEvent as PopoverPointerDownOutsideEvent,
+  OpenChangeReason as PopoverOpenChangeReason,
   TriggerValueChangeDetails as PopoverTriggerValueChangeDetails,
 } from '@zag-js/popover'
+export { isDismissedFromInside } from '@zag-js/popover'
 export { default as PopoverAnchor, type PopoverAnchorBaseProps, type PopoverAnchorProps } from './popover-anchor.vue'
 export {
   default as PopoverArrowTip,

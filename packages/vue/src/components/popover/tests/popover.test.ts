@@ -88,13 +88,15 @@ describe('Popover', () => {
     await waitFor(() => expect(screen.queryByTestId('positioner')).not.toBeInTheDocument())
   })
 
-  it('should emit requestDismiss when the parent layer closes', async () => {
-    const onRequestDismiss = vi.fn()
-    const { rerender } = render(NestedComponentUnderTest, { props: { dialogOpen: true, onRequestDismiss } })
+  it('should close with the parent-close reason when the parent layer closes', async () => {
+    const onOpenChange = vi.fn()
+    const { rerender } = render(NestedComponentUnderTest, { props: { dialogOpen: true, onOpenChange } })
     await user.click(screen.getByText('click me'))
     await waitFor(() => expect(screen.getByText('popover content')).toBeVisible())
 
     await rerender({ dialogOpen: false })
-    await waitFor(() => expect(onRequestDismiss).toHaveBeenCalledTimes(1))
+    await waitFor(() =>
+      expect(onOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
+    )
   })
 })

@@ -4,7 +4,7 @@ import { definePresenceRoot } from '../../utils/presence.js'
 import { focusEl, positioningOf, root } from './shared.js'
 
 definePresenceRoot<popover.Api>({
-  properties: ['initialFocusEl', 'finalFocusEl', 'ids', 'translations', 'positioning'],
+  properties: ['initialFocusEl', 'finalFocusEl', 'ids', 'translations', 'positioning', 'dismissable'],
 
   tag: root,
   machine: popover.machine,
@@ -14,9 +14,7 @@ definePresenceRoot<popover.Api>({
     'open',
     'default-open',
     'modal',
-    'auto-focus',
-    'close-on-escape',
-    'close-on-interact-outside',
+    'dismissable',
     'initial-focus',
     'final-focus',
     'offset',
@@ -32,10 +30,8 @@ definePresenceRoot<popover.Api>({
   props: (el) => ({
     open: controlled(el, 'open'),
     defaultOpen: el.hasAttribute('default-open'),
-    modal: el.hasAttribute('modal'),
-    autoFocus: el.getAttribute('auto-focus') !== 'false',
-    closeOnEscape: el.getAttribute('close-on-escape') !== 'false',
-    closeOnInteractOutside: el.getAttribute('close-on-interact-outside') !== 'false',
+    modal: el.getAttribute('modal') === 'trap-focus' ? 'trap-focus' : el.hasAttribute('modal'),
+    dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
     initialFocusEl: focusEl(el, 'initial-focus'),
     finalFocusEl: focusEl(el, 'final-focus'),
     positioning: positioningOf(el),
@@ -43,10 +39,5 @@ definePresenceRoot<popover.Api>({
   events: {
     onOpenChange: 'openchange',
     onTriggerValueChange: 'triggervaluechange',
-    onEscapeKeyDown: 'escapekeydown',
-    onRequestDismiss: 'requestdismiss',
-    onPointerDownOutside: 'pointerdownoutside',
-    onFocusOutside: 'focusoutside',
-    onInteractOutside: 'interactoutside',
   },
 })

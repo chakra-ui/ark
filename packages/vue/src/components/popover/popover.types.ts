@@ -2,23 +2,6 @@ import type * as popover from '@zag-js/popover'
 
 export interface RootProps {
   /**
-   * Whether to automatically set focus on the first focusable
-   * content within the popover when opened.
-   *
-   * @default true
-   */
-  autoFocus?: boolean
-  /**
-   * Whether to close the popover when the escape key is pressed.
-   * @default true
-   */
-  closeOnEscape?: boolean
-  /**
-   * Whether to close the popover when the user clicks outside of the popover.
-   * @default true
-   */
-  closeOnInteractOutside?: boolean
-  /**
    * The initial open state of the popover when rendered.
    * Use when you don't need to control the open state of the popover.
    */
@@ -29,9 +12,16 @@ export interface RootProps {
    */
   defaultTriggerValue?: string | null
   /**
-   * Element to receive focus when the popover is closed.
+   * Whether the user can dismiss the popover with Escape or an outside press. A function is asked on each attempt
+   * with its `reason`; return `false` to keep it open.
+   * @default true
    */
-  finalFocusEl?: () => import('@zag-js/types').MaybeElement
+  dismissable?: popover.Dismissable
+  /**
+   * The element to focus when the popover closes. Set `false` to leave focus where it is, or return `null` to focus
+   * the trigger.
+   */
+  finalFocusEl?: false | (() => HTMLElement | null)
   /**
    * The unique identifier of the machine.
    */
@@ -41,24 +31,27 @@ export interface RootProps {
    */
   ids?: popover.ElementIds
   /**
-   * The element to focus on when the popover is opened.
-   * Return `false` to skip moving focus, or `null` to use the default.
+   * The element to focus when the popover opens. Set or return `false` to leave focus where it is, or return `null`
+   * to focus the first tabbable element in the content. The content is focused instead in a fully modal popover.
    */
-  initialFocusEl?: (() => HTMLElement | null | false) | null
+  initialFocusEl?: false | (() => HTMLElement | null | false) | null
   /**
-   * Whether the popover should be modal. When set to `true`:
-   * - interaction with outside elements will be disabled
-   * - only popover content will be visible to screen readers
-   * - scrolling is blocked
-   * - focus is trapped within the popover
-   *
+   * How the popover blocks the rest of the page while open:
+   * - `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers
+   * - `"trap-focus"`: traps focus, but the page stays usable
+   * - `false`: none of these
    * @default false
    */
-  modal?: boolean
+  modal?: popover.ModalMode
   /**
    * The controlled open state of the popover
    */
   open?: boolean
+  /**
+   * The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger
+   * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
+   */
+  parentId?: string | null
   /**
    * Returns the persistent elements that:
    * - should not have pointer-events disabled
@@ -69,12 +62,6 @@ export interface RootProps {
    * The user provided options used to position the popover content
    */
   positioning?: popover.PositioningOptions
-  /**
-   * Whether to restore focus to the element that had focus before the popover was opened.
-   *
-   * @default true
-   */
-  restoreFocus?: boolean
   /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */
@@ -87,29 +74,9 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the escape key is pressed
-   */
-  escapeKeyDown: [event: KeyboardEvent]
-  /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: popover.FocusOutsideEvent]
-  /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: popover.InteractOutsideEvent]
-  /**
    * Function invoked when the popover opens or closes
    */
   openChange: [details: popover.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: popover.PointerDownOutsideEvent]
-  /**
-   * Function called when this layer is closed due to a parent layer being closed
-   */
-  requestDismiss: [event: Parameters<NonNullable<popover.Props['onRequestDismiss']>>[0]]
   /**
    * Function called when the trigger value changes.
    */

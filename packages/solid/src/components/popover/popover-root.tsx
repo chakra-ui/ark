@@ -13,29 +13,22 @@ export interface PopoverRootProps extends PopoverRootBaseProps {
 export const PopoverRoot = (props: PopoverRootProps) => {
   const [presenceProps, popoverProps] = splitPresenceProps(props)
   const [usePopoverProps, localProps] = createSplitProps<UsePopoverProps>()(popoverProps, [
-    'autoFocus',
-    'closeOnEscape',
-    'closeOnInteractOutside',
     'defaultOpen',
+    'defaultTriggerValue',
+    'dismissable',
     'finalFocusEl',
     'id',
     'ids',
     'initialFocusEl',
     'modal',
-    'onEscapeKeyDown',
-    'onFocusOutside',
-    'onInteractOutside',
     'onOpenChange',
-    'onPointerDownOutside',
-    'onRequestDismiss',
+    'onTriggerValueChange',
     'open',
+    'parentId',
     'persistentElements',
     'positioning',
-    'restoreFocus',
     'translations',
     'triggerValue',
-    'defaultTriggerValue',
-    'onTriggerValueChange',
   ])
   const api = usePopover(usePopoverProps)
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
