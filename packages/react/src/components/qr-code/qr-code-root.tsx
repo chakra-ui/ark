@@ -17,10 +17,13 @@ export const QrCodeRoot = forwardRef<HTMLDivElement, QrCodeRootProps>((props, re
   const [qrcodeProps, localProps] = splitRootProps(props, [
     'defaultValue',
     'encoding',
+    'excavate',
+    'finderMode',
     'id',
     'ids',
     'onValueChange',
     'pixelSize',
+    'shape',
     'value',
   ])
   const qrCode = useQrCode(qrcodeProps)

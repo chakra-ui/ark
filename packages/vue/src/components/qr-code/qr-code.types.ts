@@ -11,6 +11,17 @@ export interface RootProps {
    */
   encoding?: qrcode.QrCodeGenerateOptions
   /**
+   * Whether to clear the modules under the overlay, so a logo doesn't sit on top of data.
+   * Raise `encoding.ecc` to keep the code scannable.
+   */
+  excavate?: boolean
+  /**
+   * Where to draw the corner markers. `merged` draws them in the pattern; `separate` draws them in the
+   * finder and finder dot parts, so they can be styled on their own.
+   * @default "merged"
+   */
+  finderMode?: qrcode.Props['finderMode']
+  /**
    * The unique identifier of the machine.
    */
   id?: string
@@ -26,6 +37,10 @@ export interface RootProps {
    * The pixel size of the qr code.
    */
   pixelSize?: number
+  /**
+   * The shapes of the data modules and the corner markers.
+   */
+  shape?: qrcode.Props['shape']
 }
 
 export type RootEmits = {
