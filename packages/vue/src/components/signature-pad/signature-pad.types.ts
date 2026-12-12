@@ -24,6 +24,10 @@ export interface RootProps {
    */
   ids?: signaturepad.ElementIds
   /**
+   * Whether the signature pad is invalid.
+   */
+  invalid?: boolean
+  /**
    * The name of the signature pad. Useful for form submission.
    */
   name?: string

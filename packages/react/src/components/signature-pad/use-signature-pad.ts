@@ -7,7 +7,10 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseSignaturePadProps extends Optional<Omit<signaturePad.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseSignaturePadProps extends Optional<
+  Omit<signaturePad.Props, 'dir' | 'field' | 'getRootNode'>,
+  'id'
+> {}
 export interface UseSignaturePadReturn extends signaturePad.Api<PropTypes> {}
 
 export const useSignaturePad = (props?: UseSignaturePadProps): UseSignaturePadReturn => {
@@ -24,9 +27,11 @@ export const useSignaturePad = (props?: UseSignaturePadProps): UseSignaturePadRe
     },
     dir,
     disabled: field?.disabled,
+    invalid: field?.invalid,
     readOnly: field?.readOnly,
     required: field?.required,
     getRootNode,
+    field,
     ...props,
   }
 
