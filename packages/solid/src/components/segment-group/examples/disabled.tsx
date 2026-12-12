@@ -11,8 +11,6 @@ export const Disabled = () => {
         {(framework) => (
           <SegmentGroup.Item class={styles.Item} value={framework()} disabled={framework() === 'Svelte'}>
             <SegmentGroup.ItemText class={styles.ItemText}>{framework()}</SegmentGroup.ItemText>
-            <SegmentGroup.ItemControl class={styles.ItemControl} />
-            <SegmentGroup.ItemHiddenInput />
           </SegmentGroup.Item>
         )}
       </For>

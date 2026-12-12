@@ -12,19 +12,21 @@ describe('SegmentGroup', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 
-  it('should label the group', () => {
+  it('should label the group and render items as radio buttons', () => {
     render(ComponentUnderTest)
 
     expect(screen.getByRole('radiogroup')).toHaveAccessibleName('Framework')
+    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-orientation', 'horizontal')
+    expect(screen.getByRole('radio', { name: 'Solid' }).tagName).toBe('BUTTON')
   })
 
   it('should select an item when clicked and invoke onValueChange', async () => {
     const onValueChange = vi.fn()
     render(ComponentUnderTest, { props: { onValueChange } })
 
-    await user.click(screen.getByLabelText('Solid'))
+    await user.click(screen.getByRole('radio', { name: 'Solid' }))
 
-    expect(screen.getByLabelText('Solid')).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Solid' })).toBeChecked()
     expect(screen.getByTestId('item-solid')).toHaveAttribute('data-state', 'checked')
     expect(onValueChange).toHaveBeenCalledWith({ value: 'solid' })
   })
@@ -33,16 +35,16 @@ describe('SegmentGroup', () => {
     const onValueChange = vi.fn()
     render(ComponentUnderTest, { props: { onValueChange } })
 
-    await user.click(screen.getByLabelText('Svelte'))
+    await user.click(screen.getByRole('radio', { name: 'Svelte' }))
 
-    expect(screen.getByLabelText('Svelte')).not.toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Svelte' })).not.toBeChecked()
     expect(onValueChange).not.toHaveBeenCalled()
   })
 
   it('should start from defaultValue', () => {
     render(ComponentUnderTest, { props: { defaultValue: 'vue' } })
 
-    expect(screen.getByLabelText('Vue')).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Vue' })).toBeChecked()
   })
 
   it('should disable every item when the group is disabled', () => {
@@ -51,23 +53,49 @@ describe('SegmentGroup', () => {
     for (const radio of screen.getAllByRole('radio')) expect(radio).toBeDisabled()
   })
 
-  it('should set the radio group data attributes it is built on', () => {
+  it('should move the selection with arrow keys, Home and End', async () => {
+    render(ComponentUnderTest, { props: { defaultValue: 'react' } })
+
+    await user.click(screen.getByRole('radio', { name: 'React' }))
+    await user.keyboard('{ArrowRight}')
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'Solid' })).toBeChecked())
+
+    await user.keyboard('{End}')
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'Vue' })).toBeChecked())
+
+    await user.keyboard('{Home}')
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'React' })).toBeChecked())
+  })
+
+  it('should set the segmented control data attributes it is built on', () => {
     render(ComponentUnderTest)
 
-    expect(screen.getByRole('radiogroup')).toHaveAttribute('data-radio-group-root')
-    expect(screen.getByTestId('item-react')).toHaveAttribute('data-radio-group-item')
-    expect(screen.getByText('Framework')).toHaveAttribute('data-radio-group-label')
+    expect(screen.getByRole('radiogroup')).toHaveAttribute('data-segmented-control-root')
+    expect(screen.getByTestId('item-react')).toHaveAttribute('data-segmented-control-item')
+    expect(screen.getByText('Framework')).toHaveAttribute('data-segmented-control-label')
+  })
+
+  it('should submit the value through one hidden input', async () => {
+    const form = document.body.appendChild(document.createElement('form'))
+    render(ComponentUnderTest, { target: form, props: { name: 'framework', defaultValue: 'vue' } })
+
+    expect(form.querySelectorAll('input')).toHaveLength(1)
+    expect(new FormData(form).get('framework')).toBe('vue')
+
+    await user.click(screen.getByRole('radio', { name: 'Solid' }))
+    await waitFor(() => expect(new FormData(form).get('framework')).toBe('solid'))
+    form.remove()
   })
 
   it('should follow and write back bind:value', async () => {
     render(BindableComponentUnderTest)
 
-    expect(screen.getByLabelText('react')).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'react' })).toBeChecked()
 
     await user.click(screen.getByText('select vue'))
-    await waitFor(() => expect(screen.getByLabelText('vue')).toBeChecked())
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'vue' })).toBeChecked())
 
-    await user.click(screen.getByLabelText('solid'))
+    await user.click(screen.getByRole('radio', { name: 'solid' }))
     await waitFor(() => expect(screen.getByTestId('value')).toHaveTextContent('solid'))
   })
 })

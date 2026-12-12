@@ -16,8 +16,6 @@ const frameworks = ['React', 'Solid', 'Svelte', 'Vue']
       :disabled="framework === 'Svelte'"
     >
       <SegmentGroup.ItemText :class="styles.ItemText">{{ framework }}</SegmentGroup.ItemText>
-      <SegmentGroup.ItemControl :class="styles.ItemControl" />
-      <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
   </SegmentGroup.Root>
 </template>

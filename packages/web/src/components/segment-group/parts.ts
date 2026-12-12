@@ -1,4 +1,4 @@
-import type * as segmentGroup from '@zag-js/radio-group'
+import type * as segmentGroup from '@zag-js/segmented-control'
 
 import { definePart, ownInput, wrapped } from '../../utils/define.js'
 import { itemTag, root } from './shared.js'
@@ -46,7 +46,7 @@ export const SegmentGroupIndicator = definePart<segmentGroup.Api>({
   props: (api) => api.getIndicatorProps(),
 })
 
-export const SegmentGroupItem = defineItemPart(itemTag, (api, item) => api.getItemProps(item), wrapped('label'), [
+export const SegmentGroupItem = defineItemPart(itemTag, (api, item) => api.getItemProps(item), wrapped('button'), [
   'value',
   'disabled',
   'invalid',
@@ -56,12 +56,9 @@ export const SegmentGroupItemText = defineItemPart('ark-segment-group-item-text'
   api.getItemTextProps(item),
 )
 
-export const SegmentGroupItemControl = defineItemPart('ark-segment-group-item-control', (api, item) =>
-  api.getItemControlProps(item),
-)
-
-export const SegmentGroupItemHiddenInput = defineItemPart(
-  'ark-segment-group-item-hidden-input',
-  (api, item) => api.getItemHiddenInputProps(item),
-  ownInput,
-)
+export const SegmentGroupHiddenInput = definePart<segmentGroup.Api>({
+  tag: 'ark-segment-group-hidden-input',
+  root,
+  target: ownInput,
+  props: (api) => api.getHiddenInputProps(),
+})

@@ -1,6 +1,6 @@
 import type { Accessor } from '$lib/types'
 import { createContext } from '$lib/utils/create-context'
-import type { ItemState } from '@zag-js/radio-group'
+import type { ItemState } from '@zag-js/segmented-control'
 
 export interface UseSegmentGroupItemContext extends Accessor<ItemState> {}
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { RootState } from '@zag-js/radio-group'
+import type { RootState } from '@zag-js/segmented-control'
 import type { HTMLAttributes } from 'vue'
 import type { BooleanDefaults } from '../../types.ts'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
@@ -26,6 +26,8 @@ import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 const props = withDefaults(defineProps<SegmentGroupRootProps>(), {
   disabled: undefined,
   invalid: undefined,
+  loopFocus: undefined,
+  previewOnHover: undefined,
   readOnly: undefined,
   required: undefined,
 } satisfies BooleanDefaults<RootProps>)

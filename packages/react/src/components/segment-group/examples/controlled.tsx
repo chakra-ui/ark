@@ -11,8 +11,6 @@ export const Controlled = () => {
       {frameworks.map((framework) => (
         <SegmentGroup.Item className={styles.Item} key={framework} value={framework}>
           <SegmentGroup.ItemText className={styles.ItemText}>{framework}</SegmentGroup.ItemText>
-          <SegmentGroup.ItemControl className={styles.ItemControl} />
-          <SegmentGroup.ItemHiddenInput />
         </SegmentGroup.Item>
       ))}
     </SegmentGroup.Root>

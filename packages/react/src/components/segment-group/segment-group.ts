@@ -1,8 +1,13 @@
-export type { ValueChangeDetails } from '@zag-js/radio-group'
+export type { ValueChangeDetails } from '@zag-js/segmented-control'
 export {
   SegmentGroupContext as Context,
   type SegmentGroupContextProps as ContextProps,
 } from './segment-group-context.tsx'
+export {
+  SegmentGroupHiddenInput as HiddenInput,
+  type SegmentGroupHiddenInputBaseProps as HiddenInputBaseProps,
+  type SegmentGroupHiddenInputProps as HiddenInputProps,
+} from './segment-group-hidden-input.tsx'
 export {
   SegmentGroupIndicator as Indicator,
   type SegmentGroupIndicatorBaseProps as IndicatorBaseProps,
@@ -18,16 +23,6 @@ export {
   SegmentGroupItemContext as ItemContext,
   type SegmentGroupItemContextProps as ItemContextProps,
 } from './segment-group-item-context.tsx'
-export {
-  SegmentGroupItemControl as ItemControl,
-  type SegmentGroupItemControlBaseProps as ItemControlBaseProps,
-  type SegmentGroupItemControlProps as ItemControlProps,
-} from './segment-group-item-control.tsx'
-export {
-  SegmentGroupItemHiddenInput as ItemHiddenInput,
-  type SegmentGroupItemHiddenInputBaseProps as ItemHiddenInputBaseProps,
-  type SegmentGroupItemHiddenInputProps as ItemHiddenInputProps,
-} from './segment-group-item-hidden-input.tsx'
 export {
   SegmentGroupItemText as ItemText,
   type SegmentGroupItemTextBaseProps as ItemTextBaseProps,

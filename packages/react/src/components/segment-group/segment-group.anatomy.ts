@@ -1,3 +1,3 @@
 'use client'
 
-export { anatomy as segmentGroupAnatomy } from '@zag-js/radio-group'
+export { anatomy as segmentGroupAnatomy } from '@zag-js/segmented-control'

@@ -1,5 +1,10 @@
-export type { ValueChangeDetails } from '@zag-js/radio-group'
+export type { ValueChangeDetails } from '@zag-js/segmented-control'
 export { default as Context, type SegmentGroupContextProps as ContextProps } from './segment-group-context.svelte'
+export {
+  default as HiddenInput,
+  type SegmentGroupHiddenInputProps as HiddenInputProps,
+  type SegmentGroupHiddenInputBaseProps as HiddenInputBaseProps,
+} from './segment-group-hidden-input.svelte'
 export {
   default as Indicator,
   type SegmentGroupIndicatorProps as IndicatorProps,
@@ -9,16 +14,6 @@ export {
   default as ItemContext,
   type SegmentGroupItemContextProps as ItemContextProps,
 } from './segment-group-item-context.svelte'
-export {
-  default as ItemControl,
-  type SegmentGroupItemControlProps as ItemControlProps,
-  type SegmentGroupItemControlBaseProps as ItemControlBaseProps,
-} from './segment-group-item-control.svelte'
-export {
-  default as ItemHiddenInput,
-  type SegmentGroupItemHiddenInputProps as ItemHiddenInputProps,
-  type SegmentGroupItemHiddenInputBaseProps as ItemHiddenInputBaseProps,
-} from './segment-group-item-hidden-input.svelte'
 export {
   default as ItemText,
   type SegmentGroupItemTextProps as ItemTextProps,

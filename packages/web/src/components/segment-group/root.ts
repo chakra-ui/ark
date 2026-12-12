@@ -1,4 +1,4 @@
-import * as segmentGroup from '@zag-js/radio-group'
+import * as segmentGroup from '@zag-js/segmented-control'
 
 import { str } from '../../utils/attrs.js'
 import { defineRoot } from '../../utils/define.js'
@@ -16,7 +16,19 @@ defineRoot<segmentGroup.Api>({
   machine: segmentGroup.machine,
   connect: segmentGroup.connect,
 
-  attributes: ['value', 'default-value', 'name', 'form', 'disabled', 'invalid', 'required', 'readonly', 'orientation'],
+  attributes: [
+    'value',
+    'default-value',
+    'name',
+    'form',
+    'disabled',
+    'invalid',
+    'required',
+    'readonly',
+    'orientation',
+    'loop-focus',
+    'preview-on-hover',
+  ],
   properties: ['ids'],
   state: {
     value: {
@@ -33,7 +45,9 @@ defineRoot<segmentGroup.Api>({
     invalid: el.hasAttribute('invalid'),
     required: el.hasAttribute('required'),
     readOnly: el.hasAttribute('readonly'),
-    orientation: str<Orientation>(el, 'orientation') ?? 'vertical',
+    orientation: str<Orientation>(el, 'orientation'),
+    loopFocus: el.getAttribute('loop-focus') !== 'false',
+    previewOnHover: el.hasAttribute('preview-on-hover'),
   }),
 
   events: {
