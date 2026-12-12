@@ -58,6 +58,7 @@
     "@zag-js/radio-group": "2.0.0-next.5",
     "@zag-js/rating-group": "2.0.0-next.5",
     "@zag-js/scroll-area": "2.0.0-next.5",
+    "@zag-js/segmented-control": "2.0.0-next.5",
     "@zag-js/select": "2.0.0-next.5",
     "@zag-js/signature-pad": "2.0.0-next.5",
     "@zag-js/slider": "2.0.0-next.5",

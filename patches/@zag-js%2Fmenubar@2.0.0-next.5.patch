@@ -1,0 +1,34 @@
+diff --git a/dist/menubar.dom.js b/dist/menubar.dom.js
+index 5f86538..0b7e82f 100644
+--- a/dist/menubar.dom.js
++++ b/dist/menubar.dom.js
+@@ -16,10 +16,10 @@ const getTriggerEls = (ctx) => {
+ 	const rootEl = getRootEl(ctx);
+ 	if (!rootEl) return [];
+ 	const els = rootEl.querySelectorAll("[role=menuitem]");
+-	return Array.from(els).filter((el) => !el.hasAttribute("data-disabled") && !el.hasAttribute("disabled") && el.getAttribute("aria-disabled") !== "true");
++	return Array.from(els).filter((el) => !el.closest("[role=menu]") && !el.hasAttribute("data-disabled") && !el.hasAttribute("disabled") && el.getAttribute("aria-disabled") !== "true");
+ };
+ const isTriggerEl = (el) => {
+-	return (0, _zag_js_dom_query.isHTMLElement)(el) && el.getAttribute("role") === "menuitem";
++	return (0, _zag_js_dom_query.isHTMLElement)(el) && el.getAttribute("role") === "menuitem" && !el.closest("[role=menu]");
+ };
+ const getFirstTriggerEl = (ctx) => getTriggerEls(ctx)[0];
+ const getLastTriggerEl = (ctx) => {
+diff --git a/dist/menubar.dom.mjs b/dist/menubar.dom.mjs
+index bf8e704..5a55127 100644
+--- a/dist/menubar.dom.mjs
++++ b/dist/menubar.dom.mjs
+@@ -12,10 +12,10 @@ const getTriggerEls = (ctx) => {
+ 	const rootEl = getRootEl(ctx);
+ 	if (!rootEl) return [];
+ 	const els = rootEl.querySelectorAll("[role=menuitem]");
+-	return Array.from(els).filter((el) => !el.hasAttribute("data-disabled") && !el.hasAttribute("disabled") && el.getAttribute("aria-disabled") !== "true");
++	return Array.from(els).filter((el) => !el.closest("[role=menu]") && !el.hasAttribute("data-disabled") && !el.hasAttribute("disabled") && el.getAttribute("aria-disabled") !== "true");
+ };
+ const isTriggerEl = (el) => {
+-	return isHTMLElement(el) && el.getAttribute("role") === "menuitem";
++	return isHTMLElement(el) && el.getAttribute("role") === "menuitem" && !el.closest("[role=menu]");
+ };
+ const getFirstTriggerEl = (ctx) => getTriggerEls(ctx)[0];
+ const getLastTriggerEl = (ctx) => {

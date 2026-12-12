@@ -113,6 +113,7 @@
         "@zag-js/rating-group": "2.0.0-next.5",
         "@zag-js/react": "2.0.0-next.5",
         "@zag-js/scroll-area": "2.0.0-next.5",
+        "@zag-js/segmented-control": "2.0.0-next.5",
         "@zag-js/select": "2.0.0-next.5",
         "@zag-js/signature-pad": "2.0.0-next.5",
         "@zag-js/slider": "2.0.0-next.5",
@@ -221,6 +222,7 @@
         "@zag-js/radio-group": "2.0.0-next.5",
         "@zag-js/rating-group": "2.0.0-next.5",
         "@zag-js/scroll-area": "2.0.0-next.5",
+        "@zag-js/segmented-control": "2.0.0-next.5",
         "@zag-js/select": "2.0.0-next.5",
         "@zag-js/signature-pad": "2.0.0-next.5",
         "@zag-js/slider": "2.0.0-next.5",
@@ -329,6 +331,7 @@
         "@zag-js/radio-group": "2.0.0-next.5",
         "@zag-js/rating-group": "2.0.0-next.5",
         "@zag-js/scroll-area": "2.0.0-next.5",
+        "@zag-js/segmented-control": "2.0.0-next.5",
         "@zag-js/select": "2.0.0-next.5",
         "@zag-js/signature-pad": "2.0.0-next.5",
         "@zag-js/slider": "2.0.0-next.5",
@@ -432,6 +435,7 @@
         "@zag-js/radio-group": "2.0.0-next.5",
         "@zag-js/rating-group": "2.0.0-next.5",
         "@zag-js/scroll-area": "2.0.0-next.5",
+        "@zag-js/segmented-control": "2.0.0-next.5",
         "@zag-js/select": "2.0.0-next.5",
         "@zag-js/signature-pad": "2.0.0-next.5",
         "@zag-js/slider": "2.0.0-next.5",
@@ -535,6 +539,7 @@
         "@zag-js/radio-group": "2.0.0-next.5",
         "@zag-js/rating-group": "2.0.0-next.5",
         "@zag-js/scroll-area": "2.0.0-next.5",
+        "@zag-js/segmented-control": "2.0.0-next.5",
         "@zag-js/select": "2.0.0-next.5",
         "@zag-js/signature-pad": "2.0.0-next.5",
         "@zag-js/slider": "2.0.0-next.5",
@@ -698,6 +703,7 @@
   ],
   "patchedDependencies": {
     "@zag-js/dom-query@2.0.0-next.5": "patches/@zag-js%2Fdom-query@2.0.0-next.5.patch",
+    "@zag-js/menubar@2.0.0-next.5": "patches/@zag-js%2Fmenubar@2.0.0-next.5.patch",
   },
   "overrides": {
     "flexsearch": "0.8.212",
@@ -1987,6 +1993,8 @@
     "@zag-js/react": ["@zag-js/react@2.0.0-next.5", "", { "dependencies": { "@zag-js/core": "2.0.0-next.5", "@zag-js/types": "2.0.0-next.5", "@zag-js/utils": "2.0.0-next.5" }, "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-qkojcBUeuJtxpYJYsn0uKLG6eO3G43hVSMWsnGtMg/9l6JJgg6RRiEB6Fy2YHAI7eN9Zk7V19ar22wXRejsY2A=="],
 
     "@zag-js/scroll-area": ["@zag-js/scroll-area@2.0.0-next.5", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.5", "@zag-js/core": "2.0.0-next.5", "@zag-js/dom-query": "2.0.0-next.5", "@zag-js/types": "2.0.0-next.5", "@zag-js/utils": "2.0.0-next.5" } }, "sha512-vwu/0h1FXps53AXvVC9IKSpZW9CQQFDDphW0LbFHd4TBj7bXZ0iQ84F39ozuQhWGHxvJcDpVDUQ6finORhmuJw=="],
+
+    "@zag-js/segmented-control": ["@zag-js/segmented-control@2.0.0-next.5", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.5", "@zag-js/core": "2.0.0-next.5", "@zag-js/dom-query": "2.0.0-next.5", "@zag-js/types": "2.0.0-next.5", "@zag-js/utils": "2.0.0-next.5" } }, "sha512-lQ01TEhVt78kng5KAF0+f/b3hplo63c52upRKsjlFGz01Ikb7OPBtkVjyOfpcAVgItR5uuFfZlRAOGP/aJerzg=="],
 
     "@zag-js/select": ["@zag-js/select@2.0.0-next.5", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.5", "@zag-js/collection": "2.0.0-next.5", "@zag-js/core": "2.0.0-next.5", "@zag-js/dom-query": "2.0.0-next.5", "@zag-js/popper": "2.0.0-next.5", "@zag-js/types": "2.0.0-next.5", "@zag-js/utils": "2.0.0-next.5" } }, "sha512-KY/UxNpfI2EaJX4Akkc1CCV1QnGmmL4IJb5dlDNkOX8Inst0JnKvGIwkzgKjvszn8RGEoaCJKLaAqa75/vzDFQ=="],
 
