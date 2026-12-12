@@ -9,7 +9,6 @@ export interface MeterRootProps extends HTMLProps<'div'>, MeterRootBaseProps {}
 
 export const MeterRoot = (props: MeterRootProps) => {
   const [meterProps, localProps] = createSplitProps<UseMeterProps>()(props, [
-    'defaultValue',
     'formatOptions',
     'high',
     'id',
@@ -18,7 +17,6 @@ export const MeterRoot = (props: MeterRootProps) => {
     'low',
     'max',
     'min',
-    'onValueChange',
     'optimum',
     'orientation',
     'translations',

@@ -28,7 +28,7 @@ with it. Use `Progress` for loading and uploads, and `Meter` for readings.
 
 ### Basic
 
-Pass a `defaultValue` between `min` and `max` (`0` and `100` by default). It is formatted as a percentage.
+Pass a `value` between `min` and `max` (`0` and `100` by default). It is formatted as a percentage.
 
 <Example id="basic" />
 
@@ -88,7 +88,8 @@ Use `Context` to read `valueState` and render content that depends on it.
 
 ### Root Provider
 
-Use the `useMeter` hook with `RootProvider` to read and update the value from outside the component.
+Use the `useMeter` hook with `RootProvider` to read the meter's state from outside the component. Keep the value in your
+own state and pass it to `useMeter`.
 
 <Example id="root-provider" />
 

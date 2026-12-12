@@ -2,12 +2,6 @@ import type * as meter from '@zag-js/meter'
 
 export interface RootProps {
   /**
-   * The initial value of the meter when rendered.
-   * Use when you don't need to control the value of the meter.
-   * @default min
-   */
-  defaultValue?: number
-  /**
    * The options to use for formatting the value.
    * @default { style: "percent" }
    */
@@ -46,10 +40,6 @@ export interface RootProps {
    */
   min?: number
   /**
-   * The v-model value of the meter
-   */
-  modelValue?: number
-  /**
    * The optimal numeric value. Combined with `low` and `high`, this decides
    * which region is preferred (HTML `<meter>` algorithm).
    * Defaults to the midpoint of `min` and `max`.
@@ -64,15 +54,9 @@ export interface RootProps {
    * The localized messages to use.
    */
   translations?: meter.IntlTranslations
-}
-
-export type RootEmits = {
   /**
-   * Callback fired when the value changes.
+   * The value of the meter. Values outside `min` and `max` are clamped.
+   * @default min
    */
-  valueChange: [details: meter.ValueChangeDetails]
-  /**
-   * The callback fired when the model value changes.
-   */
-  'update:modelValue': [value: number]
+  value?: number
 }

@@ -1,7 +1,6 @@
 export type {
   IntlTranslations as MeterIntlTranslations,
   MeterValueState,
-  ValueChangeDetails as MeterValueChangeDetails,
   ValueTranslationDetails as MeterValueTranslationDetails,
 } from '@zag-js/meter'
 export { default as MeterContext, type MeterContextProps } from './meter-context.vue'
@@ -16,12 +15,7 @@ export {
   type MeterRootProviderBaseProps,
   type MeterRootProviderProps,
 } from './meter-root-provider.vue'
-export {
-  default as MeterRoot,
-  type MeterRootBaseProps,
-  type MeterRootProps,
-  type MeterRootEmits,
-} from './meter-root.vue'
+export { default as MeterRoot, type MeterRootBaseProps, type MeterRootProps } from './meter-root.vue'
 export { default as MeterTrack, type MeterTrackBaseProps, type MeterTrackProps } from './meter-track.vue'
 export {
   default as MeterValueText,

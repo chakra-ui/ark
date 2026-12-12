@@ -1,7 +1,6 @@
 export type {
   IntlTranslations as MeterIntlTranslations,
   MeterValueState,
-  ValueChangeDetails as MeterValueChangeDetails,
   ValueTranslationDetails as MeterValueTranslationDetails,
 } from '@zag-js/meter'
 export { default as MeterContext, type MeterContextProps } from './meter-context.svelte'
