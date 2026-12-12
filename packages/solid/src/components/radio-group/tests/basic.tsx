@@ -11,7 +11,6 @@ export const ComponentUnderTest = (props: RadioGroup.RootProps) => {
   return (
     <RadioGroup.Root {...props}>
       <RadioGroup.Label>Framework</RadioGroup.Label>
-      <RadioGroup.Indicator />
       <For each={items}>
         {(item) => (
           <RadioGroup.Item value={item.value} disabled={item.disabled}>

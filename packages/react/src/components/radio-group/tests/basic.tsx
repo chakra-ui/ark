@@ -10,7 +10,6 @@ export const ComponentUnderTest = (props: RadioGroup.RootProps) => {
   return (
     <RadioGroup.Root {...props}>
       <RadioGroup.Label>Framework</RadioGroup.Label>
-      <RadioGroup.Indicator />
       {items.map((item) => (
         <RadioGroup.Item key={item.value} value={item.value} disabled={item.disabled}>
           <RadioGroup.ItemText>{item.label}</RadioGroup.ItemText>
