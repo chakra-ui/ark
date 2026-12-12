@@ -57,9 +57,7 @@ export interface RootProps {
    * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
    */
   parentId?: string | null
-  /**
-   * Elements that keep pointer events and don't trigger a dismiss.
-   */
+  /** Elements that keep pointer events and don't trigger a dismiss. */
   persistentElements?: (() => Element | null)[]
   /**
    * The dialog's role

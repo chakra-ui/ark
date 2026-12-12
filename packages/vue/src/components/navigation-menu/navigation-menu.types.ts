@@ -3,7 +3,7 @@ import type * as navigationMenu from '@zag-js/navigation-menu'
 export interface RootProps {
   /**
    * The delay before the menu closes
-   * @default 300
+   * @default 50
    */
   closeDelay?: number
   /**
@@ -32,8 +32,8 @@ export interface RootProps {
    */
   ids?: navigationMenu.ElementIds
   /**
-   * The delay before the menu opens
-   * @default 200
+   * How long the pointer rests on a trigger before the menu opens
+   * @default 50
    */
   openDelay?: number
   /**
@@ -45,7 +45,7 @@ export interface RootProps {
    * How the shared viewport is placed against the open item's trigger.
    * Defaults to below the trigger in a horizontal menu, and beside it in a vertical menu.
    */
-  positioning?: navigationMenu.Props['positioning']
+  positioning?: navigationMenu.PositioningOptions
   /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */

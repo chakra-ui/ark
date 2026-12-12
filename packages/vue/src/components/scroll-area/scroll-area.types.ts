@@ -6,7 +6,7 @@ export interface RootProps {
    * counting as at that edge. Pass an object to set each edge separately.
    * @default 1
    */
-  edgeThreshold?: scrollArea.Props['edgeThreshold']
+  edgeThreshold?: number | Partial<scrollArea.ScrollRecord<number>>
   /**
    * The unique identifier of the machine.
    */
@@ -20,7 +20,7 @@ export interface RootProps {
    * width, so long text can wrap or truncate.
    * @default "both"
    */
-  orientation?: scrollArea.Props['orientation']
+  orientation?: scrollArea.Orientation
 }
 
 export type RootEmits = {}

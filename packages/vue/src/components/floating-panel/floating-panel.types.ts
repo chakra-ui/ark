@@ -17,10 +17,9 @@ export interface RootProps {
    */
   defaultOpen?: boolean
   /**
-   * The initial position of the panel when rendered.
-   * Use when you don't need to control the position of the panel.
-   * Pass a function to compute it on each open from the trigger, boundary and panel size; return `undefined` to center
-   * the panel.
+   * Where the panel opens, when you don't control `position`. Pass a function to
+   * work it out on each open, from the trigger and boundary; return `undefined` to
+   * center the panel. Without it, the panel opens centered in its boundary.
    */
   defaultPosition?:
     floatingPanel.Point | ((details: floatingPanel.OpenPositionDetails) => floatingPanel.Point | undefined)
@@ -66,10 +65,10 @@ export interface RootProps {
    */
   ids?: floatingPanel.ElementIds
   /**
-   * Element to receive focus when the panel is opened. Defaults to the panel content.
-   * Return `false` to skip moving focus, or `null` to use the default.
+   * The element to focus when the panel opens. Set or return `false` to leave focus where it is, or return `null` to
+   * focus the content.
    */
-  initialFocusEl?: (() => HTMLElement | null | false) | null
+  initialFocusEl?: false | (() => HTMLElement | null | false) | null
   /**
    * Whether the panel is locked to its aspect ratio
    */

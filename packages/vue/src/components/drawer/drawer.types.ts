@@ -3,7 +3,7 @@ import type * as drawer from '@zag-js/drawer'
 export interface RootProps {
   /**
    * The threshold distance for dismissing the drawer.
-   * @default 0.25
+   * @default 0.5
    */
   closeThreshold?: number
   /**
@@ -56,9 +56,7 @@ export interface RootProps {
    * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
    */
   parentId?: string | null
-  /**
-   * Elements that keep pointer events and don't trigger a dismiss.
-   */
+  /** Elements that keep pointer events and don't trigger a dismiss. */
   persistentElements?: (() => Element | null)[]
   /**
    * Whether to prevent dragging on scrollable elements.
@@ -76,8 +74,8 @@ export interface RootProps {
    */
   snapPoint?: drawer.SnapPoint | null
   /**
-   * The snap points of the drawer.
-   * Array of numbers or strings representing the snap points.
+   * Where the drawer can rest: a viewport fraction up to 1, pixels above, or a `px`/`rem` string.
+   * Capped at the content's size.
    * @default [1]
    */
   snapPoints?: drawer.SnapPoint[]
@@ -98,7 +96,7 @@ export interface RootProps {
   swipeDirection?: drawer.SwipeDirection
   /**
    * The threshold velocity (in pixels/s) for closing the drawer.
-   * @default 700
+   * @default 500
    */
   swipeVelocityThreshold?: number
   /**

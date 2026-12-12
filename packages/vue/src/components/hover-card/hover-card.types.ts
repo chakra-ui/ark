@@ -21,8 +21,8 @@ export interface RootProps {
    */
   disabled?: boolean
   /**
-   * Whether the user can dismiss the hover card with an outside press or focus. A function is asked on each attempt
-   * with its `reason`; return `false` to keep it open.
+   * Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each
+   * attempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes.
    * @default true
    */
   dismissable?: hoverCard.Dismissable

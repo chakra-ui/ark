@@ -41,7 +41,9 @@ const props = withDefaults(defineProps<DatePickerRootProps>(), {
   readOnly: undefined,
   required: undefined,
   showWeekNumbers: undefined,
-} satisfies BooleanDefaults<RootProps>)
+  initialFocusEl: undefined,
+  finalFocusEl: undefined,
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'finalFocusEl' | 'initialFocusEl'>)
 
 defineSlots<PolymorphicSlots<DatePickerRootState>>()
 
