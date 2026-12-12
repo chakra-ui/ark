@@ -7,7 +7,10 @@
     lines: Array.from({ length: (index % 4) + 1 }, (_, line) => `Line ${line + 1} of item ${index + 1}`),
   }))
 
+  const id = $props.id()
+
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: items.length,
     estimatedItemSize: 64,
   }))
