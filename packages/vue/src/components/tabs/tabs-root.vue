@@ -27,6 +27,7 @@ import { TabsProvider } from './use-tabs-context.ts'
 const props = withDefaults(defineProps<TabsRootProps>(), {
   deselectable: undefined,
   loopFocus: undefined,
+  previewOnHover: undefined,
   virtualFocus: undefined,
 } satisfies BooleanDefaults<RootProps>)
 
