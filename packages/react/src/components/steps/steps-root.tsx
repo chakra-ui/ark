@@ -15,15 +15,12 @@ const splitRootProps = createSplitProps<UseStepsProps>()
 
 export const StepsRoot = forwardRef<HTMLDivElement, StepsRootProps>((props, ref) => {
   const [useStepsProps, localProps] = splitRootProps(props, [
-    'completedValues',
-    'defaultCompletedValues',
     'defaultValue',
     'id',
     'ids',
     'items',
     'linear',
     'onComplete',
-    'onCompletedChange',
     'onNavigationBlocked',
     'onValueChange',
     'orientation',

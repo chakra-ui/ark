@@ -1,10 +1,4 @@
-export type {
-  CompleteDetails,
-  CompletedChangeDetails,
-  NavigationBlockedDetails,
-  StepItem,
-  ValueChangeDetails,
-} from '@zag-js/steps'
+export type { CompleteDetails, NavigationBlockedDetails, StepItem, ValueChangeDetails } from '@zag-js/steps'
 export {
   StepsCompletedContent as CompletedContent,
   type StepsCompletedContentBaseProps as CompletedContentBaseProps,
