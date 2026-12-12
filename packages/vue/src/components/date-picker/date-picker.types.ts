@@ -2,7 +2,7 @@ import type * as datePicker from '@zag-js/date-picker'
 
 export interface RootProps {
   /**
-   * Whether days outside the visible month can be selected.
+   * Whether days from the months around the visible one can be selected.
    * @default false
    */
   allowOutsideDaySelection?: boolean
@@ -52,6 +52,11 @@ export interface RootProps {
    */
   disabled?: boolean
   /**
+   * The element to focus when the date picker closes. Set `false` to leave focus where it is, or return `null` to
+   * focus the trigger or input.
+   */
+  finalFocusEl?: false | (() => HTMLElement | null)
+  /**
    * Whether the calendar should have a fixed number of weeks.
    * This renders the calendar with 6 weeks instead of 5 or 6.
    */
@@ -73,11 +78,17 @@ export interface RootProps {
    */
   ids?: datePicker.ElementIds
   /**
+   * The element to focus when the date picker opens. Set or return `false` to leave focus where it is, or return
+   * `null` to focus the focused date's cell.
+   */
+  initialFocusEl?: false | (() => HTMLElement | null | false) | null
+  /**
    * Whether to render the date picker inline
    */
   inline?: boolean
   /**
-   * Whether the date picker is invalid
+   * Whether the date picker is invalid. Defaults to whether the value holds a date
+   * that `unavailable` refuses.
    */
   invalid?: boolean
   /**
@@ -130,9 +141,16 @@ export interface RootProps {
    */
   openOnClick?: boolean
   /**
+   * The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger
+   * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
+   */
+  parentId?: string | null
+  /**
    * Function to parse the date from the input back to a DateValue.
    */
   parse?: (value: string, details: datePicker.LocaleDetails) => datePicker.DateValue | undefined
+  /** Elements that keep pointer events and don't trigger a dismiss. */
+  persistentElements?: (() => Element | null)[]
   /**
    * The placeholder text to display in the input.
    */
@@ -174,18 +192,20 @@ export interface RootProps {
    */
   startOfWeek?: number
   /**
-   * The time zone to use. Defaults to the browser's time zone.
+   * The time zone that says what day today is, and the one `valueAsDate` uses.
+   * Defaults to the browser's. Pass the reader's when rendering on the server, so
+   * today is marked in the server HTML; otherwise it's marked once mounted.
    */
   timeZone?: string
-  /**
-   * The dates that can't be picked: a date, a `{ start, end }` span, `{ weekday: [0, 6] }` (0 is Sunday), a function,
-   * or a list of these.
-   */
-  unavailable?: datePicker.Props['unavailable']
   /**
    * The localized messages to use.
    */
   translations?: datePicker.IntlTranslations
+  /**
+   * The dates that can't be picked: a date, a `{ start, end }` span, `{ weekday: [0, 6] }`
+   * (0 is Sunday), a function, or a list of these.
+   */
+  unavailable?: import('@zag-js/utils/date').DateMatchers
   /**
    * The view of the calendar
    */

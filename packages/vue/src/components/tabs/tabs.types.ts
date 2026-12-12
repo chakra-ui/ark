@@ -60,7 +60,7 @@ export interface RootProps {
   /**
    * Whether the tabs use virtual focus instead of roving tabindex.
    *
-   * When `true`, triggers receive no DOM focus — arrow keys update `focusedValue`
+   * When `true`, triggers receive no DOM focus: arrow keys update `focusedValue`
    * and all triggers remain `tabIndex: -1`. Useful when tabs live inside another
    * widget that manages focus (e.g. a combobox).
    *

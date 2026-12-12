@@ -3,11 +3,11 @@ import type * as segmentGroup from '@zag-js/segmented-control'
 export interface RootProps {
   /**
    * The initial value of the checked item when rendered.
-   * Use when you don't need to control the value of the segment group.
+   * Use when you don't need to control the value of the segmented control.
    */
   defaultValue?: string | null
   /**
-   * If `true`, the segment group will be disabled
+   * If `true`, the segmented control will be disabled
    */
   disabled?: boolean
   /**
@@ -19,11 +19,11 @@ export interface RootProps {
    */
   id?: string
   /**
-   * The ids of the elements in the segment group. Useful for composition.
+   * The ids of the elements in the segmented control. Useful for composition.
    */
   ids?: segmentGroup.ElementIds
   /**
-   * If `true`, the segment group is marked as invalid.
+   * If `true`, the segmented control is marked as invalid.
    */
   invalid?: boolean
   /**
@@ -40,7 +40,7 @@ export interface RootProps {
    */
   name?: string
   /**
-   * Orientation of the segment group
+   * Orientation of the segmented control
    * @default "horizontal"
    */
   orientation?: 'horizontal' | 'vertical'
@@ -50,11 +50,11 @@ export interface RootProps {
    */
   previewOnHover?: boolean
   /**
-   * Whether the segment group is read-only. Arrow keys still move focus, but nothing changes the value.
+   * Whether the segmented control is read-only. Arrow keys still move focus, but nothing changes the value.
    */
   readOnly?: boolean
   /**
-   * If `true`, the segment group is marked as required.
+   * If `true`, the segmented control is marked as required.
    */
   required?: boolean
 }

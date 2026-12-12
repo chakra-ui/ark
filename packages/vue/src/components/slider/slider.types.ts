@@ -107,7 +107,7 @@ export interface RootProps {
    * the track and `PageUp`/`PageDown` 10%.
    * @default "linear"
    */
-  scale?: slider.Props['scale']
+  scale?: import('@zag-js/utils').NumberScale
   /**
    * The step value of the slider
    * @default 1

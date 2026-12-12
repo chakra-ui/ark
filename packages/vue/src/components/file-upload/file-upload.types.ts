@@ -32,7 +32,7 @@ export interface RootProps {
    */
   disabled?: boolean
   /**
-   * The id of the form that the hidden input belongs to, when it isn't inside it.
+   * The id of the form the file input belongs to, when it isn't inside it
    */
   form?: string
   /**
@@ -70,7 +70,7 @@ export interface RootProps {
    */
   minFileSize?: number
   /**
-   * Whether more than one file can be chosen. Without it, a new file replaces the current one.
+   * Whether more than one file can be chosen
    * @default false
    */
   multiple?: boolean
@@ -79,8 +79,12 @@ export interface RootProps {
    */
   name?: string
   /**
-   * What to do with files dropped outside the dropzone. `"prevent"` ignores them, `"accept"` adds them so the whole
-   * page works as a dropzone, and `"allow"` leaves them to the browser.
+   * What happens to files dropped on the page outside the dropzone:
+   * - `prevent`: they're ignored, so the browser doesn't open them
+   * - `accept`: they're added, so the whole page works as a dropzone; the dropzone only shows the drag
+   * - `allow`: they're left to the browser
+   *
+   * Drops on file inputs, editable fields, other dropzones, or ones another handler took are left alone.
    * @default "prevent"
    */
   pageDropBehavior?: fileUpload.PageDropBehavior
@@ -93,7 +97,8 @@ export interface RootProps {
    */
   required?: boolean
   /**
-   * Function to transform the accepted files to apply transformations
+   * Function to transform the accepted files before they're added.
+   * `signal` aborts when the transform is superseded, cleared or unmounted.
    */
   transformFiles?: (files: File[], details: fileUpload.TransformFilesDetails) => Promise<File[]>
   /**
@@ -108,19 +113,19 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
-   * Function called when the file is accepted
+   * Function called with the files just accepted
    */
   fileAccept: [details: fileUpload.FileAcceptDetails]
   /**
-   * Function called when the value changes, whether accepted or rejected
+   * Function called with the new accepted and rejected files when either changes
    */
   fileChange: [details: fileUpload.FileChangeDetails]
   /**
-   * Function called when the file is rejected
+   * Function called with the files just rejected
    */
   fileReject: [details: fileUpload.FileRejectDetails]
   /**
-   * Function called when files leave the list
+   * Function called with the files just removed from the accepted files
    */
   fileRemove: [details: fileUpload.FileRemoveDetails]
   /**

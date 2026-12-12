@@ -38,7 +38,7 @@ export interface RootProps {
    * The keyboard to show on touch devices.
    * Defaults to `numeric` for a numeric `validationType` or OTP inputs, and `text` otherwise.
    */
-  inputMode?: pinInput.Props['inputMode']
+  inputMode?: 'numeric' | 'decimal' | 'tel' | 'text' | 'none'
   /**
    * Whether the pin input is in the invalid state
    */
@@ -85,7 +85,7 @@ export interface RootProps {
    * Which characters the inputs accept.
    * @default "numeric"
    */
-  validationType?: pinInput.Props['validationType']
+  validationType?: 'numeric' | 'alphanumeric' | 'alphabetic'
 }
 
 export type RootEmits = {

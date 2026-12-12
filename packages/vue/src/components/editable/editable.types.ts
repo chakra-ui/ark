@@ -25,7 +25,7 @@ export interface RootProps {
    */
   disabled?: boolean
   /**
-   * The v-model:editingValue of the editable. The item being edited, or `null`. A single field uses `""`.
+   * The item being edited, or `null`. A single field uses `""`.
    */
   editingValue?: string | null
   /**

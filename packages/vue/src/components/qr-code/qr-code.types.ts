@@ -20,7 +20,7 @@ export interface RootProps {
    * finder and finder dot parts, so they can be styled on their own.
    * @default "merged"
    */
-  finderMode?: qrcode.Props['finderMode']
+  finderMode?: qrcode.FinderMode
   /**
    * The unique identifier of the machine.
    */
@@ -40,7 +40,7 @@ export interface RootProps {
   /**
    * The shapes of the data modules and the corner markers.
    */
-  shape?: qrcode.Props['shape']
+  shape?: qrcode.QrCodeShapes
 }
 
 export type RootEmits = {

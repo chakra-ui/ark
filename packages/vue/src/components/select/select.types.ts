@@ -55,7 +55,7 @@ export interface RootProps<T extends CollectionItem> {
   /**
    * The element to focus when the select closes. Return `null` to focus the trigger.
    */
-  finalFocusEl?: () => HTMLElement | null
+  finalFocusEl?: false | (() => HTMLElement | null)
   /**
    * The associate form of the underlying select.
    */
@@ -88,7 +88,7 @@ export interface RootProps<T extends CollectionItem> {
    * Element to receive focus when the select is opened. Defaults to the first
    * tabbable element inside the content (typically the list). Return `false` to skip moving focus.
    */
-  initialFocusEl?: (() => HTMLElement | null | false) | null
+  initialFocusEl?: false | (() => HTMLElement | null | false) | null
   /**
    * Whether the select is invalid
    */

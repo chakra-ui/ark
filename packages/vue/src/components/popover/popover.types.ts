@@ -12,8 +12,8 @@ export interface RootProps {
    */
   defaultTriggerValue?: string | null
   /**
-   * Whether the user can dismiss the popover with Escape or an outside press. A function is asked on each attempt
-   * with its `reason`; return `false` to keep it open.
+   * Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each
+   * attempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes.
    * @default true
    */
   dismissable?: popover.Dismissable
@@ -21,7 +21,7 @@ export interface RootProps {
    * The element to focus when the popover closes. Set `false` to leave focus where it is, or return `null` to focus
    * the trigger.
    */
-  finalFocusEl?: false | (() => HTMLElement | null)
+  finalFocusEl?: false | (() => import('@zag-js/types').MaybeElement)
   /**
    * The unique identifier of the machine.
    */
@@ -52,11 +52,7 @@ export interface RootProps {
    * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
    */
   parentId?: string | null
-  /**
-   * Returns the persistent elements that:
-   * - should not have pointer-events disabled
-   * - should not trigger the dismiss event
-   */
+  /** Elements that keep pointer events and don't trigger a dismiss. */
   persistentElements?: (() => Element | null)[]
   /**
    * The user provided options used to position the popover content

@@ -122,7 +122,7 @@ export interface RootProps {
    */
   smallStep?: number
   /**
-   * Whether values snap to step multiples when scrubbing.
+   * Whether stepping snaps the value to a multiple of `step`, counted from `min`.
    * @default false
    */
   snapOnStep?: boolean

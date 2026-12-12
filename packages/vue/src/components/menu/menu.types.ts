@@ -42,8 +42,8 @@ export interface RootProps {
    */
   defaultTriggerValue?: string | null
   /**
-   * Whether the user can dismiss the menu with Escape or an outside press. A function is asked on each attempt with
-   * its `reason`; return `false` to keep it open.
+   * Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each
+   * attempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes.
    * @default true
    */
   dismissable?: menu.Dismissable
@@ -97,9 +97,7 @@ export interface RootProps {
    * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
    */
   parentId?: string | null
-  /**
-   * Elements that keep pointer events and don't trigger a dismiss.
-   */
+  /** Elements that keep pointer events and don't trigger a dismiss. */
   persistentElements?: (() => Element | null)[]
   /**
    * The type of popup the trigger opens.

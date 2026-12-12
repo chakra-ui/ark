@@ -87,9 +87,15 @@ export interface RootProps {
    */
   modelValue?: string[]
   /**
-   * The name attribute for the input. Useful for form submissions
+   * The `name` each tag submits under. Render one `getHiddenInputProps({ value })` per tag.
    */
   name?: string
+  /**
+   * Function to normalize a tag before it's validated and added, such as trimming or lowercasing it.
+   * @default (value) => value.trim()
+   * @example (value) => value.toLowerCase().trim()
+   */
+  normalizeValue?: (value: string) => string
   /**
    * The placeholder text for the input
    */
@@ -102,13 +108,6 @@ export interface RootProps {
    * Whether the tags input is required
    */
   required?: boolean
-  /**
-   * Function to normalize the tag value before adding.
-   * Useful for trimming whitespace, normalizing case, or stripping special characters.
-   * @default (value) => value.trim()
-   * @example (value) => value.toLowerCase().trim()
-   */
-  normalizeValue?: (value: string) => string
   /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */
@@ -130,8 +129,7 @@ export type RootEmits = {
    */
   inputValueChange: [details: tagsInput.InputValueChangeDetails]
   /**
-   * Function called when a press or focus happens outside, before the input blurs.
-   * Call `preventDefault()` to keep it focused.
+   * Called when a press or focus happens outside, before the input blurs. Call `preventDefault()` to keep it focused.
    */
   interactOutside: [details: tagsInput.InteractOutsideDetails]
   /**

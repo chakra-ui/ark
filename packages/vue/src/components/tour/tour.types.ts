@@ -2,8 +2,8 @@ import type * as tour from '@zag-js/tour'
 
 export interface RootProps {
   /**
-   * Whether the user can dismiss the tour with Escape or an outside press. A function is asked on each attempt with
-   * its `reason` and `target`; return `false` to keep it open.
+   * Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each
+   * attempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes.
    * @default true
    */
   dismissable?: tour.Dismissable
@@ -44,6 +44,12 @@ export interface RootProps {
    * The steps of the tour
    */
   steps?: tour.StepDetails[]
+  /**
+   * How long to wait, in milliseconds, for a step's target to appear before the tour
+   * ends with the `not-found` status. Pass `Infinity` to wait indefinitely.
+   * @default 3000
+   */
+  targetTimeout?: number
   /**
    * The translations for the tour
    */
