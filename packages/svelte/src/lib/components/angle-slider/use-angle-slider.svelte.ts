@@ -5,7 +5,7 @@ import * as angleSlider from '@zag-js/angle-slider'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 
-export interface UseAngleSliderProps extends Omit<angleSlider.Props, 'dir' | 'getRootNode'> {}
+export interface UseAngleSliderProps extends Omit<angleSlider.Props, 'dir' | 'field' | 'getRootNode'> {}
 export interface UseAngleSliderReturn extends Accessor<angleSlider.Api<PropTypes>> {}
 
 export const useAngleSlider = (props: MaybeFunction<UseAngleSliderProps>) => {
