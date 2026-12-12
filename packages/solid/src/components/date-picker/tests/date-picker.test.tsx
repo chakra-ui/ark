@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { ComponentUnderTest } from './basic.tsx'
+import { DatePickerWithField } from './field.tsx'
 import { MonthPicker } from '../examples/month-picker.tsx'
 import { YearPicker } from '../examples/year-picker.tsx'
 
@@ -80,5 +81,49 @@ describe('Date Picker / table cells', () => {
       expect(trigger.getAttribute('data-value')).toMatch(/^\d{4}$/)
       expect(trigger).toHaveAttribute('aria-label', trigger.getAttribute('data-value'))
     }
+  })
+})
+
+describe('Date Picker / Field', () => {
+  it('should name both range inputs with the field label', async () => {
+    render(() => <DatePickerWithField />)
+    await waitFor(() => expect(screen.getAllByRole('textbox', { name: 'Trip dates' })).toHaveLength(2))
+  })
+
+  it('should describe both range inputs with the helper and error text', async () => {
+    render(() => <DatePickerWithField invalid />)
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) {
+        expect(input).toHaveAccessibleDescription('Additional Info Error Info')
+      }
+    })
+  })
+
+  it('should mark both inputs as invalid', async () => {
+    render(() => <DatePickerWithField invalid />)
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) expect(input).toHaveAttribute('aria-invalid', 'true')
+    })
+  })
+
+  it('should disable both inputs', async () => {
+    render(() => <DatePickerWithField disabled />)
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) expect(input).toBeDisabled()
+    })
+  })
+
+  it('should set both inputs as required', async () => {
+    render(() => <DatePickerWithField required />)
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) expect(input).toBeRequired()
+    })
+  })
+
+  it('should set both inputs as readonly', async () => {
+    render(() => <DatePickerWithField readOnly />)
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) expect(input).toHaveAttribute('readonly')
+    })
   })
 })

@@ -1,6 +1,7 @@
 import user from '@testing-library/user-event'
 import { render, screen, waitFor } from '@testing-library/vue'
 import ComponentUnderTest from './date-picker.test.vue'
+import DatePickerWithField from './field.test.vue'
 import MonthPicker from '../examples/month-picker.vue'
 import YearPicker from '../examples/year-picker.vue'
 
@@ -77,5 +78,49 @@ describe('Date Picker / table cells', () => {
       expect(trigger.getAttribute('data-value')).toMatch(/^\d{4}$/)
       expect(trigger).toHaveAttribute('aria-label', trigger.getAttribute('data-value'))
     }
+  })
+})
+
+describe('Date Picker / Field', () => {
+  it('should name both range inputs with the field label', async () => {
+    render(DatePickerWithField)
+    await waitFor(() => expect(screen.getAllByRole('textbox', { name: 'Trip dates' })).toHaveLength(2))
+  })
+
+  it('should describe both range inputs with the helper and error text', async () => {
+    render(DatePickerWithField, { props: { invalid: true } })
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) {
+        expect(input).toHaveAccessibleDescription('Additional Info Error Info')
+      }
+    })
+  })
+
+  it('should mark both inputs as invalid', async () => {
+    render(DatePickerWithField, { props: { invalid: true } })
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) expect(input).toHaveAttribute('aria-invalid', 'true')
+    })
+  })
+
+  it('should disable both inputs', async () => {
+    render(DatePickerWithField, { props: { disabled: true } })
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) expect(input).toBeDisabled()
+    })
+  })
+
+  it('should set both inputs as required', async () => {
+    render(DatePickerWithField, { props: { required: true } })
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) expect(input).toBeRequired()
+    })
+  })
+
+  it('should set both inputs as readonly', async () => {
+    render(DatePickerWithField, { props: { readOnly: true } })
+    await waitFor(() => {
+      for (const input of screen.getAllByRole('textbox')) expect(input).toHaveAttribute('readonly')
+    })
   })
 })
