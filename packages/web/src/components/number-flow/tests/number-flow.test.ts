@@ -72,7 +72,7 @@ test('number flow renders the initial timer value in place and rolls on change',
   expect(minutes).toHaveAttribute('data-state', 'idle')
   expect(seconds).toHaveAttribute('data-state', 'idle')
   minutes.value = 4
-  await waitFor(() => expect(minutes).toHaveAttribute('data-state', 'rolling'))
+  await waitFor(() => expect(minutes).toHaveAttribute('data-state', 'spinning'))
 })
 
 test('pricing switches the price and caption with the billing period', async () => {
@@ -143,7 +143,7 @@ test('the update button sets a new total', async () => {
 
 test('composition templates match signs, percent and compact symbols, and skip empty templates', async () => {
   document.body.innerHTML = /* html */ `
-    <ark-number-flow default-value="-1234.5">
+    <ark-number-flow value="-1234.5">
       <ark-number-flow-segments>
         <template></template>
         <template type="minusSign plusSign"><ark-number-flow-symbol class="sign"></ark-number-flow-symbol></template>

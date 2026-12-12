@@ -41,7 +41,6 @@ export const Trend = () => {
       </div>
       <NumberFlow.Root
         value={price}
-        trend={true}
         formatOptions={{ style: 'currency', currency: 'USD' }}
         className={`${styles.Root} ${styles.Display} ${styles.Trend}`}
       >

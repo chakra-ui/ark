@@ -31,7 +31,6 @@ export const Pricing = () => {
       <div className={styles.Price}>
         <NumberFlow.Root
           value={prices[billing]}
-          trend={true}
           formatOptions={{ style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger' }}
           className={styles.Root}
         >

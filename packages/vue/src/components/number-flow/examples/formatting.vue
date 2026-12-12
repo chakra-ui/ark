@@ -22,11 +22,7 @@ const shuffle = () => {
     <div :class="styles.Grid">
       <div :class="styles.Stat">
         <span :class="styles.Label">Revenue</span>
-        <NumberFlow.Root
-          v-model="revenue"
-          :format-options="{ style: 'currency', currency: 'USD' }"
-          :class="styles.Root"
-        >
+        <NumberFlow.Root :value="revenue" :format-options="{ style: 'currency', currency: 'USD' }" :class="styles.Root">
           <NumberFlow.Segments />
           <NumberFlow.HiddenValueText />
         </NumberFlow.Root>
@@ -34,7 +30,7 @@ const shuffle = () => {
       <div :class="styles.Stat">
         <span :class="styles.Label">Growth</span>
         <NumberFlow.Root
-          v-model="growth"
+          :value="growth"
           :format-options="{ style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' }"
           :class="[styles.Root, styles.Trend]"
         >
@@ -45,7 +41,7 @@ const shuffle = () => {
       <div :class="styles.Stat">
         <span :class="styles.Label">Visitors</span>
         <NumberFlow.Root
-          v-model="visitors"
+          :value="visitors"
           :format-options="{ notation: 'compact', maximumFractionDigits: 1 }"
           :class="styles.Root"
         >

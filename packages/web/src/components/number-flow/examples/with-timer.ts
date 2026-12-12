@@ -12,7 +12,7 @@ const icon = (node: typeof Play) => createElement(node, { 'aria-hidden': 'true' 
 const startMs = 5 * 60 * 1000
 
 const flow = (unit: string, value: number) => /* html */ `
-  <ark-number-flow class="${styles.Root}" data-unit="${unit}" default-value="${value}" trend="-1">
+  <ark-number-flow class="${styles.Root}" data-unit="${unit}" value="${value}" spin-mode="decreasing">
     <ark-number-flow-segments></ark-number-flow-segments>
   </ark-number-flow>`
 
@@ -53,6 +53,6 @@ export function mount(root: HTMLElement) {
   }
 
   timer.addEventListener('tick', sync)
-  root.querySelector('ark-timer-control')!.addEventListener('click', () => queueMicrotask(sync))
+  root.querySelector('ark-timer-control')!.addEventListener('click', () => setTimeout(sync))
   timer.ready.then(sync)
 }

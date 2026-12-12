@@ -15,23 +15,18 @@ const splitRootProps = createSplitProps<UseNumberFlowProps>()
 
 export const NumberFlowRoot = forwardRef<HTMLSpanElement, NumberFlowRootProps>((props, ref) => {
   const [useNumberFlowProps, localProps] = splitRootProps(props, [
-    'continuous',
-    'defaultValue',
+    'aria-live',
     'formatOptions',
     'id',
     'ids',
-    'live',
     'locale',
-    'onAnimationComplete',
-    'onAnimationStart',
-    'onValueChange',
+    'onSpinEnd',
+    'onSpinStart',
     'prefix',
-    'respectMotionPreference',
+    'spinMode',
     'spinTiming',
-    'stagger',
     'suffix',
     'transformTiming',
-    'trend',
     'value',
   ])
 

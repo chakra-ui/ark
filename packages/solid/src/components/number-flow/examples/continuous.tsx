@@ -9,7 +9,7 @@ export const Continuous = () => {
   return (
     <div class={styles.Card}>
       <span class={styles.Label}>Points</span>
-      <NumberFlow.Root value={value()} continuous={true} class={`${styles.Root} ${styles.Display}`}>
+      <NumberFlow.Root value={value()} spinMode="continuous" class={`${styles.Root} ${styles.Display}`}>
         <NumberFlow.Segments />
         <NumberFlow.HiddenValueText />
       </NumberFlow.Root>

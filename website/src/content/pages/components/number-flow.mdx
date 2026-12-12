@@ -41,7 +41,7 @@ to compose the parts yourself:
 
 ### Basic
 
-The number rolls to `value` whenever it changes. Use `defaultValue` to let the component own the value.
+The number rolls to `value` whenever it changes. Keep the value in your own state and pass it in.
 
 <Example id="basic" />
 
@@ -54,7 +54,7 @@ digits roll. Signs, separators and currency symbols swap in place.
 
 ### Pricing
 
-Set `trend` so every digit rolls in the direction the price moved.
+By default every digit rolls in the direction the price moved, so a higher price rolls up.
 
 <Example id="pricing" />
 
@@ -66,15 +66,16 @@ The root carries `data-trend` (`up`, `down` or `none`) during the roll. Use it t
 
 ### Continuous
 
-Each digit takes its shortest path by default, so `9` to `0` rolls forward one step. Set `continuous` to spin through
-every value in between, so `120` to `245` reads as counting rather than a cut.
+`spinMode` sets how each digit travels. `auto` (the default) rolls every digit the way the value moved, `shorter` takes
+each digit's shortest path, and `increasing` or `decreasing` always roll one way. Set `spinMode="continuous"` to spin
+through every value in between, so `120` to `245` reads as counting rather than a cut.
 
 <Example id="continuous" />
 
 ### Timing
 
 `spinTiming` controls the roll and `transformTiming` controls digits entering and leaving. Both take CSS `duration` and
-`easing`. `stagger` delays each digit behind the previous one.
+`easing`. `spinTiming.stagger` delays each digit behind the previous one.
 
 <Example id="timing" />
 
@@ -102,20 +103,22 @@ currency sign separately. `Segments` keys every segment, so digits keep rolling 
 ### With Timer
 
 Pair `NumberFlow` with the [Timer](/docs/components/timer) for a rolling countdown. Read the time from `useTimer`.
-Render one `NumberFlow.Root` per unit with `minimumIntegerDigits: 2`, and set `trend={-1}` so digits roll down.
+Render one `NumberFlow.Root` per unit with `minimumIntegerDigits: 2`, and set `spinMode="decreasing"` so digits roll
+down.
 
 <Example id="with-timer" />
 
 ### Live Announcements
 
-Set `live` to announce changes to screen readers. `HiddenValueText` announces the value once the roll settles, so a fast
-counter is read once, not per step.
+Set `aria-live` to `polite` or `assertive` to announce changes to screen readers. `HiddenValueText` announces the value
+once the roll settles, so a fast counter is read once, not per step.
 
 <Example id="live" />
 
 ### Root Provider
 
-Use the `useNumberFlow` hook with `RootProvider` to read the value and call `setValue` from outside.
+Use the `useNumberFlow` hook with `RootProvider` to read the number's state from outside. Keep the value in your own
+state and pass it to `useNumberFlow`.
 
 <Example id="root-provider" />
 
@@ -142,7 +145,7 @@ handle typography and color.
 
 Use a font with tabular figures. Proportional digits change width as they roll and make the number jitter.
 
-The root exposes `data-state` (`idle` or `rolling`), `data-trend` and `data-reduced-motion`. Digits carry `data-place`.
+The root exposes `data-state` (`idle` or `spinning`), `data-trend` and `data-reduced-motion`. Digits carry `data-place`.
 Symbols carry `data-type` with their `Intl.NumberFormat` part type, such as `currency` or `group`.
 
 <FrameworkOnly framework="web">
@@ -150,10 +153,11 @@ Symbols carry `data-type` with their `Intl.NumberFormat` part type, such as `cur
 ### Web Components
 
 In `@ark-ui/web`, `<ark-number-flow-segments>` renders digits and symbols itself, with no render function. Style them
-with the data attributes above. `formatOptions` is a property. Writing the `value` property rolls the number.
+with the data attributes above. `formatOptions` is a property. Writing the `value` property rolls the number. Set the
+`live` attribute to `polite` or `assertive` for live announcements.
 
 ```html
-<ark-number-flow default-value="1248" trend="-1">
+<ark-number-flow value="1248" spin-mode="decreasing">
   <ark-number-flow-segments></ark-number-flow-segments>
   <ark-number-flow-value-text></ark-number-flow-value-text>
 </ark-number-flow>
@@ -174,11 +178,10 @@ flow.value = 1299
 By default the root has `role="img"` and an `aria-label` with the formatted value, so assistive technology reads the
 number, not the cells. `HiddenValueText` is visually hidden and silent.
 
-With `live`, the root drops its role and `HiddenValueText` becomes a polite status region with the settled value. Always
-render `HiddenValueText` with `live`. Without it, nothing is announced.
+With `aria-live`, the root drops its role and `HiddenValueText` becomes a live region with the settled value. Always
+render `HiddenValueText` with `aria-live`. Without it, nothing is announced.
 
-With reduced motion preferred, the number snaps to its new value. Set `respectMotionPreference` to `false` to roll
-anyway.
+With reduced motion preferred, the number always snaps to its new value.
 
 ## API Reference
 

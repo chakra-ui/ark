@@ -31,7 +31,6 @@
   <div class={styles.Price}>
     <NumberFlow.Root
       value={prices[billing]}
-      trend={true}
       formatOptions={{ style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger' }}
       class={styles.Root}
     >

@@ -33,7 +33,6 @@ const price = computed(() => prices[billing.value])
     <div :class="styles.Price">
       <NumberFlow.Root
         :model-value="price"
-        :trend="true"
         :format-options="{ style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger' }"
         :class="styles.Root"
       >

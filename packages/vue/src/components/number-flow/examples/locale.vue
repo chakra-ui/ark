@@ -19,7 +19,7 @@ const value = ref(1_234_567.89)
     <div :class="styles.Grid">
       <div v-for="item in locales" :key="item.locale" :class="styles.Stat">
         <span :class="styles.Label">{{ item.label }}</span>
-        <NumberFlow.Root v-model="value" :locale="item.locale" :class="styles.Root">
+        <NumberFlow.Root :value="value" :locale="item.locale" :class="styles.Root">
           <NumberFlow.Segments />
           <NumberFlow.HiddenValueText />
         </NumberFlow.Root>

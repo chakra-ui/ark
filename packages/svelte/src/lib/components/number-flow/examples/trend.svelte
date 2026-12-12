@@ -39,7 +39,6 @@
   </div>
   <NumberFlow.Root
     value={price}
-    trend={true}
     formatOptions={{ style: 'currency', currency: 'USD' }}
     class={`${styles.Root} ${styles.Display} ${styles.Trend}`}
   >

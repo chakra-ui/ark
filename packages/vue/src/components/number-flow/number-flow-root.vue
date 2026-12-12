@@ -1,6 +1,5 @@
 <script lang="ts">
 import type { HTMLAttributes } from 'vue'
-import type { BooleanDefaults } from '../../types.ts'
 import type { PolymorphicProps } from '../factory.ts'
 import type { RootEmits, RootProps } from './number-flow.types.ts'
 
@@ -21,12 +20,7 @@ import { useNumberFlow } from './use-number-flow.ts'
 import { NumberFlowProvider } from './use-number-flow-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
-const props = withDefaults(defineProps<NumberFlowRootProps>(), {
-  continuous: undefined,
-  trend: undefined,
-  respectMotionPreference: undefined,
-  live: undefined,
-} satisfies BooleanDefaults<RootProps>)
+const props = defineProps<NumberFlowRootProps>()
 
 const emits = defineEmits<NumberFlowRootEmits>()
 

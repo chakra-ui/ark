@@ -11,8 +11,7 @@ export const Timing = () => {
       <span class={styles.Label}>Downloads</span>
       <NumberFlow.Root
         value={value()}
-        stagger="60ms"
-        spinTiming={{ duration: '1400ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+        spinTiming={{ duration: '1400ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)', stagger: '60ms' }}
         transformTiming={{ duration: '700ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
         class={`${styles.Root} ${styles.Display}`}
       >
