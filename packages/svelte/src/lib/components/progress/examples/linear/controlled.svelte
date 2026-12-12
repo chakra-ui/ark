@@ -8,7 +8,7 @@
 
 <div class="stack">
   <button class={button.Root} onclick={() => (value = 50)}>Set to 50</button>
-  <Progress.Root class={styles.Root} bind:value>
+  <Progress.Root class={styles.Root} {value}>
     <Progress.Label class={styles.Label}>Label</Progress.Label>
     <Progress.ValueText class={styles.ValueText} />
     <Progress.Track class={styles.Track}>
