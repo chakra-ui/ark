@@ -7,7 +7,7 @@ import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import { useFieldContext } from '../field/index.ts'
 import { useCheckboxGroupContext } from './use-checkbox-group-context.ts'
 
-export interface UseCheckboxProps extends Omit<checkbox.Props, 'dir' | 'getRootNode'> {}
+export interface UseCheckboxProps extends Omit<checkbox.Props, 'dir' | 'field' | 'getRootNode'> {}
 
 export interface UseCheckboxReturn extends Accessor<checkbox.Api<PropTypes>> {}
 
@@ -30,6 +30,7 @@ export const useCheckbox = (props: MaybeFunction<UseCheckboxProps>): UseCheckbox
       readOnly: field?.()?.readOnly,
       invalid: field?.()?.invalid,
       required: field?.()?.required,
+      field: field?.(),
       getRootNode: env().getRootNode,
       ...localProps,
       id: resolvedProps.id,
