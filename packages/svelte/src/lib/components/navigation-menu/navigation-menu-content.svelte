@@ -42,14 +42,14 @@
     mergeProps(navigationMenu().getContentProps(contentProps), presence().getPresenceProps(), localProps),
   )
 
-  const viewportNode = $derived(navigationMenu().isViewportRendered ? navigationMenu().getViewportNode() : null)
+  const viewportNode = $derived(navigationMenu().hasViewport ? navigationMenu().getViewportNode() : null)
 
   function setNode(node: Element | null) {
     presence().setNode(node)
   }
 </script>
 
-{#if navigationMenu().isViewportRendered && viewportNode}
+{#if navigationMenu().hasViewport && viewportNode}
   <div {...navigationMenu().getViewportProxyProps(contentProps)}></div>
   <div {...navigationMenu().getTriggerProxyProps(contentProps)}></div>
   <Portal container={viewportNode}>

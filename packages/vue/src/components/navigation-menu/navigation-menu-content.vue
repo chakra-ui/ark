@@ -43,14 +43,14 @@ const mergedProps = computed(() =>
   mergeProps({ ...attrs }, api.value.getContentProps(contentProps.value), presence.value.presenceProps),
 )
 
-const viewportNode = computed(() => (api.value.isViewportRendered ? api.value.getViewportNode() : null))
-const isViewportRendered = computed(() => api.value.isViewportRendered)
+const viewportNode = computed(() => (api.value.hasViewport ? api.value.getViewportNode() : null))
+const hasViewport = computed(() => api.value.hasViewport)
 
 useForwardExpose()
 </script>
 
 <template>
-  <template v-if="isViewportRendered && viewportNode">
+  <template v-if="hasViewport && viewportNode">
     <div v-bind="api.getViewportProxyProps(contentProps)" />
     <div v-bind="api.getTriggerProxyProps(contentProps)" />
     <Teleport :to="viewportNode">

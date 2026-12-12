@@ -93,7 +93,7 @@ export const NavigationMenuViewport = definePresencePart<navigationMenu.Api, nav
 const proxies = new WeakMap<HTMLElement, [HTMLElement, HTMLElement]>()
 
 const moveIntoViewport = (api: navigationMenu.Api, el: HTMLElement, id: string) => {
-  const viewport = api.isViewportRendered ? api.getViewportNode() : null
+  const viewport = api.hasViewport ? api.getViewportNode() : null
   if (!viewport) return
   const value = contentValueOf(el)
   let pair = proxies.get(el)

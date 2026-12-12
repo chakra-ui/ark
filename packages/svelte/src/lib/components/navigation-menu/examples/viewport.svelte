@@ -40,7 +40,7 @@
 </script>
 
 <div class={styles.Frame}>
-  <NavigationMenu.Root class={styles.Root}>
+  <NavigationMenu.Root class={styles.Root} positioning={{ gutter: 10 }}>
     <NavigationMenu.List class={styles.List}>
       <NavigationMenu.Item class={styles.Item} value="overview">
         <NavigationMenu.Trigger class={styles.Trigger}>
