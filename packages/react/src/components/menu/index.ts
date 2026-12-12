@@ -1,9 +1,9 @@
 export type {
-  FocusOutsideEvent as MenuFocusOutsideEvent,
+  DismissDetails as MenuDismissDetails,
+  Dismissable as MenuDismissable,
   HighlightChangeDetails as MenuHighlightChangeDetails,
-  InteractOutsideEvent as MenuInteractOutsideEvent,
   OpenChangeDetails as MenuOpenChangeDetails,
-  PointerDownOutsideEvent as MenuPointerDownOutsideEvent,
+  OpenChangeReason as MenuOpenChangeReason,
   SelectionDetails as MenuSelectionDetails,
   TriggerValueChangeDetails as MenuTriggerValueChangeDetails,
 } from '@zag-js/menu'

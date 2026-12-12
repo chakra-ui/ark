@@ -5,7 +5,16 @@ import { definePresenceRoot } from '../../utils/presence.js'
 import { collection, link, menubarOf, root, submenus } from './shared.js'
 
 definePresenceRoot<menu.Api>({
-  properties: ['scrollToIndexFn', 'initialFocusEl', 'finalFocusEl', 'navigate', 'ids', 'positioning'],
+  properties: [
+    'scrollToIndexFn',
+    'initialFocusEl',
+    'finalFocusEl',
+    'navigate',
+    'ids',
+    'positioning',
+    'dismissable',
+    'persistentElements',
+  ],
   ownProperties: ['collection'],
   propertyChanged: (el, name) => {
     if (name === 'collection') collection.update(el)
@@ -22,6 +31,8 @@ definePresenceRoot<menu.Api>({
     'close-on-select',
     'typeahead',
     'popup-type',
+    'modal',
+    'dismissable',
     ...positioningAttributes,
   ],
   state: {
@@ -35,6 +46,8 @@ definePresenceRoot<menu.Api>({
     popupType: str<menu.Props['popupType'] & string>(el, 'popup-type'),
     defaultOpen: el.hasAttribute('default-open'),
     loopFocus: el.hasAttribute('loop-focus'),
+    modal: el.hasAttribute('modal'),
+    dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
     closeOnSelect: el.getAttribute('close-on-select') !== 'false',
     typeahead: el.getAttribute('typeahead') !== 'false',
     positioning: positioning(el),
@@ -46,11 +59,6 @@ definePresenceRoot<menu.Api>({
     onSelect: 'itemselect',
     onOpenChange: 'openchange',
     onTriggerValueChange: 'triggervaluechange',
-    onEscapeKeyDown: 'escapekeydown',
-    onRequestDismiss: 'requestdismiss',
-    onPointerDownOutside: 'pointerdownoutside',
-    onFocusOutside: 'focusoutside',
-    onInteractOutside: 'interactoutside',
   },
   setup: (el) => collection.setup(el),
   started: link,

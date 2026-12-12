@@ -9,7 +9,9 @@ const props = withDefaults(defineProps<MenuRootProps>(), {
   autoHighlight: undefined,
   closeOnSelect: undefined,
   defaultOpen: undefined,
+  dismissable: undefined,
   loopFocus: undefined,
+  modal: undefined,
   open: undefined,
   typeahead: undefined,
 })
