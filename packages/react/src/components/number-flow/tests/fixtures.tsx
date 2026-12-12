@@ -14,20 +14,21 @@ export const Controlled = () => {
   )
 }
 export const Provider = (props: UseNumberFlowProps) => {
-  const numberFlow = useNumberFlow(props)
+  const [value, setValue] = useState(props.value)
+  const numberFlow = useNumberFlow({ ...props, value })
   return (
     <>
       <NumberFlow.RootProvider value={numberFlow}>
         <NumberFlow.Segments />
         <NumberFlow.HiddenValueText />
       </NumberFlow.RootProvider>
-      <button onClick={() => numberFlow.setValue(13.5)}>Update</button>
+      <button onClick={() => setValue(13.5)}>Update</button>
     </>
   )
 }
 
 export const CustomSegments = () => (
-  <NumberFlow.Root defaultValue={1234.5} locale="en-US">
+  <NumberFlow.Root value={1234.5} locale="en-US">
     <NumberFlow.Segments>
       {(segment) =>
         segment.kind === 'digit' ? (

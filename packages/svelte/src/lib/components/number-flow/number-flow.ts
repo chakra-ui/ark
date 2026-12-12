@@ -1,8 +1,9 @@
 export type {
-  AnimationDetails,
-  ValueChangeDetails,
+  AriaLive,
+  SpinDetails,
+  SpinMode,
+  SpinTimingOptions,
   TimingOptions,
-  Trend,
   Segment,
   DigitSegment,
   SymbolSegment,

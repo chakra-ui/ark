@@ -6,12 +6,7 @@ import type { EmitFn, Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
 import type { RootEmits } from './number-flow.types.ts'
 
-export interface UseNumberFlowProps extends Optional<Omit<numberFlow.Props, 'dir' | 'getRootNode'>, 'id'> {
-  /**
-   * The v-model value of the number flow
-   */
-  modelValue?: numberFlow.Props['value']
-}
+export interface UseNumberFlowProps extends Optional<Omit<numberFlow.Props, 'dir' | 'getRootNode'>, 'id'> {}
 export interface UseNumberFlowReturn extends ComputedRef<numberFlow.Api<PropTypes>> {}
 
 export const useNumberFlow = (
@@ -29,21 +24,15 @@ export const useNumberFlow = (
       id,
       dir: locale.value.dir,
       locale: locale.value.locale,
-      value: localeProps.modelValue,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),
-      onValueChange: (details) => {
-        emit?.('valueChange', details)
-        emit?.('update:modelValue', details.value)
-        localeProps.onValueChange?.(details)
+      onSpinStart: (details) => {
+        emit?.('spinStart', details)
+        localeProps.onSpinStart?.(details)
       },
-      onAnimationStart: (details) => {
-        emit?.('animationStart', details)
-        localeProps.onAnimationStart?.(details)
-      },
-      onAnimationComplete: (details) => {
-        emit?.('animationComplete', details)
-        localeProps.onAnimationComplete?.(details)
+      onSpinEnd: (details) => {
+        emit?.('spinEnd', details)
+        localeProps.onSpinEnd?.(details)
       },
     }
   })

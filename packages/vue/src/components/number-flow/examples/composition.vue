@@ -11,7 +11,7 @@ const value = ref(1299.99)
   <div :class="styles.Card">
     <span :class="styles.Label">Total due</span>
     <NumberFlow.Root
-      v-model="value"
+      :value="value"
       :format-options="{ style: 'currency', currency: 'USD' }"
       :class="[styles.Root, styles.Display]"
     >

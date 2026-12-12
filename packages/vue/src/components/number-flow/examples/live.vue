@@ -10,7 +10,7 @@ const value = ref(3)
 <template>
   <div :class="styles.Card">
     <span :class="styles.Label">Items in cart</span>
-    <NumberFlow.Root v-model="value" :live="true" :class="[styles.Root, styles.Display]">
+    <NumberFlow.Root :value="value" aria-live="polite" :class="[styles.Root, styles.Display]">
       <NumberFlow.Segments />
       <NumberFlow.HiddenValueText />
     </NumberFlow.Root>

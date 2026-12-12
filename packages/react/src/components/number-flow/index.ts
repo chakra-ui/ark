@@ -1,8 +1,9 @@
 export type {
-  AnimationDetails as NumberFlowAnimationDetails,
-  ValueChangeDetails as NumberFlowValueChangeDetails,
+  AriaLive as NumberFlowAriaLive,
+  SpinDetails as NumberFlowSpinDetails,
+  SpinMode as NumberFlowSpinMode,
+  SpinTimingOptions as NumberFlowSpinTimingOptions,
   TimingOptions as NumberFlowTimingOptions,
-  Trend as NumberFlowTrend,
   Segment as NumberFlowSegment,
   DigitSegment as NumberFlowDigitSegment,
   SymbolSegment as NumberFlowSymbolSegment,

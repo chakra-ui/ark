@@ -11,7 +11,7 @@ const value = ref(1248)
 <template>
   <div :class="styles.Card">
     <span :class="styles.Label">Followers</span>
-    <NumberFlow.Root v-model="value" :class="[styles.Root, styles.Display]">
+    <NumberFlow.Root :value="value" :class="[styles.Root, styles.Display]">
       <NumberFlow.Segments />
       <NumberFlow.HiddenValueText />
     </NumberFlow.Root>

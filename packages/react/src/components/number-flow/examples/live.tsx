@@ -9,7 +9,7 @@ export const Live = () => {
   return (
     <div className={styles.Card}>
       <span className={styles.Label}>Items in cart</span>
-      <NumberFlow.Root value={value} live={true} className={`${styles.Root} ${styles.Display}`}>
+      <NumberFlow.Root value={value} aria-live="polite" className={`${styles.Root} ${styles.Display}`}>
         <NumberFlow.Segments />
         <NumberFlow.HiddenValueText />
       </NumberFlow.Root>

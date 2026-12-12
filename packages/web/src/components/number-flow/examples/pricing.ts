@@ -25,7 +25,7 @@ export function mount(root: HTMLElement) {
       </div>
     </div>
     <div class="${styles.Price}">
-      <ark-number-flow class="${styles.Root}" value="${prices.monthly}" trend="true">
+      <ark-number-flow class="${styles.Root}" value="${prices.monthly}">
         <ark-number-flow-segments></ark-number-flow-segments>
         <ark-number-flow-value-text></ark-number-flow-value-text>
       </ark-number-flow>

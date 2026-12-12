@@ -9,21 +9,21 @@ export function mount(root: HTMLElement) {
     <div class="${styles.Grid}">
       <div class="${styles.Stat}">
         <span class="${styles.Label}">Revenue</span>
-        <ark-number-flow class="${styles.Root}" default-value="48250.75">
+        <ark-number-flow class="${styles.Root}" value="48250.75">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>
       </div>
       <div class="${styles.Stat}">
         <span class="${styles.Label}">Growth</span>
-        <ark-number-flow class="${styles.Root} ${styles.Trend}" default-value="0.124">
+        <ark-number-flow class="${styles.Root} ${styles.Trend}" value="0.124">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>
       </div>
       <div class="${styles.Stat}">
         <span class="${styles.Label}">Visitors</span>
-        <ark-number-flow class="${styles.Root}" default-value="1284000">
+        <ark-number-flow class="${styles.Root}" value="1284000">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>

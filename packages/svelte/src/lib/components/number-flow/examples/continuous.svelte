@@ -8,7 +8,7 @@
 
 <div class={styles.Card}>
   <span class={styles.Label}>Points</span>
-  <NumberFlow.Root {value} continuous={true} class={`${styles.Root} ${styles.Display}`}>
+  <NumberFlow.Root {value} spinMode="continuous" class={`${styles.Root} ${styles.Display}`}>
     <NumberFlow.Segments />
     <NumberFlow.HiddenValueText />
   </NumberFlow.Root>

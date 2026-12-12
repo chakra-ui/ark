@@ -7,7 +7,7 @@ export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
   <div class="${styles.Card}">
     <span class="${styles.Label}">Items in cart</span>
-    <ark-number-flow class="${styles.Root} ${styles.Display}" default-value="3" live>
+    <ark-number-flow class="${styles.Root} ${styles.Display}" value="3" live="polite">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>
