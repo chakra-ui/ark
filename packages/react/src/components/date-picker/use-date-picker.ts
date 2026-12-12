@@ -6,7 +6,7 @@ import { useId } from 'react'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
 import type { Optional } from '../../types.ts'
 
-export interface UseDatePickerProps extends Optional<Omit<datePicker.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseDatePickerProps extends Optional<Omit<datePicker.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 
 export interface UseDatePickerReturn extends datePicker.Api<PropTypes> {}
 

@@ -28,6 +28,8 @@ import { useDatePicker } from './use-date-picker.ts'
 import { DatePickerProvider } from './use-date-picker-context.ts'
 
 const props = withDefaults(defineProps<DatePickerRootProps>(), {
+  allowOutsideDaySelection: undefined,
+  allowUnavailableInRange: undefined,
   closeOnSelect: undefined,
   defaultOpen: undefined,
   disabled: undefined,
@@ -36,7 +38,6 @@ const props = withDefaults(defineProps<DatePickerRootProps>(), {
   invalid: undefined,
   open: undefined,
   openOnClick: undefined,
-  outsideDaySelectable: undefined,
   readOnly: undefined,
   required: undefined,
   showWeekNumbers: undefined,

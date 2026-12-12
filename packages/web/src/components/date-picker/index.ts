@@ -33,12 +33,12 @@ import type {
   DatePickerWeekNumberHeaderCell,
 } from './parts.js'
 
-export type { Api as DatePickerApi } from '@zag-js/date-picker'
+export type { Api as DatePickerApi, OpenChangeReason as DatePickerOpenChangeReason } from '@zag-js/date-picker'
 export interface DatePickerElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'translations' | 'positioning'>,
+    Pick<Props, 'ids' | 'translations' | 'positioning' | 'unavailable'>,
     StateProperties<Props, 'open'> {
   value: string[]
   view: DateView
