@@ -34,10 +34,6 @@ export function useSteps(props: MaybeRefOrGetter<UseStepsProps>, emit?: EmitFn<R
         emit?.('update:modelValue', details.value)
         localProps.onValueChange?.(details)
       },
-      onCompletedChange: (details) => {
-        emit?.('completedChange', details)
-        localProps.onCompletedChange?.(details)
-      },
       onComplete: (details) => {
         emit?.('complete', details)
         localProps.onComplete?.(details)

@@ -1,6 +1,5 @@
 export type {
   CompleteDetails as StepsCompleteDetails,
-  CompletedChangeDetails as StepsCompletedChangeDetails,
   NavigationBlockedDetails as StepsNavigationBlockedDetails,
   StepItem as StepsStepItem,
   ValueChangeDetails as StepsValueChangeDetails,
