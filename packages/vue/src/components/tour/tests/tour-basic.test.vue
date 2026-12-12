@@ -9,11 +9,11 @@ import {
 
 const props = withDefaults(
   defineProps<{
-    closeOnEscape?: boolean
+    dismissable?: boolean
     onStepChange?: (details: TourStepChangeDetails) => void
     onStatusChange?: (details: TourStatusChangeDetails) => void
   }>(),
-  { closeOnEscape: undefined },
+  { dismissable: undefined },
 )
 
 const steps: TourStepDetails[] = [

@@ -86,9 +86,9 @@ describe('Tour parts', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
-  it('should stay open on Escape when closeOnEscape is false', async () => {
+  it('should stay open on Escape when dismissable is false', async () => {
     const onStatusChange = vi.fn()
-    render(ComponentUnderTest, { props: { closeOnEscape: false, onStatusChange } })
+    render(ComponentUnderTest, { props: { dismissable: false, onStatusChange } })
     await startTour()
 
     await user.keyboard('[Escape]')

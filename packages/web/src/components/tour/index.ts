@@ -2,7 +2,7 @@ import type { CallbackEvents, FunctionProperties } from '../../utils/events.js'
 import './root.js'
 import './parts.js'
 import type { Api, Props } from '@zag-js/tour'
-import type { ActionMethods, RootElement, StateProperties } from '../../utils/define.js'
+import type { ActionMethods, RootElement } from '../../utils/define.js'
 import type {
   TourActions,
   TourArrow,
@@ -20,14 +20,23 @@ import type {
 
 export { waitForElement, waitForElementValue, waitForPromise, type WaitOptions } from '@zag-js/tour'
 export { waitForEvent, type WaitForEventOptions } from './wait-for-event.js'
-export type { Api as TourApi, StepDetails as TourStepDetails } from '@zag-js/tour'
+export type {
+  Api as TourApi,
+  DismissDetails as TourDismissDetails,
+  Dismissable as TourDismissable,
+  StepDetails as TourStepDetails,
+} from '@zag-js/tour'
 export interface TourElement
   extends
     ActionMethods<Api, 'start' | 'next' | 'previous'>,
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'translations' | 'steps' | 'spotlightOffset'>,
-    StateProperties<Props, 'stepId'> {}
+    Pick<Props, 'ids' | 'translations' | 'steps' | 'spotlightOffset' | 'dismissable'> {
+  /**
+   * The id of the current step. Set it to move the tour to that step.
+   */
+  stepId: string | null
+}
 
 declare global {
   interface HTMLElementTagNameMap {
