@@ -47,6 +47,16 @@ export interface RootProps<T extends CollectionItem> {
    */
   disabled?: boolean
   /**
+   * Whether the user can dismiss it with Escape, an outside press or focus. A function is asked on each attempt with
+   * its `reason` and `target`; return `false` to keep it open.
+   * @default true
+   */
+  dismissable?: select.Dismissable
+  /**
+   * The element to focus when the select closes. Return `null` to focus the trigger.
+   */
+  finalFocusEl?: () => HTMLElement | null
+  /**
    * The associate form of the underlying select.
    */
   form?: string
@@ -76,9 +86,9 @@ export interface RootProps<T extends CollectionItem> {
   }>
   /**
    * Element to receive focus when the select is opened. Defaults to the first
-   * tabbable element inside the content (typically the list).
+   * tabbable element inside the content (typically the list). Return `false` to skip moving focus.
    */
-  initialFocusEl?: () => HTMLElement | null
+  initialFocusEl?: (() => HTMLElement | null | false) | null
   /**
    * Whether the select is invalid
    */
@@ -93,6 +103,10 @@ export interface RootProps<T extends CollectionItem> {
    */
   modelValue?: string[]
   /**
+   * The most items `multiple` can select. Once reached, the other items are disabled.
+   */
+  maxSelected?: number
+  /**
    * Whether to allow multiple selection
    */
   multiple?: boolean
@@ -104,6 +118,11 @@ export interface RootProps<T extends CollectionItem> {
    * Whether the select menu is open
    */
   open?: boolean
+  /**
+   * How many items Page Up and Page Down move the highlight by.
+   * @default 10
+   */
+  pageSize?: number
   /**
    * The ARIA pattern of the popup. Drives `aria-haspopup` on the trigger and
    * the `role` of the content element.
@@ -145,25 +164,13 @@ export type RootEmits<T extends CollectionItem> = {
    */
   exitComplete: []
   /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: select.FocusOutsideEvent]
-  /**
    * The callback fired when the highlighted item changes.
    */
   highlightChange: [details: select.HighlightChangeDetails<T>]
   /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: select.InteractOutsideEvent]
-  /**
    * Function called when the popup is opened
    */
   openChange: [details: select.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: select.PointerDownOutsideEvent]
   /**
    * Function called when an item is selected
    */

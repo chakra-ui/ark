@@ -40,6 +40,7 @@ const props = withDefaults(defineProps<SelectRootProps<T>>(), {
   defaultOpen: undefined,
   deselectable: undefined,
   disabled: undefined,
+  dismissable: undefined,
   invalid: undefined,
   loopFocus: undefined,
   multiple: undefined,

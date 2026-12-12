@@ -33,7 +33,7 @@ export const FormLibrary = () => {
             value={field.value ? [field.value] : []}
             onValueChange={(e) => field.onChange(e.value[0])}
             name={field.name}
-            onInteractOutside={() => field.onBlur()}
+            onOpenChange={(e) => !e.open && field.onBlur()}
           >
             <Select.Label className={styles.Label}>Framework</Select.Label>
             <Select.HiddenSelect />
