@@ -4,7 +4,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.js'
 
-export interface UseDateInputProps extends Omit<dateInput.Props, 'dir' | 'getRootNode'> {}
+export interface UseDateInputProps extends Omit<dateInput.Props, 'dir' | 'field' | 'getRootNode'> {}
 
 export interface UseDateInputReturn extends Accessor<dateInput.Api<PropTypes>> {}
 

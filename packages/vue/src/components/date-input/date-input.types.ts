@@ -68,11 +68,6 @@ export interface RootProps {
    */
   invalid?: boolean
   /**
-   * Returns whether a date is unavailable.
-   * When a committed date matches, the input is marked as invalid.
-   */
-  isDateUnavailable?: (date: dateInput.DateValue, locale: string) => boolean
-  /**
    * The locale (BCP 47 language tag) to use when formatting the date.
    * @default "en-US"
    */
@@ -127,10 +122,14 @@ export interface RootProps {
    */
   shouldForceLeadingZeros?: boolean
   /**
-   * The time zone to use
-   * @default "UTC"
+   * The time zone to use. Defaults to the browser's time zone.
    */
   timeZone?: string
+  /**
+   * The dates that can't be picked: a date, a `{ start, end }` span, `{ weekday: [0, 6] }` (0 is Sunday), a function,
+   * or a list of these.
+   */
+  unavailable?: dateInput.Props['unavailable']
   /**
    * The localized messages to use.
    */

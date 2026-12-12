@@ -5,7 +5,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 
-export interface UseDateInputProps extends Optional<Omit<dateInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseDateInputProps extends Optional<Omit<dateInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseDateInputReturn extends Accessor<dateInput.Api<PropTypes>> {}
 
 export const useDateInput = (props?: MaybeAccessor<UseDateInputProps>): UseDateInputReturn => {
