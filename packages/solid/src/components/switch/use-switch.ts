@@ -6,7 +6,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UseSwitchProps extends Optional<Omit<zagSwitch.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseSwitchProps extends Optional<Omit<zagSwitch.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseSwitchReturn extends Accessor<zagSwitch.Api<PropTypes>> {}
 
 export const useSwitch = (props?: MaybeAccessor<UseSwitchProps>): UseSwitchReturn => {
@@ -25,6 +25,7 @@ export const useSwitch = (props?: MaybeAccessor<UseSwitchProps>): UseSwitchRetur
     readOnly: field?.().readOnly,
     invalid: field?.().invalid,
     required: field?.().required,
+    field: field?.(),
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),

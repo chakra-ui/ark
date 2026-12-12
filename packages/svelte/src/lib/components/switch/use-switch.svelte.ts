@@ -6,7 +6,7 @@ import * as zagSwitch from '@zag-js/switch'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseSwitchProps extends Omit<zagSwitch.Props, 'dir' | 'getRootNode'> {}
+export interface UseSwitchProps extends Omit<zagSwitch.Props, 'dir' | 'field' | 'getRootNode'> {}
 export interface UseSwitchReturn extends Accessor<zagSwitch.Api<PropTypes>> {}
 
 export const useSwitch = (props: MaybeFunction<UseSwitchProps>) => {
@@ -27,6 +27,7 @@ export const useSwitch = (props: MaybeFunction<UseSwitchProps>) => {
       readOnly: field?.()?.readOnly,
       invalid: field?.()?.invalid,
       required: field?.()?.required,
+      field: field?.(),
       ...resolvedProps,
     }
   })
