@@ -7,7 +7,7 @@ import styles from 'styles/popover.module.css'
 const paragraphRef = ref<HTMLParagraphElement | null>(null)
 
 const popover = usePopover({
-  autoFocus: false,
+  initialFocusEl: false,
   positioning: {
     placement: 'top',
     getAnchorElement() {

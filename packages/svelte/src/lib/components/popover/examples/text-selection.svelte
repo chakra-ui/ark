@@ -9,7 +9,7 @@
   const id = $props.id()
   const popover = usePopover({
     id,
-    autoFocus: false,
+    initialFocusEl: false,
     positioning: {
       placement: 'top',
       getAnchorElement() {

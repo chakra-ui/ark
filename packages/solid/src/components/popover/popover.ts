@@ -1,10 +1,11 @@
 export type {
-  FocusOutsideEvent,
-  InteractOutsideEvent,
+  DismissDetails,
+  Dismissable,
   OpenChangeDetails,
-  PointerDownOutsideEvent,
+  OpenChangeReason,
   TriggerValueChangeDetails,
 } from '@zag-js/popover'
+export { isDismissedFromInside } from '@zag-js/popover'
 export {
   PopoverAnchor as Anchor,
   type PopoverAnchorBaseProps as AnchorBaseProps,

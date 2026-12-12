@@ -8,7 +8,7 @@ export const TextSelection = () => {
   let ref: HTMLParagraphElement | undefined
 
   const popover = usePopover({
-    autoFocus: false,
+    initialFocusEl: false,
     positioning: {
       placement: 'top',
       getAnchorElement() {

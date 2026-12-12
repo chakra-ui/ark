@@ -3,6 +3,7 @@ export const root = 'ark-popover'
 
 export const focusEl = (el: Element, name: string) => {
   const selector = str(el, name)
+  if (selector === 'false') return false
   return selector
     ? () =>
         el.querySelector<HTMLElement>(selector) ?? (el.getRootNode() as ParentNode).querySelector<HTMLElement>(selector)
