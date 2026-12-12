@@ -25,6 +25,7 @@ export const ListboxRoot = <T extends CollectionItem>(props: ListboxRootProps<T>
     'onSelect',
     'onValueChange',
     'orientation',
+    'pageSize',
     'scrollToIndexFn',
     'selectionMode',
     'selectOnHighlight',
