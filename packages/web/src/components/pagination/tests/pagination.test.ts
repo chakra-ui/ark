@@ -40,8 +40,8 @@ test('the first page starts current with the previous trigger disabled', async (
   expect(pagination()).toHaveAttribute('aria-label', 'pagination')
   expect(page(2)).not.toHaveAttribute('aria-current')
   expect(page(1)).toHaveTextContent('1')
-  expect(trigger('previous')).toBeDisabled()
-  expect(trigger('next')).toBeEnabled()
+  expect(trigger('previous')).toHaveAttribute('aria-disabled', 'true')
+  expect(trigger('next')).not.toHaveAttribute('aria-disabled', 'true')
   expect(screen.getByRole('button', { name: 'last page, page 500' })).toHaveTextContent('500')
   expect(visible()).toEqual(['1', '2', '3', '4', '5', '6', '7', '…', '500'])
 })
@@ -59,7 +59,7 @@ test('clicking a page makes it current, reports it through pagechange and keeps 
   expect(page(1)).not.toHaveAttribute('aria-current')
   expect(page(5)).toHaveFocus()
   expect(pagination()).toHaveProperty('page', 5)
-  expect(trigger('previous')).toBeEnabled()
+  expect(trigger('previous')).not.toHaveAttribute('aria-disabled', 'true')
 })
 
 test('the next and previous triggers step through the pages', async () => {
@@ -88,21 +88,21 @@ test('a middle page shows an ellipsis on both sides of its siblings', async () =
 test('the first and last triggers jump to the edges and disable at them', async () => {
   mount(WithEdges)
   await waitFor(() => expect(page(1)).toHaveAttribute('aria-current', 'page'))
-  expect(trigger('first')).toBeDisabled()
+  expect(trigger('first')).toHaveAttribute('aria-disabled', 'true')
   expect(trigger('first')).toHaveAttribute('aria-label', 'first page')
 
   await user.click(trigger('last'))
 
   await waitFor(() => expect(page(250)).toHaveAttribute('aria-current', 'page'))
-  expect(trigger('last')).toBeDisabled()
-  expect(trigger('next')).toBeDisabled()
-  expect(trigger('first')).toBeEnabled()
-  expect(trigger('previous')).toBeEnabled()
+  expect(trigger('last')).toHaveAttribute('aria-disabled', 'true')
+  expect(trigger('next')).toHaveAttribute('aria-disabled', 'true')
+  expect(trigger('first')).not.toHaveAttribute('aria-disabled', 'true')
+  expect(trigger('previous')).not.toHaveAttribute('aria-disabled', 'true')
 
   await user.click(trigger('first'))
 
   await waitFor(() => expect(page(1)).toHaveAttribute('aria-current', 'page'))
-  expect(trigger('first')).toBeDisabled()
+  expect(trigger('first')).toHaveAttribute('aria-disabled', 'true')
 })
 
 test('a page-size attribute set after mount recomputes the total pages', async () => {
@@ -143,7 +143,7 @@ test('a controlled pagination reports clicks and follows its page attribute', as
 
   await waitFor(() => expect(page(7)).toHaveAttribute('aria-current', 'page'))
   expect(current()).toBe(page(7))
-  expect(trigger('previous')).toBeEnabled()
+  expect(trigger('previous')).not.toHaveAttribute('aria-disabled', 'true')
 })
 
 test('the link type renders anchors with page urls and disables the edge trigger', async () => {

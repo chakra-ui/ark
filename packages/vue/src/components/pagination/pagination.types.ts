@@ -23,6 +23,10 @@ export interface RootProps {
    */
   defaultPageSize?: number
   /**
+   * Whether pressing the items and triggers does nothing. The API still changes the page.
+   */
+  disabled?: boolean
+  /**
    * Function to generate href attributes for pagination links.
    * Only used when `type` is set to "link".
    */
