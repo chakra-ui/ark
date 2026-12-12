@@ -1,33 +1,61 @@
-import { Editable } from '@ark-ui/react/editable'
+import { Editable, type EditableInteractOutsideDetails } from '@ark-ui/react/editable'
 import { CheckIcon, PencilIcon, XIcon } from 'lucide-react'
+import { useRef, useState } from 'react'
 import styles from 'styles/editable.module.css'
 
-export const Controls = () => (
-  <Editable.Root className={styles.Root} defaultValue="Click edit to start">
-    <Editable.Label className={styles.Label}>Label</Editable.Label>
-    <Editable.Area className={styles.Area}>
-      <Editable.Input className={styles.Input} />
-      <Editable.Preview className={styles.Preview} />
-    </Editable.Area>
-    <Editable.Context>
-      {(editable) => (
-        <Editable.Control className={styles.Control}>
-          {editable.editing ? (
-            <>
-              <Editable.SubmitTrigger className={styles.SubmitTrigger}>
-                <CheckIcon />
-              </Editable.SubmitTrigger>
-              <Editable.CancelTrigger className={styles.CancelTrigger}>
-                <XIcon />
-              </Editable.CancelTrigger>
-            </>
-          ) : (
-            <Editable.EditTrigger className={styles.EditTrigger}>
-              <PencilIcon />
-            </Editable.EditTrigger>
+export const Controls = () => {
+  const [value, setValue] = useState('Click edit to start')
+  const controlRef = useRef<HTMLDivElement>(null)
+
+  const keepEditing = (details: EditableInteractOutsideDetails) => {
+    if (details.target instanceof Node && controlRef.current?.contains(details.target)) {
+      details.preventDefault()
+    }
+  }
+
+  return (
+    <Editable.Root
+      getValueText={() => value}
+      onCommit={(details) => setValue(details.text)}
+      onInteractOutside={keepEditing}
+    >
+      <div className={styles.Root}>
+        <span className={styles.Label}>Title</span>
+        <div className={styles.Area}>
+          <Editable.Input className={styles.Input} aria-label="Title" />
+          <Editable.Preview className={styles.Preview}>{value}</Editable.Preview>
+        </div>
+        <Editable.Context>
+          {(editable) => (
+            <div className={styles.Control} ref={controlRef}>
+              {editable.editing ? (
+                <>
+                  <button
+                    type="button"
+                    className={styles.SubmitTrigger}
+                    aria-label="Save"
+                    onClick={() => editable.commit()}
+                  >
+                    <CheckIcon />
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.CancelTrigger}
+                    aria-label="Cancel"
+                    onClick={() => editable.cancel()}
+                  >
+                    <XIcon />
+                  </button>
+                </>
+              ) : (
+                <button type="button" className={styles.EditTrigger} aria-label="Edit" onClick={() => editable.edit()}>
+                  <PencilIcon />
+                </button>
+              )}
+            </div>
           )}
-        </Editable.Control>
-      )}
-    </Editable.Context>
-  </Editable.Root>
-)
+        </Editable.Context>
+      </div>
+    </Editable.Root>
+  )
+}

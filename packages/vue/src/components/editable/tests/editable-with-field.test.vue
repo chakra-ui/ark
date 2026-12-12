@@ -8,12 +8,10 @@ defineProps<RootProps>()
 
 <template>
   <Field.Root :disabled="disabled" :invalid="invalid" :readOnly="readOnly" :required="required">
-    <Editable.Root placeholder="Placeholder" activationMode="dblclick">
-      <Editable.Label>Label</Editable.Label>
-      <Editable.Area>
-        <Editable.Input />
-        <Editable.Preview />
-      </Editable.Area>
+    <Field.Label>Label</Field.Label>
+    <Editable.Root activation-mode="dblclick" :get-value-text="() => ''">
+      <Editable.Input placeholder="Placeholder" />
+      <Editable.Preview>Placeholder</Editable.Preview>
     </Editable.Root>
     <Field.HelperText>Additional Info</Field.HelperText>
     <Field.ErrorText>Error Info</Field.ErrorText>

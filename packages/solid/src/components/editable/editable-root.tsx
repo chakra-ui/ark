@@ -1,49 +1,32 @@
-import { mergeProps } from '@zag-js/solid'
+import type { JSX } from '@solidjs/web'
 import { createSplitProps } from '../../utils/create-split-props.ts'
-import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { type UseEditableProps, useEditable } from './use-editable.ts'
 import { EditableProvider } from './use-editable-context.ts'
 
-export interface EditableRootBaseProps extends UseEditableProps, PolymorphicProps<'div'> {}
-export interface EditableRootProps extends HTMLProps<'div'>, EditableRootBaseProps {}
+export interface EditableRootBaseProps extends UseEditableProps {}
+export interface EditableRootProps extends EditableRootBaseProps {
+  children?: JSX.Element
+}
 
 export const EditableRoot = (props: EditableRootProps) => {
   const [useEditableProps, localProps] = createSplitProps<UseEditableProps>()(props, [
     'activationMode',
-    'autoResize',
-    'defaultEdit',
-    'defaultValue',
+    'canEdit',
+    'defaultEditingValue',
     'disabled',
-    'edit',
+    'editingValue',
     'finalFocusEl',
-    'form',
+    'getValueText',
     'id',
     'ids',
-    'invalid',
-    'maxLength',
-    'name',
-    'onEditChange',
-    'onFocusOutside',
+    'onCancel',
+    'onCommit',
+    'onEditingValueChange',
     'onInteractOutside',
-    'onPointerDownOutside',
-    'onValueChange',
-    'onValueCommit',
-    'onValueRevert',
-    'placeholder',
-    'readOnly',
-    'required',
-    'selectOnFocus',
-    'submitMode',
-    'translations',
-    'value',
+    'validate',
   ])
 
   const api = useEditable(useEditableProps)
-  const mergedProps = mergeProps(() => api().getRootProps(), localProps)
 
-  return (
-    <EditableProvider value={api}>
-      <ark.div {...mergedProps} />
-    </EditableProvider>
-  )
+  return <EditableProvider value={api}>{localProps.children}</EditableProvider>
 }

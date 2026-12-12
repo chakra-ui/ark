@@ -1,23 +1,24 @@
 <script setup lang="ts">
 import { Editable } from '@ark-ui/vue/editable'
-import { PencilIcon } from 'lucide-vue-next'
+import { ref } from 'vue'
 import styles from 'styles/editable.module.css'
+
+const value = ref('Hello World')
 </script>
 
 <template>
-  <Editable.Root :class="styles.Root" placeholder="Enter text..." defaultValue="Hello World">
-    <Editable.Label :class="styles.Label">Label</Editable.Label>
-    <Editable.Area :class="styles.Area">
-      <Editable.Input :class="styles.Input" />
-      <Editable.Preview :class="styles.Preview" />
-    </Editable.Area>
-    <Editable.Context v-slot="{ editing }">
-      <span v-if="editing" :class="styles.HelperText">Enter to save, Esc to cancel</span>
-      <Editable.Control v-else :class="styles.Control">
-        <Editable.EditTrigger :class="styles.EditTrigger">
-          <PencilIcon />
-        </Editable.EditTrigger>
-      </Editable.Control>
-    </Editable.Context>
+  <Editable.Root :get-value-text="() => value" @commit="(details) => (value = details.text)">
+    <div :class="styles.Root">
+      <span :class="styles.Label">Title</span>
+      <div :class="styles.Area">
+        <Editable.Input :class="styles.Input" aria-label="Title" placeholder="Enter text..." />
+        <Editable.Preview :class="styles.Preview">{{ value || 'Enter text...' }}</Editable.Preview>
+      </div>
+      <Editable.Context v-slot="{ editing }">
+        <span :class="styles.HelperText">
+          {{ editing ? 'Enter to save, Esc to cancel' : 'Click the text to edit' }}
+        </span>
+      </Editable.Context>
+    </div>
   </Editable.Root>
 </template>

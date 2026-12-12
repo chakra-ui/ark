@@ -1,25 +1,17 @@
 <script lang="ts">
-import type { HTMLAttributes, UnwrapRef } from 'vue'
-import type { PolymorphicProps } from '../factory.ts'
+import type { UnwrapRef } from 'vue'
 import type { UseEditableReturn } from './use-editable.ts'
 
 interface RootProviderProps {
   value: UnwrapRef<UseEditableReturn>
 }
 
-export interface EditableRootProviderBaseProps extends RootProviderProps, PolymorphicProps {}
-export interface EditableRootProviderProps
-  extends
-    EditableRootProviderBaseProps,
-    /**
-     * @vue-ignore
-     */
-    Omit<HTMLAttributes, 'placeholder'> {}
+export interface EditableRootProviderBaseProps extends RootProviderProps {}
+export interface EditableRootProviderProps extends EditableRootProviderBaseProps {}
 </script>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ark } from '../factory.ts'
 import { EditableProvider } from './use-editable-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
@@ -32,12 +24,5 @@ useForwardExpose()
 </script>
 
 <template>
-  <ark.div v-bind="editable.getRootProps()" :as-child="asChild">
-    <template v-if="$slots.render" #render="scope">
-      <slot name="render" v-bind="scope" />
-    </template>
-    <template v-else #default>
-      <slot />
-    </template>
-  </ark.div>
+  <slot />
 </template>

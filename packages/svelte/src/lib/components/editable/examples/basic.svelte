@@ -1,18 +1,16 @@
 <script lang="ts">
   import { Editable } from '@ark-ui/svelte/editable'
-  import PencilIcon from 'lucide-svelte/icons/pencil'
   import styles from 'styles/editable.module.css'
+
+  let value = $state('Hello World')
 </script>
 
-<Editable.Root class={styles.Root} placeholder="Enter text..." defaultValue="Hello World">
-  <Editable.Label class={styles.Label}>Label</Editable.Label>
-  <Editable.Area class={styles.Area}>
-    <Editable.Input class={styles.Input} />
-    <Editable.Preview class={styles.Preview} />
-  </Editable.Area>
-  <Editable.Control class={styles.Control}>
-    <Editable.EditTrigger class={styles.EditTrigger}>
-      <PencilIcon />
-    </Editable.EditTrigger>
-  </Editable.Control>
+<Editable.Root getValueText={() => value} onCommit={(details) => (value = details.text)}>
+  <div class={styles.Root}>
+    <span class={styles.Label}>Title</span>
+    <div class={styles.Area}>
+      <Editable.Input class={styles.Input} aria-label="Title" placeholder="Enter text..." />
+      <Editable.Preview class={styles.Preview}>{value || 'Enter text...'}</Editable.Preview>
+    </div>
+  </div>
 </Editable.Root>

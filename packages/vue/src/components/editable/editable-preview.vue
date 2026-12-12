@@ -1,9 +1,7 @@
 <script lang="ts">
-import type { RootState } from '@zag-js/editable'
 import type { HTMLAttributes } from 'vue'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
 
-export interface EditablePreviewState extends RootState {}
 export interface EditablePreviewBaseProps extends PolymorphicProps {}
 export interface EditablePreviewProps
   extends
@@ -21,14 +19,14 @@ import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
 defineProps<EditablePreviewProps>()
 
-defineSlots<PolymorphicSlots<EditablePreviewState>>()
+defineSlots<PolymorphicSlots>()
 const editable = useEditableContext()
 
 useForwardExpose()
 </script>
 
 <template>
-  <ark.span v-bind="editable.getPreviewProps()" :state="editable.getRootState()" :as-child="asChild">
+  <ark.span v-bind="editable.getPreviewProps()" :as-child="asChild">
     <template v-if="$slots.render" #render="scope">
       <slot name="render" v-bind="scope" />
     </template>

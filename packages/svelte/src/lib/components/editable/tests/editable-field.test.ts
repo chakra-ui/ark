@@ -9,4 +9,10 @@ describe('Editable / Field', () => {
       expect(await screen.findByRole('textbox')).toHaveAccessibleDescription('Additional Info Error Info'),
     )
   })
+
+  it('should label the input and mark it invalid', async () => {
+    render(ComponentUnderTest)
+    const input = await screen.findByRole('textbox', { name: 'Label' })
+    expect(input).toHaveAttribute('aria-invalid', 'true')
+  })
 })
