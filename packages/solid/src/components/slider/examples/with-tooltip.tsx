@@ -24,7 +24,6 @@ export const WithTooltip = () => {
               onOpenChange={(details) => setOpen(details.open)}
               openDelay={0}
               closeOnClick={false}
-              closeOnPointerDown={false}
               positioning={{ placement: 'top' }}
             >
               <Tooltip.Trigger

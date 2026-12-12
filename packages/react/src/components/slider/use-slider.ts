@@ -6,7 +6,7 @@ import { useId } from 'react'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
 import type { Optional } from '../../types.ts'
 
-export interface UseSliderProps extends Optional<Omit<slider.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseSliderProps extends Optional<Omit<slider.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseSliderReturn extends slider.Api<PropTypes> {}
 
 export const useSlider = (props?: UseSliderProps): UseSliderReturn => {

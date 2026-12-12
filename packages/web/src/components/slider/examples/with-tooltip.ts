@@ -11,7 +11,7 @@ export function mount(root: HTMLElement) {
     <ark-slider-label class="${styles.Label}">Volume</ark-slider-label>
     <ark-slider-control class="${styles.Control}">
       <ark-slider-track class="${styles.Track}"><ark-slider-range class="${styles.Range}"></ark-slider-range></ark-slider-track>
-      <ark-tooltip open="false" open-delay="0" close-on-click="false" close-on-pointer-down="false" placement="top">
+      <ark-tooltip open="false" open-delay="0" close-on-click="false" placement="top">
         <ark-tooltip-trigger as-child>
           <ark-slider-thumb class="${styles.Thumb}" index="0"><ark-slider-hidden-input></ark-slider-hidden-input></ark-slider-thumb>
         </ark-tooltip-trigger>
