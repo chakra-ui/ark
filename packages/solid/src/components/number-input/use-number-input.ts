@@ -6,7 +6,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UseNumberInputProps extends Optional<Omit<numberInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseNumberInputProps extends Optional<Omit<numberInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseNumberInputReturn extends Accessor<numberInput.Api<PropTypes>> {}
 
 export const useNumberInput = (props?: MaybeAccessor<UseNumberInputProps>): UseNumberInputReturn => {
@@ -24,6 +24,7 @@ export const useNumberInput = (props?: MaybeAccessor<UseNumberInputProps>): UseN
     disabled: field?.().disabled,
     readOnly: field?.().readOnly,
     required: field?.().required,
+    field: field?.(),
     invalid: field?.().invalid,
     dir: locale().dir,
     locale: locale().locale,

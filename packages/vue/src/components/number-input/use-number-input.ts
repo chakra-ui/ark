@@ -7,7 +7,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './number-input.types.ts'
 
-export interface UseNumberInputProps extends Optional<Omit<numberInput.Props, 'dir' | 'getRootNode'>, 'id'> {
+export interface UseNumberInputProps extends Optional<Omit<numberInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {
   /**
    * The v-model value of the number input
    */
@@ -37,6 +37,7 @@ export const useNumberInput = (
       disabled: field?.value.disabled,
       readOnly: field?.value.readOnly,
       required: field?.value.required,
+      field: field?.value,
       invalid: field?.value.invalid,
       dir: locale.value.dir,
       locale: locale.value.locale,
