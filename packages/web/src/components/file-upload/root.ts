@@ -13,11 +13,12 @@ defineRoot<fileUpload.Api>({
   connect: fileUpload.connect,
   attributes: [
     'accept',
+    'multiple',
     'max-files',
     'max-file-size',
     'min-file-size',
     'allow-drop',
-    'prevent-document-drop',
+    'page-drop-behavior',
     'capture',
     'directory',
     'disabled',
@@ -25,6 +26,7 @@ defineRoot<fileUpload.Api>({
     'invalid',
     'required',
     'name',
+    'form',
     'locale',
   ],
 
@@ -37,11 +39,12 @@ defineRoot<fileUpload.Api>({
     const { acceptedFiles, defaultAcceptedFiles, validate, transformFiles, translations } = el as FileUploadElement
     return withField(el, 'hiddenInput', {
       accept: str(el, 'accept'),
+      multiple: el.hasAttribute('multiple'),
       maxFiles: num(el, 'max-files'),
       maxFileSize: num(el, 'max-file-size'),
       minFileSize: num(el, 'min-file-size'),
       allowDrop: el.getAttribute('allow-drop') !== 'false',
-      preventDocumentDrop: el.getAttribute('prevent-document-drop') !== 'false',
+      pageDropBehavior: str<fileUpload.PageDropBehavior>(el, 'page-drop-behavior'),
       capture: str<fileUpload.Props['capture'] & string>(el, 'capture'),
       directory: el.hasAttribute('directory'),
       disabled: el.hasAttribute('disabled'),
@@ -49,6 +52,7 @@ defineRoot<fileUpload.Api>({
       invalid: el.hasAttribute('invalid'),
       required: el.hasAttribute('required'),
       name: str(el, 'name'),
+      form: str(el, 'form'),
       locale: str(el, 'locale'),
       acceptedFiles,
       defaultAcceptedFiles,
@@ -57,6 +61,11 @@ defineRoot<fileUpload.Api>({
       translations,
     })
   },
-  events: { onFileChange: 'filechange', onFileAccept: 'fileaccept', onFileReject: 'filereject' },
+  events: {
+    onFileChange: 'filechange',
+    onFileAccept: 'fileaccept',
+    onFileReject: 'filereject',
+    onFileRemove: 'fileremove',
+  },
   rootProps: (api) => api.getRootProps(),
 })

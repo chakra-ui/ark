@@ -23,7 +23,7 @@ const localProps = useForwardPropsEmits(props, emits)
           <FileUpload.ItemPreviewImage />
           <FileUpload.ItemName>{{ file.name }}</FileUpload.ItemName>
           <FileUpload.ItemSizeText>{{ api.getFileSize(file) }}</FileUpload.ItemSizeText>
-          <FileUpload.ItemDeleteTrigger>Remove</FileUpload.ItemDeleteTrigger>
+          <FileUpload.ItemRemoveTrigger>Remove</FileUpload.ItemRemoveTrigger>
         </FileUpload.Item>
       </FileUpload.Context>
     </FileUpload.ItemGroup>

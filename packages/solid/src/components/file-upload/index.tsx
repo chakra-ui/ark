@@ -6,6 +6,8 @@ export type {
   FileError as FileUploadFileError,
   FileMimeType as FileUploadFileMimeType,
   FileRejection as FileUploadFileRejection,
+  FileRemoveDetails as FileUploadFileRemoveDetails,
+  PageDropBehavior as FileUploadPageDropBehavior,
 } from '@zag-js/file-upload'
 export {
   FileUploadClearTrigger,
@@ -31,10 +33,10 @@ export {
   type FileUploadItemState,
 } from './file-upload-item.tsx'
 export {
-  FileUploadItemDeleteTrigger,
-  type FileUploadItemDeleteTriggerBaseProps,
-  type FileUploadItemDeleteTriggerProps,
-} from './file-upload-item-delete-trigger.tsx'
+  FileUploadItemRemoveTrigger,
+  type FileUploadItemRemoveTriggerBaseProps,
+  type FileUploadItemRemoveTriggerProps,
+} from './file-upload-item-remove-trigger.tsx'
 export {
   FileUploadItemGroup,
   type FileUploadItemGroupBaseProps,

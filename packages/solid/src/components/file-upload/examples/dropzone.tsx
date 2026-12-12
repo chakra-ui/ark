@@ -2,7 +2,7 @@ import { FileUpload } from '@ark-ui/solid/file-upload'
 import { For } from 'solid-js'
 
 export const Dropzone = () => (
-  <FileUpload.Root maxFiles={5}>
+  <FileUpload.Root multiple maxFiles={5}>
     <FileUpload.Label>File Upload</FileUpload.Label>
     <FileUpload.Dropzone>Drag and drop files here</FileUpload.Dropzone>
     <FileUpload.ItemGroup>
@@ -17,7 +17,7 @@ export const Dropzone = () => (
                 <FileUpload.ItemPreview type=".*">File</FileUpload.ItemPreview>
                 <FileUpload.ItemName />
                 <FileUpload.ItemSizeText />
-                <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+                <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
               </FileUpload.Item>
             )}
           </For>

@@ -4,7 +4,7 @@ import button from 'styles/button.module.css'
 import styles from 'styles/file-upload.module.css'
 
 export const RootProvider = () => {
-  const fileUpload = useFileUpload({ maxFiles: 5 })
+  const fileUpload = useFileUpload({ multiple: true, maxFiles: 5 })
 
   return (
     <div className="stack">
@@ -33,9 +33,9 @@ export const RootProvider = () => {
                   </FileUpload.ItemPreview>
                   <FileUpload.ItemName className={styles.ItemName} />
                   <FileUpload.ItemSizeText className={styles.ItemSizeText} />
-                  <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+                  <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
                     <XIcon />
-                  </FileUpload.ItemDeleteTrigger>
+                  </FileUpload.ItemRemoveTrigger>
                 </FileUpload.Item>
               ))
             }

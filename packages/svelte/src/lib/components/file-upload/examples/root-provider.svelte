@@ -3,7 +3,7 @@
   import { FileIcon } from 'lucide-svelte'
 
   const id = $props.id()
-  const fileUpload = useFileUpload({ id, maxFiles: 5 })
+  const fileUpload = useFileUpload({ id, multiple: true, maxFiles: 5 })
 </script>
 
 <div>
@@ -26,7 +26,7 @@
               </FileUpload.ItemPreview>
               <FileUpload.ItemName />
               <FileUpload.ItemSizeText />
-              <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+              <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
             </FileUpload.Item>
           {/each}
         {/snippet}

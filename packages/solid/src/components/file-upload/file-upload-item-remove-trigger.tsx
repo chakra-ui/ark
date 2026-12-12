@@ -3,13 +3,13 @@ import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useFileUploadContext } from './use-file-upload-context.ts'
 import { useFileUploadItemPropsContext } from './use-file-upload-item-props-context.ts'
 
-export interface FileUploadItemDeleteTriggerBaseProps extends PolymorphicProps<'button'> {}
-export interface FileUploadItemDeleteTriggerProps extends HTMLProps<'button'>, FileUploadItemDeleteTriggerBaseProps {}
+export interface FileUploadItemRemoveTriggerBaseProps extends PolymorphicProps<'button'> {}
+export interface FileUploadItemRemoveTriggerProps extends HTMLProps<'button'>, FileUploadItemRemoveTriggerBaseProps {}
 
-export const FileUploadItemDeleteTrigger = (props: FileUploadItemDeleteTriggerProps) => {
+export const FileUploadItemRemoveTrigger = (props: FileUploadItemRemoveTriggerProps) => {
   const fileUpload = useFileUploadContext()
   const itemProps = useFileUploadItemPropsContext()
-  const mergedProps = mergeProps(() => fileUpload().getItemDeleteTriggerProps(itemProps()), props)
+  const mergedProps = mergeProps(() => fileUpload().getItemRemoveTriggerProps(itemProps()), props)
 
   return <ark.button {...mergedProps} />
 }

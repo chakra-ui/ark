@@ -3,7 +3,7 @@ import { PaperclipIcon, XIcon } from 'lucide-react'
 import styles from 'styles/file-upload.module.css'
 
 export const Basic = () => (
-  <FileUpload.Root maxFiles={5} className={styles.Root}>
+  <FileUpload.Root multiple maxFiles={5} className={styles.Root}>
     <FileUpload.Label className={styles.Label}>File Upload</FileUpload.Label>
     <FileUpload.Trigger className={styles.Trigger}>
       <PaperclipIcon /> Choose file(s)
@@ -14,9 +14,9 @@ export const Basic = () => (
           acceptedFiles.map((file) => (
             <FileUpload.Item key={file.name} file={file} className={styles.ItemCompact}>
               <FileUpload.ItemName className={styles.ItemName} />
-              <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+              <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
                 <XIcon />
-              </FileUpload.ItemDeleteTrigger>
+              </FileUpload.ItemRemoveTrigger>
             </FileUpload.Item>
           ))
         }

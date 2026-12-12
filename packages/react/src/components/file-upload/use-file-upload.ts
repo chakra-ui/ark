@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseFileUploadProps extends Optional<Omit<fileUpload.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseFileUploadProps extends Optional<Omit<fileUpload.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseFileUploadReturn extends fileUpload.Api<PropTypes> {}
 
 export const useFileUpload = (props?: UseFileUploadProps): UseFileUploadReturn => {
@@ -29,6 +29,7 @@ export const useFileUpload = (props?: UseFileUploadProps): UseFileUploadReturn =
     required: field?.required,
     invalid: field?.invalid,
     getRootNode,
+    field,
     ...props,
   }
 

@@ -5,7 +5,7 @@ import { FileUpload } from '~/components/ui/file-upload'
 import { IconButton } from '~/components/ui/icon-button'
 
 export const Demo = (props: FileUpload.RootProps) => (
-  <FileUpload.Root maxFiles={3} {...props}>
+  <FileUpload.Root multiple maxFiles={3} {...props}>
     <FileUpload.Dropzone>
       <FileUpload.Label asChild>
         <span>Drop your files here</span>
@@ -24,11 +24,11 @@ export const Demo = (props: FileUpload.RootProps) => (
               </FileUpload.ItemPreview>
               <FileUpload.ItemName />
               <FileUpload.ItemSizeText />
-              <FileUpload.ItemDeleteTrigger asChild>
+              <FileUpload.ItemRemoveTrigger asChild>
                 <IconButton variant="link" size="sm">
                   <Trash2Icon />
                 </IconButton>
-              </FileUpload.ItemDeleteTrigger>
+              </FileUpload.ItemRemoveTrigger>
             </FileUpload.Item>
           ))
         }

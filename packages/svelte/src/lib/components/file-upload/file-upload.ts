@@ -6,6 +6,8 @@ export type {
   FileError,
   FileMimeType,
   FileRejection,
+  FileRemoveDetails,
+  PageDropBehavior,
 } from '@zag-js/file-upload'
 export {
   default as ClearTrigger,
@@ -31,10 +33,10 @@ export {
   type FileUploadItemState as ItemState,
 } from './file-upload-item.svelte'
 export {
-  default as ItemDeleteTrigger,
-  type FileUploadItemDeleteTriggerBaseProps as ItemDeleteTriggerBaseProps,
-  type FileUploadItemDeleteTriggerProps as ItemDeleteTriggerProps,
-} from './file-upload-item-delete-trigger.svelte'
+  default as ItemRemoveTrigger,
+  type FileUploadItemRemoveTriggerBaseProps as ItemRemoveTriggerBaseProps,
+  type FileUploadItemRemoveTriggerProps as ItemRemoveTriggerProps,
+} from './file-upload-item-remove-trigger.svelte'
 export {
   default as ItemGroup,
   type FileUploadItemGroupBaseProps as ItemGroupBaseProps,

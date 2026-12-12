@@ -32,6 +32,10 @@ export interface RootProps {
    */
   disabled?: boolean
   /**
+   * The id of the form that the hidden input belongs to, when it isn't inside it.
+   */
+  form?: string
+  /**
    * The unique identifier of the machine.
    */
   id?: string
@@ -55,8 +59,8 @@ export interface RootProps {
    */
   maxFileSize?: number
   /**
-   * The maximum number of files
-   * @default 1
+   * The most files the list can hold, when `multiple` is set
+   * @default Infinity
    */
   maxFiles?: number
   /**
@@ -66,14 +70,20 @@ export interface RootProps {
    */
   minFileSize?: number
   /**
+   * Whether more than one file can be chosen. Without it, a new file replaces the current one.
+   * @default false
+   */
+  multiple?: boolean
+  /**
    * The name of the underlying file input
    */
   name?: string
   /**
-   * Whether to prevent the drop event on the document
-   * @default true
+   * What to do with files dropped outside the dropzone. `"prevent"` ignores them, `"accept"` adds them so the whole
+   * page works as a dropzone, and `"allow"` leaves them to the browser.
+   * @default "prevent"
    */
-  preventDocumentDrop?: boolean
+  pageDropBehavior?: fileUpload.PageDropBehavior
   /**
    * Whether the file input is read-only
    */
@@ -85,7 +95,7 @@ export interface RootProps {
   /**
    * Function to transform the accepted files to apply transformations
    */
-  transformFiles?: (files: File[]) => Promise<File[]>
+  transformFiles?: (files: File[], details: fileUpload.TransformFilesDetails) => Promise<File[]>
   /**
    * The localized messages to use.
    */
@@ -109,6 +119,10 @@ export type RootEmits = {
    * Function called when the file is rejected
    */
   fileReject: [details: fileUpload.FileRejectDetails]
+  /**
+   * Function called when files leave the list
+   */
+  fileRemove: [details: fileUpload.FileRemoveDetails]
   /**
    * Function called when the accepted files change
    */

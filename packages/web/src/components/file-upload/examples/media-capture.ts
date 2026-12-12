@@ -18,7 +18,7 @@ export function mount(root: HTMLElement) {
           <ark-file-upload-item-preview type=".*" class="${styles.ItemPreview}">${createElement(File, { 'aria-hidden': 'true' }).outerHTML}</ark-file-upload-item-preview>
           <ark-file-upload-item-name class="${styles.ItemName}"></ark-file-upload-item-name>
           <ark-file-upload-item-size-text class="${styles.ItemSizeText}"></ark-file-upload-item-size-text>
-          <ark-file-upload-item-delete-trigger><button class="${styles.ItemDeleteTrigger}">${createElement(X, { 'aria-hidden': 'true' }).outerHTML}</button></ark-file-upload-item-delete-trigger>
+          <ark-file-upload-item-remove-trigger><button class="${styles.ItemDeleteTrigger}">${createElement(X, { 'aria-hidden': 'true' }).outerHTML}</button></ark-file-upload-item-remove-trigger>
         </ark-file-upload-item>
       </template>
     </ark-file-upload-item-group>

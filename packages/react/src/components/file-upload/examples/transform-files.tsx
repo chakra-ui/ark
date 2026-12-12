@@ -22,7 +22,7 @@ export const TransformFiles = () => {
   }
 
   return (
-    <FileUpload.Root accept="image/*" maxFiles={5} transformFiles={transformFiles} className={styles.Root}>
+    <FileUpload.Root accept="image/*" multiple maxFiles={5} transformFiles={transformFiles} className={styles.Root}>
       <FileUpload.Label className={styles.Label}>Upload with Compression</FileUpload.Label>
       <FileUpload.Trigger className={styles.Trigger}>
         <ImageIcon style={{ width: '1rem', height: '1rem' }} />
@@ -38,9 +38,9 @@ export const TransformFiles = () => {
                 </FileUpload.ItemPreview>
                 <FileUpload.ItemName className={styles.ItemName} />
                 <FileUpload.ItemSizeText className={styles.ItemSizeText} />
-                <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+                <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
                   <XIcon />
-                </FileUpload.ItemDeleteTrigger>
+                </FileUpload.ItemRemoveTrigger>
               </FileUpload.Item>
             ))
           }

@@ -6,7 +6,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UseFileUploadProps extends Optional<Omit<fileUpload.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseFileUploadProps extends Optional<Omit<fileUpload.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseFileUploadReturn extends Accessor<fileUpload.Api<PropTypes>> {}
 
 export const useFileUpload = (props?: MaybeAccessor<UseFileUploadProps>): UseFileUploadReturn => {
@@ -28,6 +28,7 @@ export const useFileUpload = (props?: MaybeAccessor<UseFileUploadProps>): UseFil
     required: field?.().required,
     invalid: field?.().invalid,
     getRootNode: environment().getRootNode,
+    field: field?.(),
     ...runIfFn(props),
   }))
 

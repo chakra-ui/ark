@@ -4,7 +4,7 @@ import field from 'styles/field.module.css'
 import styles from 'styles/file-upload.module.css'
 
 export const PastingFiles = () => {
-  const fileUpload = useFileUpload({ maxFiles: 3, accept: 'image/*' })
+  const fileUpload = useFileUpload({ multiple: true, maxFiles: 3, accept: 'image/*' })
 
   return (
     <FileUpload.RootProvider value={fileUpload} className={styles.Root}>
@@ -29,9 +29,9 @@ export const PastingFiles = () => {
             </FileUpload.ItemPreview>
             <FileUpload.ItemName className={styles.ItemName} />
             <FileUpload.ItemSizeText className={styles.ItemSizeText} />
-            <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+            <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
               <XIcon />
-            </FileUpload.ItemDeleteTrigger>
+            </FileUpload.ItemRemoveTrigger>
           </FileUpload.Item>
         ))}
       </FileUpload.ItemGroup>

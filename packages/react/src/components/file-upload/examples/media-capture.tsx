@@ -24,9 +24,9 @@ export const MediaCapture = () => (
                 {file.webkitRelativePath || file.name}
               </FileUpload.ItemName>
               <FileUpload.ItemSizeText className={styles.ItemSizeText} />
-              <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+              <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
                 <XIcon />
-              </FileUpload.ItemDeleteTrigger>
+              </FileUpload.ItemRemoveTrigger>
             </FileUpload.Item>
           ))
         }
