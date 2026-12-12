@@ -21,7 +21,10 @@ export type {
   ValueChangeDetails as NavigationMenuValueChangeDetails,
 } from '@zag-js/navigation-menu'
 export interface NavigationMenuElement
-  extends RootElement<Api, Props>, Pick<Props, 'ids' | 'translations'>, StateProperties<Props, 'value'> {}
+  extends
+    RootElement<Api, Props>,
+    Pick<Props, 'ids' | 'translations' | 'positioning'>,
+    StateProperties<Props, 'value'> {}
 
 declare global {
   interface HTMLElementTagNameMap {

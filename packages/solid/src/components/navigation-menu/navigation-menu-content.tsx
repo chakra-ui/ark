@@ -39,8 +39,8 @@ export const NavigationMenuContent = (props: NavigationMenuContentProps) => {
     localProps,
   )
 
-  const viewportNode = createMemo(() => (api().isViewportRendered ? api().getViewportNode() : null))
-  const isViewportRendered = createMemo(() => api().isViewportRendered)
+  const viewportNode = createMemo(() => (api().hasViewport ? api().getViewportNode() : null))
+  const hasViewport = createMemo(() => api().hasViewport)
 
   const content = (
     <PresenceProvider value={presenceApi}>
@@ -55,7 +55,7 @@ export const NavigationMenuContent = (props: NavigationMenuContentProps) => {
   )
 
   return (
-    <Show when={isViewportRendered() && viewportNode()} fallback={content}>
+    <Show when={hasViewport() && viewportNode()} fallback={content}>
       <ark.div {...api().getViewportProxyProps(contentProps)} />
       <ark.div {...api().getTriggerProxyProps(contentProps)} />
       <Portal mount={viewportNode()!}>{content}</Portal>

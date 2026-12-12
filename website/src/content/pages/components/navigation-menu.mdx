@@ -114,31 +114,45 @@ page with `current`. For client-side routing, intercept the anchor's click:
 
 ### Viewport size
 
-`NavigationMenu.Root` and `NavigationMenu.Viewport` expose these CSS variables:
+`NavigationMenu.Indicator` and `NavigationMenu.Viewport` expose these CSS variables:
 
 ```css
-/* size and position of the active trigger */
+/* size and position of the active trigger, on the indicator */
 --trigger-width: <pixel-value>;
 --trigger-height: <pixel-value>;
 --trigger-x: <pixel-value>;
 --trigger-y: <pixel-value>;
 
-/* size and position of the active content */
+/* size of the active content, on the viewport */
 --viewport-width: <pixel-value>;
 --viewport-height: <pixel-value>;
---viewport-x: <pixel-value>;
---viewport-y: <pixel-value>;
 ```
 
-Animate the shared panel between items with `--viewport-width` and `--viewport-height`:
+`NavigationMenu.ViewportPositioner` places the viewport below the open trigger, or beside it in a vertical menu. Set
+`positioning` on `NavigationMenu.Root` to change the placement or the gap. Animate the shared panel between items with
+`--viewport-width` and `--viewport-height`, and glide it between triggers with a transition on the positioner's
+`transform`. A fresh open sets `data-instant` on the indicator, viewport positioner and viewport, so skip the transition
+there:
 
 ```css
+[data-navigation-menu-viewport-positioner] {
+  transition: transform 250ms ease;
+}
+
 [data-navigation-menu-viewport] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
   width: var(--viewport-width);
   height: var(--viewport-height);
   transition:
     width 250ms ease,
     height 250ms ease;
+}
+
+[data-instant] {
+  transition: none;
 }
 ```
 

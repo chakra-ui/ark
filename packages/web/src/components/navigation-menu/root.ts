@@ -1,6 +1,6 @@
 import * as navigationMenu from '@zag-js/navigation-menu'
 
-import { num, str } from '../../utils/attrs.js'
+import { num, positioning, positioningAttributes, str } from '../../utils/attrs.js'
 import { defineRoot } from '../../utils/define.js'
 import { dirOf, root } from './shared.js'
 
@@ -18,8 +18,9 @@ defineRoot<navigationMenu.Api>({
     'disable-click-trigger',
     'disable-hover-trigger',
     'disable-pointer-leave-close',
+    ...positioningAttributes,
   ],
-  properties: ['ids', 'translations'],
+  properties: ['ids', 'translations', 'positioning'],
   state: {
     value: {
       get: (api) => api.value,
@@ -36,6 +37,7 @@ defineRoot<navigationMenu.Api>({
     disableHoverTrigger: el.hasAttribute('disable-hover-trigger'),
     disablePointerLeaveClose: el.hasAttribute('disable-pointer-leave-close'),
     dir: dirOf(el),
+    positioning: positioning(el),
   }),
 
   events: {

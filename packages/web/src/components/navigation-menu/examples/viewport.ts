@@ -93,7 +93,7 @@ const items = () => /* html */ `
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
   <div class="${styles.Frame}">
-  <ark-navigation-menu class="${styles.Root}">
+  <ark-navigation-menu class="${styles.Root}" gutter="10">
     <ark-navigation-menu-list class="${styles.List}">${items()}
       <ark-navigation-menu-indicator class="${styles.Indicator}">
         <ark-navigation-menu-arrow class="${styles.Arrow}"></ark-navigation-menu-arrow>

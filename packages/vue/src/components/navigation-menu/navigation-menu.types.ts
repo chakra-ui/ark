@@ -42,6 +42,11 @@ export interface RootProps {
    */
   orientation?: 'horizontal' | 'vertical'
   /**
+   * How the shared viewport is placed against the open item's trigger.
+   * Defaults to below the trigger in a horizontal menu, and beside it in a vertical menu.
+   */
+  positioning?: navigationMenu.Props['positioning']
+  /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */
   translations?: navigationMenu.IntlTranslations

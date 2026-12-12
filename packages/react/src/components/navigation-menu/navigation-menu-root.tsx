@@ -31,6 +31,7 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuRootProp
     'onValueChange',
     'openDelay',
     'orientation',
+    'positioning',
     'translations',
     'value',
   ])
