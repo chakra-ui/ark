@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { Dialog } from '@ark-ui/vue/dialog'
+import { Dialog, type DialogOpenChangeDetails } from '@ark-ui/vue/dialog'
 import { Popover } from '@ark-ui/vue/popover'
 
 defineProps<{ popoverOpen: boolean }>()
-const emit = defineEmits<{ dialogOpenChange: [details: Dialog.OpenChangeDetails] }>()
+const emit = defineEmits<{ dialogOpenChange: [details: DialogOpenChangeDetails] }>()
 </script>
 
 <template>
