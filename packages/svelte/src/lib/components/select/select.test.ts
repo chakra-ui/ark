@@ -54,6 +54,8 @@ describe('Select', () => {
 
     await select.clickTrigger()
     await select.seeItemIsDisabled('Svelte')
+    await select.clickItem('Svelte')
+    await select.dontSeeItemIsSelected('Svelte')
   })
 
   it('should not leak the placeholder prop to the DOM', () => {

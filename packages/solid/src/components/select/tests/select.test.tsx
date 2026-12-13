@@ -44,6 +44,8 @@ describe('Select', () => {
 
     await select.clickTrigger()
     await select.seeItemIsDisabled('Svelte')
+    await select.clickItem('Svelte')
+    await select.dontSeeItemIsSelected('Svelte')
   })
 
   it('should handle multiple selection', async () => {
@@ -71,7 +73,7 @@ describe('Select', () => {
 
     await select.clickTrigger()
     await select.seeContent()
-    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledTimes(1))
   })
 
   it('should be read-only when readOnly is true', async () => {
@@ -80,6 +82,7 @@ describe('Select', () => {
 
     await select.clickTrigger()
     await select.dontSeeContent()
+    expect(screen.getByRole('combobox', { name: 'Framework' })).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByText('React', { ignore: 'option' })).not.toBeVisible()
   })
 

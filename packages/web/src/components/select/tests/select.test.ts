@@ -56,6 +56,8 @@ test('should not select a disabled item', async () => {
 
   await select.clickTrigger()
   await select.seeItemIsDisabled('Svelte')
+  await select.clickItem('Svelte')
+  await select.dontSeeItemIsSelected('Svelte')
 })
 
 test('a select inside a shadow root opens and closes on selection', async () => {
