@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import { AccordionModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Collapsible } from '../examples/collapsible.js'
@@ -20,104 +21,117 @@ const second = 'How to get started?'
 const third = 'Who maintains this project?'
 
 test('opens the item named in default-value and keeps the others closed', async () => {
-  mount(Basic)
+  const accordion = new AccordionModel({ element: mount(Basic) })
 
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'true'))
-  expect(trigger(second)).toHaveAttribute('aria-expanded', 'false')
+  await accordion.seeContent(first)
+  await accordion.dontSeeContent(second)
   expect(screen.getByText(/headless component library/)).toBeVisible()
   expect(screen.getByText(/Install the package/)).not.toBeVisible()
 })
 
 test('opening an item closes the open one and the open item stays open when clicked again', async () => {
-  mount(Basic)
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'true'))
+  const accordion = new AccordionModel({ element: mount(Basic) })
+  await accordion.seeContent(first)
 
-  await user.click(trigger(second))
+  await accordion.clickTrigger(second)
 
-  await waitFor(() => expect(trigger(second)).toHaveAttribute('aria-expanded', 'true'))
-  expect(trigger(first)).toHaveAttribute('aria-expanded', 'false')
+  await accordion.seeContent(second)
+  await accordion.dontSeeContent(first)
 
-  await user.click(trigger(second))
+  await accordion.clickTrigger(second)
   await settle()
 
-  expect(trigger(second)).toHaveAttribute('aria-expanded', 'true')
+  await accordion.seeContent(second)
 })
 
 test('a collapsible accordion closes the open item when it is clicked', async () => {
-  mount(Collapsible)
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'true'))
+  const accordion = new AccordionModel({ element: mount(Collapsible) })
+  await accordion.seeContent(first)
 
-  await user.click(trigger(first))
+  await accordion.clickTrigger(first)
 
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'false'))
+  await accordion.dontSeeContent(first)
+})
+
+test('a collapsible accordion toggles the focused item with the keyboard', async () => {
+  const accordion = new AccordionModel({ element: mount(Collapsible), interactionType: 'keyboard' })
+  await accordion.seeContent(first)
+
+  await accordion.clickTrigger(first)
+  await accordion.dontSeeContent(first)
+  await accordion.seeTriggerIsFocused(first)
+
+  await accordion.clickTrigger(first)
+  await accordion.seeContent(first)
 })
 
 test('a multiple accordion keeps every opened item open', async () => {
-  mount(Multiple)
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'true'))
+  const accordion = new AccordionModel({ element: mount(Multiple) })
+  await accordion.seeContent(first)
 
-  await user.click(trigger(second))
+  await accordion.clickTrigger(second)
 
-  await waitFor(() => expect(trigger(second)).toHaveAttribute('aria-expanded', 'true'))
-  expect(trigger(first)).toHaveAttribute('aria-expanded', 'true')
+  await accordion.seeContent(second)
+  await accordion.seeContent(first)
 })
 
 test('a disabled item does not open', async () => {
-  mount(Disabled)
-  await waitFor(() => expect(trigger(second)).toBeDisabled())
+  const accordion = new AccordionModel({ element: mount(Disabled) })
+  await accordion.seeTriggerIsDisabled(second)
 
   await user.click(trigger(second))
   await settle()
 
-  expect(trigger(second)).toHaveAttribute('aria-expanded', 'false')
-  expect(trigger(first)).toHaveAttribute('aria-expanded', 'true')
+  await accordion.dontSeeContent(second)
+  await accordion.seeContent(first)
 })
 
 test('a controlled accordion reports the opened item through valuechange', async () => {
-  mount(Controlled)
+  const accordion = new AccordionModel({ element: mount(Controlled) })
   const root = document.querySelector('ark-accordion')!
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'false'))
+  await accordion.dontSeeContent(first)
 
-  await user.click(trigger(third))
+  await accordion.clickTrigger(third)
 
   await waitFor(() => expect(document.querySelector('output')).toHaveTextContent('value: maintainers'))
-  expect(trigger(third)).toHaveAttribute('aria-expanded', 'true')
+  await accordion.seeContent(third)
 
   root.setAttribute('value', 'ark-ui')
 
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'true'))
-  expect(trigger(third)).toHaveAttribute('aria-expanded', 'false')
+  await accordion.seeContent(first)
+  await accordion.dontSeeContent(third)
 })
 
 test('Tab moves focus between triggers and arrow keys do not', async () => {
-  mount(Basic)
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'true'))
+  const accordion = new AccordionModel({ element: mount(Basic) })
+  await accordion.seeContent(first)
 
-  await user.tab()
-  expect(trigger(first)).toHaveFocus()
+  await accordion.pressKey('Tab')
+  await accordion.seeTriggerIsFocused(first)
 
-  await user.tab()
-  expect(trigger(second)).toHaveFocus()
+  await accordion.pressKey('Tab')
+  await accordion.seeTriggerIsFocused(second)
 
-  await user.keyboard('{ArrowDown}')
+  await accordion.pressKey('ArrowDown')
   await settle()
-  expect(trigger(second)).toHaveFocus()
+  await accordion.seeTriggerIsFocused(second)
 })
 
 test('lazy content mounts when its item opens and unmounts when it closes', async () => {
-  mount(LazyMount)
-  await waitFor(() => expect(trigger(first)).toHaveAttribute('aria-expanded', 'false'))
+  const accordion = new AccordionModel({ element: mount(LazyMount) })
+  await accordion.dontSeeContent(first)
   expect(screen.queryByText(/headless component library/)).not.toBeInTheDocument()
   expect(trigger(first)).not.toHaveAttribute('aria-controls')
 
-  await user.click(trigger(first))
+  await accordion.clickTrigger(first)
 
-  await waitFor(() => expect(screen.getByText(/headless component library/)).toBeVisible())
+  await accordion.seeContent(first)
+  expect(screen.getByText(/headless component library/)).toBeVisible()
   await waitFor(() =>
     expect(trigger(first)).toHaveAttribute('aria-controls', document.querySelector('ark-accordion-item-content')!.id),
   )
 
-  await user.click(trigger(first))
+  await accordion.clickTrigger(first)
 
   await waitFor(() => expect(screen.queryByText(/headless component library/)).not.toBeInTheDocument())
   expect(trigger(first)).not.toHaveAttribute('aria-controls')
