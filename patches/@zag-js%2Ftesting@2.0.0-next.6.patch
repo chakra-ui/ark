@@ -1,0 +1,233 @@
+diff --git a/node_modules/@zag-js/testing/.bun-tag-7fbe0d51cbf72b6e b/.bun-tag-7fbe0d51cbf72b6e
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/dist/dom/shims.js b/dist/dom/shims.js
+index b9b4686b27e8503305b3cb6d20f0241dc6819bcc..96dad24de8820f95ecf0a78d6312303e96508504 100644
+--- a/dist/dom/shims.js
++++ b/dist/dom/shims.js
+@@ -31,6 +31,20 @@ function installDomShims(win = window) {
+ 	}
+ 	if (!win.ResizeObserver) define(win, "ResizeObserver", NoopObserver);
+ 	if (!win.IntersectionObserver) define(win, "IntersectionObserver", NoopObserver);
++	if (/jsdom/i.test(win.navigator.userAgent)) {
++		define(win, "requestAnimationFrame", (callback) => win.setTimeout(() => callback(win.performance.now()), 0));
++		define(win, "cancelAnimationFrame", (id) => win.clearTimeout(id));
++	}
++	if (!win.document.elementFromPoint) define(win.document, "elementFromPoint", () => null);
++	if (!win.navigator.clipboard) {
++		let text = "";
++		define(win.navigator, "clipboard", {
++			writeText: async (value) => {
++				text = value;
++			},
++			readText: async () => text
++		});
++	}
+ 	const proto = win.Element.prototype;
+ 	if (!proto.scrollTo) define(proto, "scrollTo", function scrollTo() {});
+ 	if (!proto.scrollIntoView) define(proto, "scrollIntoView", function scrollIntoView() {});
+diff --git a/dist/dom/shims.mjs b/dist/dom/shims.mjs
+index ebfc9cc844250af5290ca1844336dabe49cbc77e..c2b3dc2eb19c31d5c44f123d1c6f81520ef84dd8 100644
+--- a/dist/dom/shims.mjs
++++ b/dist/dom/shims.mjs
+@@ -27,6 +27,20 @@ function installDomShims(win = window) {
+ 	}
+ 	if (!win.ResizeObserver) define(win, "ResizeObserver", NoopObserver);
+ 	if (!win.IntersectionObserver) define(win, "IntersectionObserver", NoopObserver);
++	if (/jsdom/i.test(win.navigator.userAgent)) {
++		define(win, "requestAnimationFrame", (callback) => win.setTimeout(() => callback(win.performance.now()), 0));
++		define(win, "cancelAnimationFrame", (id) => win.clearTimeout(id));
++	}
++	if (!win.document.elementFromPoint) define(win.document, "elementFromPoint", () => null);
++	if (!win.navigator.clipboard) {
++		let text = "";
++		define(win.navigator, "clipboard", {
++			writeText: async (value) => {
++				text = value;
++			},
++			readText: async () => text
++		});
++	}
+ 	const proto = win.Element.prototype;
+ 	if (!proto.scrollTo) define(proto, "scrollTo", function scrollTo() {});
+ 	if (!proto.scrollIntoView) define(proto, "scrollIntoView", function scrollIntoView() {});
+diff --git a/dist/in-page.js b/dist/in-page.js
+index 06b8daa54e006be5b2844634cfcb3e36d0d81018..df8397055b3026afc09984a457b194ff3a0dffef 100644
+--- a/dist/in-page.js
++++ b/dist/in-page.js
+@@ -136,7 +136,9 @@ function runInPage(elements, query) {
+ 		"tooltip",
+ 		"treeitem"
+ 	]);
++	const hasPseudoStyles = typeof navigator === "undefined" || !/jsdom/i.test(navigator.userAgent || "");
+ 	const pseudoText = (el, pseudo) => {
++		if (!hasPseudoStyles) return "";
+ 		const content = styleOf(el, pseudo)?.content;
+ 		if (!content || content === "none" || content === "normal") return "";
+ 		const quoted = content.match(/^["'](.*)["']$/);
+diff --git a/dist/in-page.mjs b/dist/in-page.mjs
+index a9a20f010db833b19fb2f8a0a31842dac8d02680..0df69314f5908bc11fadae4691cd29cb1fff7bcb 100644
+--- a/dist/in-page.mjs
++++ b/dist/in-page.mjs
+@@ -132,7 +132,9 @@ function runInPage(elements, query) {
+ 		"tooltip",
+ 		"treeitem"
+ 	]);
++	const hasPseudoStyles = typeof navigator === "undefined" || !/jsdom/i.test(navigator.userAgent || "");
+ 	const pseudoText = (el, pseudo) => {
++		if (!hasPseudoStyles) return "";
+ 		const content = styleOf(el, pseudo)?.content;
+ 		if (!content || content === "none" || content === "normal") return "";
+ 		const quoted = content.match(/^["'](.*)["']$/);
+diff --git a/dist/model.d.mts b/dist/model.d.mts
+index 4aa46618d19a3df777e4ae50a5409624b9cf3190..0f327383c1e4e364d673b1347d44d6857e6a8a2b 100644
+--- a/dist/model.d.mts
++++ b/dist/model.d.mts
+@@ -73,6 +73,8 @@ export declare abstract class Model {
+   checkAccessibility(options?: AccessibilityOptions): Promise<void>;
+   /** Presses the pointer outside the component */
+   clickOutside(): Promise<void>;
++  /** Arrows the highlight from the highlighted item toward the target, and fails if it never gets there */
++  protected highlightWithKeys(target: Target, items: Target): Promise<void>;
+   protected first(target: Target): Promise<ElementSnapshot | undefined>;
+   describeParts(): Promise<string>;
+   /** Prints the steps so far and the current state of each part, and returns the same text */
+diff --git a/dist/model.d.ts b/dist/model.d.ts
+index c580a26cf7ee909279d7ab2fd754877d2b5a17cd..2c6367f4f264784eaee46130913e14df10de30db 100644
+--- a/dist/model.d.ts
++++ b/dist/model.d.ts
+@@ -73,6 +73,8 @@ export declare abstract class Model {
+   checkAccessibility(options?: AccessibilityOptions): Promise<void>;
+   /** Presses the pointer outside the component */
+   clickOutside(): Promise<void>;
++  /** Arrows the highlight from the highlighted item toward the target, and fails if it never gets there */
++  protected highlightWithKeys(target: Target, items: Target): Promise<void>;
+   protected first(target: Target): Promise<ElementSnapshot | undefined>;
+   describeParts(): Promise<string>;
+   /** Prints the steps so far and the current state of each part, and returns the same text */
+diff --git a/dist/model.js b/dist/model.js
+index 75665ca4e50985cb79244951c7878ae85896edef..708a8b20758f387521741d9129e8cd246e63a124 100644
+--- a/dist/model.js
++++ b/dist/model.js
+@@ -191,6 +191,22 @@ var Model = class {
+ 			run: () => this.driver.pointerOutside()
+ 		});
+ 	}
++	/** Arrows the highlight from the highlighted item toward the target, and fails if it never gets there */
++	async highlightWithKeys(target, items) {
++		const isHighlighted = (el) => el?.attrs["data-highlighted"] != null;
++		const keyOf = (el) => el.attrs["data-value"] ?? el.attrs.id ?? el.text;
++		const all = await this.driver.snapshot(items);
++		const goal = await this.first(target);
++		const from = all.findIndex((el) => isHighlighted(el));
++		const to = goal ? all.findIndex((el) => keyOf(el) === keyOf(goal)) : -1;
++		const key = to !== -1 && from > to ? "ArrowUp" : "ArrowDown";
++		for (let i = 0; i <= all.length; i++) {
++			if (isHighlighted(await this.first(target))) return;
++			await this.driver.press(key);
++			await this.driver.settle();
++		}
++		if (!isHighlighted(await this.first(target))) throw new Error(`${target.name} was never highlighted`);
++	}
+ 	async first(target) {
+ 		const [el] = await this.driver.snapshot(target);
+ 		return el;
+diff --git a/dist/model.mjs b/dist/model.mjs
+index 5bd352882b3e357d6ee2edf9b4d940066281b7a2..07834ac46d610125eb61052f5d65b1e0db57f5f9 100644
+--- a/dist/model.mjs
++++ b/dist/model.mjs
+@@ -187,6 +187,22 @@ var Model = class {
+ 			run: () => this.driver.pointerOutside()
+ 		});
+ 	}
++	/** Arrows the highlight from the highlighted item toward the target, and fails if it never gets there */
++	async highlightWithKeys(target, items) {
++		const isHighlighted = (el) => el?.attrs["data-highlighted"] != null;
++		const keyOf = (el) => el.attrs["data-value"] ?? el.attrs.id ?? el.text;
++		const all = await this.driver.snapshot(items);
++		const goal = await this.first(target);
++		const from = all.findIndex((el) => isHighlighted(el));
++		const to = goal ? all.findIndex((el) => keyOf(el) === keyOf(goal)) : -1;
++		const key = to !== -1 && from > to ? "ArrowUp" : "ArrowDown";
++		for (let i = 0; i <= all.length; i++) {
++			if (isHighlighted(await this.first(target))) return;
++			await this.driver.press(key);
++			await this.driver.settle();
++		}
++		if (!isHighlighted(await this.first(target))) throw new Error(`${target.name} was never highlighted`);
++	}
+ 	async first(target) {
+ 		const [el] = await this.driver.snapshot(target);
+ 		return el;
+diff --git a/dist/models/menu.js b/dist/models/menu.js
+index 094795e817d976e9c19abbc0623416cb844d0dfd..71d6f8dbf5e5fdeee7164e5537cafc6003a4b8e7 100644
+--- a/dist/models/menu.js
++++ b/dist/models/menu.js
+@@ -243,12 +243,7 @@ var MenuModel = class extends require_model.Model {
+ 					await this.driver.click(target, { interactionType });
+ 					return;
+ 				}
+-				const count = (await this.driver.snapshot(await this.items(options))).length;
+-				for (let i = 0; i <= count; i++) {
+-					if ((await this.first(target))?.attrs["data-highlighted"] != null) break;
+-					await this.driver.press("ArrowDown");
+-					await this.driver.settle();
+-				}
++				await this.highlightWithKeys(target, await this.items(options));
+ 				await this.driver.press("Enter");
+ 			}
+ 		});
+diff --git a/dist/models/menu.mjs b/dist/models/menu.mjs
+index 1d1590055ebc5bb176776ee91cc76212dd9c134f..d522710a419a1f8394561838a03ff439818a828b 100644
+--- a/dist/models/menu.mjs
++++ b/dist/models/menu.mjs
+@@ -239,12 +239,7 @@ var MenuModel = class extends Model {
+ 					await this.driver.click(target, { interactionType });
+ 					return;
+ 				}
+-				const count = (await this.driver.snapshot(await this.items(options))).length;
+-				for (let i = 0; i <= count; i++) {
+-					if ((await this.first(target))?.attrs["data-highlighted"] != null) break;
+-					await this.driver.press("ArrowDown");
+-					await this.driver.settle();
+-				}
++				await this.highlightWithKeys(target, await this.items(options));
+ 				await this.driver.press("Enter");
+ 			}
+ 		});
+diff --git a/dist/models/select.js b/dist/models/select.js
+index c2ad4d3b977b4140e859cf476cdcebfec4114c92..cc7cd444e5d2a65dcf1724f5fad6868cb019813c 100644
+--- a/dist/models/select.js
++++ b/dist/models/select.js
+@@ -208,12 +208,7 @@ var SelectModel = class extends require_model.Model {
+ 			await this.driver.settle();
+ 		}
+ 		await this.waitFor(target);
+-		const count = (await this.driver.snapshot(this.items)).length;
+-		for (let i = 0; i <= count; i++) {
+-			if ((await this.first(target))?.attrs["data-highlighted"] != null) break;
+-			await this.driver.press("ArrowDown");
+-			await this.driver.settle();
+-		}
++		await this.highlightWithKeys(target, this.items);
+ 		await this.driver.press("Enter");
+ 	}
+ 	async grabIsOpen() {
+diff --git a/dist/models/select.mjs b/dist/models/select.mjs
+index 7cab8f67d46e560689e29ae51a457efe1c2497d0..c087cdfe86defc3dc189ee101a241954cf09cca7 100644
+--- a/dist/models/select.mjs
++++ b/dist/models/select.mjs
+@@ -204,12 +204,7 @@ var SelectModel = class extends Model {
+ 			await this.driver.settle();
+ 		}
+ 		await this.waitFor(target);
+-		const count = (await this.driver.snapshot(this.items)).length;
+-		for (let i = 0; i <= count; i++) {
+-			if ((await this.first(target))?.attrs["data-highlighted"] != null) break;
+-			await this.driver.press("ArrowDown");
+-			await this.driver.settle();
+-		}
++		await this.highlightWithKeys(target, this.items);
+ 		await this.driver.press("Enter");
+ 	}
+ 	async grabIsOpen() {

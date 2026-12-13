@@ -239,6 +239,7 @@
     "@testing-library/svelte": "5.4.2",
     "@testing-library/user-event": "14.6.6",
     "@vitest/coverage-v8": "4.1.11",
+    "@zag-js/testing": "2.0.0-next.6",
     "check-password-strength": "3.0.0",
     "clean-package": "2.2.0",
     "image-conversion": "2.1.1",

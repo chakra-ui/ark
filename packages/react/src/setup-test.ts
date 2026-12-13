@@ -1,6 +1,9 @@
 /// <reference types="@testing-library/jest-dom" />
 import '@testing-library/jest-dom/vitest'
 import 'vitest-axe/extend-expect'
+import { installDomShims } from '@zag-js/testing/dom'
+
+installDomShims()
 
 // happy-dom does not ship the UA stylesheet, so the `hidden` attribute is not
 // reflected to `display: none`. Without this, axe treats visually-hidden form

@@ -147,6 +147,7 @@
         "@types/react-dom": "19.2.5",
         "@vitejs/plugin-react": "6.1.1",
         "@vitest/coverage-v8": "4.1.11",
+        "@zag-js/testing": "2.0.0-next.6",
         "check-password-strength": "3.0.0",
         "clean-package": "2.2.0",
         "globby": "16.2.4",
@@ -159,7 +160,6 @@
         "react-hook-form": "7.87.0",
         "react-shadow": "20.6.0",
         "react-use": "17.6.1",
-        "resize-observer-polyfill": "1.5.1",
         "storybook": "10.5.10",
         "typescript": "6.0.3",
         "vite": "8.2.2",
@@ -260,13 +260,13 @@
         "@testing-library/user-event": "14.6.6",
         "@types/jsdom": "30.0.0",
         "@vitest/coverage-v8": "4.1.11",
+        "@zag-js/testing": "2.0.0-next.6",
         "check-password-strength": "3.0.0",
         "clean-package": "2.2.0",
         "globby": "16.2.4",
         "image-conversion": "2.1.1",
         "jsdom": "30.0.1",
         "lucide": "1.37.0",
-        "resize-observer-polyfill": "1.5.1",
         "solid-js": "2.0.5",
         "storybook": "10.5.10",
         "storybook-solidjs-vite": "10.1.1",
@@ -367,6 +367,7 @@
         "@testing-library/svelte": "5.4.2",
         "@testing-library/user-event": "14.6.6",
         "@vitest/coverage-v8": "4.1.11",
+        "@zag-js/testing": "2.0.0-next.6",
         "check-password-strength": "3.0.0",
         "clean-package": "2.2.0",
         "image-conversion": "2.1.1",
@@ -470,6 +471,7 @@
         "@vitest/coverage-v8": "4.1.11",
         "@vue/compiler-sfc": "3.5.42",
         "@vue/language-core": "3.3.11",
+        "@zag-js/testing": "2.0.0-next.6",
         "ajv": "8.20.0",
         "axe-core": "4.13.0",
         "check-password-strength": "3.0.0",
@@ -568,6 +570,7 @@
         "@testing-library/dom": "10.4.1",
         "@testing-library/jest-dom": "7.0.1",
         "@testing-library/user-event": "14.6.6",
+        "@zag-js/testing": "2.0.0-next.6",
         "happy-dom": "20.12.0",
         "lucide": "1.37.0",
         "storybook": "10.5.10",
@@ -701,6 +704,9 @@
   "trustedDependencies": [
     "@ark-ui/website",
   ],
+  "patchedDependencies": {
+    "@zag-js/testing@2.0.0-next.6": "patches/@zag-js%2Ftesting@2.0.0-next.6.patch",
+  },
   "overrides": {
     "flexsearch": "0.8.212",
     "vite": "8.2.2",
@@ -2011,6 +2017,8 @@
     "@zag-js/tabs": ["@zag-js/tabs@2.0.0-next.6", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.6", "@zag-js/core": "2.0.0-next.6", "@zag-js/dom-query": "2.0.0-next.6", "@zag-js/types": "2.0.0-next.6", "@zag-js/utils": "2.0.0-next.6" } }, "sha512-U27wr4osN4/c2oiB6XN7WGWZNj/BIfX24Ejz3vn1+VELCAW/6QOuD14fK3U14b1V6zunsACqStPKCBnl3mzgdA=="],
 
     "@zag-js/tags-input": ["@zag-js/tags-input@2.0.0-next.6", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.6", "@zag-js/core": "2.0.0-next.6", "@zag-js/dom-query": "2.0.0-next.6", "@zag-js/types": "2.0.0-next.6", "@zag-js/utils": "2.0.0-next.6" } }, "sha512-+JU8iDw04Yv+OP67nh5mnnG9fjeBQ5bRkP0pOK6ondIiU5P/5ZIcf/943o36COkFbNb/VmZVjPMq/jWlqRylXA=="],
+
+    "@zag-js/testing": ["@zag-js/testing@2.0.0-next.6", "", { "dependencies": { "@zag-js/core": "2.0.0-next.6", "@zag-js/types": "2.0.0-next.6", "@zag-js/vanilla": "2.0.0-next.6" }, "peerDependencies": { "@playwright/test": ">=1.40.0", "axe-core": ">=4.0.0", "vitest": ">=3.0.0" }, "optionalPeers": ["@playwright/test", "axe-core", "vitest"] }, "sha512-HR+Z73ZzTlaD2IWL6AEdG0Y/Jg1gfzryiahOhxf4YBaavcnoQcVkA8VQ29vO0uz0ycHieNvE6StblLly5h+zgw=="],
 
     "@zag-js/timer": ["@zag-js/timer@2.0.0-next.6", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.6", "@zag-js/core": "2.0.0-next.6", "@zag-js/dom-query": "2.0.0-next.6", "@zag-js/types": "2.0.0-next.6", "@zag-js/utils": "2.0.0-next.6" } }, "sha512-qg3Yev98RgO7giB6HOdaZ43QMlD27/apFRxE7/LqfXvAHxIBN2z7p88bvbLvjm0bt/iAwqgu3V78uD8JAugeLw=="],
 
