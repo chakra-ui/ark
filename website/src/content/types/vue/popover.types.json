@@ -119,10 +119,10 @@
         "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the user can dismiss the popover with Escape or an outside press. A function is asked on each attempt\nwith its `reason`; return `false` to keep it open."
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "finalFocusEl": {
-        "type": "false | (() => HTMLElement | null)",
+        "type": "false | (() => MaybeElement)",
         "isRequired": false,
         "description": "The element to focus when the popover closes. Set `false` to leave focus where it is, or return `null` to focus\nthe trigger."
       },
@@ -158,7 +158,7 @@
       "persistentElements": {
         "type": "(() => Element | null)[]",
         "isRequired": false,
-        "description": "Returns the persistent elements that:\n- should not have pointer-events disabled\n- should not trigger the dismiss event"
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
       },
       "positioning": {
         "type": "PositioningOptions",

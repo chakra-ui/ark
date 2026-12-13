@@ -71,7 +71,7 @@
       "editingValue": {
         "type": "string",
         "isRequired": false,
-        "description": "The v-model:editingValue of the editable. The item being edited, or `null`. A single field uses `\"\"`."
+        "description": "The item being edited, or `null`. A single field uses `\"\"`."
       },
       "finalFocusEl": {
         "type": "() => HTMLElement | null",

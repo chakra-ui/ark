@@ -69,12 +69,12 @@
       "defaultValue": {
         "type": "string",
         "isRequired": false,
-        "description": "The initial value of the checked item when rendered.\nUse when you don't need to control the value of the segment group."
+        "description": "The initial value of the checked item when rendered.\nUse when you don't need to control the value of the segmented control."
       },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the segment group will be disabled"
+        "description": "If `true`, the segmented control will be disabled"
       },
       "form": {
         "type": "string",
@@ -85,12 +85,12 @@
       "ids": {
         "type": "ElementIds",
         "isRequired": false,
-        "description": "The ids of the elements in the segment group. Useful for composition."
+        "description": "The ids of the elements in the segmented control. Useful for composition."
       },
       "invalid": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the segment group is marked as invalid."
+        "description": "If `true`, the segmented control is marked as invalid."
       },
       "loopFocus": {
         "type": "boolean",
@@ -108,7 +108,7 @@
         "type": "'horizontal' | 'vertical'",
         "defaultValue": "\"horizontal\"",
         "isRequired": false,
-        "description": "Orientation of the segment group"
+        "description": "Orientation of the segmented control"
       },
       "previewOnHover": {
         "type": "boolean",
@@ -118,12 +118,12 @@
       "readOnly": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether the segment group is read-only. Arrow keys still move focus, but nothing changes the value."
+        "description": "Whether the segmented control is read-only. Arrow keys still move focus, but nothing changes the value."
       },
       "required": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the segment group is marked as required."
+        "description": "If `true`, the segmented control is marked as required."
       }
     }
   },

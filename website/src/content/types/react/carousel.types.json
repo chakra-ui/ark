@@ -95,22 +95,6 @@
     "element": "HTMLButtonElement",
     "tag": "button"
   },
-  "ItemGroup": {
-    "props": {
-      "asChild": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "render": {
-        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      }
-    },
-    "element": "HTMLDivElement",
-    "tag": "div"
-  },
   "Item": {
     "props": {
       "index": {
@@ -320,6 +304,22 @@
         "type": "UseCarouselReturn",
         "isRequired": true
       },
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
+      },
+      "render": {
+        "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
+      }
+    },
+    "element": "HTMLDivElement",
+    "tag": "div"
+  },
+  "Viewport": {
+    "props": {
       "asChild": {
         "type": "boolean",
         "isRequired": false,

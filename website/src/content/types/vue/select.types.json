@@ -189,7 +189,7 @@
         "description": "Whether the user can dismiss it with Escape, an outside press or focus. A function is asked on each attempt with\nits `reason` and `target`; return `false` to keep it open."
       },
       "finalFocusEl": {
-        "type": "() => HTMLElement | null",
+        "type": "false | (() => HTMLElement | null)",
         "isRequired": false,
         "description": "The element to focus when the select closes. Return `null` to focus the trigger."
       },
@@ -206,7 +206,7 @@
         "description": "The ids of the elements in the select. Useful for composition."
       },
       "initialFocusEl": {
-        "type": "() => false | HTMLElement | null",
+        "type": "false | (() => false | HTMLElement | null)",
         "isRequired": false,
         "description": "Element to receive focus when the select is opened. Defaults to the first\ntabbable element inside the content (typically the list). Return `false` to skip moving focus."
       },

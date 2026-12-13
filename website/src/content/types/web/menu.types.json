@@ -145,6 +145,11 @@
         "isRequired": false,
         "description": "Elements that keep pointer events and don't trigger a dismiss."
       },
+      "parentId": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
+      },
       "collection": {
         "type": "ListCollection<any, never>",
         "isRequired": false,

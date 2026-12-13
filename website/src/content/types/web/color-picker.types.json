@@ -72,6 +72,12 @@
         "isRequired": false,
         "description": "The current locale. Based on the BCP 47 definition."
       },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
       "placement": {
         "type": "Placement",
         "isRequired": false,
@@ -154,6 +160,16 @@
         "isRequired": false,
         "defaultValue": "true",
         "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
+      "parentId": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
+      },
+      "persistentElements": {
+        "type": "(() => Element | null)[]",
+        "isRequired": false,
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
       },
       "value": {
         "type": "string",

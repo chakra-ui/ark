@@ -287,22 +287,6 @@
       }
     }
   },
-  "ItemGroup": {
-    "tag": "ark-carousel-item-group",
-    "props": {
-      "as-child": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Apply the props to the first child element instead of this element."
-      },
-      "for": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The id of the root this part belongs to, when it is not a descendant."
-      }
-    },
-    "properties": {}
-  },
   "NextTrigger": {
     "tag": "ark-carousel-next-trigger",
     "props": {
@@ -337,6 +321,22 @@
   },
   "ProgressText": {
     "tag": "ark-carousel-progress-text",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {}
+  },
+  "Viewport": {
+    "tag": "ark-carousel-viewport",
     "props": {
       "as-child": {
         "type": "boolean",
