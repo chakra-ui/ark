@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/svelte'
 import user from '@testing-library/user-event'
+import { NumberInputModel } from '@zag-js/testing/vitest'
 import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import BindableComponentUnderTest from './tests/number-input-bindable.test.svelte'
@@ -15,59 +16,68 @@ describe('NumberInput', () => {
 
   it('should step with the triggers and invoke onValueChange', async () => {
     const onValueChange = vi.fn()
-    render(ComponentUnderTest, { props: { step: 5, defaultValue: 0, onValueChange } })
-    const input = screen.getByRole('textbox')
+    const { container } = render(ComponentUnderTest, { props: { step: 5, defaultValue: 0, onValueChange } })
+    const numberInput = new NumberInputModel({ element: container })
 
     await user.click(screen.getByText('+1'))
-    await waitFor(() => expect(input).toHaveValue('5'))
-    expect(onValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ value: 5, formattedValue: '5' }))
+    await numberInput.seeInputValue('5')
+    await waitFor(() =>
+      expect(onValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ value: 5, formattedValue: '5' })),
+    )
 
     await user.click(screen.getByText('-1'))
-    await waitFor(() => expect(input).toHaveValue('0'))
+    await numberInput.seeInputValue('0')
   })
 
   it('should step with the arrow keys and use largeStep with Shift', async () => {
-    render(ComponentUnderTest, { props: { defaultValue: 5 } })
-    const input = screen.getByRole('textbox')
+    const { container } = render(ComponentUnderTest, { props: { defaultValue: 5 } })
+    const numberInput = new NumberInputModel({ element: container })
 
-    input.focus()
-    await user.keyboard('[ArrowUp]')
-    await waitFor(() => expect(input).toHaveValue('6'))
+    await numberInput.focusInput()
+    await numberInput.pressKey('ArrowUp')
+    await numberInput.seeInputValue('6')
 
     await user.keyboard('{Shift>}[ArrowUp]{/Shift}')
-    await waitFor(() => expect(input).toHaveValue('16'))
+    await numberInput.seeInputValue('16')
+
+    await numberInput.pressKey('ArrowDown', 2)
+    await numberInput.seeInputValue('14')
   })
 
   it('should use smallStep with Alt held', async () => {
-    render(ComponentUnderTest, { props: { defaultValue: 5, smallStep: 0.5 } })
-    const input = screen.getByRole('textbox')
+    const { container } = render(ComponentUnderTest, { props: { defaultValue: 5, smallStep: 0.5 } })
+    const numberInput = new NumberInputModel({ element: container })
 
-    input.focus()
+    await numberInput.focusInput()
     await user.keyboard('{Alt>}[ArrowUp]{/Alt}')
-    await waitFor(() => expect(input).toHaveValue('5.5'))
+    await numberInput.seeInputValue('5.5')
   })
 
   it('should clamp an out-of-range value on blur', async () => {
-    render(ComponentUnderTest, { props: { min: 0, max: 10, defaultValue: 15 } })
-    const input = screen.getByRole('textbox')
+    const { container } = render(ComponentUnderTest, { props: { min: 0, max: 10, defaultValue: 15 } })
+    const numberInput = new NumberInputModel({ element: container })
 
-    await user.click(input)
-    await user.tab()
+    await numberInput.focusInput()
+    await numberInput.blurInput()
 
-    await waitFor(() => expect(input).toHaveValue('10'))
+    await numberInput.seeInputValue('10')
+    await numberInput.dontSeeInputIsInvalid()
   })
 
-  it('should keep an out-of-range value when allowOutOfRange is set', () => {
-    render(ComponentUnderTest, { props: { allowOutOfRange: true, max: 10, defaultValue: 15 } })
+  it('should keep an out-of-range value when allowOutOfRange is set', async () => {
+    const { container } = render(ComponentUnderTest, { props: { allowOutOfRange: true, max: 10, defaultValue: 15 } })
+    const numberInput = new NumberInputModel({ element: container })
 
-    expect(screen.getByRole('textbox')).toHaveValue('15')
+    await numberInput.seeInputValue('15')
+    await numberInput.seeInputIsInvalid()
   })
 
-  it('should disable the increment trigger at max', () => {
-    render(ComponentUnderTest, { props: { max: 10, defaultValue: 10 } })
+  it('should disable the increment trigger at max', async () => {
+    const { container } = render(ComponentUnderTest, { props: { max: 10, defaultValue: 10 } })
+    const numberInput = new NumberInputModel({ element: container })
 
-    expect(screen.getByText('+1')).toBeDisabled()
-    expect(screen.getByText('-1')).not.toBeDisabled()
+    await numberInput.seeIncrementTriggerIsDisabled()
+    await numberInput.dontSeeDecrementTriggerIsDisabled()
   })
 
   it('should set the merged data attributes', () => {
@@ -79,13 +89,13 @@ describe('NumberInput', () => {
   })
 
   it('should follow and write back bind:value', async () => {
-    render(BindableComponentUnderTest)
-    const input = screen.getByRole('textbox')
+    const { container } = render(BindableComponentUnderTest)
+    const numberInput = new NumberInputModel({ element: container })
 
-    expect(input).toHaveValue('3')
+    await numberInput.seeInputValue('3')
 
     await user.click(screen.getByText('set 8'))
-    await waitFor(() => expect(input).toHaveValue('8'))
+    await numberInput.seeInputValue('8')
 
     await user.click(screen.getByText('+1'))
     await waitFor(() => expect(screen.getByTestId('value')).toHaveTextContent('9'))
@@ -98,14 +108,14 @@ describe('NumberInput / Field', () => {
     expect(screen.getByRole('textbox', { name: /label/i })).toBeRequired()
   })
 
-  it('should set the input as disabled', () => {
-    render(WithField, { props: { disabled: true } })
-    expect(screen.getByRole('textbox', { name: /label/i })).toBeDisabled()
+  it('should set the input as disabled', async () => {
+    const { container } = render(WithField, { props: { disabled: true } })
+    await new NumberInputModel({ element: container }).seeInputIsDisabled()
   })
 
-  it('should set the input as read only', () => {
-    render(WithField, { props: { readOnly: true } })
-    expect(screen.getByRole('textbox', { name: /label/i })).toHaveAttribute('readonly')
+  it('should set the input as read only', async () => {
+    const { container } = render(WithField, { props: { readOnly: true } })
+    await new NumberInputModel({ element: container }).seeInputIsReadOnly()
   })
 
   it('should describe the input with the helper text', async () => {
@@ -126,8 +136,8 @@ describe('NumberInput / Field', () => {
   })
 
   it('should focus the input when the label is clicked', async () => {
-    render(WithField)
+    const { container } = render(WithField)
     await user.click(screen.getByText('Label'))
-    expect(screen.getByRole('textbox', { name: /label/i })).toHaveFocus()
+    await new NumberInputModel({ element: container }).seeInputIsFocused()
   })
 })
