@@ -148,3 +148,45 @@ describe('svelte carousel-viewport', () => {
     expect(result.code).toContain('<Carousel.Viewport>x</Carousel.Viewport>')
   })
 })
+
+describe('svelte replaces', () => {
+  it('maps restoreFocus={false} to finalFocusEl={false}', () => {
+    const result = renameRun('final-focus', 'svelte')(
+      wrap('Dialog', `<Dialog.Root restoreFocus={false} />`),
+      'a.svelte',
+    )
+    expect(result.code).toContain('<Dialog.Root finalFocusEl={false} />')
+  })
+  it('flags a dynamic preventDocumentDrop', () => {
+    const result = renameRun('file-upload-page-drop', 'svelte')(
+      `<script>import { FileUpload } from '@ark-ui/svelte/file-upload'</script>\n<FileUpload.Root preventDocumentDrop={block} />`,
+      'a.svelte',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped[0]).toContain('pageDropBehavior')
+  })
+})
+
+describe('svelte manual-props', () => {
+  it('reports removed props', () => {
+    const result = renameRun('manual-props', 'svelte')(
+      wrap('Popover', `<Popover.Root closeOnEscape={false} />`),
+      'a.svelte',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped[0]).toContain('closeOnEscape is replaced by dismissable')
+  })
+})
+
+describe('svelte edge cases', () => {
+  it('reports bind: and shorthand props it cannot rewrite', () => {
+    const result = renameRun('manual-props', 'svelte')(
+      `<script>import { Editable } from '@ark-ui/svelte/editable'</script>\n<Editable.Root bind:edit />`,
+      'a.svelte',
+    )
+    expect(result.skipped[0]).toContain('edit is replaced by editingValue')
+    const shorthand = renameRun('final-focus', 'svelte')(wrap('Dialog', `<Dialog.Root {restoreFocus} />`), 'a.svelte')
+    expect(shorthand.code).toBeNull()
+    expect(shorthand.skipped).toHaveLength(1)
+  })
+})

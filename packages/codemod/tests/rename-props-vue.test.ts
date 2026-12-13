@@ -153,3 +153,63 @@ describe('vue carousel-viewport', () => {
     expect(result.code).not.toContain('ItemGroup')
   })
 })
+
+describe('vue replaces', () => {
+  it('maps a bound restoreFocus to final-focus-el', () => {
+    const result = renameRun('final-focus', 'vue')(wrap('Dialog', `<Dialog.Root :restore-focus="false" />`), 'a.vue')
+    expect(result.code).toContain('<Dialog.Root :final-focus-el="false" />')
+  })
+  it('maps a static activation-mode', () => {
+    const result = renameRun('editable-activation-mode', 'vue')(
+      wrap('Editable', `<Editable.Root activation-mode="none" />`),
+      'a.vue',
+    )
+    expect(result.code).toContain('activation-mode="manual"')
+  })
+  it('maps allow-half to a bound step', () => {
+    const result = renameRun('rating-group-step', 'vue')(
+      `<script setup>import { RatingGroup } from '@ark-ui/vue/rating-group'</script>\n<template><RatingGroup.Root allow-half /></template>`,
+      'a.vue',
+    )
+    expect(result.code).toContain('<RatingGroup.Root :step="0.5" />')
+  })
+})
+
+describe('vue manual-props', () => {
+  it('reports removed props and event listeners', () => {
+    const result = renameRun('manual-props', 'vue')(
+      wrap('Dialog', `<Dialog.Root :trap-focus="false" @escape-key-down="onEscape" />`),
+      'a.vue',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped).toEqual([
+      expect.stringContaining('onEscapeKeyDown is replaced by dismissable'),
+      expect.stringContaining('trapFocus is replaced by modal'),
+    ])
+  })
+})
+
+describe('vue edge cases', () => {
+  it('reports a static restore-focus="false", which is a truthy string', () => {
+    const result = renameRun('final-focus', 'vue')(wrap('Dialog', `<Dialog.Root restore-focus="false" />`), 'a.vue')
+    expect(result.code).toBeNull()
+    expect(result.skipped).toHaveLength(1)
+  })
+  it('removes a prop on its own line without leaving blank space', () => {
+    const result = renameRun('final-focus', 'vue')(
+      wrap('Dialog', `<Dialog.Root\n    restore-focus\n    open\n  />`),
+      'a.vue',
+    )
+    expect(result.code).toContain('<Dialog.Root\n    open\n  />')
+  })
+  it('reports v-model bindings and camelCase listeners', () => {
+    const result = renameRun('manual-props', 'vue')(
+      `<script setup>import { Editable } from '@ark-ui/vue/editable'\nimport { Dialog } from '@ark-ui/vue/dialog'</script>\n<template><Editable.Root v-model:edit="editing" /><Dialog.Root @escapeKeyDown="x" /></template>`,
+      'a.vue',
+    )
+    expect(result.skipped).toEqual([
+      expect.stringContaining('edit is replaced by editingValue'),
+      expect.stringContaining('onEscapeKeyDown is replaced by dismissable'),
+    ])
+  })
+})

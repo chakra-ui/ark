@@ -3,6 +3,7 @@ import MagicString from 'magic-string'
 import type { TransformResult } from '../../types.ts'
 import { arkImportOriginsFromSource, jsxBaseNameFromText } from '../../utils/ark-imports.ts'
 import type { PropRule, RenameConfig } from './engine.ts'
+import { literalOf } from './literal.ts'
 
 interface Loc {
   start: { offset: number }
@@ -86,11 +87,16 @@ function applyRule(s: MagicString, node: Node, rule: PropRule, source: string, s
     changed++
   }
 
+  const remove = (prop: Prop) => {
+    let from = prop.loc.start.offset
+    while (/\s/.test(source[from - 1] ?? '')) from--
+    s.remove(from, prop.loc.end.offset)
+  }
+
   for (const name of rule.removes ?? []) {
     const prop = find(name)
     if (!prop) continue
-    const from = source[prop.loc.start.offset - 1] === ' ' ? prop.loc.start.offset - 1 : prop.loc.start.offset
-    s.remove(from, prop.loc.end.offset)
+    remove(prop)
     changed++
   }
 
@@ -109,6 +115,31 @@ function applyRule(s: MagicString, node: Node, rule: PropRule, source: string, s
       continue
     }
     skipped.push(`line ${lineOf(source, node.loc.start.offset)}: ${message}`)
+  }
+
+  for (const { from, to, values, message } of rule.replaces ?? []) {
+    const prop = find(from)
+    if (!prop) continue
+    const key = vueLiteral(prop)
+    const next = values[key]
+    if (to === from && next != null && literalOf(next) === key) continue
+    if (next === undefined) {
+      skipped.push(`line ${lineOf(source, node.loc.start.offset)}: ${message}`)
+      continue
+    }
+    if (next === null) remove(prop)
+    else s.overwrite(prop.loc.start.offset, prop.loc.end.offset, ensureAttr(to, next))
+    changed++
+  }
+
+  for (const { name, message } of rule.manual ?? []) {
+    const event = name.startsWith('on') ? name.slice(2) : undefined
+    const used = node.props?.some((p) => {
+      if (p.type !== DIRECTIVE || !p.arg?.content) return false
+      if (p.name === 'model') return kebab(p.arg.content) === kebab(name)
+      return p.name === 'on' && !!event && kebab(p.arg.content) === kebab(event)
+    })
+    if (find(name) || used) skipped.push(`line ${lineOf(source, node.loc.start.offset)}: ${message}`)
   }
 
   if (rule.renamePart) {
@@ -142,6 +173,11 @@ function renameProp(s: MagicString, prop: Prop, to: string): void {
   }
   const arg = prop.arg
   if (arg?.content) s.overwrite(arg.loc.start.offset, arg.loc.start.offset + arg.content.length, kebab(to))
+}
+
+function vueLiteral(prop: Prop): string {
+  if (prop.type === ATTRIBUTE) return prop.value ? `"${prop.value.content ?? ''}"` : 'true'
+  return literalOf(prop.exp?.content)
 }
 
 function invertBoolean(prop: Prop): string {
