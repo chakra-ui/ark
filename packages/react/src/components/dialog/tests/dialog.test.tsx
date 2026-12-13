@@ -1,11 +1,9 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { DialogModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { Dialog } from '../index.ts'
 import { ComponentUnderTest } from './basic.tsx'
 import { ComponentUnderTest as NestedInPopover, WithRootProvider } from './nested-in-popover.tsx'
-
-const user = userEvent.setup({ pointerEventsCheck: 0 })
 
 describe('Dialog', () => {
   it('should have no a11y violations', async () => {
@@ -16,32 +14,50 @@ describe('Dialog', () => {
   })
 
   it('should show dialog content when opened', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const dialog = new DialogModel({ element: container })
 
-    await user.click(screen.getByText('Open Dialog'))
-    expect(await screen.findByText('Dialog Title')).toBeVisible()
+    await dialog.clickTrigger()
+    await dialog.seeContent()
 
-    await user.click(screen.getByText('Close'))
-    await waitFor(() => expect(screen.queryByText('Dialog Title')).not.toBeVisible())
+    await dialog.clickCloseTrigger()
+    await dialog.dontSeeContent()
+  })
+
+  it('should close on Escape and return focus to the trigger', async () => {
+    const { container } = render(<ComponentUnderTest />)
+    const dialog = new DialogModel({ element: container, interactionType: 'keyboard' })
+
+    await dialog.clickTrigger()
+    await dialog.seeContent()
+    await dialog.seeFocusInside()
+
+    await dialog.pressKey('Escape')
+    await dialog.dontSeeContent()
+    await dialog.seeTriggerIsFocused()
   })
 
   it('should invoke onOpenChange if dialog is closed', async () => {
     const onOpenChange = vi.fn()
-    render(<ComponentUnderTest open onOpenChange={onOpenChange} />)
+    const { container } = render(<ComponentUnderTest open onOpenChange={onOpenChange} />)
+    const dialog = new DialogModel({ element: container })
 
-    await user.click(screen.getByText('Close'))
+    await dialog.clickCloseTrigger()
     expect(onOpenChange).toHaveBeenCalledTimes(1)
   })
 
   it('should be able to lazy mount', async () => {
-    render(<ComponentUnderTest lazyMount />)
+    const { container } = render(<ComponentUnderTest lazyMount />)
+    const dialog = new DialogModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Open Dialog' }))
-    await waitFor(() => expect(screen.getByTestId('positioner')).toBeVisible())
+    await dialog.clickTrigger()
+    await dialog.seeContent()
+    expect(screen.getByTestId('positioner')).toBeVisible()
 
-    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await dialog.clickCloseTrigger()
+    await dialog.dontSeeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
@@ -52,52 +68,59 @@ describe('Dialog', () => {
   })
 
   it('should lazy mount and unmount on exit', async () => {
-    render(<ComponentUnderTest lazyMount unmountOnExit />)
+    const { container } = render(<ComponentUnderTest lazyMount unmountOnExit />)
+    const dialog = new DialogModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Open Dialog' }))
-    await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
+    await dialog.clickTrigger()
+    await dialog.seeContent()
+    expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await dialog.clickCloseTrigger()
     await waitFor(() => expect(screen.queryByTestId('positioner')).not.toBeInTheDocument())
   })
 
   it('should be fully controlled (true)', async () => {
-    render(<ComponentUnderTest open={true} />)
-    expect(screen.queryByRole('button', { name: 'Close' })).toBeVisible()
+    const { container } = render(<ComponentUnderTest open={true} />)
+    const dialog = new DialogModel({ element: container })
+    await dialog.seeContent()
 
-    await user.click(screen.getByRole('button', { name: 'Close' }))
-    expect(screen.queryByRole('button', { name: 'Close' })).toBeVisible()
+    await dialog.clickCloseTrigger()
+    await dialog.seeContent()
   })
 
   it('should be fully controlled (false)', async () => {
-    render(<ComponentUnderTest open={false} />)
+    const { container } = render(<ComponentUnderTest open={false} />)
+    const dialog = new DialogModel({ element: container })
 
     expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Open Dialog' }))
+    await dialog.clickTrigger()
+    await dialog.dontSeeContent()
     expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument()
   })
 
   it('applies hidden attribute when hideMode is display-none', async () => {
-    render(<ComponentUnderTest hideMode="display-none" />)
+    const { container } = render(<ComponentUnderTest hideMode="display-none" />)
+    const dialog = new DialogModel({ element: container })
 
-    await user.click(screen.getByRole('button', { name: 'Open Dialog' }))
-    expect(await screen.findByRole('dialog')).toBeVisible()
+    await dialog.clickTrigger()
+    await dialog.seeContent()
 
-    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await dialog.clickCloseTrigger()
     await waitFor(() => expect(screen.getByRole('dialog', { hidden: true })).toHaveAttribute('hidden'))
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
   it('keeps content mounted without hidden attribute when hideMode is activity', async () => {
-    render(<ComponentUnderTest hideMode="activity" />)
+    const { container } = render(<ComponentUnderTest hideMode="activity" />)
+    const dialog = new DialogModel({ element: container })
 
-    await user.click(screen.getByRole('button', { name: 'Open Dialog' }))
-    expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    await dialog.clickTrigger()
+    await dialog.seeContent()
 
-    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await dialog.clickCloseTrigger()
     await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
     await waitFor(() => expect(screen.getByRole('dialog', { hidden: true })).not.toHaveAttribute('hidden'))
   })
