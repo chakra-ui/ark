@@ -1,56 +1,77 @@
 import { screen, waitFor } from '@testing-library/dom'
-import userEvent from '@testing-library/user-event'
+import { StepsModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Controlled } from '../examples/controlled.js'
 import { mount as Vertical } from '../examples/vertical.js'
 import { mount } from '../../../test-utils.js'
 
-const user = userEvent.setup()
-
-const firstStep = () => screen.getByText('First - Contact Info')
-
 test('next and back move between steps and report the current step', async () => {
-  mount(Controlled)
-  const steps = document.querySelector('ark-steps')!
+  const steps = new StepsModel({ element: mount(Controlled) })
+  const root = document.querySelector('ark-steps')!
   const output = document.querySelector('output')!
-  await waitFor(() => expect(firstStep()).toBeVisible())
+  await steps.seeContent('First')
 
-  await user.click(screen.getByRole('button', { name: 'Next' }))
+  await steps.clickNextTrigger()
 
   await waitFor(() => expect(output).toHaveTextContent('current step: second'))
-  expect(steps).toHaveAttribute('value', 'second')
-  await waitFor(() => expect(screen.getByText('Second - Date & Time')).toBeVisible())
-  expect(firstStep()).not.toBeVisible()
+  expect(root).toHaveAttribute('value', 'second')
+  await steps.seeStepIsCurrent('Second')
+  await steps.seeContent('Second')
+  await steps.dontSeeContent('First')
 
-  await user.click(screen.getByRole('button', { name: 'Back' }))
+  await steps.clickPreviousTrigger()
 
   await waitFor(() => expect(output).toHaveTextContent('current step: first'))
-  await waitFor(() => expect(firstStep()).toBeVisible())
+  await steps.seeContent('First')
+})
+
+test('Enter on next and back moves between steps', async () => {
+  const steps = new StepsModel({ element: mount(Basic), interactionType: 'keyboard' })
+  await steps.seeStepIsCurrent('First')
+
+  await steps.clickNextTrigger()
+  await steps.seeStepIsCurrent('Second')
+  await steps.seeContent('Second')
+
+  await steps.clickPreviousTrigger()
+  await steps.seeStepIsCurrent('First')
+})
+
+test('arrow keys, Home and End move focus between step triggers', async () => {
+  const steps = new StepsModel({ element: mount(Basic), interactionType: 'keyboard' })
+
+  await steps.focusTrigger('First')
+  await steps.pressKey('ArrowRight')
+  await steps.seeTriggerIsFocused('Second')
+
+  await steps.pressKey('End')
+  await steps.seeTriggerIsFocused('Third')
+
+  await steps.pressKey('Home')
+  await steps.seeTriggerIsFocused('First')
 })
 
 test('clicking a step trigger jumps to that step', async () => {
-  mount(Basic)
-  await waitFor(() => expect(screen.getByRole('tab', { name: 'Third' })).toBeInstanceOf(HTMLButtonElement))
-  const third = screen.getByRole('tab', { name: 'Third' })
+  const steps = new StepsModel({ element: mount(Basic) })
 
-  await user.click(third)
+  await steps.clickTrigger('Third')
 
-  await waitFor(() => expect(third).toHaveAttribute('aria-selected', 'true'))
+  await steps.seeStepIsCurrent('Third')
+  expect(screen.getByRole('tab', { name: 'Third' })).toHaveAttribute('aria-selected', 'true')
   expect(document.querySelector('ark-steps-item[value=third]')).toHaveAttribute('data-current', '')
-  await waitFor(() => expect(screen.getByText('Third - Select Rooms')).toBeVisible())
+  await steps.seeContent('Third')
 })
 
 test('the completed content shows after the last step', async () => {
-  mount(Basic)
-  const next = await screen.findByRole('button', { name: 'Next' })
-  const completed = screen.getByText('Steps Complete - Thank you for filling out the form!')
-  await waitFor(() => expect(completed).not.toBeVisible())
+  const steps = new StepsModel({ element: mount(Basic) })
+  await steps.dontSeeCompletedContent()
 
-  for (let i = 0; i < 3; i++) await user.click(next)
+  for (let i = 0; i < 3; i++) await steps.clickNextTrigger()
 
-  await waitFor(() => expect(completed).toBeVisible())
-  expect(next).toBeDisabled()
+  await steps.seeCompletedContent()
+  await steps.seeInCompletedContent('Steps Complete - Thank you for filling out the form!')
+  await steps.seeNextTriggerIsDisabled()
   expect(document.querySelector('ark-steps')).toHaveAttribute('data-complete', '')
   expect(document.querySelectorAll('ark-steps-indicator[data-complete]')).toHaveLength(3)
 })
