@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, waitFor } from '@solidjs/testing-library'
+import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
+import { PinInputModel } from '@zag-js/testing/vitest'
 import { ComponentUnderTest, PinInputWithField } from './basic.tsx'
 
 describe('PinInput', () => {
@@ -11,76 +12,95 @@ describe('PinInput', () => {
   })
 
   it('should autofocus the first input', async () => {
-    render(() => <ComponentUnderTest autoFocus />)
-    await waitFor(() => expect(screen.getByLabelText('pin code 1 of 3')).toHaveFocus())
+    const { container } = render(() => <ComponentUnderTest autoFocus />)
+    await new PinInputModel({ element: container }).seeInputIsFocused(0)
   })
 
   it('should move focus to the next item when enter a value', async () => {
-    render(() => <ComponentUnderTest />)
+    const { container } = render(() => <ComponentUnderTest />)
+    const pinInput = new PinInputModel({ element: container })
 
-    await user.type(screen.getByLabelText('pin code 1 of 3'), '1')
-    await waitFor(() => expect(screen.getByLabelText('pin code 2 of 3')).toHaveFocus())
+    await pinInput.focusInput(0)
+    await pinInput.type('1')
+    await pinInput.seeInputIsFocused(1)
 
-    await user.type(screen.getByLabelText('pin code 2 of 3'), '2')
-    await waitFor(() => expect(screen.getByLabelText('pin code 3 of 3')).toHaveFocus())
+    await pinInput.type('2')
+    await pinInput.seeInputIsFocused(2)
+    await pinInput.seeValue(['1', '2', ''])
   })
 
   it('should clear the previous input when pressing backspace', async () => {
-    render(() => <ComponentUnderTest />)
+    const { container } = render(() => <ComponentUnderTest />)
+    const pinInput = new PinInputModel({ element: container })
 
-    await user.type(screen.getByLabelText('pin code 1 of 3'), '1')
-    await user.type(screen.getByLabelText('pin code 2 of 3'), '2')
+    await pinInput.focusInput(0)
+    await pinInput.type('1')
+    await pinInput.type('2')
+    await pinInput.seeInputIsFocused(2)
 
-    await waitFor(() => expect(screen.getByLabelText('pin code 3 of 3')).toHaveFocus())
+    await pinInput.pressKey('Backspace')
 
-    fireEvent.keyDown(screen.getByLabelText('pin code 3 of 3'), { key: 'Backspace' })
+    await pinInput.seeInputIsFocused(1)
+    await pinInput.seeInputValue(1, '')
+  })
 
-    await waitFor(() => expect(screen.getByLabelText('pin code 2 of 3')).toHaveFocus())
-    expect(screen.getByLabelText('pin code 2 of 3')).toHaveValue('')
+  it('should fill every input when a code is pasted', async () => {
+    const { container } = render(() => <ComponentUnderTest />)
+    const pinInput = new PinInputModel({ element: container })
+
+    await pinInput.fillInput(0, '123')
+
+    await pinInput.seeValue(['1', '2', '3'])
+    await pinInput.seeIsComplete()
   })
 
   it('should invoke onComplete when all inputs are filled out', async () => {
     const onComplete = vi.fn()
-    render(() => <ComponentUnderTest onValueComplete={onComplete} />)
+    const { container } = render(() => <ComponentUnderTest onValueComplete={onComplete} />)
+    const pinInput = new PinInputModel({ element: container })
 
-    await user.type(screen.getByLabelText('pin code 1 of 3'), '1')
-    await user.type(screen.getByLabelText('pin code 2 of 3'), '2')
-    await user.type(screen.getByLabelText('pin code 3 of 3'), '3')
+    await pinInput.focusInput(0)
+    await pinInput.type('1')
+    await pinInput.type('2')
+    await pinInput.type('3')
 
+    await pinInput.seeIsComplete()
     await waitFor(() =>
       expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123', reason: 'input-change' }),
     )
   })
 
   it('should set one-time-code for autocomplete on the first field', async () => {
-    render(() => <ComponentUnderTest otp />)
+    const { container } = render(() => <ComponentUnderTest otp />)
+    const pinInput = new PinInputModel({ element: container })
 
-    expect(screen.getByLabelText('pin code 1 of 3')).toHaveAttribute('autocomplete', 'one-time-code')
-    expect(screen.getByLabelText('pin code 2 of 3')).toHaveAttribute('autocomplete', 'off')
-    expect(screen.getByLabelText('pin code 3 of 3')).toHaveAttribute('autocomplete', 'off')
+    await pinInput.seeInputAutocomplete(0, 'one-time-code')
+    await pinInput.seeInputAutocomplete(1, 'off')
+    await pinInput.seeInputAutocomplete(2, 'off')
   })
 
   it('should replace last input calls onComplete correctly', async () => {
     const onComplete = vi.fn()
-    render(() => <ComponentUnderTest onValueComplete={onComplete} />)
+    const { container } = render(() => <ComponentUnderTest onValueComplete={onComplete} />)
+    const pinInput = new PinInputModel({ element: container })
 
-    const input1 = screen.getByLabelText('pin code 1 of 3')
-    const input2 = screen.getByLabelText('pin code 2 of 3')
-    const input3 = screen.getByLabelText('pin code 3 of 3')
-
-    await user.type(input1, '1')
-    await user.type(input2, '2')
-    await user.type(input3, '3')
+    await pinInput.focusInput(0)
+    await pinInput.type('1')
+    await pinInput.type('2')
+    await pinInput.type('3')
 
     await waitFor(() =>
       expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123', reason: 'input-change' }),
     )
     onComplete.mockClear()
 
-    await user.type(input3, '{selectall}{backspace}')
-    await waitFor(() => expect(input3).toHaveValue(''))
+    await pinInput.seeInputIsFocused(2)
+    await pinInput.pressKey('Backspace')
+    await pinInput.seeInputValue(2, '')
+    await pinInput.dontSeeIsComplete()
 
-    await user.type(input3, '3')
+    await pinInput.focusInput(2)
+    await pinInput.type('3')
     await waitFor(() =>
       expect(onComplete).toHaveBeenCalledWith({ value: ['1', '2', '3'], valueAsString: '123', reason: 'input-change' }),
     )
@@ -94,8 +114,8 @@ describe('PinInput / Field', () => {
   })
 
   it('should set input as disabled', async () => {
-    render(() => <PinInputWithField disabled />)
-    expect(screen.getByRole('textbox', { name: /pin code 1 of 3/i })).toBeDisabled()
+    const { container } = render(() => <PinInputWithField disabled />)
+    await new PinInputModel({ element: container }).seeIsDisabled()
   })
 
   it('should set input as readonly', async () => {
@@ -114,9 +134,9 @@ describe('PinInput / Field', () => {
   })
 
   it('should focus on input when label is clicked', async () => {
-    render(() => <PinInputWithField />)
+    const { container } = render(() => <PinInputWithField />)
     await user.click(screen.getByText(/label/i))
-    expect(screen.getByRole('textbox', { name: /pin code 1 of 3/i })).toHaveFocus()
+    await new PinInputModel({ element: container }).seeInputIsFocused(0)
   })
 
   it('should not display error text when no error is present', async () => {
