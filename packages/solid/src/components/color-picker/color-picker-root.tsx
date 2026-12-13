@@ -46,7 +46,7 @@ export const ColorPickerRoot = (props: ColorPickerRootProps) => {
     'value',
   ])
   const id = createUniqueId()
-  const api = useColorPicker(() => ({ id, ...useColorPickerProps }))
+  const api = useColorPicker(() => ({ ...useColorPickerProps, id: useColorPickerProps.id ?? id }))
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
   const mergedProps = mergeProps(() => api().getRootProps(), localProps)
 

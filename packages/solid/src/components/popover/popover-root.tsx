@@ -32,7 +32,7 @@ export const PopoverRoot = (props: PopoverRootProps) => {
     'triggerValue',
   ])
   const id = createUniqueId()
-  const api = usePopover(() => ({ id, ...usePopoverProps }))
+  const api = usePopover(() => ({ ...usePopoverProps, id: usePopoverProps.id ?? id }))
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
 
   return (

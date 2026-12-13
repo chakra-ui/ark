@@ -44,7 +44,7 @@ export const DrawerRoot = (props: DrawerRootProps) => {
     'triggerValue',
   ])
   const id = createUniqueId()
-  const drawer = useDrawer(() => ({ id, ...useDrawerProps }))
+  const drawer = useDrawer(() => ({ ...useDrawerProps, id: useDrawerProps.id ?? id }))
   const presence = usePresence(mergeProps(presenceProps, () => ({ present: drawer().open })))
 
   return (

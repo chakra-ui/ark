@@ -35,7 +35,7 @@ export const DialogRoot = (props: DialogRootProps) => {
   ])
 
   const id = createUniqueId()
-  const api = useDialog(() => ({ id, ...useDialogProps }))
+  const api = useDialog(() => ({ ...useDialogProps, id: useDialogProps.id ?? id }))
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
 
   return (

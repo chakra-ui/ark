@@ -66,7 +66,7 @@ export const DatePickerRoot = (props: DatePickerRootProps) => {
     'view',
   ])
   const id = createUniqueId()
-  const api = useDatePicker(() => ({ id, ...useDatePickerProps }))
+  const api = useDatePicker(() => ({ ...useDatePickerProps, id: useDatePickerProps.id ?? id }))
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
   const mergedProps = mergeProps(() => api().getRootProps(), localProps)
 
