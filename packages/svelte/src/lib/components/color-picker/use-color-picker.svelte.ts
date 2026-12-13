@@ -4,14 +4,16 @@ import type { Accessor } from '$lib/types'
 import * as colorPicker from '@zag-js/color-picker'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
+import { usePopupParentContext } from '$lib/utils/popup-parent'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseColorPickerProps extends Omit<colorPicker.Props, 'dir' | 'field' | 'getRootNode'> {}
+export interface UseColorPickerProps extends Omit<colorPicker.Props, 'dir' | 'field' | 'getRootNode' | 'parentId'> {}
 
 export interface UseColorPickerReturn extends Accessor<colorPicker.Api<PropTypes>> {}
 
 export const useColorPicker = (props: MaybeFunction<UseColorPickerProps>): UseColorPickerReturn => {
   const env = useEnvironmentContext()
+  const parentId = usePopupParentContext()
   const locale = useLocaleContext()
   const field = useFieldContext()
 
@@ -25,6 +27,7 @@ export const useColorPicker = (props: MaybeFunction<UseColorPickerProps>): UseCo
       dir: locale().dir,
       getRootNode: env().getRootNode,
       field: field?.(),
+      parentId: parentId?.(),
       ...resolvedProps,
     }
   })
