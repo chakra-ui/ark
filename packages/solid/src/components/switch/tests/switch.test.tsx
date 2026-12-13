@@ -1,31 +1,49 @@
-import { render, screen } from '@solidjs/testing-library'
+import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
+import { SwitchModel } from '@zag-js/testing/vitest'
 import { ComponentUnderTest, SwitchWithField } from './basic.tsx'
 
 describe('Switch', () => {
   it('should toggle state when clicked', async () => {
     const onCheckedChange = vi.fn()
-    render(() => <ComponentUnderTest onCheckedChange={onCheckedChange} />)
-    const switchControl = screen.getByRole('switch')
-    await user.click(switchControl)
+    const { container } = render(() => <ComponentUnderTest onCheckedChange={onCheckedChange} />)
+    const switchModel = new SwitchModel({ element: container })
 
-    expect(onCheckedChange).toHaveBeenCalledWith({ checked: true })
+    await switchModel.click()
+
+    await switchModel.seeIsChecked()
+    await waitFor(() => expect(onCheckedChange).toHaveBeenCalledWith({ checked: true }))
+  })
+
+  it('should toggle with Space', async () => {
+    const { container } = render(() => <ComponentUnderTest />)
+    const switchModel = new SwitchModel({ element: container, interactionType: 'keyboard' })
+
+    await switchModel.click()
+    await switchModel.seeIsChecked()
+    await switchModel.seeIsFocused()
+
+    await switchModel.click()
+    await switchModel.dontSeeIsChecked()
   })
 
   it('should not toggle when disabled', async () => {
     const onCheckedChange = vi.fn()
 
-    render(() => <ComponentUnderTest onCheckedChange={onCheckedChange} disabled />)
-    expect(screen.getByRole('switch')).toBeDisabled()
+    const { container } = render(() => <ComponentUnderTest onCheckedChange={onCheckedChange} disabled />)
+    const switchModel = new SwitchModel({ element: container })
 
-    const switchControl = screen.getByRole('switch')
-    await user.click(switchControl)
+    await switchModel.seeIsDisabled()
 
+    await switchModel.click()
+
+    await switchModel.dontSeeIsChecked()
     expect(onCheckedChange).not.toHaveBeenCalled()
   })
 
   it('should show invalid attribute when invalid', async () => {
     render(() => <ComponentUnderTest invalid />)
+
     const switchControl = screen.getByRole('switch')
 
     expect(switchControl).toHaveAttribute('aria-invalid', 'true')
@@ -33,9 +51,8 @@ describe('Switch', () => {
 
   it('should be required when required is true', async () => {
     render(() => <ComponentUnderTest required />)
-    const switchControl = screen.getByRole('switch')
 
-    expect(switchControl).toBeRequired()
+    expect(screen.getByRole('switch')).toBeRequired()
   })
 })
 
@@ -46,8 +63,8 @@ describe('Switch / Field', () => {
   })
 
   it('should set input as disabled', async () => {
-    render(() => <SwitchWithField disabled />)
-    expect(screen.getByRole('switch', { name: /label/i })).toBeDisabled()
+    const { container } = render(() => <SwitchWithField disabled />)
+    await new SwitchModel({ element: container }).seeIsDisabled()
   })
 
   it('should display helper text', async () => {
@@ -61,9 +78,11 @@ describe('Switch / Field', () => {
   })
 
   it('should focus on input when label is clicked', async () => {
-    render(() => <SwitchWithField />)
+    const { container } = render(() => <SwitchWithField />)
+    const switchModel = new SwitchModel({ element: container })
+
     await user.click(screen.getByText(/label/i))
-    expect(screen.getByRole('switch', { name: /label/i })).toHaveFocus()
+    await switchModel.seeIsFocused()
   })
 
   it('should not display error text when no error is present', async () => {
