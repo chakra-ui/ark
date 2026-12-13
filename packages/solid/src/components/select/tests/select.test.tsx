@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor } from '@solidjs/testing-library'
-import user from '@testing-library/user-event'
+import { render, screen, waitFor } from '@solidjs/testing-library'
+import { SelectModel } from '@zag-js/testing/vitest'
 import { Select, createListCollection } from '@ark-ui/solid/select'
 import { ComponentUnderTest } from './basic.tsx'
 import { SelectWithField } from './field.tsx'
@@ -7,25 +7,28 @@ import { SelectWithHiddenInput } from './hidden-input.tsx'
 
 describe('Select', () => {
   it('should handle item selection', async () => {
-    render(() => <ComponentUnderTest />)
-    const trigger = screen.getByRole('combobox', { name: 'Framework' })
-    await user.click(trigger)
+    const { container } = render(() => <ComponentUnderTest />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
 
-    const item = screen.getByText('React', { ignore: 'option' })
-    await user.click(item)
-    await waitFor(() => expect(trigger).toHaveTextContent('React'))
+    await select.selectOption('React')
+    await select.seeValueText('React')
+  })
+
+  it('should select an item with the keyboard', async () => {
+    const { container } = render(() => <ComponentUnderTest />)
+    const select = new SelectModel({ element: container, label: 'Framework', interactionType: 'keyboard' })
+
+    await select.selectOption('Vue')
+    await select.seeValueText('Vue')
+    await select.seeTriggerIsFocused()
   })
 
   it('should close on select', async () => {
-    render(() => <ComponentUnderTest />)
+    const { container } = render(() => <ComponentUnderTest />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
 
-    const trigger = screen.getByRole('combobox', { name: 'Framework' })
-    fireEvent.click(trigger)
-
-    const item = screen.getByText('React', { ignore: 'option' })
-    fireEvent.click(item)
-
-    await waitFor(() => expect(screen.queryByText('Frameworks')).not.toBeVisible())
+    await select.selectOption('React')
+    await select.dontSeeContent()
   })
 
   it('should be disabled when disabled is true', async () => {
@@ -35,64 +38,73 @@ describe('Select', () => {
     expect(trigger).toBeDisabled()
   })
 
+  it('should not select a disabled item', async () => {
+    const { container } = render(() => <ComponentUnderTest />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
+
+    await select.clickTrigger()
+    await select.seeItemIsDisabled('Svelte')
+  })
+
   it('should handle multiple selection', async () => {
-    render(() => <ComponentUnderTest multiple />)
-    const trigger = screen.getByRole('combobox', { name: 'Framework' })
-    await user.click(trigger)
-    const itemReact = screen.getByText('React', { ignore: 'option' })
-    const itemVue = screen.getByText('Vue', { ignore: 'option' })
-    await user.click(itemReact)
-    await user.click(itemVue)
-    await waitFor(() => expect(trigger).toHaveTextContent('React, Vue'))
+    const { container } = render(() => <ComponentUnderTest multiple />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
+
+    await select.selectOption('React')
+    await select.selectOption('Vue')
+    await select.seeValueText('React, Vue')
   })
 
   it('should call onValueChange when item is selected', async () => {
     const onValueChange = vi.fn()
-    render(() => <ComponentUnderTest onValueChange={onValueChange} />)
+    const { container } = render(() => <ComponentUnderTest onValueChange={onValueChange} />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
 
-    const trigger = screen.getByRole('combobox', { name: 'Framework' })
-    await user.click(trigger)
-
-    const item = screen.getByText('React', { ignore: 'option' })
-    await user.click(item)
-
-    await waitFor(() => {
-      expect(onValueChange).toHaveBeenCalledTimes(1)
-    })
+    await select.selectOption('React')
+    await waitFor(() => expect(onValueChange).toHaveBeenCalledTimes(1))
   })
 
   it('should open menu when onOpenChange is called', async () => {
     const onOpenChange = vi.fn()
-    render(() => <ComponentUnderTest onOpenChange={onOpenChange} />)
-    const trigger = screen.getByRole('combobox', { name: 'Framework' })
-    await user.click(trigger)
-    await waitFor(() => expect(onOpenChange).toHaveBeenCalledTimes(1))
+    const { container } = render(() => <ComponentUnderTest onOpenChange={onOpenChange} />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
+
+    await select.clickTrigger()
+    await select.seeContent()
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
   })
 
   it('should be read-only when readOnly is true', async () => {
-    render(() => <ComponentUnderTest readOnly />)
-    const trigger = screen.getByRole('combobox', { name: 'Framework' })
-    await user.click(trigger)
-    await waitFor(() => expect(screen.queryByText('React', { ignore: 'option' })).not.toBeVisible())
+    const { container } = render(() => <ComponentUnderTest readOnly />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
+
+    await select.clickTrigger()
+    await select.dontSeeContent()
+    expect(screen.queryByText('React', { ignore: 'option' })).not.toBeVisible()
   })
 
   it('should be able to lazy mount its items', async () => {
-    render(() => <ComponentUnderTest lazyMount />)
+    const { container } = render(() => <ComponentUnderTest lazyMount />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('combobox', { name: 'Framework' }))
+    await select.clickTrigger()
+    await select.seeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
   it('should be able to lazy mount and unmount its items', async () => {
-    render(() => <ComponentUnderTest lazyMount unmountOnExit />)
+    const { container } = render(() => <ComponentUnderTest lazyMount unmountOnExit />)
+    const select = new SelectModel({ element: container, label: 'Framework' })
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('combobox', { name: 'Framework' }))
+    await select.clickTrigger()
+    await select.seeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('combobox', { name: 'Framework' }))
-    expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
+    await select.clickTrigger()
+    await select.dontSeeContent()
+    await waitFor(() => expect(screen.queryByTestId('positioner')).not.toBeInTheDocument())
   })
 })
 
@@ -123,9 +135,11 @@ describe('Select / Field', () => {
     expect(screen.getByText('Error Info')).toBeInTheDocument()
   })
   it('should focus on input when label is clicked', async () => {
-    render(() => <SelectWithField />)
-    await user.click(screen.getByText(/label/i))
-    expect(screen.getByRole('combobox', { name: /label/i })).toHaveFocus()
+    const { container } = render(() => <SelectWithField />)
+    const select = new SelectModel({ element: container, label: /label/i })
+
+    await select.clickLabel()
+    await select.seeTriggerIsFocused()
   })
   it('should not display error text when no error is present', async () => {
     render(() => <SelectWithField />)
@@ -147,8 +161,7 @@ describe('Select / Field', () => {
 
     expect(form().getAll('framework')).toEqual([''])
 
-    await user.click(screen.getByRole('combobox', { name: 'Framework' }))
-    await user.click(screen.getByRole('option', { name: 'Solid' }))
+    await new SelectModel({ element: screen.getByTestId('form'), label: 'Framework' }).selectOption('Solid')
     await waitFor(() => expect(form().getAll('framework')).toEqual(['Solid']))
   })
 

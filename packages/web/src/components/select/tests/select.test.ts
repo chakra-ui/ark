@@ -1,5 +1,6 @@
-import { screen, waitFor, within } from '@testing-library/dom'
+import { screen, waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import { SelectModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as CustomObject } from '../examples/custom-object.js'
@@ -19,57 +20,66 @@ const item = (value: string) => document.querySelector(`ark-select-item[data-val
 
 const valueText = () => document.querySelector('ark-select-value-text')
 
-const findTrigger = (container: ParentNode = document) =>
-  waitFor(() => {
-    const trigger = container.querySelector<HTMLButtonElement>('ark-select-trigger button')
-    expect(trigger).toHaveAttribute('aria-haspopup')
-    return trigger!
-  })
-
 test('an item chosen with the keyboard is shown and selected in the native select', async () => {
-  mount(Basic)
-  const trigger = await findTrigger()
-  trigger.focus()
+  const select = new SelectModel({ element: mount(Basic), label: 'Framework', interactionType: 'keyboard' })
+  await select.focusTrigger()
 
-  await user.keyboard('{ArrowDown}')
+  await select.pressKey('ArrowDown')
 
-  const listbox = await screen.findByRole('listbox')
-  await waitFor(() => expect(listbox).toBeVisible())
-  await waitFor(() => expect(listbox).toHaveFocus())
+  await select.seeContent()
+  await select.seeListIsFocused()
 
-  await user.keyboard('{ArrowUp}')
+  await select.pressKey('ArrowUp')
 
-  await waitFor(() => expect(screen.getByRole('option', { name: 'Solid' })).toHaveAttribute('data-highlighted', ''))
+  await select.seeItemIsHighlighted('Solid')
 
-  await user.keyboard('{Enter}')
+  await select.pressKey('Enter')
 
-  await waitFor(() => expect(listbox).not.toBeVisible())
+  await select.dontSeeContent()
+  await select.seeValueText('Solid')
   const nativeSelection = document.querySelector<HTMLSelectElement>('ark-select select')!.selectedOptions[0]?.text
   expect(nativeSelection).toBeTruthy()
   expect(valueText()!.textContent).toBe(nativeSelection)
 })
 
+test('should select an item with the keyboard', async () => {
+  const select = new SelectModel({ element: mount(Basic), label: 'Framework', interactionType: 'keyboard' })
+
+  await select.selectOption('React')
+  await select.dontSeeContent()
+  await select.seeValueText('React')
+  await select.seeTriggerIsFocused()
+})
+
+test('should not select a disabled item', async () => {
+  const select = new SelectModel({ element: mount(Basic), label: 'Framework' })
+
+  await select.clickTrigger()
+  await select.seeItemIsDisabled('Svelte')
+})
+
 test('a select inside a shadow root opens and closes on selection', async () => {
   const shadowRoot = mount(ShadowRoot).firstElementChild!.shadowRoot!
-  const shadow = within(shadowRoot as unknown as HTMLElement)
-  await user.click(await findTrigger(shadowRoot))
-  const listbox = await shadow.findByRole('listbox')
-  await waitFor(() => expect(listbox).toBeVisible())
+  const select = new SelectModel({ element: shadowRoot as unknown as HTMLElement, label: 'Framework' })
 
-  await user.click(shadow.getAllByRole('option')[0]!)
+  await select.clickTrigger()
+  await select.seeContent()
 
-  await waitFor(() => expect(listbox).not.toBeVisible())
+  await select.clickItem('React')
+
+  await select.dontSeeContent()
+  await select.seeValueText('React')
 })
 
 test('object items show their label and submit their key', async () => {
-  mount(CustomObject)
-  await user.click(await findTrigger())
+  const select = new SelectModel({ element: mount(CustomObject), label: 'Assignee' })
+  await select.clickTrigger()
   await waitFor(() => expect(screen.getAllByRole('group')).toHaveLength(2))
-  expect(screen.getByRole('option', { name: 'Alan Turing' })).toHaveAttribute('aria-disabled', 'true')
+  await select.seeItemIsDisabled('Alan Turing')
 
-  await user.click(screen.getByRole('option', { name: 'Katherine Johnson' }))
+  await select.clickItem('Katherine Johnson')
 
-  await waitFor(() => expect(valueText()).toHaveTextContent('Katherine Johnson'))
+  await select.seeValueText('Katherine Johnson')
   expect(screen.getByTestId('selection')).toHaveTextContent('Katherine Johnson works in Research')
 
   await user.click(screen.getByRole('button', { name: 'Submit' }))
@@ -108,8 +118,7 @@ test('items and groups render from the collection property without a template', 
   await waitFor(() => expect(items()[1]).toHaveAttribute('aria-posinset', '2'))
   expect(items()[1]).toHaveAttribute('aria-setsize', '2')
 
-  await user.click(await findTrigger())
-  await user.click(await screen.findByRole('option', { name: 'Carrot' }))
+  await new SelectModel({ element: select }).selectOption('Carrot')
 
   await waitFor(() => expect(new FormData(document.querySelector('form')!).get('fruit')).toBe('c'))
 
@@ -149,14 +158,14 @@ test('a collection property renders through the template and clearing it brings 
 })
 
 test('End reaches and selects an item that is not rendered in a virtualized list', async () => {
-  mount(Virtualized)
+  const select = new SelectModel({ element: mount(Virtualized), interactionType: 'keyboard' })
   const listbox = await screen.findByRole('listbox', { hidden: true })
   expect(listbox.localName).toBe('ark-list-virtualizer')
-  document.querySelector<HTMLButtonElement>('ark-select-trigger button')!.focus()
-  await user.keyboard('{ArrowDown}')
-  await waitFor(() => expect(listbox).toHaveFocus())
+  await select.focusTrigger()
+  await select.pressKey('ArrowDown')
+  await select.seeListIsFocused()
 
-  await user.keyboard('{End}')
+  await select.pressKey('End')
 
   await waitFor(() => expect(item('item-5000')).toHaveAttribute('data-highlighted', ''))
   expect(item('item-5000')).toHaveAttribute('role', 'option')
@@ -164,9 +173,9 @@ test('End reaches and selects an item that is not rendered in a virtualized list
   expect(item('item-5000')).toHaveAttribute('aria-setsize', '5000')
   expect(items().length).toBeLessThan(100)
 
-  await user.keyboard('{Enter}')
+  await select.pressKey('Enter')
 
-  await waitFor(() => expect(valueText()).toHaveTextContent('Item 5000'))
+  await select.seeValueText('Item 5000')
 })
 
 test('with a hidden input part the value is submitted without a native select', async () => {
@@ -192,15 +201,14 @@ test('with a hidden input part the value is submitted without a native select', 
 })
 
 test('switching tabs inside the content swaps the items', async () => {
-  mount(WithTabs)
-  const trigger = await findTrigger()
-  await user.click(trigger)
+  const select = new SelectModel({ element: mount(WithTabs) })
+  await select.clickTrigger()
   await waitFor(() => expect(texts(screen.getAllByRole('option'))).toContain('develop'))
 
   await user.click(screen.getByRole('tab', { name: 'Tags' }))
   await waitFor(() => expect(texts(screen.getAllByRole('option'))).toContain('v5.36.1'))
-  await user.click(screen.getByRole('option', { name: 'v5.36.1' }))
+  await select.clickItem('v5.36.1')
 
-  await waitFor(() => expect(trigger).toHaveTextContent('v5.36.1'))
+  await waitFor(() => expect(document.querySelector('ark-select-trigger button')).toHaveTextContent('v5.36.1'))
   expect(document.querySelector('ark-select')!.value).toEqual(['v5.36.1'])
 })
