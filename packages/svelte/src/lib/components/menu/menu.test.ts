@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/svelte'
+import { render, screen } from '@testing-library/svelte'
+import { MenuModel } from '@zag-js/testing/vitest'
 import { describe, expect, it } from 'vitest'
 import ComponentUnderTest from './menu.test.svelte'
 
@@ -12,14 +13,33 @@ describe('Menu part attributes', () => {
   })
 
   it('renders the separator with the data-menu-separator attribute and no legacy scope/part attributes', async () => {
-    render(ComponentUnderTest)
-    fireEvent.click(screen.getByText('Open'))
-    const separator = await waitFor(() => {
-      const el = document.querySelector('[data-menu-separator]')
-      expect(el).not.toBeNull()
-      return el as HTMLElement
-    })
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+
+    await menu.clickTrigger()
+    await menu.seeContent()
+
+    const separator = document.querySelector('[data-menu-separator]')
+    expect(separator).not.toBeNull()
     expect(separator).not.toHaveAttribute('data-scope')
     expect(separator).not.toHaveAttribute('data-part')
+  })
+})
+
+describe('Menu', () => {
+  it('should navigate the items with the keyboard and close on Escape', async () => {
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container, interactionType: 'keyboard' })
+
+    await menu.clickTrigger()
+    await menu.seeContent()
+    await menu.seeItemIsHighlighted('New')
+
+    await menu.pressKey('ArrowDown')
+    await menu.seeItemIsHighlighted('Exit')
+
+    await menu.pressKey('Escape')
+    await menu.dontSeeContent()
+    await menu.seeTriggerIsFocused()
   })
 })

@@ -1,6 +1,6 @@
 import { Menu } from '@ark-ui/react/menu'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import user from '@testing-library/user-event'
+import { act, render, screen, waitFor } from '@testing-library/react'
+import { MenuModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 
 interface ComponentUnderTestProps extends Menu.RootProps {
@@ -79,48 +79,69 @@ describe('Menu', () => {
   it('should not fire onValueChange on disabled MenuItems', async () => {
     const onValueChange = vi.fn()
 
-    render(<ComponentUnderTest onValueChange={onValueChange} />)
+    const { container } = render(<ComponentUnderTest onValueChange={onValueChange} />)
+    const menu = new MenuModel({ element: container })
 
-    fireEvent.click(await screen.findByText(/svelte/i))
+    await menu.clickItem('svelte')
     expect(onValueChange).not.toHaveBeenCalled()
   })
 
   it('should apply correct role to MenuItemGroup', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const menu = new MenuModel({ element: container })
 
-    const button = screen.getByRole('button', { name: /open menu/i })
-    fireEvent.click(button)
+    await menu.clickTrigger()
+    await menu.seeContent()
 
     await waitFor(() => expect(screen.getAllByRole('group')).toHaveLength(2))
   })
 
   it('should accept a custom placement', async () => {
-    render(<ComponentUnderTest positioning={{ placement: 'left-start' }} />)
+    const { container } = render(<ComponentUnderTest positioning={{ placement: 'left-start' }} />)
+    const menu = new MenuModel({ element: container })
 
-    const button = screen.getByRole('button', { name: /open menu/i })
-    await user.click(button)
+    await menu.clickTrigger()
+    await menu.seeContent()
     await waitFor(() => expect(screen.getByRole('menu')).toHaveAttribute('data-placement', 'left-start'))
   })
 
   it('should control the open state', async () => {
-    render(<ComponentUnderTest open />)
+    const { container } = render(<ComponentUnderTest open />)
+    const menu = new MenuModel({ element: container })
 
-    const text = await screen.findByText('JS Frameworks')
-    expect(text).toBeVisible()
+    await menu.seeContent()
+    await menu.seeInContent('JS Frameworks')
+  })
+
+  it('should navigate the items with the keyboard and close on Escape', async () => {
+    const { container } = render(<ComponentUnderTest />)
+    const menu = new MenuModel({ element: container, interactionType: 'keyboard' })
+
+    await menu.clickTrigger()
+    await menu.seeContent()
+    await menu.seeItemIsHighlighted('Check me')
+
+    await menu.pressKey('ArrowDown')
+    await menu.seeItemIsHighlighted('react')
+
+    await menu.pressKey('Escape')
+    await menu.dontSeeContent()
+    await menu.seeTriggerIsFocused()
   })
 
   it('should be able to lazy mount', async () => {
-    render(<ComponentUnderTest lazyMount />)
+    const { container } = render(<ComponentUnderTest lazyMount />)
+    const menu = new MenuModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    const trigger = screen.getByRole('button', { name: 'Open menu' })
+    await menu.clickTrigger()
+    await menu.seeContent()
+    expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
-    fireEvent.click(trigger)
-    await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
-
-    fireEvent.click(trigger)
-    await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
+    await menu.clickTrigger()
+    await menu.dontSeeContent()
+    expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
   it('should not have aria-controls if lazy mounted', async () => {
@@ -130,31 +151,31 @@ describe('Menu', () => {
   })
 
   it('should lazy mount and unmount on exit', async () => {
-    render(<ComponentUnderTest lazyMount unmountOnExit />)
+    const { container } = render(<ComponentUnderTest lazyMount unmountOnExit />)
+    const menu = new MenuModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    const trigger = screen.getByRole('button', { name: 'Open menu' })
+    await menu.clickTrigger()
+    await menu.seeContent()
+    expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
-    fireEvent.click(trigger)
-    await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
-
-    fireEvent.click(trigger)
+    await menu.clickTrigger()
     await waitFor(() => expect(screen.queryByTestId('positioner')).not.toBeInTheDocument())
   })
 
   it('should open on context menu', async () => {
-    render(<ComponentUnderTest contextMenu />)
+    const { container } = render(<ComponentUnderTest contextMenu />)
+    const menu = new MenuModel({ element: container })
 
-    const button = screen.getByRole('button', { name: /Open Context Menu/i })
-
-    fireEvent.contextMenu(button)
-    await waitFor(() => expect(screen.getByText(/Ark UI/i)).toBeVisible())
+    await menu.rightClickContextTrigger()
+    await menu.seeContent()
+    expect(screen.getByText(/Ark UI/i)).toBeVisible()
   })
 
   it('should forward value to the context trigger', async () => {
     const onTriggerValueChange = vi.fn()
-    render(
+    const { container } = render(
       <Menu.Root onTriggerValueChange={onTriggerValueChange}>
         <Menu.ContextTrigger value="first">First</Menu.ContextTrigger>
         <Menu.ContextTrigger value="second">Second</Menu.ContextTrigger>
@@ -167,45 +188,53 @@ describe('Menu', () => {
         </Menu.Positioner>
       </Menu.Root>,
     )
+    const menu = new MenuModel({ element: container })
 
     const first = screen.getByRole('button', { name: 'First' })
-    const second = screen.getByRole('button', { name: 'Second' })
     expect(first).toHaveAttribute('data-value', 'first')
     expect(first).not.toHaveAttribute('value')
 
-    fireEvent.contextMenu(first)
-    await waitFor(() => expect(screen.getByText('Edit')).toBeVisible())
+    await menu.rightClickContextTrigger({ value: 'first' })
+    await menu.seeContent()
+    await menu.seeItem('Edit')
     expect(onTriggerValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ value: 'first' }))
 
-    fireEvent.contextMenu(second)
+    await menu.rightClickContextTrigger({ value: 'second' })
     await waitFor(() =>
       expect(onTriggerValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ value: 'second' })),
     )
-    expect(screen.getByText('Edit')).toBeVisible()
+    await menu.seeContent()
+    await menu.seeItem('Edit')
   })
 
   it('should open on nested menu', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const menu = new MenuModel({ element: container })
 
-    const button = screen.getByRole('button', { name: /open menu/i })
+    await menu.clickTrigger()
+    await menu.seeContent()
 
-    fireEvent.click(button)
-    await waitFor(() => expect(screen.getByText(/Ark UI/i)).toBeVisible())
-
-    fireEvent.click(screen.getByText(/CSS Frameworks/i))
+    await menu.clickItem('CSS Frameworks')
     await waitFor(() => expect(screen.getByText(/Panda/i)).toBeVisible())
   })
 
   it('should select a radio option', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const menu = new MenuModel({ element: container })
 
-    const menuButton = screen.getByRole('button', { name: /open menu/i })
-    fireEvent.click(menuButton)
-    await waitFor(() => expect(screen.getByText(/JS Frameworks/i)).toBeVisible())
+    await menu.clickTrigger()
+    await menu.seeContent()
 
-    const radioButton = screen.getByRole('menuitemradio', { name: /react/i })
-    fireEvent.click(radioButton)
+    await menu.clickItem('react')
+    await menu.seeItemIsChecked('react')
+  })
 
-    await waitFor(() => expect(radioButton).toHaveAttribute('aria-checked', 'true'))
+  it('should select a radio option with the keyboard', async () => {
+    const onValueChange = vi.fn()
+    const { container } = render(<ComponentUnderTest onValueChange={onValueChange} />)
+    const menu = new MenuModel({ element: container, interactionType: 'keyboard' })
+
+    await menu.selectOption('vue')
+    await waitFor(() => expect(onValueChange).toHaveBeenCalledWith(expect.objectContaining({ value: 'vue' })))
   })
 })
