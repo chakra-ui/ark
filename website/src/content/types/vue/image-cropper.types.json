@@ -181,7 +181,7 @@
       "rotation": {
         "type": "number",
         "isRequired": false,
-        "description": "The controlled rotation of the image in degrees (0 - 360)."
+        "description": "The controlled rotation of the image in degrees, from 0 up to 360."
       },
       "translations": {
         "type": "IntlTranslations",

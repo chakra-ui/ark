@@ -94,7 +94,7 @@
     "props": {
       "closeDelay": {
         "type": "number",
-        "defaultValue": "300",
+        "defaultValue": "50",
         "isRequired": false,
         "description": "The delay before the menu closes"
       },
@@ -128,9 +128,9 @@
       },
       "openDelay": {
         "type": "number",
-        "defaultValue": "200",
+        "defaultValue": "50",
         "isRequired": false,
-        "description": "The delay before the menu opens"
+        "description": "How long the pointer rests on a trigger before the menu opens"
       },
       "orientation": {
         "type": "'horizontal' | 'vertical'",

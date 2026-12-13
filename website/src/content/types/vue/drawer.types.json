@@ -132,7 +132,7 @@
     "props": {
       "closeThreshold": {
         "type": "number",
-        "defaultValue": "0.25",
+        "defaultValue": "0.5",
         "isRequired": false,
         "description": "The threshold distance for dismissing the drawer."
       },
@@ -205,7 +205,7 @@
         "type": "SnapPoint[]",
         "defaultValue": "[1]",
         "isRequired": false,
-        "description": "The snap points of the drawer.\nArray of numbers or strings representing the snap points."
+        "description": "Where the drawer can rest: a viewport fraction up to 1, pixels above, or a `px`/`rem` string.\nCapped at the content's size."
       },
       "snapToSequentialPoints": {
         "type": "boolean",
@@ -226,7 +226,7 @@
       },
       "swipeVelocityThreshold": {
         "type": "number",
-        "defaultValue": "700",
+        "defaultValue": "500",
         "isRequired": false,
         "description": "The threshold velocity (in pixels/s) for closing the drawer."
       },

@@ -78,6 +78,16 @@
         "defaultValue": "`true`, or Escape only when `modal` is `false` or the role is `alertdialog`",
         "description": "Whether the user can dismiss the dialog with Escape or an outside press. A function is asked on each attempt with\nits `reason`; return `false` to keep it open."
       },
+      "parentId": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
+      },
+      "persistentElements": {
+        "type": "(() => Element | null)[]",
+        "isRequired": false,
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
+      },
       "open": {
         "type": "boolean",
         "isRequired": false,

@@ -107,7 +107,7 @@
       "interactOutside": {
         "type": "[details: InteractOutsideDetails]",
         "isRequired": true,
-        "description": "Function called when a press or focus happens outside, before the input blurs.\nCall `preventDefault()` to keep it focused."
+        "description": "Called when a press or focus happens outside, before the input blurs. Call `preventDefault()` to keep it focused."
       },
       "update:inputValue": {
         "type": "[value: string]",
@@ -214,13 +214,13 @@
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The name attribute for the input. Useful for form submissions"
+        "description": "The `name` each tag submits under. Render one `getHiddenInputProps({ value })` per tag."
       },
       "normalizeValue": {
         "type": "(value: string) => string",
         "defaultValue": "(value) => value.trim()",
         "isRequired": false,
-        "description": "Function to normalize the tag value before adding.\nUseful for trimming whitespace, normalizing case, or stripping special characters."
+        "description": "Function to normalize a tag before it's validated and added, such as trimming or lowercasing it."
       },
       "placeholder": { "type": "string", "isRequired": false, "description": "The placeholder text for the input" },
       "readOnly": {

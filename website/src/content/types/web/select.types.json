@@ -48,6 +48,23 @@
         "isRequired": false,
         "description": "Whether the floating element fits within the viewport."
       },
+      "max-selected": {
+        "type": "number",
+        "isRequired": false,
+        "description": "With `multiple`, the most items that can be selected.\nOnce reached, the other items are disabled until one is deselected."
+      },
+      "page-size": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "Number of items Page Up / Page Down moves the highlight by"
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
       "placement": {
         "type": "Placement",
         "isRequired": false,
