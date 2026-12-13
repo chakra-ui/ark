@@ -1,46 +1,59 @@
 import user from '@testing-library/user-event'
 import { render, screen, waitFor } from '@testing-library/vue'
+import { HoverCardModel } from '@zag-js/testing/vitest'
 import ComponentUnderTest from './hover-card.test.vue'
 
 describe('Hover Card', () => {
   it('should open on hover', async () => {
-    render(ComponentUnderTest)
+    const { container } = render(ComponentUnderTest)
+    const hoverCard = new HoverCardModel({ element: container })
 
-    const target = screen.getByText('Hover me')
-    await user.hover(target)
+    await hoverCard.hoverTrigger()
+    await hoverCard.seeContent()
 
-    const hoverContent = screen.getByText('Content')
-    await waitFor(() => expect(hoverContent).toBeVisible())
+    await user.unhover(screen.getByText('Hover me'))
+    await hoverCard.dontSeeContent()
+  })
 
-    await user.unhover(target)
-    await waitFor(() => expect(hoverContent).not.toBeVisible())
+  it('should open on focus', async () => {
+    const { container } = render(ComponentUnderTest)
+    const hoverCard = new HoverCardModel({ element: container })
+
+    await user.tab()
+    await hoverCard.seeContent()
+    await hoverCard.seeTriggerIsFocused()
   })
 
   it('should invoke onOpenChange', async () => {
     const onOpenChange = vi.fn()
-    render(ComponentUnderTest, { props: { onOpenChange } })
+    const { container } = render(ComponentUnderTest, { props: { onOpenChange } })
+    const hoverCard = new HoverCardModel({ element: container })
 
-    await user.hover(screen.getByText('Hover me'))
+    await hoverCard.hoverTrigger()
 
-    await waitFor(() => expect(screen.getByText('Content')).toBeVisible())
+    await hoverCard.seeContent()
     expect(onOpenChange).toHaveBeenCalledTimes(1)
   })
 
   it('should lazy mount', async () => {
-    render(ComponentUnderTest, { props: { lazyMount: true } })
+    const { container } = render(ComponentUnderTest, { props: { lazyMount: true } })
+    const hoverCard = new HoverCardModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await user.hover(screen.getByText('Hover me'))
+    await hoverCard.hoverTrigger()
+    await hoverCard.seeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
   it('should lazy mount and unmount on exit', async () => {
-    render(ComponentUnderTest, { props: { lazyMount: true, unmountOnExit: true } })
+    const { container } = render(ComponentUnderTest, { props: { lazyMount: true, unmountOnExit: true } })
+    const hoverCard = new HoverCardModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await user.hover(screen.getByText('Hover me'))
+    await hoverCard.hoverTrigger()
+    await hoverCard.seeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
     await user.unhover(screen.getByText('Hover me'))
