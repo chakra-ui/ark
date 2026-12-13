@@ -153,6 +153,7 @@ describe('Menu', () => {
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
     await menu.clickTrigger()
+    await menu.seeContent()
     await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
 
     await menu.clickTrigger()

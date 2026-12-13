@@ -54,6 +54,17 @@ describe('Dialog', () => {
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
+  it('should lazy mount and unmount on exit', async () => {
+    const { container } = render(() => <ComponentUnderTest lazyMount unmountOnExit />)
+    const dialog = new DialogModel({ element: container })
+
+    await dialog.clickTrigger()
+    await dialog.seeContent()
+
+    await dialog.clickCloseTrigger()
+    await waitFor(() => expect(screen.queryByTestId('positioner')).not.toBeInTheDocument())
+  })
+
   it('should not have aria-controls if lazy mounted', async () => {
     render(() => <ComponentUnderTest lazyMount />)
     expect(screen.getByRole('button', { name: 'Open Dialog' })).not.toHaveAttribute('aria-controls')

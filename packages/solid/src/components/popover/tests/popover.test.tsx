@@ -76,6 +76,7 @@ describe('Popover', () => {
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
     await popover.clickTrigger()
+    await popover.seeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'close' }))

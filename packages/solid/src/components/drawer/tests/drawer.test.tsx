@@ -89,6 +89,14 @@ describe('Drawer', () => {
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
+  it('should lazy mount and unmount on exit', async () => {
+    const { container } = render(() => <ComponentUnderTest lazyMount unmountOnExit />)
+    const drawer = new DrawerModel({ element: container })
+
+    await drawer.clickTrigger()
+    await drawer.seeContent()
+  })
+
   it('should set the merged data attributes and the swipe direction', async () => {
     const { container } = render(() => <ComponentUnderTest swipeDirection="end" />)
     const drawer = new DrawerModel({ element: container })
