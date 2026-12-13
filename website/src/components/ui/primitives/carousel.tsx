@@ -34,9 +34,9 @@ export const Indicator = withContext<HTMLButtonElement, Assign<HTMLStyledProps<'
   'indicator',
 )
 
-export const ItemGroup = withContext<HTMLDivElement, Assign<HTMLStyledProps<'div'>, Carousel.ItemGroupBaseProps>>(
-  Carousel.ItemGroup,
-  'itemGroup',
+export const Viewport = withContext<HTMLDivElement, Assign<HTMLStyledProps<'div'>, Carousel.ViewportBaseProps>>(
+  Carousel.Viewport,
+  'viewport',
 )
 
 export const Item = withContext<HTMLDivElement, Assign<HTMLStyledProps<'div'>, Carousel.ItemBaseProps>>(

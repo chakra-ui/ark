@@ -16,11 +16,11 @@ const slides = Array.from({ length: 6 })
         <ArrowRightIcon />
       </Carousel.NextTrigger>
     </Carousel.Control>
-    <Carousel.ItemGroup :class="styles.ItemGroup">
+    <Carousel.Viewport :class="styles.Viewport">
       <Carousel.Item v-for="(_, index) in slides" :key="index" :class="styles.Item" :index="index">
         <div :class="styles.Slide">Slide {{ index + 1 }}</div>
       </Carousel.Item>
-    </Carousel.ItemGroup>
+    </Carousel.Viewport>
     <Carousel.Context v-slot="api">
       <Carousel.IndicatorGroup :class="styles.IndicatorGroup">
         <Carousel.Indicator

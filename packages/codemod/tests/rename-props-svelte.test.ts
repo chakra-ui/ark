@@ -8,6 +8,7 @@ const tagsInput = renameRun('tags-input-editable', 'svelte')
 const pinInput = renameRun('pin-input-count', 'svelte')
 const pinInputType = renameRun('pin-input-validation-type', 'svelte')
 const itemRemoveTrigger = renameRun('item-remove-trigger', 'svelte')
+const carouselViewport = renameRun('carousel-viewport', 'svelte')
 
 const wrap = (component: string, markup: string) =>
   `<script>import { ${component} } from '@ark-ui/svelte/${component.toLowerCase()}'</script>\n${markup}`
@@ -138,5 +139,12 @@ describe('svelte zag next.5 renames', () => {
   it('renames a self-closing ItemDeleteTrigger', () => {
     const result = itemRemoveTrigger(wrap('FileUpload', `<FileUpload.ItemDeleteTrigger />`), 'a.svelte')
     expect(result.code).toContain('<FileUpload.ItemRemoveTrigger />')
+  })
+})
+
+describe('svelte carousel-viewport', () => {
+  it('renames ItemGroup opening and closing tags', () => {
+    const result = carouselViewport(wrap('Carousel', `<Carousel.ItemGroup>x</Carousel.ItemGroup>`), 'a.svelte')
+    expect(result.code).toContain('<Carousel.Viewport>x</Carousel.Viewport>')
   })
 })

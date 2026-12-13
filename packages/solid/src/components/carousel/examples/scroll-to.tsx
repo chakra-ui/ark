@@ -16,7 +16,7 @@ export const ScrollTo = () => {
           </button>
         )}
       </Carousel.Context>
-      <Carousel.ItemGroup class={styles.ItemGroup}>
+      <Carousel.Viewport class={styles.Viewport}>
         <For each={slides} keyed={false}>
           {(_, index) => (
             <Carousel.Item class={styles.Item} index={index}>
@@ -24,7 +24,7 @@ export const ScrollTo = () => {
             </Carousel.Item>
           )}
         </For>
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Control class={styles.Control}>
         <Carousel.PrevTrigger class={styles.Trigger}>
           <ArrowLeftIcon />

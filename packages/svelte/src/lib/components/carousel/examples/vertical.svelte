@@ -22,13 +22,13 @@
       <ArrowDownIcon />
     </Carousel.NextTrigger>
   </Carousel.Control>
-  <Carousel.ItemGroup class={styles.ItemGroup}>
+  <Carousel.Viewport class={styles.Viewport}>
     {#each images as image, index}
       <Carousel.Item class={styles.Item} {index}>
         <img src={image.src} alt={image.alt} width="500" height="300" />
       </Carousel.Item>
     {/each}
-  </Carousel.ItemGroup>
+  </Carousel.Viewport>
   <Carousel.IndicatorGroup class={styles.IndicatorGroup}>
     {#each images as _, index}
       <Carousel.Indicator class={styles.Indicator} {index} />

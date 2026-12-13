@@ -69,6 +69,11 @@ export const renameTransforms: RenameTransformDef[] = [
     ],
   },
   {
+    slug: 'carousel-viewport',
+    description: 'Carousel: ItemGroup → Viewport',
+    rules: [{ component: 'Carousel', part: 'ItemGroup', renamePart: 'Viewport' }],
+  },
+  {
     slug: 'floating-panel-placement',
     description: 'FloatingPanel: resizeTriggerAxes → resizeTriggerPlacements, ResizeTrigger axis → placement',
     rules: [

@@ -18,11 +18,11 @@ const images = [
       <Carousel.PrevTrigger :class="styles.Trigger">
         <ArrowLeftIcon />
       </Carousel.PrevTrigger>
-      <Carousel.ItemGroup :class="styles.ItemGroup">
+      <Carousel.Viewport :class="styles.Viewport">
         <Carousel.Item v-for="(image, index) in images" :key="index" :class="styles.Item" :index="index">
           <img :src="image.src" :alt="image.alt" width="500" height="300" />
         </Carousel.Item>
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.NextTrigger :class="styles.Trigger">
         <ArrowRightIcon />
       </Carousel.NextTrigger>

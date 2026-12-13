@@ -12,13 +12,13 @@ export const Demo = (props: Carousel.RootProps) => {
   ]
   return (
     <Carousel.Root {...props} count={images.length} position="relative">
-      <Carousel.ItemGroup>
+      <Carousel.Viewport>
         {images.map((image, index) => (
           <Carousel.Item key={index} index={index}>
             <img src={image} alt={`Slide ${index}`} style={{ height: '398px', width: '100%', objectFit: 'cover' }} />
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Control>
         <Carousel.PrevTrigger asChild>
           <IconButton size="sm" variant="link" aria-label="Previous Slide">

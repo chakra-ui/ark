@@ -21,8 +21,8 @@ export const PauseOnHover = () => {
       </Carousel.Control>
       <Carousel.Context>
         {(api) => (
-          <Carousel.ItemGroup
-            className={styles.ItemGroup}
+          <Carousel.Viewport
+            className={styles.Viewport}
             onPointerOver={() => api.pause()}
             onPointerLeave={() => api.play()}
           >
@@ -31,7 +31,7 @@ export const PauseOnHover = () => {
                 <img src={image.src} alt={image.alt} width="500" height="300" />
               </Carousel.Item>
             ))}
-          </Carousel.ItemGroup>
+          </Carousel.Viewport>
         )}
       </Carousel.Context>
       <Carousel.IndicatorGroup className={styles.IndicatorGroup}>

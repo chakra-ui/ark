@@ -1,8 +1,8 @@
 <script module lang="ts">
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types'
 
-  export interface CarouselItemGroupBaseProps extends PolymorphicProps<'div'>, RefAttribute {}
-  export interface CarouselItemGroupProps extends Assign<HTMLProps<'div'>, CarouselItemGroupBaseProps> {}
+  export interface CarouselViewportBaseProps extends PolymorphicProps<'div'>, RefAttribute {}
+  export interface CarouselViewportProps extends Assign<HTMLProps<'div'>, CarouselViewportBaseProps> {}
 </script>
 
 <script lang="ts">
@@ -10,10 +10,10 @@
   import { Ark } from '../factory/index.ts'
   import { useCarouselContext } from './use-carousel-context.ts'
 
-  let { ref = $bindable(null), ...props }: CarouselItemGroupProps = $props()
+  let { ref = $bindable(null), ...props }: CarouselViewportProps = $props()
 
   const carousel = useCarouselContext()
-  const mergedProps = $derived(mergeProps(carousel().getItemGroupProps(), props))
+  const mergedProps = $derived(mergeProps(carousel().getViewportProps(), props))
 </script>
 
 <Ark as="div" bind:ref {...mergedProps} />

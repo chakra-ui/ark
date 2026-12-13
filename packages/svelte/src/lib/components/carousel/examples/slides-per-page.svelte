@@ -16,13 +16,13 @@
       <ArrowRightIcon />
     </Carousel.NextTrigger>
   </Carousel.Control>
-  <Carousel.ItemGroup class={styles.ItemGroup}>
+  <Carousel.Viewport class={styles.Viewport}>
     {#each slides as _, index}
       <Carousel.Item class={styles.Item} {index}>
         <div class={styles.Slide}>Slide {index + 1}</div>
       </Carousel.Item>
     {/each}
-  </Carousel.ItemGroup>
+  </Carousel.Viewport>
   <Carousel.Context>
     {#snippet render(api)}
       <Carousel.IndicatorGroup class={styles.IndicatorGroup}>

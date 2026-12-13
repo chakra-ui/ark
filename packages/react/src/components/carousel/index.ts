@@ -37,11 +37,7 @@ export {
   type CarouselItemProps,
   type CarouselItemState,
 } from './carousel-item.tsx'
-export {
-  CarouselItemGroup,
-  type CarouselItemGroupBaseProps,
-  type CarouselItemGroupProps,
-} from './carousel-item-group.tsx'
+export { CarouselViewport, type CarouselViewportBaseProps, type CarouselViewportProps } from './carousel-viewport.tsx'
 export {
   CarouselNextTrigger,
   type CarouselNextTriggerBaseProps,

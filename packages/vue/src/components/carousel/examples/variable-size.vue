@@ -22,13 +22,13 @@ const items = [
         <ArrowRightIcon />
       </Carousel.NextTrigger>
     </Carousel.Control>
-    <Carousel.ItemGroup :class="styles.ItemGroup">
+    <Carousel.Viewport :class="styles.Viewport">
       <Carousel.Item v-for="(item, index) in items" :key="item.id" :index="index" snap-align="center">
         <div :class="styles.Slide" :style="{ width: item.width, height: '6rem' }">
           {{ item.label }}
         </div>
       </Carousel.Item>
-    </Carousel.ItemGroup>
+    </Carousel.Viewport>
     <Carousel.Context v-slot="api">
       <Carousel.IndicatorGroup :class="styles.IndicatorGroup">
         <Carousel.Indicator

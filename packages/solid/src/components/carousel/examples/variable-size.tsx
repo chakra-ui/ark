@@ -22,7 +22,7 @@ export const VariableSize = () => {
           <ArrowRightIcon />
         </Carousel.NextTrigger>
       </Carousel.Control>
-      <Carousel.ItemGroup class={styles.ItemGroup}>
+      <Carousel.Viewport class={styles.Viewport}>
         <For each={items}>
           {(item, index) => (
             <Carousel.Item index={index()} snapAlign="center">
@@ -32,7 +32,7 @@ export const VariableSize = () => {
             </Carousel.Item>
           )}
         </For>
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Context>
         {(api) => (
           <Carousel.IndicatorGroup class={styles.IndicatorGroup}>
