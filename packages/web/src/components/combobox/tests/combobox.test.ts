@@ -1,7 +1,9 @@
 import { screen, waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import { ComboboxModel } from '@zag-js/testing/vitest'
 
 import { mount as AsyncSearch } from '../examples/async-search.js'
+import { mount as Basic } from '../examples/basic.js'
 import { mount as Grouping } from '../examples/grouping.js'
 import { mount as RehydrateValue } from '../examples/rehydrate-value.js'
 import { mount as TextareaMention } from '../examples/textarea-mention.js'
@@ -29,35 +31,72 @@ const fill = async (input: HTMLElement, text: string) => {
   await user.type(input, text)
 }
 
+test('an item chosen with a pointer fills the input and closes the list', async () => {
+  const combobox = new ComboboxModel({ element: mount(Basic), label: 'Favorite Fruit' })
+
+  await combobox.clickTrigger()
+  await combobox.seeContent()
+  await combobox.clickItem('Banana')
+
+  await combobox.seeInputValue('Banana')
+  await combobox.dontSeeContent()
+  await combobox.clickTrigger()
+  await combobox.seeItemIsChecked('Banana')
+})
+
+test('an item chosen with the keyboard fills the input', async () => {
+  const combobox = new ComboboxModel({ element: mount(Basic), label: 'Favorite Fruit', interactionType: 'keyboard' })
+
+  await combobox.focusInput()
+  await combobox.pressKey('ArrowDown')
+  await combobox.seeContent()
+  await combobox.pressKey('ArrowDown')
+  await combobox.seeItemIsHighlighted('Banana')
+  await combobox.seeHighlightedItemIsActiveDescendant()
+
+  await combobox.pressKey('Enter')
+  await combobox.seeInputValue('Banana')
+  await combobox.dontSeeContent()
+})
+
+test('typing filters the items and Escape closes the list', async () => {
+  const combobox = new ComboboxModel({ element: mount(Basic), label: 'Favorite Fruit', interactionType: 'keyboard' })
+
+  await combobox.focusInput()
+  await combobox.typeInInput('an')
+  await combobox.seeContent()
+  await combobox.seeItems(['Banana', 'Orange', 'Mango'])
+
+  await combobox.pressKey('Escape')
+  await combobox.dontSeeContent()
+})
+
 test('a group disappears when filtering leaves it empty', async () => {
-  mount(Grouping)
-  const input = await findInput()
-  await user.click(input)
-  await user.keyboard('{ArrowDown}')
+  const combobox = new ComboboxModel({ element: mount(Grouping), label: 'Favorite Fruit' })
+  await combobox.clickInput()
+  await combobox.pressKey('ArrowDown')
+  await combobox.seeContent()
   await waitFor(() => expect(screen.getAllByRole('group')).toHaveLength(2))
 
-  await fill(input, 'carrot')
+  await combobox.typeInInput('carrot')
+  await combobox.seeItems(['Carrot'])
 
   await waitFor(() => expect(screen.queryByRole('group', { name: 'Fruits' })).not.toBeInTheDocument())
   expect(screen.getByRole('group', { name: 'Vegetables' })).toBeVisible()
 })
 
 test('the list is marked busy while results are loading', async () => {
-  mount(AsyncSearch)
+  const model = new ComboboxModel({ element: mount(AsyncSearch), label: 'Movie' })
   const combobox = document.querySelector('ark-combobox')!
-  const list = document.querySelector('ark-combobox-list')!
-  const input = await findInput()
-  expect(list).not.toHaveAttribute('aria-busy')
+  await model.dontSeeListIsBusy()
 
-  await fill(input, 'nolan')
+  await fill(document.querySelector('ark-combobox input')!, 'nolan')
 
   await waitFor(() => expect(combobox).toHaveAttribute('loading'))
-  await waitFor(() => expect(list).toHaveAttribute('aria-busy', 'true'))
-  await waitFor(() =>
-    expect(texts(screen.getAllByRole('option'))).toEqual(['Inception', 'The Dark Knight', 'Interstellar']),
-  )
+  await model.seeListIsBusy()
+  await model.seeItems(['Inception', 'The Dark Knight', 'Interstellar'])
   await waitFor(() => expect(combobox).not.toHaveAttribute('loading'))
-  expect(list).not.toHaveAttribute('aria-busy')
+  await model.dontSeeListIsBusy()
 })
 
 test('items render from the collection property and update when it is replaced', async () => {
@@ -83,19 +122,18 @@ test('items render from the collection property and update when it is replaced',
 })
 
 test('arrow keys and filtering reach items that are not rendered in a virtualized list', async () => {
-  mount(Virtualized)
-  const input = await findInput()
+  const combobox = new ComboboxModel({ element: mount(Virtualized), label: 'Item', interactionType: 'keyboard' })
 
-  input.focus()
-  await user.keyboard('{ArrowUp}')
+  await combobox.focusInput()
+  await combobox.pressKey('ArrowUp')
 
-  await waitFor(() => expect(item('item-5000')).toHaveAttribute('data-highlighted', ''))
+  await combobox.seeItemIsHighlighted('Item 5000')
   expect(item('item-5000')).toHaveAttribute('role', 'option')
   expect(item('item-5000')).toHaveAttribute('aria-posinset', '5000')
   expect(item('item-5000')).toHaveAttribute('aria-setsize', '5000')
   expect(items().length).toBeLessThan(100)
 
-  await fill(input, 'Item 42')
+  await fill(document.querySelector('ark-combobox input')!, 'Item 42')
 
   await waitFor(() => expect(items()[0]).toHaveTextContent('Item 42'))
   expect(items()[0]).toHaveAttribute('aria-setsize', '111')
@@ -163,17 +201,16 @@ test('a preset value is shown in the input once the fetched items include it', a
   })
   vi.stubGlobal('fetch', fetch)
   try {
-    mount(RehydrateValue)
-    const input = await findInput()
+    const combobox = new ComboboxModel({ element: mount(RehydrateValue) })
 
-    await waitFor(() => expect(input).toHaveValue('C-3PO'))
+    await combobox.seeInputValue('C-3PO')
     await waitFor(() =>
       expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('search=C-3PO'), expect.anything()),
     )
 
-    await user.click(input)
-    await user.keyboard('{ArrowDown}')
-    await waitFor(() => expect(item('C-3PO')).toHaveAttribute('data-state', 'checked'))
+    await combobox.clickInput()
+    await combobox.pressKey('ArrowDown')
+    await combobox.seeItemIsChecked(/^C-3PO/)
     expect(item('C-3PO')).toHaveTextContent('C-3PO - 167cm / 75kg')
   } finally {
     vi.unstubAllGlobals()
