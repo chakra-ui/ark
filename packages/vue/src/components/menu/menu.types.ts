@@ -92,11 +92,6 @@ export interface RootProps {
    * @default 10
    */
   pageSize?: number
-  /**
-   * The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger
-   * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
-   */
-  parentId?: string | null
   /** Elements that keep pointer events and don't trigger a dismiss. */
   persistentElements?: (() => Element | null)[]
   /**

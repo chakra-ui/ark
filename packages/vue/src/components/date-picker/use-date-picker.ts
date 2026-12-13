@@ -2,11 +2,15 @@ import * as datePicker from '@zag-js/date-picker'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/vue'
 import { type ComputedRef, type MaybeRefOrGetter, computed, toValue, useId } from 'vue'
 import { DEFAULT_ENVIRONMENT, DEFAULT_LOCALE, useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
+import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { EmitFn, Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
 import type { RootEmits } from './date-picker.types.ts'
 
-export interface UseDatePickerProps extends Optional<Omit<datePicker.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {
+export interface UseDatePickerProps extends Optional<
+  Omit<datePicker.Props, 'dir' | 'field' | 'getRootNode' | 'parentId'>,
+  'id'
+> {
   /**
    * The v-model value of the date picker
    */
@@ -20,6 +24,7 @@ export const useDatePicker = (
   emit?: EmitFn<RootEmits>,
 ): UseDatePickerReturn => {
   const id = useId()
+  const parentId = usePopupParentContext()
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
   const locale = useLocaleContext(DEFAULT_LOCALE)
 
@@ -28,6 +33,7 @@ export const useDatePicker = (
 
     return {
       id,
+      parentId,
       dir: locale.value.dir,
       locale: locale.value.locale,
       value: localeProps.modelValue,

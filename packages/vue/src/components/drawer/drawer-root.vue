@@ -13,7 +13,8 @@ import { DrawerProvider } from './use-drawer-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import type { BooleanDefaults } from '../../types.ts'
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
 
 const props = withDefaults(defineProps<DrawerRootProps>(), {
@@ -28,7 +29,9 @@ const props = withDefaults(defineProps<DrawerRootProps>(), {
 } satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'initialFocusEl' | 'finalFocusEl'>)
 
 const emits = defineEmits<DrawerRootEmits>()
-const drawer = useDrawer(props, emits)
+const id = useId()
+const drawer = useDrawer(() => ({ ...props, id: props.id ?? id }), emits)
+PopupParentProvider(props.id ?? id)
 
 const presence = usePresence(
   computed(() => ({

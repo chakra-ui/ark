@@ -2,13 +2,17 @@ import * as menu from '@zag-js/menu'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/vue'
 import { type ComputedRef, type MaybeRefOrGetter, computed, toValue, useId } from 'vue'
 import { DEFAULT_ENVIRONMENT, DEFAULT_LOCALE, useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
+import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { EmitFn, Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
 import { useMenubarContext } from '../menubar/use-menubar-context.ts'
 import type { RootEmits } from './menu.ts'
 import { useMenuContext } from './use-menu-context.ts'
 
-export interface UseMenuProps extends Optional<Omit<menu.Props, 'dir' | 'getRootNode' | 'menubar'>, 'id'> {}
+export interface UseMenuProps extends Optional<
+  Omit<menu.Props, 'dir' | 'getRootNode' | 'menubar' | 'parentId'>,
+  'id'
+> {}
 
 export interface UseMenuReturn {
   api: ComputedRef<menu.Api<PropTypes>>
@@ -17,6 +21,7 @@ export interface UseMenuReturn {
 
 export const useMenu = (props: MaybeRefOrGetter<UseMenuProps> = {}, emit?: EmitFn<RootEmits>): UseMenuReturn => {
   const id = useId()
+  const parentId = usePopupParentContext()
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
   const locale = useLocaleContext(DEFAULT_LOCALE)
 
@@ -28,6 +33,7 @@ export const useMenu = (props: MaybeRefOrGetter<UseMenuProps> = {}, emit?: EmitF
 
     return {
       id,
+      parentId,
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),

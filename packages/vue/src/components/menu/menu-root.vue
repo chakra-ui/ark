@@ -10,7 +10,8 @@ export interface MenuRootEmits extends RootEmits {}
 </script>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, useId } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
@@ -34,7 +35,9 @@ const props = withDefaults(defineProps<MenuRootProps>(), {
 
 const emits = defineEmits<MenuRootEmits>()
 
-const { api, machine } = useMenu(props, emits)
+const id = useId()
+const { api, machine } = useMenu(() => ({ ...props, id: props.id ?? id }), emits)
+PopupParentProvider(props.id ?? id)
 
 const presence = usePresence(
   computed(() => ({

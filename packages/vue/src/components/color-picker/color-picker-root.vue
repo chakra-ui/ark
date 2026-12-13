@@ -19,7 +19,8 @@ export interface ColorPickerRootEmits extends RootEmits {}
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { ark } from '../factory.ts'
@@ -45,7 +46,9 @@ defineSlots<PolymorphicSlots<ColorPickerRootState>>()
 
 const emits = defineEmits<ColorPickerRootEmits>()
 
-const colorPicker = useColorPicker(props, emits)
+const id = useId()
+const colorPicker = useColorPicker(() => ({ ...props, id: props.id ?? id }), emits)
+PopupParentProvider(props.id ?? id)
 
 const presence = usePresence(
   computed(() => ({

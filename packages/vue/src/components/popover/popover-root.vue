@@ -9,7 +9,8 @@ export interface PopoverRootEmits extends RootEmits {}
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
@@ -27,7 +28,9 @@ const props = withDefaults(defineProps<PopoverRootProps>(), {
 
 const emits = defineEmits<PopoverRootEmits>()
 
-const popover = usePopover(props, emits)
+const id = useId()
+const popover = usePopover(() => ({ ...props, id: props.id ?? id }), emits)
+PopupParentProvider(props.id ?? id)
 
 const presence = usePresence(
   computed(() => ({
