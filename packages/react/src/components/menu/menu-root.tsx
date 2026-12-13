@@ -1,9 +1,10 @@
 'use client'
 
 import { mergeProps } from '@zag-js/react'
-import { type ReactNode, useCallback } from 'react'
+import { type ReactNode, useCallback, useId } from 'react'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { useEffectOnce } from '../../utils/use-effect-once.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.ts'
 import { type UseMenuProps, useMenu } from './use-menu.ts'
 import { MenuProvider, useMenuContext } from './use-menu-context.ts'
@@ -43,7 +44,6 @@ export const MenuRoot = (props: MenuRootProps) => {
     'onTriggerValueChange',
     'open',
     'pageSize',
-    'parentId',
     'persistentElements',
     'popupType',
     'positioning',
@@ -54,7 +54,8 @@ export const MenuRoot = (props: MenuRootProps) => {
 
   const parentApi = useMenuContext()
   const parentMachine = useMenuMachineContext()
-  const { api, service } = useMenu(useMenuProps)
+  const id = useId()
+  const { api, service } = useMenu({ id, ...useMenuProps })
   const presence = usePresence(mergeProps({ present: api.open }, presenceProps))
 
   useEffectOnce(() => {
@@ -68,12 +69,14 @@ export const MenuRoot = (props: MenuRootProps) => {
   const triggerItemContext = useCallback(() => parentApi?.getTriggerItemProps(api), [api, parentApi])
 
   return (
-    <MenuTriggerItemProvider value={triggerItemContext}>
-      <MenuMachineProvider value={service}>
-        <MenuProvider value={api}>
-          <PresenceProvider value={presence} {...localProps} />
-        </MenuProvider>
-      </MenuMachineProvider>
-    </MenuTriggerItemProvider>
+    <PopupParentProvider value={useMenuProps.id ?? id}>
+      <MenuTriggerItemProvider value={triggerItemContext}>
+        <MenuMachineProvider value={service}>
+          <MenuProvider value={api}>
+            <PresenceProvider value={presence} {...localProps} />
+          </MenuProvider>
+        </MenuMachineProvider>
+      </MenuTriggerItemProvider>
+    </PopupParentProvider>
   )
 }

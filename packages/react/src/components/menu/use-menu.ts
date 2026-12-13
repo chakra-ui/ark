@@ -4,11 +4,15 @@ import * as menu from '@zag-js/menu'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/react'
 import { useId } from 'react'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
+import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { Optional } from '../../types.ts'
 import { useMenubarContext } from '../menubar/use-menubar-context.ts'
 import { useMenuContext } from './use-menu-context.ts'
 
-export interface UseMenuProps extends Optional<Omit<menu.Props, 'dir' | 'getRootNode' | 'menubar'>, 'id'> {}
+export interface UseMenuProps extends Optional<
+  Omit<menu.Props, 'dir' | 'getRootNode' | 'menubar' | 'parentId'>,
+  'id'
+> {}
 export interface UseMenuReturn {
   api: menu.Api<PropTypes>
   service: menu.Service
@@ -16,6 +20,7 @@ export interface UseMenuReturn {
 
 export const useMenu = (props?: UseMenuProps): UseMenuReturn => {
   const id = useId()
+  const parentId = usePopupParentContext()
   const { getRootNode } = useEnvironmentContext()
   const { dir } = useLocaleContext()
   const parentMenu = useMenuContext()
@@ -23,6 +28,7 @@ export const useMenu = (props?: UseMenuProps): UseMenuReturn => {
 
   const machineProps: menu.Props = {
     id,
+    parentId,
     dir,
     getRootNode,
     ...props,

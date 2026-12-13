@@ -1,10 +1,11 @@
 'use client'
 
 import { mergeProps } from '@zag-js/react'
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import type { Assign } from '../../types.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.ts'
 import { type UseDatePickerProps, useDatePicker } from './use-date-picker.ts'
 import { DatePickerProvider } from './use-date-picker-context.ts'
@@ -52,7 +53,6 @@ export const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerRootProps>((p
     'onViewChange',
     'onVisibleRangeChange',
     'open',
-    'parentId',
     'parse',
     'persistentElements',
     'placeholder',
@@ -70,16 +70,19 @@ export const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerRootProps>((p
     'showWeekNumbers',
     'maxSelectedDates',
   ])
-  const datePicker = useDatePicker(useDatePickerProps)
+  const id = useId()
+  const datePicker = useDatePicker({ id, ...useDatePickerProps })
   const presence = usePresence(mergeProps({ present: datePicker.open }, presenceProps))
   const mergedProps = mergeProps(datePicker.getRootProps(), localProps)
 
   return (
-    <DatePickerProvider value={datePicker}>
-      <PresenceProvider value={presence}>
-        <ark.div {...mergedProps} ref={ref} state={datePicker.getRootState()} />
-      </PresenceProvider>
-    </DatePickerProvider>
+    <PopupParentProvider value={useDatePickerProps.id ?? id}>
+      <DatePickerProvider value={datePicker}>
+        <PresenceProvider value={presence}>
+          <ark.div {...mergedProps} ref={ref} state={datePicker.getRootState()} />
+        </PresenceProvider>
+      </DatePickerProvider>
+    </PopupParentProvider>
   )
 })
 

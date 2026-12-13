@@ -4,19 +4,22 @@ import * as dialog from '@zag-js/dialog'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/react'
 import { useId } from 'react'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
+import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { Optional } from '../../types.ts'
 
-export interface UseDialogProps extends Optional<Omit<dialog.Props, 'getRootNode' | 'dir'>, 'id'> {}
+export interface UseDialogProps extends Optional<Omit<dialog.Props, 'getRootNode' | 'dir' | 'parentId'>, 'id'> {}
 
 export interface UseDialogReturn extends dialog.Api<PropTypes> {}
 
 export const useDialog = (props?: UseDialogProps): UseDialogReturn => {
   const id = useId()
+  const parentId = usePopupParentContext()
   const { getRootNode } = useEnvironmentContext()
   const { dir } = useLocaleContext()
 
   const machineProps: dialog.Props = {
     id,
+    parentId,
     getRootNode,
     dir,
     ...props,

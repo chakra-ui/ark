@@ -4,19 +4,22 @@ import * as popover from '@zag-js/popover'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/react'
 import { useId } from 'react'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
+import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { Optional } from '../../types.ts'
 
-export interface UsePopoverProps extends Optional<Omit<popover.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UsePopoverProps extends Optional<Omit<popover.Props, 'dir' | 'getRootNode' | 'parentId'>, 'id'> {}
 
 export interface UsePopoverReturn extends popover.Api<PropTypes> {}
 
 export const usePopover = (props?: UsePopoverProps): UsePopoverReturn => {
   const id = useId()
+  const parentId = usePopupParentContext()
   const { getRootNode } = useEnvironmentContext()
   const { dir } = useLocaleContext()
 
   const machineProps: popover.Props = {
     id,
+    parentId,
     dir,
     getRootNode,
     ...props,
