@@ -1,6 +1,8 @@
 import type { RootState } from '@zag-js/date-picker'
 import { mergeProps } from '@zag-js/solid'
+import { createUniqueId } from 'solid-js'
 import { createSplitProps } from '../../utils/create-split-props.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.tsx'
 import { type UseDatePickerProps, useDatePicker } from './use-date-picker.ts'
@@ -48,7 +50,6 @@ export const DatePickerRoot = (props: DatePickerRootProps) => {
     'onVisibleRangeChange',
     'open',
     'openOnClick',
-    'parentId',
     'parse',
     'persistentElements',
     'placeholder',
@@ -64,15 +65,18 @@ export const DatePickerRoot = (props: DatePickerRootProps) => {
     'value',
     'view',
   ])
-  const api = useDatePicker(useDatePickerProps)
+  const id = createUniqueId()
+  const api = useDatePicker(() => ({ id, ...useDatePickerProps }))
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
   const mergedProps = mergeProps(() => api().getRootProps(), localProps)
 
   return (
-    <DatePickerProvider value={api}>
-      <PresenceProvider value={apiPresence}>
-        <ark.div {...mergedProps} state={api().getRootState()} />
-      </PresenceProvider>
-    </DatePickerProvider>
+    <PopupParentProvider value={useDatePickerProps.id ?? id}>
+      <DatePickerProvider value={api}>
+        <PresenceProvider value={apiPresence}>
+          <ark.div {...mergedProps} state={api().getRootState()} />
+        </PresenceProvider>
+      </DatePickerProvider>
+    </PopupParentProvider>
   )
 }

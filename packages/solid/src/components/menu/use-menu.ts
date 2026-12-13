@@ -2,12 +2,16 @@ import * as menu from '@zag-js/menu'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/solid'
 import { type Accessor, createMemo, createUniqueId } from 'solid-js'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.tsx'
+import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useMenubarContext } from '../menubar/use-menubar-context.ts'
 import { useMenuContext } from './use-menu-context.ts'
 
-export interface UseMenuProps extends Optional<Omit<menu.Props, 'dir' | 'getRootNode' | 'menubar'>, 'id'> {}
+export interface UseMenuProps extends Optional<
+  Omit<menu.Props, 'dir' | 'getRootNode' | 'menubar' | 'parentId'>,
+  'id'
+> {}
 export interface UseMenuReturn {
   api: Accessor<menu.Api<PropTypes>>
   service: menu.Service
@@ -15,6 +19,7 @@ export interface UseMenuReturn {
 
 export const useMenu = (props?: MaybeAccessor<UseMenuProps>): UseMenuReturn => {
   const id = createUniqueId()
+  const parentId = usePopupParentContext()
   const locale = useLocaleContext()
   const environment = useEnvironmentContext()
 
@@ -23,6 +28,7 @@ export const useMenu = (props?: MaybeAccessor<UseMenuProps>): UseMenuReturn => {
 
   const machineProps = createMemo(() => ({
     id,
+    parentId,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),

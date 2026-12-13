@@ -1,10 +1,12 @@
 import { mergeProps } from '@zag-js/solid'
 import type { JSX } from '@solidjs/web'
+import { createUniqueId } from 'solid-js'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.tsx'
 import { useDrawer, type UseDrawerProps } from './use-drawer.ts'
 import { DrawerProvider } from './use-drawer-context.ts'
 import { RenderStrategyProvider, splitRenderStrategyProps } from '../../utils/render-strategy.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 
 export interface DrawerRootBaseProps extends UseDrawerProps, UsePresenceProps {}
 export interface DrawerRootProps extends DrawerRootBaseProps {
@@ -29,7 +31,6 @@ export const DrawerRoot = (props: DrawerRootProps) => {
     'onSnapPointChange',
     'onTriggerValueChange',
     'open',
-    'parentId',
     'persistentElements',
     'preventDragOnScroll',
     'role',
@@ -42,14 +43,17 @@ export const DrawerRoot = (props: DrawerRootProps) => {
     'translations',
     'triggerValue',
   ])
-  const drawer = useDrawer(useDrawerProps)
+  const id = createUniqueId()
+  const drawer = useDrawer(() => ({ id, ...useDrawerProps }))
   const presence = usePresence(mergeProps(presenceProps, () => ({ present: drawer().open })))
 
   return (
-    <DrawerProvider value={drawer}>
-      <RenderStrategyProvider value={renderStrategyProps}>
-        <PresenceProvider value={presence}>{localProps.children}</PresenceProvider>
-      </RenderStrategyProvider>
-    </DrawerProvider>
+    <PopupParentProvider value={useDrawerProps.id ?? id}>
+      <DrawerProvider value={drawer}>
+        <RenderStrategyProvider value={renderStrategyProps}>
+          <PresenceProvider value={presence}>{localProps.children}</PresenceProvider>
+        </RenderStrategyProvider>
+      </DrawerProvider>
+    </PopupParentProvider>
   )
 }
