@@ -1,18 +1,31 @@
-import { screen, waitFor } from '@testing-library/dom'
-import userEvent from '@testing-library/user-event'
+import { TooltipModel } from '@zag-js/testing/vitest'
 
+import { mount as Basic } from '../examples/basic.js'
 import { mount as FollowCursor } from '../examples/follow-cursor.js'
 import { mount } from '../../../test-utils.js'
 
-const user = userEvent.setup()
+afterEach(() => {
+  document.body.innerHTML = ''
+})
 
 test('the follow cursor tooltip opens on hover', async () => {
-  mount(FollowCursor)
+  const model = new TooltipModel({ element: mount(FollowCursor) })
   const tooltip = document.querySelector('ark-tooltip')!
   await tooltip.ready
 
-  await user.hover(screen.getByRole('button', { name: 'Hover Me' }))
+  await model.hoverTrigger()
 
-  await waitFor(() => expect(tooltip.open).toBe(true))
-  expect(screen.getByText('I follow your cursor')).toBeVisible()
+  await model.seeContent()
+  expect(tooltip.open).toBe(true)
+})
+
+test('Escape closes the tooltip', async () => {
+  const model = new TooltipModel({ element: mount(Basic) })
+  await document.querySelector('ark-tooltip')!.ready
+
+  await model.hoverTrigger()
+  await model.seeContent()
+
+  await model.pressKey('Escape')
+  await model.dontSeeContent()
 })
