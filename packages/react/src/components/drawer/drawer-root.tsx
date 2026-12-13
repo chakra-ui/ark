@@ -19,7 +19,7 @@ export const DrawerRoot = (props: DrawerRootProps) => {
   const [presenceProps, { children, ...localProps }] = splitPresenceProps(props)
   const [renderStrategyProps] = splitRenderStrategyProps(presenceProps)
   const id = useId()
-  const drawer = useDrawer({ id, ...localProps })
+  const drawer = useDrawer({ ...localProps, id: localProps.id ?? id })
   const presence = usePresence(mergeProps({ present: drawer.open }, presenceProps))
 
   return (

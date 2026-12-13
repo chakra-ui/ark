@@ -55,7 +55,7 @@ export const MenuRoot = (props: MenuRootProps) => {
   const parentApi = useMenuContext()
   const parentMachine = useMenuMachineContext()
   const id = useId()
-  const { api, service } = useMenu({ id, ...useMenuProps })
+  const { api, service } = useMenu({ ...useMenuProps, id: useMenuProps.id ?? id })
   const presence = usePresence(mergeProps({ present: api.open }, presenceProps))
 
   useEffectOnce(() => {

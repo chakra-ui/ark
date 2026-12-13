@@ -17,7 +17,7 @@ export interface PopoverRootProps extends PopoverRootBaseProps {
 export const PopoverRoot = (props: PopoverRootProps) => {
   const [presenceProps, { children, ...localProps }] = splitPresenceProps(props)
   const id = useId()
-  const popover = usePopover({ id, ...localProps })
+  const popover = usePopover({ ...localProps, id: localProps.id ?? id })
   const presence = usePresence(mergeProps({ present: popover.open }, presenceProps))
 
   return (

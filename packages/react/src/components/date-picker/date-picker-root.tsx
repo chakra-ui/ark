@@ -71,7 +71,7 @@ export const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerRootProps>((p
     'maxSelectedDates',
   ])
   const id = useId()
-  const datePicker = useDatePicker({ id, ...useDatePickerProps })
+  const datePicker = useDatePicker({ ...useDatePickerProps, id: useDatePickerProps.id ?? id })
   const presence = usePresence(mergeProps({ present: datePicker.open }, presenceProps))
   const mergedProps = mergeProps(datePicker.getRootProps(), localProps)
 

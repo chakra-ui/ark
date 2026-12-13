@@ -51,7 +51,7 @@ export const ColorPickerRoot = forwardRef<HTMLDivElement, ColorPickerRootProps>(
     'value',
   ])
   const id = useId()
-  const colorPicker = useColorPicker({ id, ...useColorPickerProps })
+  const colorPicker = useColorPicker({ ...useColorPickerProps, id: useColorPickerProps.id ?? id })
   const presence = usePresence(mergeProps({ present: colorPicker.open }, presenceProps))
   const mergedProps = mergeProps(colorPicker.getRootProps(), localProps)
 
