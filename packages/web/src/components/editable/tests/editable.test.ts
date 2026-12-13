@@ -1,5 +1,6 @@
 import { waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import { EditableModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Controlled } from '../examples/controlled.js'
@@ -19,8 +20,6 @@ const input = () => document.querySelector<HTMLInputElement>('ark-editable-input
 
 const action = (name: string) => document.querySelector<HTMLButtonElement>(`[data-action=${name}]`)!
 
-const editing = () => waitFor(() => expect(input()).toBeVisible())
-
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50))
 
 const start = (example: (root: HTMLElement) => void, attributes: Record<string, string>) =>
@@ -31,93 +30,93 @@ const start = (example: (root: HTMLElement) => void, attributes: Record<string, 
   })
 
 test('the preview is a button and the input stays hidden', async () => {
-  mount(Basic)
+  const model = new EditableModel({ element: mount(Basic) })
 
   await waitFor(() => expect(preview()).toHaveAttribute('role', 'button'))
-  expect(preview()).toHaveTextContent('Hello World')
+  await model.seePreviewText('Hello World')
   expect(preview()).toHaveAttribute('tabindex', '0')
-  expect(input()).not.toBeVisible()
+  await model.dontSeeInput()
 })
 
 test('Enter on the focused preview starts editing with the text, and Enter commits', async () => {
-  mount(Basic)
+  const model = new EditableModel({ element: mount(Basic), interactionType: 'keyboard' })
   const committed = vi.fn()
   editable().addEventListener('commit', (event) => committed(event.detail.text))
   await waitFor(() => expect(preview()).toHaveAttribute('role', 'button'))
 
   await user.tab()
-  expect(preview()).toHaveFocus()
-  await user.keyboard('{Enter}')
+  await model.seePreviewIsFocused()
+  await model.pressKey('Enter')
 
-  await editing()
+  await model.seeInput()
   expect(preview()).not.toBeVisible()
-  expect(input()).toHaveValue('Hello World')
+  await model.seeInputValue('Hello World')
 
   await user.clear(input())
   await user.type(input(), 'Ark UI{Enter}')
 
-  await waitFor(() => expect(input()).not.toBeVisible())
-  expect(preview()).toHaveTextContent(/^Ark UI$/)
-  expect(committed).toHaveBeenCalledWith('Ark UI')
+  await model.dontSeeInput()
+  await model.seePreviewText('Ark UI')
+  await waitFor(() => expect(committed).toHaveBeenCalledWith('Ark UI'))
 })
 
 test('Escape cancels the edit and keeps the previous text', async () => {
-  mount(Basic)
+  const model = new EditableModel({ element: mount(Basic) })
   const cancelled = vi.fn()
   const committed = vi.fn()
   editable().addEventListener('cancel', cancelled)
   editable().addEventListener('commit', committed)
-  await waitFor(() => expect(preview()).toHaveAttribute('role', 'button'))
-  await user.click(preview())
-  await editing()
+  await model.clickPreview()
+  await model.seeInput()
 
   await user.clear(input())
-  await user.type(input(), 'Discarded{Escape}')
+  await user.type(input(), 'Discarded')
+  await model.pressKey('Escape')
 
-  await waitFor(() => expect(input()).not.toBeVisible())
-  expect(preview()).toHaveTextContent(/^Hello World$/)
-  expect(cancelled).toHaveBeenCalled()
+  await model.dontSeeInput()
+  await model.seePreviewText('Hello World')
+  await model.seePreviewIsFocused()
+  await waitFor(() => expect(cancelled).toHaveBeenCalled())
   expect(committed).not.toHaveBeenCalled()
 })
 
 test('validate keeps the input open when the text is rejected', async () => {
-  mount(Basic)
+  const model = new EditableModel({ element: mount(Basic) })
   editable().validate = ({ text }) => text.trim() !== ''
-  await waitFor(() => expect(preview()).toHaveAttribute('role', 'button'))
-  await user.click(preview())
-  await editing()
+  await model.clickPreview()
+  await model.seeInput()
 
   await user.clear(input())
-  await user.type(input(), '{Enter}')
+  await model.pressKey('Enter')
   await settle()
 
-  expect(input()).toBeVisible()
+  await model.seeInput()
   expect(preview()).toHaveTextContent('Hello World')
 })
 
 test('dblclick activation ignores a single click and starts editing on a double click', async () => {
-  mount(DoubleClick)
+  const model = new EditableModel({ element: mount(DoubleClick) })
   await waitFor(() => expect(preview()).toHaveAttribute('role', 'button'))
 
-  await user.click(preview())
+  await model.clickPreview()
   await settle()
-  expect(input()).not.toBeVisible()
+  await model.dontSeeInput()
 
-  await user.dblClick(preview())
+  await model.doubleClickPreview()
 
-  await editing()
+  await model.seeInput()
   expect(preview()).not.toBeVisible()
 })
 
 test('the edit, commit and cancel methods drive the editing state', async () => {
-  mount(Controls)
+  const model = new EditableModel({ element: mount(Controls) })
   await waitFor(() => expect(preview()).toHaveAttribute('role', 'button'))
   expect(action('commit')).not.toBeVisible()
   expect(action('cancel')).not.toBeVisible()
 
   await user.click(action('edit'))
 
-  await editing()
+  await model.seeInput()
   expect(action('edit')).not.toBeVisible()
   expect(action('commit')).toBeVisible()
 
@@ -126,20 +125,20 @@ test('the edit, commit and cancel methods drive the editing state', async () => 
   await user.click(action('commit'))
 
   await waitFor(() => expect(action('edit')).toBeVisible())
-  expect(preview()).toHaveTextContent(/^Saved$/)
+  await model.seePreviewText('Saved')
 
   await user.click(action('edit'))
-  await editing()
+  await model.seeInput()
   await user.type(input(), ' and dropped')
   await user.click(action('cancel'))
 
-  await waitFor(() => expect(input()).not.toBeVisible())
+  await model.dontSeeInput()
   expect(action('edit')).toBeVisible()
-  expect(preview()).toHaveTextContent(/^Saved$/)
+  await model.seePreviewText('Saved')
 })
 
 test('a disabled editable cannot be activated', async () => {
-  start(DoubleClick, { disabled: '' })
+  const model = new EditableModel({ element: start(DoubleClick, { disabled: '' }) })
   await waitFor(() => expect(preview()).toHaveAttribute('data-disabled'))
   expect(preview()).not.toHaveAttribute('tabindex')
   expect(input()).toBeDisabled()
@@ -147,49 +146,49 @@ test('a disabled editable cannot be activated', async () => {
   await user.dblClick(preview())
   await settle()
 
-  expect(input()).not.toBeVisible()
+  await model.dontSeeInput()
   expect(preview()).toBeVisible()
 })
 
 test('canEdit returning false shows the text without entering edit mode', async () => {
-  mount(DoubleClick)
+  const model = new EditableModel({ element: mount(DoubleClick) })
   editable().canEdit = () => false
   await waitFor(() => expect(preview()).toHaveAttribute('data-readonly'))
   expect(preview()).not.toHaveAttribute('role')
 
-  await user.dblClick(preview())
+  await model.doubleClickPreview()
   await settle()
 
-  expect(input()).not.toBeVisible()
+  await model.dontSeeInput()
   expect(preview()).toHaveTextContent('Double-click to edit')
 })
 
 test('the editing-value attribute starts and follows the edit', async () => {
-  mount(Controlled)
+  const model = new EditableModel({ element: mount(Controlled) })
   await waitFor(() => expect(preview()).toHaveAttribute('role', 'button'))
 
   await user.click(action('start'))
 
-  await editing()
+  await model.seeInput()
   expect(action('start')).toBeDisabled()
 
   await user.type(input(), ' again{Enter}')
 
-  await waitFor(() => expect(input()).not.toBeVisible())
-  expect(preview()).toHaveTextContent('Hello World again')
+  await model.dontSeeInput()
+  await model.seePreviewText('Hello World again')
   expect(action('start')).toBeEnabled()
 })
 
 test('a field describes the input, and read-only stops editing', async () => {
-  mount(WithField)
+  const model = new EditableModel({ element: mount(WithField) })
   const field = document.querySelector('ark-field')!
   await waitFor(() => expect(input()).toHaveAccessibleDescription('Click to edit your bio'))
 
   field.setAttribute('readonly', '')
   await waitFor(() => expect(preview()).toHaveAttribute('data-readonly'))
-  await user.click(preview())
+  await model.clickPreview()
   await settle()
-  expect(input()).not.toBeVisible()
+  await model.dontSeeInput()
 })
 
 test('Enter in a textarea editable adds a line instead of committing', async () => {
