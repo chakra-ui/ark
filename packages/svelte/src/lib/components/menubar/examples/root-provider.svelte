@@ -5,7 +5,8 @@
   import menu from 'styles/menu.module.css'
   import styles from 'styles/menubar.module.css'
 
-  const menubar = useMenubar()
+  const id = $props.id()
+  const menubar = useMenubar({ id })
 </script>
 
 <div class="stack">
