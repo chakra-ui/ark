@@ -13,13 +13,13 @@ const images = [
 export const Autoplay = () => {
   return (
     <Carousel.Root className={styles.Root} count={images.length} autoPlay loop>
-      <Carousel.ItemGroup className={styles.ItemGroup}>
+      <Carousel.Viewport className={styles.Viewport}>
         {images.map((image, index) => (
           <Carousel.Item className={styles.Item} key={index} index={index}>
             <img src={image.src} alt={image.alt} width="500" height="300" />
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Control className={styles.Control} data-justify="center">
         <Carousel.PrevTrigger className={styles.Trigger}>
           <ChevronLeftIcon />

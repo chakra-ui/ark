@@ -18,7 +18,7 @@ export const Basic = () => {
         <Carousel.PrevTrigger class={styles.Trigger}>
           <ArrowLeftIcon />
         </Carousel.PrevTrigger>
-        <Carousel.ItemGroup class={styles.ItemGroup}>
+        <Carousel.Viewport class={styles.Viewport}>
           <For each={images} keyed={false}>
             {(image, index) => (
               <Carousel.Item class={styles.Item} index={index}>
@@ -26,7 +26,7 @@ export const Basic = () => {
               </Carousel.Item>
             )}
           </For>
-        </Carousel.ItemGroup>
+        </Carousel.Viewport>
         <Carousel.NextTrigger class={styles.Trigger}>
           <ArrowRightIcon />
         </Carousel.NextTrigger>

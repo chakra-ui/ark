@@ -2,10 +2,10 @@
 import type { HTMLAttributes } from 'vue'
 import type { PolymorphicProps } from '../factory.ts'
 
-export interface CarouselItemGroupBaseProps extends PolymorphicProps {}
-export interface CarouselItemGroupProps
+export interface CarouselViewportBaseProps extends PolymorphicProps {}
+export interface CarouselViewportProps
   extends
-    CarouselItemGroupBaseProps,
+    CarouselViewportBaseProps,
     /**
      * @vue-ignore
      */
@@ -17,14 +17,14 @@ import { ark } from '../factory.ts'
 import { useCarouselContext } from './use-carousel-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
-defineProps<CarouselItemGroupProps>()
+defineProps<CarouselViewportProps>()
 const carousel = useCarouselContext()
 
 useForwardExpose()
 </script>
 
 <template>
-  <ark.div v-bind="carousel.getItemGroupProps()" :as-child="asChild">
+  <ark.div v-bind="carousel.getViewportProps()" :as-child="asChild">
     <template v-if="$slots.render" #render="scope">
       <slot name="render" v-bind="scope" />
     </template>

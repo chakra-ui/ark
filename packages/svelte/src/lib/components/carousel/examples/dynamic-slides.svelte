@@ -16,13 +16,13 @@
 <div>
   <button class={button.Root} onclick={addSlide}>Add Slide</button>
   <Carousel.Root class={styles.Root} count={slides.length}>
-    <Carousel.ItemGroup class={styles.ItemGroup}>
+    <Carousel.Viewport class={styles.Viewport}>
       {#each slides as slide, index}
         <Carousel.Item class={styles.Item} {index}>
           <div class={styles.Slide}>Slide {slide + 1}</div>
         </Carousel.Item>
       {/each}
-    </Carousel.ItemGroup>
+    </Carousel.Viewport>
     <Carousel.Control class={styles.Control} data-align="center">
       <Carousel.PrevTrigger class={styles.Trigger}>
         <ArrowLeftIcon />

@@ -12,11 +12,11 @@ const slides = Array.from({ length: 6 })
     <Carousel.Context v-slot="api">
       <button :class="button.Root" @click="api.scrollToIndex(3)">Go to slide 4</button>
     </Carousel.Context>
-    <Carousel.ItemGroup :class="styles.ItemGroup">
+    <Carousel.Viewport :class="styles.Viewport">
       <Carousel.Item v-for="(_, index) in slides" :key="index" :class="styles.Item" :index="index">
         <div :class="styles.Slide">Slide {{ index + 1 }}</div>
       </Carousel.Item>
-    </Carousel.ItemGroup>
+    </Carousel.Viewport>
     <Carousel.Control :class="styles.Control">
       <Carousel.PrevTrigger :class="styles.Trigger">
         <ArrowLeftIcon />

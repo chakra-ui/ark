@@ -8,6 +8,7 @@ const tagsInput = renameRun('tags-input-editable', 'vue')
 const pinInput = renameRun('pin-input-count', 'vue')
 const datePicker = renameRun('date-picker-unavailable', 'vue')
 const itemRemoveTrigger = renameRun('item-remove-trigger', 'vue')
+const carouselViewport = renameRun('carousel-viewport', 'vue')
 
 const wrap = (component: string, markup: string) =>
   `<script setup>import { ${component} } from '@ark-ui/vue/${component.toLowerCase()}'</script>\n<template>\n  ${markup}\n</template>`
@@ -141,5 +142,14 @@ describe('vue zag next.5 renames', () => {
     expect(result.code).toContain('<TagsInput.ItemRemoveTrigger>')
     expect(result.code).toContain('</TagsInput.ItemRemoveTrigger>')
     expect(result.code).not.toContain('ItemDeleteTrigger')
+  })
+})
+
+describe('vue carousel-viewport', () => {
+  it('renames ItemGroup opening and closing tags', () => {
+    const result = carouselViewport(wrap('Carousel', `<Carousel.ItemGroup>\n    x\n  </Carousel.ItemGroup>`), 'a.vue')
+    expect(result.code).toContain('<Carousel.Viewport>')
+    expect(result.code).toContain('</Carousel.Viewport>')
+    expect(result.code).not.toContain('ItemGroup')
   })
 })

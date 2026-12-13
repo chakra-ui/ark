@@ -14,6 +14,7 @@ const imageCropperCrop = renameRun('image-cropper-default-crop')
 const pinInputType = renameRun('pin-input-validation-type')
 const tagsInputNormalize = renameRun('tags-input-normalize-value')
 const itemRemoveTrigger = renameRun('item-remove-trigger')
+const carouselViewport = renameRun('carousel-viewport')
 
 describe('carousel-props', () => {
   it('renames slideCount and autoplay on Carousel.Root, and leaves padding for the user', () => {
@@ -331,5 +332,32 @@ const A = () => <FileUploadItemDeleteTrigger />`,
     )
     expect(result.code).toBeNull()
     expect(result.skipped).toEqual(['line 2 (FileUpload.ItemDeleteTrigger): rename to FileUpload.ItemRemoveTrigger'])
+  })
+})
+
+describe('carousel-viewport', () => {
+  it('renames Carousel.ItemGroup opening and closing tags', () => {
+    const result = carouselViewport(
+      `import { Carousel } from '@ark-ui/react/carousel'
+const A = () => (
+  <Carousel.ItemGroup className="track">
+    <Carousel.Item index={0} />
+  </Carousel.ItemGroup>
+)`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('<Carousel.Viewport className="track">')
+    expect(result.code).toContain('</Carousel.Viewport>')
+    expect(result.code).not.toContain('ItemGroup')
+  })
+
+  it('reports a standalone CarouselItemGroup import instead of guessing', () => {
+    const result = carouselViewport(
+      `import { CarouselItemGroup } from '@ark-ui/react/carousel'
+const A = () => <CarouselItemGroup />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped).toEqual(['line 2 (Carousel.ItemGroup): rename to Carousel.Viewport'])
   })
 })

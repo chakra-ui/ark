@@ -14,7 +14,7 @@ const images = [
 export const Vertical = () => {
   return (
     <Carousel.Root class={styles.Root} orientation="vertical" count={images.length}>
-      <Carousel.ItemGroup class={styles.ItemGroup}>
+      <Carousel.Viewport class={styles.Viewport}>
         <For each={images} keyed={false}>
           {(image, index) => (
             <Carousel.Item class={styles.Item} index={index}>
@@ -22,7 +22,7 @@ export const Vertical = () => {
             </Carousel.Item>
           )}
         </For>
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Control class={styles.Control}>
         <Carousel.PrevTrigger class={styles.Trigger}>
           <ArrowUpIcon />

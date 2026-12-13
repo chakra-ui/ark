@@ -38,10 +38,10 @@ export {
   type CarouselItemState as ItemState,
 } from './carousel-item.svelte'
 export {
-  default as ItemGroup,
-  type CarouselItemGroupBaseProps as ItemGroupBaseProps,
-  type CarouselItemGroupProps as ItemGroupProps,
-} from './carousel-item-group.svelte'
+  default as Viewport,
+  type CarouselViewportBaseProps as ViewportBaseProps,
+  type CarouselViewportProps as ViewportProps,
+} from './carousel-viewport.svelte'
 export {
   default as NextTrigger,
   type CarouselNextTriggerBaseProps as NextTriggerBaseProps,

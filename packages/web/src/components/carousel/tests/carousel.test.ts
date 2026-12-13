@@ -15,7 +15,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 50))
 
 const layout = (root: HTMLElement, { perPage = 1, vertical = false } = {}) => {
   const size = 500
-  const group = root.querySelector<HTMLElement>('ark-carousel-item-group')!
+  const group = root.querySelector<HTMLElement>('ark-carousel-viewport')!
   const items = Array.from(root.querySelectorAll<HTMLElement>('ark-carousel-item'))
   const itemSize = size / perPage
   const [offset, scroll] = vertical ? ['offsetHeight', 'scrollHeight'] : ['offsetWidth', 'scrollWidth']
@@ -123,7 +123,7 @@ test('arrow keys move between pages while the slides have focus', async () => {
   await expectPage(1)
 
   await user.tab()
-  expect(document.querySelector('ark-carousel-item-group')).toHaveFocus()
+  expect(document.querySelector('ark-carousel-viewport')).toHaveFocus()
 
   await user.keyboard('{ArrowRight}')
   await expectPage(2)

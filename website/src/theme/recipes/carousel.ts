@@ -5,7 +5,7 @@ export const carousel = defineSlotRecipe({
   className: 'carousel',
   slots: carouselAnatomy.keys(),
   base: {
-    itemGroup: {
+    viewport: {
       overflowX: 'hidden',
       position: 'relative',
       borderRadius: 'l2',

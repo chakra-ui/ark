@@ -32,7 +32,7 @@ export function mount(root: HTMLElement) {
         <ark-carousel-prev-trigger><button class="${styles.Trigger}">${icon(ArrowLeft)}</button></ark-carousel-prev-trigger>
         <ark-carousel-next-trigger><button class="${styles.Trigger}">${icon(ArrowRight)}</button></ark-carousel-next-trigger>
       </ark-carousel-control>
-      <ark-carousel-item-group class="${styles.ItemGroup}">${slides.map(sizedItem).join('')}</ark-carousel-item-group>
+      <ark-carousel-viewport class="${styles.Viewport}">${slides.map(sizedItem).join('')}</ark-carousel-viewport>
       <ark-carousel-indicator-group class="${styles.IndicatorGroup}"><template><ark-carousel-indicator><button class="${styles.Indicator}"></button></ark-carousel-indicator></template></ark-carousel-indicator-group>
     </ark-carousel>`
 }

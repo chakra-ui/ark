@@ -21,13 +21,13 @@ export const RootProvider = () => {
           <Carousel.PrevTrigger className={styles.Trigger}>
             <ArrowLeftIcon />
           </Carousel.PrevTrigger>
-          <Carousel.ItemGroup className={styles.ItemGroup}>
+          <Carousel.Viewport className={styles.Viewport}>
             {images.map((image, index) => (
               <Carousel.Item className={styles.Item} key={index} index={index}>
                 <img src={image.src} alt={image.alt} width="500" height="300" />
               </Carousel.Item>
             ))}
-          </Carousel.ItemGroup>
+          </Carousel.Viewport>
           <Carousel.NextTrigger className={styles.Trigger}>
             <ArrowRightIcon />
           </Carousel.NextTrigger>

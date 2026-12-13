@@ -27,10 +27,10 @@ export {
   type CarouselIndicatorState as IndicatorState,
 } from './carousel-indicator.vue'
 export {
-  default as ItemGroup,
-  type CarouselItemGroupProps as ItemGroupProps,
-  type CarouselItemGroupBaseProps as ItemGroupBaseProps,
-} from './carousel-item-group.vue'
+  default as Viewport,
+  type CarouselViewportProps as ViewportProps,
+  type CarouselViewportBaseProps as ViewportBaseProps,
+} from './carousel-viewport.vue'
 export {
   default as Item,
   type CarouselItemProps as ItemProps,

@@ -25,7 +25,7 @@ const imageItem = ({ src, alt }: Image) => /* html */ `
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
     <ark-carousel class="${styles.Root}" auto-play loop>
-      <ark-carousel-item-group class="${styles.ItemGroup}">${images.map(imageItem).join('')}</ark-carousel-item-group>
+      <ark-carousel-viewport class="${styles.Viewport}">${images.map(imageItem).join('')}</ark-carousel-viewport>
       <ark-carousel-control class="${styles.Control}" data-justify="center">
         <ark-carousel-prev-trigger><button class="${styles.Trigger}">${icon(ChevronLeft)}</button></ark-carousel-prev-trigger>
         <ark-carousel-autoplay-trigger>

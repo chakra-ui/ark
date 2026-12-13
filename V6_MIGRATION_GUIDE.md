@@ -84,6 +84,7 @@ Beyond `as-child-to-render`, prop renames ship for every framework — `react/*`
 | `pin-input-validation-type`       | `type` → `validationType`                                                                |
 | `tags-input-normalize-value`      | `sanitizeValue` → `normalizeValue`                                                       |
 | `item-remove-trigger`             | `FileUpload.ItemDeleteTrigger` and `TagsInput.ItemDeleteTrigger` → `ItemRemoveTrigger`   |
+| `carousel-viewport`               | `Carousel.ItemGroup` → `Carousel.Viewport`                                               |
 | `css/data-attributes`             | merge scope/part selectors, rename the attributes zag v2 changed                         |
 
 The rest is left to do by hand because it reshapes markup, values, or styles, not just props: the `popover` `Portal`
@@ -393,7 +394,8 @@ These come from zag v2 and apply to every framework. Most have a codemod (see [a
 | Combobox, Select | `composite`                                                  | `popupType`                                                    |
 | Tabs             | `composite`                                                  | removed, `virtualFocus` added                                  |
 | Carousel         | `autoplay`                                                   | `autoPlay`                                                     |
-| Carousel         | `padding`, `slideCount`                                      | removed, `count` added; set `padding` on the item group in CSS |
+| Carousel         | `padding`, `slideCount`                                      | removed, `count` added; set `padding` on the viewport in CSS   |
+| Carousel         | `ItemGroup`                                                  | `Viewport`                                                     |
 | FloatingPanel    | `axis`                                                       | `placement`                                                    |
 | FloatingPanel    | `resizeTriggerAxes`                                          | `resizeTriggerPlacements`                                      |
 | FloatingPanel    | `ResizeTriggerAxis`                                          | `HandlePosition`                                               |
