@@ -26,12 +26,12 @@ export const useDatePicker = (props?: UseDatePickerProps): UseDatePickerReturn =
   const { dir, locale } = useLocaleContext()
 
   const machineProps: datePicker.Props = {
-    id,
     parentId,
     dir,
     locale,
     getRootNode,
     ...props,
+    id: props?.id ?? id,
   }
 
   const service = useMachine(datePicker.machine, machineProps)

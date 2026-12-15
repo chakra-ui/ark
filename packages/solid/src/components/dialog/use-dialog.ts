@@ -16,11 +16,11 @@ export const useDialog = (props?: MaybeAccessor<UseDialogProps>): UseDialogRetur
   const environment = useEnvironmentContext()
 
   const machineProps = createMemo<dialog.Props>(() => ({
-    id,
     parentId,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),
+    id: runIfFn(props)?.id ?? id,
   }))
 
   const service = useMachine(dialog.machine, machineProps)

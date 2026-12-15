@@ -31,11 +31,11 @@ export const useMenu = (props?: MaybeAccessor<UseMenuProps>): UseMenuReturn => {
   const menubar = useMenubarContext()
 
   const machineProps = createMemo(() => ({
-    id,
     parentId,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),
+    id: runIfFn(props)?.id ?? id,
     menubar: parentMenu?.() ? undefined : menubar?.().getMenuContext(),
   }))
 

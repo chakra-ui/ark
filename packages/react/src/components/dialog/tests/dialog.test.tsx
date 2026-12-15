@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
+import { Dialog } from '../index.ts'
 import { ComponentUnderTest } from './basic.tsx'
 import { ComponentUnderTest as NestedInPopover, WithRootProvider } from './nested-in-popover.tsx'
 
@@ -123,5 +124,18 @@ describe('Dialog', () => {
     await waitFor(() =>
       expect(onDialogOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
     )
+  })
+
+  it('should keep a generated id when id is passed as undefined', async () => {
+    render(
+      <Dialog.Root defaultOpen id={undefined}>
+        <Dialog.Positioner>
+          <Dialog.Content>
+            <Dialog.Title>Title</Dialog.Title>
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Dialog.Root>,
+    )
+    expect((await screen.findByRole('dialog')).id).not.toContain('undefined')
   })
 })

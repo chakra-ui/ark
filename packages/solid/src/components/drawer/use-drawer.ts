@@ -23,12 +23,12 @@ export const useDrawer = (props?: MaybeAccessor<UseDrawerProps>): UseDrawerRetur
   const stack = useDrawerStackStore()
 
   const machineProps = createMemo(() => ({
-    id,
     parentId,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     stack,
     ...runIfFn(props),
+    id: runIfFn(props)?.id ?? id,
   }))
 
   const service = useMachine(drawer.machine, machineProps)

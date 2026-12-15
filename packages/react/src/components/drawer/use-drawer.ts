@@ -29,12 +29,12 @@ export const useDrawer = (props?: UseDrawerProps): UseDrawerReturn => {
   const stack = useDrawerStackStore()
 
   const context = {
-    id,
     parentId,
     dir,
     getRootNode,
     stack,
     ...props,
+    id: props?.id ?? id,
   }
 
   const service = useMachine(drawer.machine, context as any)

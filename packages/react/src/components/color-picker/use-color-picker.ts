@@ -28,7 +28,6 @@ export const useColorPicker = (props?: UseColorPickerProps): UseColorPickerRetur
   const field = useFieldContext()
 
   const machineProps: colorPicker.Props = {
-    id,
     parentId,
     ids: {
       label: field?.ids.label,
@@ -38,6 +37,7 @@ export const useColorPicker = (props?: UseColorPickerProps): UseColorPickerRetur
     getRootNode,
     field,
     ...props,
+    id: props?.id ?? id,
   }
 
   const service = useMachine(colorPicker.machine, machineProps)

@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { createSignal } from 'solid-js'
+import { Dialog } from '../index.tsx'
 import { ComponentUnderTest } from './basic.tsx'
 import { ComponentUnderTest as NestedInPopover, WithRootProvider } from './nested-in-popover.tsx'
 
@@ -64,5 +65,18 @@ describe('Dialog', () => {
     await waitFor(() =>
       expect(onDialogOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
     )
+  })
+
+  it('should keep a generated id when id is passed as undefined', async () => {
+    render(() => (
+      <Dialog.Root defaultOpen id={undefined}>
+        <Dialog.Positioner>
+          <Dialog.Content>
+            <Dialog.Title>Title</Dialog.Title>
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Dialog.Root>
+    ))
+    expect((await screen.findByRole('dialog')).id).not.toContain('undefined')
   })
 })

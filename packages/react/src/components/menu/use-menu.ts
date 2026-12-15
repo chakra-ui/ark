@@ -31,11 +31,11 @@ export const useMenu = (props?: UseMenuProps): UseMenuReturn => {
   const menubar = useMenubarContext()
 
   const machineProps: menu.Props = {
-    id,
     parentId,
     dir,
     getRootNode,
     ...props,
+    id: props?.id ?? id,
     menubar: parentMenu ? undefined : menubar?.getMenuContext(),
   }
 

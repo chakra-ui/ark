@@ -21,7 +21,6 @@ export const useColorPicker = (props?: MaybeAccessor<UseColorPickerProps>): UseC
   const field = useFieldContext()
 
   const machineProps = createMemo<colorPicker.Props>(() => ({
-    id,
     parentId,
     ids: {
       label: field?.().ids.label,
@@ -31,6 +30,7 @@ export const useColorPicker = (props?: MaybeAccessor<UseColorPickerProps>): UseC
     getRootNode: environment().getRootNode,
     field: field?.(),
     ...runIfFn(props),
+    id: runIfFn(props)?.id ?? id,
   }))
 
   const service = useMachine(colorPicker.machine, machineProps)

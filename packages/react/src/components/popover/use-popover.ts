@@ -23,11 +23,11 @@ export const usePopover = (props?: UsePopoverProps): UsePopoverReturn => {
   const { dir } = useLocaleContext()
 
   const machineProps: popover.Props = {
-    id,
     parentId,
     dir,
     getRootNode,
     ...props,
+    id: props?.id ?? id,
   }
 
   const service = useMachine(popover.machine, machineProps)

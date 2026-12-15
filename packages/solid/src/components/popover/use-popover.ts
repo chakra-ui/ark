@@ -16,11 +16,11 @@ export const usePopover = (props?: MaybeAccessor<UsePopoverProps>): UsePopoverRe
   const environment = useEnvironmentContext()
 
   const machineProps = createMemo<popover.Props>(() => ({
-    id,
     parentId,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),
+    id: runIfFn(props)?.id ?? id,
   }))
 
   const service = useMachine(popover.machine, machineProps)

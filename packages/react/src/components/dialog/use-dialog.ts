@@ -23,11 +23,11 @@ export const useDialog = (props?: UseDialogProps): UseDialogReturn => {
   const { dir } = useLocaleContext()
 
   const machineProps: dialog.Props = {
-    id,
     parentId,
     getRootNode,
     dir,
     ...props,
+    id: props?.id ?? id,
   }
 
   const service = useMachine(dialog.machine, machineProps)
