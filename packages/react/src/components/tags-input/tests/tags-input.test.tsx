@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import user from '@testing-library/user-event'
+import { TagsInputModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest, TagsInputWithField } from './basic.tsx'
 
@@ -12,47 +13,56 @@ describe('TagsInput', () => {
   })
 
   it('should allow to add a new item', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const tagsInput = new TagsInputModel({ element: container })
 
-    const input = screen.getByPlaceholderText('Add tag')
+    await tagsInput.addItem('angular')
 
-    await user.type(input, 'angular')
-    await user.keyboard('[Enter]')
-
-    expect(screen.getByText('angular')).toBeInTheDocument()
+    await tagsInput.seeItems(['react', 'solid', 'vue', 'angular'])
+    await tagsInput.seeInputValue('')
   })
 
   it('should allow to add and delete a new item', async () => {
-    render(<ComponentUnderTest />)
-    const input = screen.getByPlaceholderText('Add tag')
-    await user.type(input, 'angular[enter]')
+    const { container } = render(<ComponentUnderTest />)
+    const tagsInput = new TagsInputModel({ element: container })
+    await tagsInput.addItem('angular')
 
     expect(screen.queryByText('angular')).toHaveAttribute('data-tags-input-item-text')
 
-    await user.type(input, '[ArrowLeft]', { delay: 10 })
-    await waitFor(() => expect(screen.getByText('angular')).toHaveAttribute('data-highlighted', ''))
+    await tagsInput.pressKey('ArrowLeft')
+    await tagsInput.seeItemIsHighlighted('angular')
 
-    await user.type(input, '[Delete]')
-    expect(screen.queryByText('angular')).not.toBeInTheDocument()
+    await tagsInput.pressKey('Delete')
+    await tagsInput.dontSeeItem('angular')
+  })
+
+  it('should remove the last item with Backspace', async () => {
+    const { container } = render(<ComponentUnderTest />)
+    const tagsInput = new TagsInputModel({ element: container })
+
+    await tagsInput.focusInput()
+    await tagsInput.pressKey('Backspace')
+    await tagsInput.seeItemIsHighlighted('vue')
+
+    await tagsInput.pressKey('Backspace')
+    await tagsInput.seeItems(['react', 'solid'])
+    await tagsInput.seeInputIsFocused()
   })
 
   it('should allow to modify an added item', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const tagsInput = new TagsInputModel({ element: container })
+    await tagsInput.addItem('angular')
 
-    const input = screen.getByPlaceholderText('Add tag')
-    await user.type(input, 'angular[enter]')
-
-    expect(screen.getByText('angular')).toBeInTheDocument()
+    await tagsInput.seeItem('angular')
 
     expect(await screen.findByText('angular')).toHaveAttribute('data-tags-input-item-text')
 
-    await user.type(input, '[ArrowLeft]')
-    await user.type(input, '[ArrowLeft]')
-    await user.clear(input)
-    await user.type(input, 'svelte')
-    await user.keyboard('[Enter]')
+    await tagsInput.pressKey('ArrowLeft', 2)
+    await tagsInput.seeItemIsHighlighted('vue')
+    await tagsInput.addItem('svelte')
 
-    expect(await screen.findByText('svelte')).toBeInTheDocument()
+    await tagsInput.seeItem('svelte')
   })
 
   it('should submit each tag as its own value under name', async () => {
@@ -62,23 +72,23 @@ describe('TagsInput', () => {
       </form>,
     )
     const form = container.querySelector('form') as HTMLFormElement
+    const tagsInput = new TagsInputModel({ element: container })
     expect(new FormData(form).getAll('frameworks')).toEqual(['react', 'solid', 'vue'])
 
-    await user.click(screen.getByRole('button', { name: 'Remove tag solid' }))
+    await tagsInput.clickItemRemoveTrigger('solid')
+    await tagsInput.dontSeeItem('solid')
     await waitFor(() => expect(new FormData(form).getAll('frameworks')).toEqual(['react', 'vue']))
   })
 
   it('should clear all item when clear all button is clicked', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const tagsInput = new TagsInputModel({ element: container })
 
-    expect(screen.getByText('react')).toBeInTheDocument()
-    expect(screen.getByText('solid')).toBeInTheDocument()
-    expect(screen.getByText('vue')).toBeInTheDocument()
-    await user.click(screen.getByText('Clear all'))
+    await tagsInput.seeItems(['react', 'solid', 'vue'])
+    await tagsInput.clickClearTrigger()
 
+    await tagsInput.seeNumberOfItems(0)
     expect(screen.queryByText('react')).not.toBeInTheDocument()
-    expect(screen.queryByText('solid')).not.toBeInTheDocument()
-    expect(screen.queryByText('vue')).not.toBeInTheDocument()
   })
 })
 
@@ -109,9 +119,9 @@ describe('TagsInput / Field', () => {
   })
 
   it('should focus on input when label is clicked', async () => {
-    render(<TagsInputWithField />)
+    const { container } = render(<TagsInputWithField />)
     await user.click(screen.getByText(/label/i))
-    expect(screen.getByRole('textbox', { name: /label/i })).toHaveFocus()
+    await new TagsInputModel({ element: container }).seeInputIsFocused()
   })
 
   it('should not display error text when no error is present', async () => {

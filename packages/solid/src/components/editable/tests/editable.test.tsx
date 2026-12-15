@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
+import { EditableModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest, EditableWithField } from './basic.tsx'
 import { ControlledComponentUnderTest } from './controlled.tsx'
@@ -14,101 +15,125 @@ describe('Editable', () => {
 
   it('should start editing from the focused preview and commit with Enter', async () => {
     const onCommit = vi.fn()
-    render(() => <ComponentUnderTest onCommit={onCommit} />)
+    const { container } = render(() => <ComponentUnderTest onCommit={onCommit} />)
+    const editable = new EditableModel({ element: container, interactionType: 'keyboard' })
 
-    const preview = screen.getByRole('button', { name: 'Placeholder' })
-    preview.focus()
-    await user.keyboard('{Enter}')
+    await editable.clickPreview()
+    await editable.seeInput()
 
-    const input = screen.getByRole('textbox')
-    expect(input).not.toHaveAttribute('hidden')
+    await user.type(screen.getByRole('textbox'), 'React{Enter}')
 
-    await user.type(input, 'React{Enter}')
-
-    expect(onCommit).toHaveBeenCalledWith(expect.objectContaining({ text: 'React', reason: 'enter-key' }))
-    await waitFor(() => expect(input).toHaveAttribute('hidden'))
+    await waitFor(() =>
+      expect(onCommit).toHaveBeenCalledWith(expect.objectContaining({ text: 'React', reason: 'enter-key' })),
+    )
+    await editable.dontSeeInput()
   })
 
   it('should commit the typed text and render it in the preview', async () => {
-    render(() => <ComponentUnderTest />)
+    const { container } = render(() => <ComponentUnderTest />)
+    const editable = new EditableModel({ element: container })
 
-    await user.click(screen.getByText('Placeholder'))
+    await editable.clickPreview()
+    await editable.seeInput()
 
-    const input = screen.getByRole('textbox')
-    await user.type(input, 'React{enter}')
+    await user.type(screen.getByRole('textbox'), 'React{Enter}')
 
-    await screen.findByText('React')
+    await editable.dontSeeInput()
+    await editable.seePreviewText('React')
+  })
+
+  it('should discard the text with Escape', async () => {
+    const onCommit = vi.fn()
+    const { container } = render(() => <ComponentUnderTest initialValue="React" onCommit={onCommit} />)
+    const editable = new EditableModel({ element: container, interactionType: 'keyboard' })
+
+    await editable.clickPreview()
+    await editable.seeInputValue('React')
+    await user.type(screen.getByRole('textbox'), ' and Solid')
+    await editable.seeInputValue('React and Solid')
+
+    await editable.pressKey('Escape')
+
+    await editable.dontSeeInput()
+    await editable.seePreviewText('React')
+    await editable.seePreviewIsFocused()
+    expect(onCommit).not.toHaveBeenCalled()
   })
 
   it('should be possible to dbl click the preview to enter a value', async () => {
-    render(() => <ComponentUnderTest activationMode="dblclick" />)
+    const { container } = render(() => <ComponentUnderTest activationMode="dblclick" />)
+    const editable = new EditableModel({ element: container })
 
-    await user.click(screen.getByText('Placeholder'))
+    await editable.clickPreview()
+    await editable.dontSeeInput()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
 
-    await user.dblClick(screen.getByText('Placeholder'))
+    await editable.doubleClickPreview()
+    await editable.seeInput()
 
-    const input = screen.getByRole('textbox')
-    await user.type(input, 'React{enter}', { delay: 10 })
-    await screen.findByText('React')
+    await user.type(screen.getByRole('textbox'), 'React{Enter}')
+    await editable.seePreviewText('React')
   })
 
   it('should be possible to edit an existing value and save it with a button', async () => {
-    render(() => <ComponentUnderTest activationMode="dblclick" initialValue="React" />)
+    const { container } = render(() => <ComponentUnderTest activationMode="dblclick" initialValue="React" />)
+    const editable = new EditableModel({ element: container })
 
     await user.click(screen.getByRole('button', { name: 'Edit' }))
 
-    const input = screen.getByRole('textbox')
-    await waitFor(() => expect(input).toHaveValue('React'))
-    await user.clear(input)
-    await user.type(input, 'Solid', { delay: 10 })
+    await editable.seeInputValue('React')
+    await user.clear(screen.getByRole('textbox'))
+    await user.type(screen.getByRole('textbox'), 'Solid')
     await user.click(screen.getByRole('button', { name: 'Save' }))
 
-    await screen.findByText('Solid')
+    await editable.seePreviewText('Solid')
   })
 
   it('should discard the text and hide the input when cancelled', async () => {
     const onCommit = vi.fn()
-    render(() => <ComponentUnderTest activationMode="dblclick" initialValue="React" onCommit={onCommit} />)
+    const { container } = render(() => (
+      <ComponentUnderTest activationMode="dblclick" initialValue="React" onCommit={onCommit} />
+    ))
+    const editable = new EditableModel({ element: container })
 
-    await user.dblClick(screen.getByText('React'))
+    await editable.doubleClickPreview()
+    await editable.seeInput()
 
-    const input = screen.getByRole('textbox')
-    expect(input).not.toHaveAttribute('hidden')
-
-    await user.type(input, ' and Solid')
+    await user.type(screen.getByRole('textbox'), ' and Solid')
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
 
-    expect(input).toHaveAttribute('hidden')
+    await editable.dontSeeInput()
     expect(onCommit).not.toHaveBeenCalled()
-    expect(screen.getByText('React')).toBeInTheDocument()
+    await editable.seePreviewText('React')
   })
 
   it('should not call onCommit when the text did not change', async () => {
     const onCommit = vi.fn()
-    render(() => <ComponentUnderTest initialValue="React" onCommit={onCommit} />)
+    const { container } = render(() => <ComponentUnderTest initialValue="React" onCommit={onCommit} />)
+    const editable = new EditableModel({ element: container })
 
-    await user.click(screen.getByText('React'))
+    await editable.clickPreview()
+    await editable.seeInput()
     await user.type(screen.getByRole('textbox'), '{Enter}')
 
-    await waitFor(() => expect(screen.getByRole('textbox', { hidden: true })).toHaveAttribute('hidden'))
+    await editable.dontSeeInput()
     expect(onCommit).not.toHaveBeenCalled()
   })
 })
 
 describe('Editable / Controlled', () => {
   it('should follow the editingValue prop', async () => {
-    render(() => <ControlledComponentUnderTest />)
+    const { container } = render(() => <ControlledComponentUnderTest />)
+    const editable = new EditableModel({ element: container })
 
-    const input = screen.getByRole('textbox', { hidden: true })
-    expect(input).toHaveAttribute('hidden')
+    await editable.dontSeeInput()
 
     await user.click(screen.getByRole('button', { name: 'Start' }))
-    await waitFor(() => expect(input).not.toHaveAttribute('hidden'))
+    await editable.seeInput()
 
-    await user.type(input, '{Escape}')
+    await user.type(screen.getByRole('textbox'), '{Escape}')
     await waitFor(() => expect(screen.getByTestId('editing')).toHaveTextContent('null'))
-    expect(input).toHaveAttribute('hidden')
+    await editable.dontSeeInput()
   })
 })
 
@@ -124,11 +149,11 @@ describe('Editable / Field', () => {
   })
 
   it('should not start editing when the field is read-only', async () => {
-    render(() => <EditableWithField readOnly />)
-    const preview = screen.getByText('Placeholder')
-    expect(preview).toHaveAttribute('data-readonly')
-    await user.dblClick(preview)
-    expect(screen.getByRole('textbox', { hidden: true })).toHaveAttribute('hidden')
+    const { container } = render(() => <EditableWithField readOnly />)
+    const editable = new EditableModel({ element: container })
+    expect(screen.getByText('Placeholder')).toHaveAttribute('data-readonly')
+    await editable.doubleClickPreview()
+    await editable.dontSeeInput()
   })
 
   it('should label the input with the field label', async () => {

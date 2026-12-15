@@ -1,12 +1,16 @@
 import { render, screen, waitFor } from '@testing-library/svelte'
 import user from '@testing-library/user-event'
+import { DrawerModel } from '@zag-js/testing/vitest'
 import { describe, expect, it } from 'vitest'
 import ComponentUnderTest from './drawer-bindable.test.svelte'
 
 describe('Drawer / bindable', () => {
   it('should write back bind:triggerValue', async () => {
     render(ComponentUnderTest)
-    await user.click(screen.getByText('Second'))
+    const drawer = new DrawerModel({ element: screen.getByText('Second') })
+
+    await drawer.clickTrigger()
+    await drawer.seeContent()
     await waitFor(() => expect(screen.getByTestId('trigger')).toHaveTextContent('second'))
   })
 

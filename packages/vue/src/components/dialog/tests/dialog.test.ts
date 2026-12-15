@@ -1,5 +1,6 @@
 import user from '@testing-library/user-event'
 import { render, screen, waitFor } from '@testing-library/vue'
+import { DialogModel } from '@zag-js/testing/vitest'
 import RootProviderWithComputedProps from './dialog-root-provider-computed-props.test.vue'
 import ComponentUnderTest from './dialog.test.vue'
 import NestedInPopover from './dialog-nested-in-popover.test.vue'
@@ -7,34 +8,50 @@ import NestedInPopoverProvider from './dialog-nested-in-popover-provider.test.vu
 
 describe('Dialog', () => {
   it('should show dialog content when opened', async () => {
-    render(ComponentUnderTest)
+    const { container } = render(ComponentUnderTest)
+    const dialog = new DialogModel({ element: container })
 
-    await user.click(screen.getByText('Open Dialog'))
+    await dialog.clickTrigger()
+    await dialog.seeContent()
 
-    await waitFor(async () => expect(await screen.findByText('Dialog Title')).toBeVisible())
+    await dialog.clickCloseTrigger()
+    await dialog.dontSeeContent()
+  })
 
-    await waitFor(() => user.click(screen.getByText('Close')))
-    await waitFor(async () => expect(await screen.findByText('Dialog Title')).not.toBeVisible())
+  it('should close on Escape and return focus to the trigger', async () => {
+    const { container } = render(ComponentUnderTest)
+    const dialog = new DialogModel({ element: container, interactionType: 'keyboard' })
+
+    await dialog.clickTrigger()
+    await dialog.seeContent()
+    await dialog.seeFocusInside()
+
+    await dialog.pressKey('Escape')
+    await dialog.dontSeeContent()
+    await dialog.seeTriggerIsFocused()
   })
 
   it('should not have aria-controls if lazy mounted', async () => {
-    render(ComponentUnderTest, { props: { lazyMount: true } })
+    const { container } = render(ComponentUnderTest, { props: { lazyMount: true } })
+    const dialog = new DialogModel({ element: container })
     const trigger = screen.getByText('Open Dialog')
 
     expect(trigger).not.toHaveAttribute('aria-controls')
 
-    await user.click(trigger)
-    await waitFor(() => expect(trigger).toHaveAttribute('aria-controls'))
+    await dialog.clickTrigger()
+    await dialog.seeContent()
+    expect(trigger).toHaveAttribute('aria-controls')
   })
 
   it('should emit exitComplete when close animation completes', async () => {
     const onExitComplete = vi.fn()
-    render(ComponentUnderTest, { props: { onExitComplete } })
+    const { container } = render(ComponentUnderTest, { props: { onExitComplete } })
+    const dialog = new DialogModel({ element: container })
 
-    await user.click(screen.getByText('Open Dialog'))
-    await waitFor(async () => expect(await screen.findByText('Dialog Title')).toBeVisible())
+    await dialog.clickTrigger()
+    await dialog.seeContent()
 
-    await waitFor(() => user.click(screen.getByText('Close')))
+    await dialog.clickCloseTrigger()
     await waitFor(() => expect(onExitComplete).toHaveBeenCalled())
   })
 

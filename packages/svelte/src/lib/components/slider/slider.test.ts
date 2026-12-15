@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/svelte'
 import user from '@testing-library/user-event'
+import { SliderModel } from '@zag-js/testing/vitest'
 import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import BindableComponentUnderTest from './tests/slider-bindable.test.svelte'
@@ -14,74 +15,92 @@ describe('Slider', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 
-  it('should render a thumb per value with its bounds', () => {
-    render(ComponentUnderTest)
+  it('should render a thumb per value with its bounds', async () => {
+    const { container } = render(ComponentUnderTest)
+    const slider = new SliderModel({ element: container })
     const [left, right] = getThumbs()
 
-    expect(left).toHaveAttribute('aria-valuenow', '-20')
-    expect(right).toHaveAttribute('aria-valuenow', '20')
+    await slider.seeThumbValue(0, -20)
+    await slider.seeThumbValue(1, 20)
     expect(left).toHaveAttribute('aria-valuemin', '-50')
     expect(right).toHaveAttribute('aria-valuemax', '50')
   })
 
   it('should move a thumb with the arrow keys and invoke onValueChange', async () => {
     const onValueChange = vi.fn()
-    render(ComponentUnderTest, { props: { onValueChange } })
-    const [left, right] = getThumbs()
+    const { container } = render(ComponentUnderTest, { props: { onValueChange } })
+    const slider = new SliderModel({ element: container })
 
-    left.focus()
-    await user.keyboard('[ArrowRight]')
-    expect(left).toHaveAttribute('aria-valuenow', '-19')
-    expect(onValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ value: [-19, 20] }))
+    await slider.focusThumb(0)
+    await slider.pressKey('ArrowRight')
+    await slider.seeThumbValue(0, -19)
+    await waitFor(() => expect(onValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ value: [-19, 20] })))
 
-    right.focus()
-    await user.keyboard('[ArrowLeft]')
-    expect(right).toHaveAttribute('aria-valuenow', '19')
+    await slider.focusThumb(1)
+    await slider.pressKey('ArrowLeft')
+    await slider.seeThumbValue(1, 19)
+  })
+
+  it('should jump to the ends of its range with Home and End', async () => {
+    const { container } = render(ComponentUnderTest)
+    const slider = new SliderModel({ element: container })
+
+    await slider.focusThumb(0)
+    await slider.pressKey('Home')
+    await slider.seeThumbValue(0, -50)
+
+    await slider.focusThumb(1)
+    await slider.pressKey('End')
+    await slider.seeThumbValue(1, 50)
+    await slider.seeThumbIsFocused(1)
   })
 
   it('should not let the left thumb pass the right thumb', async () => {
-    render(ComponentUnderTest)
-    const [left] = getThumbs()
+    const { container } = render(ComponentUnderTest)
+    const slider = new SliderModel({ element: container })
 
-    left.focus()
-    await user.keyboard('[End]')
-    await waitFor(() => expect(left).toHaveAttribute('aria-valuenow', '20'))
+    await slider.focusThumb(0)
+    await slider.pressKey('End')
+    await slider.seeThumbValue(0, 20)
 
-    await user.keyboard('[ArrowRight]')
-    expect(left).toHaveAttribute('aria-valuenow', '20')
+    await slider.pressKey('ArrowRight')
+    await slider.seeThumbValue(0, 20)
   })
 
   it('should flip the arrow keys in a right-to-left locale', async () => {
-    render(ComponentUnderTest, { props: { locale: 'ar-AE' } })
-    const [left] = getThumbs()
+    const { container } = render(ComponentUnderTest, { props: { locale: 'ar-AE' } })
+    const slider = new SliderModel({ element: container })
 
-    left.focus()
-    await user.keyboard('[ArrowRight]')
-    expect(left).toHaveAttribute('aria-valuenow', '-21')
+    await slider.focusThumb(0)
+    await slider.pressKey('ArrowRight')
+    await slider.seeThumbValue(0, -21)
   })
 
   it('should use the arrow keys in vertical orientation', async () => {
-    render(ComponentUnderTest, { props: { orientation: 'vertical' } })
-    const [left] = getThumbs()
+    const { container } = render(ComponentUnderTest, { props: { orientation: 'vertical' } })
+    const slider = new SliderModel({ element: container })
 
-    left.focus()
-    await user.keyboard('[ArrowUp]')
-    expect(left).toHaveAttribute('aria-valuenow', '-19')
+    await slider.focusThumb(0)
+    await slider.pressKey('ArrowUp')
+    await slider.seeThumbValue(0, -19)
   })
 
   it('should step by largeStep with Shift held', async () => {
-    render(ComponentUnderTest)
-    const [left] = getThumbs()
+    const { container } = render(ComponentUnderTest)
+    const slider = new SliderModel({ element: container })
 
-    left.focus()
+    await slider.focusThumb(0)
     await user.keyboard('{Shift>}[ArrowLeft]{/Shift}')
-    expect(left).toHaveAttribute('aria-valuenow', '-30')
+    await slider.seeThumbValue(0, -30)
   })
 
-  it('should disable every thumb when disabled', () => {
-    render(ComponentUnderTest, { props: { disabled: true } })
+  it('should disable every thumb when disabled', async () => {
+    const { container } = render(ComponentUnderTest, { props: { disabled: true } })
+    const slider = new SliderModel({ element: container })
 
-    for (const thumb of getThumbs()) expect(thumb).toHaveAttribute('aria-disabled', 'true')
+    await slider.seeThumbIsDisabled(0)
+    await slider.seeThumbIsDisabled(1)
+    await slider.seeIsDisabled()
   })
 
   it('should set the merged data attributes', () => {
@@ -93,16 +112,16 @@ describe('Slider', () => {
   })
 
   it('should follow and write back bind:value', async () => {
-    render(BindableComponentUnderTest)
-    const [thumb] = getThumbs()
+    const { container } = render(BindableComponentUnderTest)
+    const slider = new SliderModel({ element: container })
 
-    expect(thumb).toHaveAttribute('aria-valuenow', '40')
+    await slider.seeThumbValue(0, 40)
 
     await user.click(screen.getByText('set 60'))
-    await waitFor(() => expect(thumb).toHaveAttribute('aria-valuenow', '60'))
+    await slider.seeThumbValue(0, 60)
 
-    thumb.focus()
-    await user.keyboard('[ArrowRight]')
+    await slider.focusThumb(0)
+    await slider.pressKey('ArrowRight')
     await waitFor(() => expect(screen.getByTestId('value')).toHaveTextContent('61'))
   })
 })

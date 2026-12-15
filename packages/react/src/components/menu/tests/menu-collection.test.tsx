@@ -1,38 +1,38 @@
-import { render, screen, waitFor } from '@testing-library/react'
-import user from '@testing-library/user-event'
+import { render } from '@testing-library/react'
+import { MenuModel } from '@zag-js/testing/vitest'
 import { Collection } from '../examples/collection.tsx'
-
-const highlighted = () => document.querySelector('[data-highlighted]')?.textContent
 
 describe('Menu / Collection', () => {
   it('navigates the items in the order they render', async () => {
-    render(<Collection />)
-    await user.click(screen.getByRole('button', { name: 'File' }))
-    await screen.findByRole('menuitem', { name: 'New file' })
+    const { container } = render(<Collection />)
+    const menu = new MenuModel({ element: container })
+    await menu.clickTrigger()
+    await menu.seeItem('New file')
     const rendered = Array.from(document.querySelectorAll('[role^="menuitem"]'), (item) => item.textContent)
 
     const visited: (string | null | undefined)[] = []
     for (const _ of rendered) {
-      await user.keyboard('{ArrowDown}')
-      visited.push(highlighted())
+      await menu.pressKey('ArrowDown')
+      visited.push(await menu.grabHighlightedItem())
     }
 
     expect(visited).toEqual(rendered)
   })
 
   it('renders checkbox and radio items from the item type and updates their state', async () => {
-    render(<Collection />)
-    await user.click(screen.getByRole('button', { name: 'File' }))
-    await screen.findByRole('menuitem', { name: 'New file' })
+    const { container } = render(<Collection />)
+    const menu = new MenuModel({ element: container })
+    await menu.clickTrigger()
+    await menu.seeItem('New file')
 
-    expect(screen.getByRole('menuitemcheckbox', { name: 'Show toolbar' })).toBeChecked()
-    expect(screen.getByRole('menuitemradio', { name: 'Date modified' })).toBeChecked()
+    await menu.seeItemIsChecked('Show toolbar')
+    await menu.seeItemIsChecked('Date modified')
 
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Show status bar' }))
-    await waitFor(() => expect(screen.getByRole('menuitemcheckbox', { name: 'Show status bar' })).toBeChecked())
+    await menu.clickItem('Show status bar')
+    await menu.seeItemIsChecked('Show status bar')
 
-    await user.click(screen.getByRole('menuitemradio', { name: 'Name' }))
-    await user.click(screen.getByRole('button', { name: 'File' }))
-    await waitFor(() => expect(screen.getByRole('menuitemradio', { name: 'Name' })).toBeChecked())
+    await menu.clickItem('Name')
+    await menu.clickTrigger()
+    await menu.seeItemIsChecked('Name')
   })
 })
