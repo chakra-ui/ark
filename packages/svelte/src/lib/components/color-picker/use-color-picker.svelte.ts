@@ -9,7 +9,7 @@ import { useFieldContext } from '../field/index.ts'
 
 export interface UseColorPickerProps extends Omit<colorPicker.Props, 'dir' | 'field' | 'getRootNode' | 'parentId'> {}
 
-export interface UseColorPickerReturn extends Accessor<colorPicker.Api<PropTypes>> {}
+export interface UseColorPickerReturn extends Accessor<colorPicker.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useColorPicker = (props: MaybeFunction<UseColorPickerProps>): UseColorPickerReturn => {
   const env = useEnvironmentContext()
@@ -33,7 +33,7 @@ export const useColorPicker = (props: MaybeFunction<UseColorPickerProps>): UseCo
   })
 
   const service = useMachine(colorPicker.machine, () => machineProps)
-  const api = $derived(colorPicker.connect(service, normalizeProps))
+  const api = $derived({ ...colorPicker.connect(service, normalizeProps), id: service.scope.id })
 
   return () => api
 }

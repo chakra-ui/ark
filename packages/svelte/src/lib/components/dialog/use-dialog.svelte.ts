@@ -8,7 +8,7 @@ import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 
 export interface UseDialogProps extends Omit<dialog.Props, 'getRootNode' | 'dir' | 'parentId'> {}
 
-export interface UseDialogReturn extends Accessor<dialog.Api<PropTypes>> {}
+export interface UseDialogReturn extends Accessor<dialog.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDialog = (props: MaybeFunction<UseDialogProps>): UseDialogReturn => {
   const env = useEnvironmentContext()
@@ -26,7 +26,7 @@ export const useDialog = (props: MaybeFunction<UseDialogProps>): UseDialogReturn
   })
 
   const service = useMachine(dialog.machine, () => machineProps)
-  const api = $derived(dialog.connect(service, normalizeProps))
+  const api = $derived({ ...dialog.connect(service, normalizeProps), id: service.scope.id })
 
   return () => api
 }

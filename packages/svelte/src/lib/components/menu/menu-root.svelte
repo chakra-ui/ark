@@ -107,7 +107,7 @@
 
   const triggerItemContext = $derived(parentApi?.().getTriggerItemProps(api))
 
-  PopupParentProvider(() => useMenuProps.id ?? providedId)
+  PopupParentProvider(() => menu().id)
 
   MenuTriggerItemProvider(() => triggerItemContext)
   MenuMachineProvider(() => service)

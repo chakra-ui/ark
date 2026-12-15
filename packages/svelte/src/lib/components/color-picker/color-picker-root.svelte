@@ -61,7 +61,7 @@
 
   const mergedProps = $derived(mergeProps(colorPicker().getRootProps(), localProps))
 
-  PopupParentProvider(() => useColorPickerProps.id ?? providedId)
+  PopupParentProvider(() => colorPicker().id)
 
   ColorPickerProvider(colorPicker)
   PresenceProvider(presence)

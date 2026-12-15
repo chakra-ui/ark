@@ -12,6 +12,7 @@ export interface UseMenuProps extends Omit<menu.Props, 'dir' | 'getRootNode' | '
 export interface UseMenuReturn extends Accessor<{
   api: menu.Api<PropTypes>
   service: menu.Service
+  id: string | undefined
 }> {}
 
 export const useMenu = (props: MaybeFunction<UseMenuProps>): UseMenuReturn => {
@@ -35,5 +36,5 @@ export const useMenu = (props: MaybeFunction<UseMenuProps>): UseMenuReturn => {
   const service = useMachine(menu.machine, () => machineProps)
   const api = $derived(menu.connect(service, normalizeProps))
 
-  return () => ({ api, service })
+  return () => ({ api, service, id: service.scope.id })
 }

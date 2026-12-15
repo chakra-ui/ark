@@ -49,7 +49,7 @@
 
   const presence = usePresence(() => presenceMachineProps)
 
-  PopupParentProvider(() => localProps.id ?? providedId)
+  PopupParentProvider(() => popover().id)
 
   PopoverProvider(popover)
   PresenceProvider(presence)

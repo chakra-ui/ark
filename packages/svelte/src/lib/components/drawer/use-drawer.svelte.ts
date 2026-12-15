@@ -10,7 +10,7 @@ import { useDrawerStackStore } from './use-drawer-stack-store.ts'
 export interface UseDrawerProps extends Omit<drawer.Props, 'dir' | 'getRootNode' | 'defaultSnapPoint' | 'parentId'> {
   defaultSnapPoint?: drawer.SnapPoint | undefined
 }
-export interface UseDrawerReturn extends Accessor<drawer.Api<PropTypes>> {}
+export interface UseDrawerReturn extends Accessor<drawer.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDrawer = (props: MaybeFunction<UseDrawerProps>): UseDrawerReturn => {
   const env = useEnvironmentContext()
@@ -30,6 +30,6 @@ export const useDrawer = (props: MaybeFunction<UseDrawerProps>): UseDrawerReturn
   })
 
   const service = useMachine(drawer.machine, () => machineProps)
-  const api = $derived(drawer.connect(service, normalizeProps))
+  const api = $derived({ ...drawer.connect(service, normalizeProps), id: service.scope.id })
   return () => api
 }

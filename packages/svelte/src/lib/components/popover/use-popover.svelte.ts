@@ -8,7 +8,7 @@ import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 
 export interface UsePopoverProps extends Omit<popover.Props, 'dir' | 'getRootNode' | 'parentId'> {}
 
-export interface UsePopoverReturn extends Accessor<popover.Api<PropTypes>> {}
+export interface UsePopoverReturn extends Accessor<popover.Api<PropTypes> & { id: string | undefined }> {}
 
 export const usePopover = (props: MaybeFunction<UsePopoverProps>): UsePopoverReturn => {
   const env = useEnvironmentContext()
@@ -26,7 +26,7 @@ export const usePopover = (props: MaybeFunction<UsePopoverProps>): UsePopoverRet
   })
 
   const service = useMachine(popover.machine, () => machineProps)
-  const api = $derived(popover.connect(service, normalizeProps))
+  const api = $derived({ ...popover.connect(service, normalizeProps), id: service.scope.id })
 
   return () => api
 }

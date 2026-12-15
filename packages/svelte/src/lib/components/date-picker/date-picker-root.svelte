@@ -116,7 +116,7 @@
   const presence = usePresence(() => ({ present: datePicker().open, ...presenceProps }))
   const mergedProps = $derived(mergeProps(datePicker().getRootProps(), localProps))
 
-  PopupParentProvider(() => useDatePickerProps.id ?? providedId)
+  PopupParentProvider(() => datePicker().id)
 
   DatePickerProvider(datePicker)
   PresenceProvider(presence)

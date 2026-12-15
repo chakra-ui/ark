@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.j
 
 export interface UseDatePickerProps extends Omit<datePicker.Props, 'dir' | 'field' | 'getRootNode' | 'parentId'> {}
 
-export interface UseDatePickerReturn extends Accessor<datePicker.Api<PropTypes>> {}
+export interface UseDatePickerReturn extends Accessor<datePicker.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDatePicker = (props: MaybeFunction<UseDatePickerProps>): UseDatePickerReturn => {
   const env = useEnvironmentContext()
@@ -26,7 +26,7 @@ export const useDatePicker = (props: MaybeFunction<UseDatePickerProps>): UseDate
   })
 
   const service = useMachine(datePicker.machine, () => machineProps)
-  const api = $derived(datePicker.connect(service, normalizeProps))
+  const api = $derived({ ...datePicker.connect(service, normalizeProps), id: service.scope.id })
 
   return () => api
 }

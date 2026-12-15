@@ -51,7 +51,7 @@
 
   const presence = usePresence(() => presenceMachineProps)
 
-  PopupParentProvider(() => localProps.id ?? providedId)
+  PopupParentProvider(() => dialog().id)
 
   DialogProvider(dialog)
   RenderStrategyPropsProvider(() => renderStrategyProps)
