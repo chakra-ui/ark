@@ -12,9 +12,9 @@ When using icons from Lucide in examples, follow these framework-specific import
 import { XIcon } from 'lucide-react'
 
 // Usage
-;<TagsInput.ItemDeleteTrigger>
+;<TagsInput.ItemRemoveTrigger>
   <XIcon />
-</TagsInput.ItemDeleteTrigger>
+</TagsInput.ItemRemoveTrigger>
 ```
 
 ### Solid Icon Imports
@@ -23,9 +23,9 @@ import { XIcon } from 'lucide-react'
 import { XIcon } from 'lucide-solid'
 
 // Usage
-;<TagsInput.ItemDeleteTrigger>
+;<TagsInput.ItemRemoveTrigger>
   <XIcon />
-</TagsInput.ItemDeleteTrigger>
+</TagsInput.ItemRemoveTrigger>
 ```
 
 ### Vue Icon Imports
@@ -36,9 +36,9 @@ import { XIcon } from 'lucide-vue-next'
 </script>
 
 <template>
-  <TagsInput.ItemDeleteTrigger>
+  <TagsInput.ItemRemoveTrigger>
     <XIcon />
-  </TagsInput.ItemDeleteTrigger>
+  </TagsInput.ItemRemoveTrigger>
 </template>
 ```
 
@@ -49,9 +49,9 @@ import { XIcon } from 'lucide-vue-next'
   import { XIcon } from 'lucide-svelte'
 </script>
 
-<TagsInput.ItemDeleteTrigger>
+<TagsInput.ItemRemoveTrigger>
   <XIcon />
-</TagsInput.ItemDeleteTrigger>
+</TagsInput.ItemRemoveTrigger>
 ```
 
 **Icon Naming Convention:**
@@ -280,6 +280,16 @@ import { Menu } from '@ark-ui/vue/menu'
 2. **Custom interactive elements**: Tooltips on custom triggers
 3. **Composition with routing libraries**: Next.js Link, Vue Router RouterLink, SvelteKit Link
 4. **Preserving component functionality**: Keeping accessibility and state while changing the underlying element
+
+## Teardown order
+
+Work that a component starts must stop when the component does, and in the framework's own order:
+
+- **Svelte:** mount portaled content inside an `$effect`, not from a `tick()` callback. A root mounted from `tick()`
+  sits outside the effect tree, so since Svelte 5.58.1 it can update before the `{#if}` that removes its owner, and
+  renders with stale props. Let `tick()` flip a flag the effect reads (#4418).
+- **Solid:** don't write signals or notify stores from `onCleanup`. Solid 2 reports it as a write in an owned scope and
+  drops it. Do the teardown in the cleanup `onSettled` returns (chakra-ui/zag#3773, `useHotkeys` in #4417).
 
 ## Context Provider Patterns
 

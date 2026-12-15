@@ -41,7 +41,7 @@ When creating examples for a component:
    - Edge cases and error handling
 
 4. **Implement Across Frameworks**: Create examples for ALL supported frameworks (React, Solid, Svelte, Vue),
-   maintaining API parity and following framework-specific patterns documented in @.claude/docs/framework_patterns.md.
+   maintaining API parity and following framework-specific patterns documented in @design-notes/framework-patterns.md.
 
 5. **Update Stories Files** (MANDATORY - examples won't appear in Storybook without this):
    - **React**: `packages/react/src/components/{component}/{component}.stories.tsx` - Add export in alphabetical order
@@ -83,7 +83,7 @@ When creating examples for a component:
 - **Svelte**: Use Svelte's reactive declarations and stores properly
 - **Vue**: Follow Vue 3 Composition API patterns
 
-Refer to @.claude/docs/framework_patterns.md for detailed framework-specific implementation patterns.
+Refer to @design-notes/framework-patterns.md for detailed framework-specific implementation patterns.
 
 ## Example Structure Template
 
