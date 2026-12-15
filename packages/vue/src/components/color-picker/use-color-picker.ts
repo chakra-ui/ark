@@ -18,7 +18,7 @@ export interface UseColorPickerProps extends Optional<
   modelValue?: colorPicker.Color
 }
 
-export interface UseColorPickerReturn extends ComputedRef<colorPicker.Api<PropTypes>> {}
+export interface UseColorPickerReturn extends ComputedRef<colorPicker.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useColorPicker = (
   props: MaybeRefOrGetter<UseColorPickerProps> = {},
@@ -68,5 +68,5 @@ export const useColorPicker = (
   })
 
   const service = useMachine(colorPicker.machine, context)
-  return computed(() => colorPicker.connect(service, normalizeProps))
+  return computed(() => ({ ...colorPicker.connect(service, normalizeProps), id: service.scope.id }))
 }

@@ -9,7 +9,7 @@ export interface DialogRootEmits extends RootEmits {}
 </script>
 
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed } from 'vue'
 import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
@@ -27,9 +27,8 @@ const props = withDefaults(defineProps<DialogRootProps>(), {
 } satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'initialFocusEl' | 'finalFocusEl'>)
 
 const emits = defineEmits<DialogRootEmits>()
-const id = useId()
-const dialog = useDialog(() => ({ ...props, id: props.id ?? id }), emits)
-PopupParentProvider(props.id ?? id)
+const dialog = useDialog(props, emits)
+PopupParentProvider(dialog.value.id)
 
 const presence = usePresence(
   computed(() => ({

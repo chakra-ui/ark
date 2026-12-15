@@ -8,7 +8,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import type { RootEmits } from './dialog.ts'
 
 export interface UseDialogProps extends Optional<Omit<dialog.Props, 'dir' | 'getRootNode' | 'parentId'>, 'id'> {}
-export interface UseDialogReturn extends ComputedRef<dialog.Api<PropTypes>> {}
+export interface UseDialogReturn extends ComputedRef<dialog.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDialog = (props: MaybeRefOrGetter<UseDialogProps> = {}, emit?: EmitFn<RootEmits>) => {
   const id = useId()
@@ -39,5 +39,5 @@ export const useDialog = (props: MaybeRefOrGetter<UseDialogProps> = {}, emit?: E
   })
 
   const service = useMachine(dialog.machine, context)
-  return computed(() => dialog.connect(service, normalizeProps))
+  return computed(() => ({ ...dialog.connect(service, normalizeProps), id: service.scope.id }))
 }

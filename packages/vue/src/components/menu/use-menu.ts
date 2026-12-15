@@ -17,6 +17,10 @@ export interface UseMenuProps extends Optional<
 export interface UseMenuReturn {
   api: ComputedRef<menu.Api<PropTypes>>
   machine: menu.Service
+  /**
+   * The id of the menu's machine, passed to nested popups as their parent.
+   */
+  id: string | undefined
 }
 
 export const useMenu = (props: MaybeRefOrGetter<UseMenuProps> = {}, emit?: EmitFn<RootEmits>): UseMenuReturn => {
@@ -66,5 +70,6 @@ export const useMenu = (props: MaybeRefOrGetter<UseMenuProps> = {}, emit?: EmitF
   return {
     api,
     machine,
+    id: machine.scope.id,
   }
 }

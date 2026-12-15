@@ -17,7 +17,7 @@ export interface UseDatePickerProps extends Optional<
   modelValue?: datePicker.Props['value']
 }
 
-export interface UseDatePickerReturn extends ComputedRef<datePicker.Api<PropTypes>> {}
+export interface UseDatePickerReturn extends ComputedRef<datePicker.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDatePicker = (
   props: MaybeRefOrGetter<UseDatePickerProps> = {},
@@ -67,5 +67,5 @@ export const useDatePicker = (
   })
 
   const service = useMachine(datePicker.machine, context)
-  return computed(() => datePicker.connect(service, normalizeProps))
+  return computed(() => ({ ...datePicker.connect(service, normalizeProps), id: service.scope.id }))
 }

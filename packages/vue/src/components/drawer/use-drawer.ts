@@ -14,7 +14,7 @@ export interface UseDrawerProps extends Optional<
 > {
   defaultSnapPoint?: drawer.SnapPoint | null | undefined
 }
-export interface UseDrawerReturn extends ComputedRef<drawer.Api<PropTypes>> {}
+export interface UseDrawerReturn extends ComputedRef<drawer.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDrawer = (props: MaybeRefOrGetter<UseDrawerProps> = {}, emit?: EmitFn<RootEmits>): UseDrawerReturn => {
   const id = useId()
@@ -51,5 +51,5 @@ export const useDrawer = (props: MaybeRefOrGetter<UseDrawerProps> = {}, emit?: E
   })
 
   const service = useMachine(drawer.machine, context as any)
-  return computed(() => drawer.connect(service, normalizeProps))
+  return computed(() => ({ ...drawer.connect(service, normalizeProps), id: service.scope.id }))
 }
