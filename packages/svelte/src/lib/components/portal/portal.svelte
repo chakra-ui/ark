@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type Snippet, getAllContexts, mount, tick, unmount } from 'svelte'
+  import { type Snippet, getAllContexts, mount, onMount, tick, unmount } from 'svelte'
 
   export interface PortalProps {
     /**
@@ -20,24 +20,21 @@
 
   const context = getAllContexts()
 
-  $effect(() => {
-    if (disabled) return
+  let ready = $state(false)
 
-    const target = container
-    let cancelled = false
-    let instance: ReturnType<typeof mount> | null = null
-
+  onMount(() => {
     tick().then(() => {
-      if (cancelled) return
-      instance = mount(children, { target, context })
+      ready = true
     })
+  })
+
+  $effect(() => {
+    if (disabled || !ready) return
+
+    const instance = mount(children, { target: container, context })
 
     return () => {
-      cancelled = true
-      if (instance) {
-        void unmount(instance)
-        instance = null
-      }
+      void unmount(instance)
     }
   })
 </script>
