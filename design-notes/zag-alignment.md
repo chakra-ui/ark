@@ -18,15 +18,15 @@ records the few places where Ark answers differently.
   ```
 
 - Re-export the helpers Zag ships for a prop, from the same components Zag exports them from. `isDismissedFromInside`
-  comes from Dialog, Drawer and Popover because `@zag-js/dialog`, `drawer` and `popover` export it. Don't add helpers
-  or types Zag doesn't have; a user can still reach them, like `DialogDismissDetails['reason']`.
+  comes from Dialog, Drawer and Popover because `@zag-js/dialog`, `drawer` and `popover` export it. Don't add helpers or
+  types Zag doesn't have; a user can still reach them, like `DialogDismissDetails['reason']`.
 - Export a part's state type in the same change that wires it, so users can type `render={(props, state) => …}`.
 
 ## Where Ark differs
 
-**Props a provider fills stay private.** Ark sets `dir` from `LocaleProvider`, `getRootNode` from
-`EnvironmentProvider`, and `field` (plus the label and control `ids`) from `Field.Root`. The hook's props type omits
-them:
+**Props a provider fills stay private.** Ark sets `dir` from `LocaleProvider`, `getRootNode` from `EnvironmentProvider`,
+`field` (plus the label and control `ids`) from `Field.Root`, and a popup's `parentId` from the enclosing popup's `Root`
+or `RootProvider`, which read it from the `id` the popup hooks return. The hook's props type omits them:
 
 ```ts
 export interface UseCheckboxProps extends Optional<Omit<checkbox.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
@@ -47,8 +47,8 @@ Zag adding a root prop breaks the typecheck until each package knows about it:
 - **React, Solid, Svelte:** the `createSplitProps` key lists are exhaustive and type-checked. Add the key, or add it to
   the hook's `Omit` if a provider fills it.
 - **Vue:** add it to the props type. Give booleans, and props that accept `false`, an `undefined` default: Vue casts a
-  missing boolean prop to `false`, which silently turns the feature on or off. (`finalFocusEl` typed as
-  `… | false` without a default kept focus from returning to the trigger.)
+  missing boolean prop to `false`, which silently turns the feature on or off. (`finalFocusEl` typed as `… | false`
+  without a default kept focus from returning to the trigger.)
 - **Web:** an attribute and a property for serializable values; a property only for functions.
 
 ## Patching Zag
