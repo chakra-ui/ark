@@ -246,14 +246,14 @@ test('range selection picks a start and end and marks the days between', async (
   expect(day('Starting range from Monday, March 10, 2025')).toHaveAttribute('data-range-start', '')
   expect(day('In range. Wednesday, March 12, 2025')).toHaveAttribute('data-in-range', '')
   expect(day('Range ending at Friday, March 14, 2025')).toHaveAttribute('data-range-end', '')
-  expect(day(/March 15, 2025/)).not.toHaveAttribute('data-in-range')
+  expect(day('Choose Saturday, March 15, 2025')).not.toHaveAttribute('data-in-range')
 })
 
 test('a range preset selects the last seven days', async () => {
   await setup(RangeSelection)
 
   const preset = screen.getByText('Last 7 days')
-  expect(preset).toHaveAccessibleName('select Sun Mar 09 2025 to Sat Mar 15 2025')
+  expect(preset).toHaveAccessibleName('select March 9, 2025 to March 15, 2025')
 
   await user.click(preset)
 
