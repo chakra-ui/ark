@@ -2,6 +2,7 @@ import MagicString from 'magic-string'
 import type { TransformResult } from '../../types.ts'
 import { arkImportOriginsFromSource, jsxBaseNameFromText } from '../../utils/ark-imports.ts'
 import type { PropRule, RenameConfig } from './engine.ts'
+import { literalOf } from './literal.ts'
 
 interface Attr {
   kind: 'attr' | 'expr'
@@ -112,6 +113,35 @@ function applyRule(attrs: Attr[], rule: PropRule, where: string, skipped: string
       continue
     }
     skipped.push(`${where}: ${message}`)
+  }
+
+  const bound = (name: string) =>
+    attrs.some((a) => (a.kind === 'attr' && a.name === `bind:${name}`) || (a.kind === 'expr' && a.raw === `{${name}}`))
+
+  for (const { from, to, values, message } of rule.replaces ?? []) {
+    const index = attrs.findIndex((a) => a.kind === 'attr' && a.name === from)
+    if (index === -1) {
+      if (bound(from)) skipped.push(`${where}: ${message}`)
+      continue
+    }
+    const attr = attrs[index]
+    const key = literalOf(attr.value)
+    const next = values[key]
+    if (to === from && next != null && literalOf(next) === key) continue
+    if (next === undefined) {
+      skipped.push(`${where}: ${message}`)
+      continue
+    }
+    if (next === null) attrs.splice(index, 1)
+    else {
+      attr.name = to
+      attr.value = next
+    }
+    changed++
+  }
+
+  for (const { name, message } of rule.manual ?? []) {
+    if (find(name) || bound(name)) skipped.push(`${where}: ${message}`)
   }
 
   return changed

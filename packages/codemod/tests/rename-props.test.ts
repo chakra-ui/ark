@@ -361,3 +361,186 @@ const A = () => <CarouselItemGroup />`,
     expect(result.skipped).toEqual(['line 2 (Carousel.ItemGroup): rename to Carousel.Viewport'])
   })
 })
+
+describe('final-focus', () => {
+  const run = renameRun('final-focus')
+  it('maps restoreFocus={false} to finalFocusEl={false} and drops restoreFocus={true}', () => {
+    const result = run(
+      `import { Dialog } from '@ark-ui/react/dialog'
+import { Drawer } from '@ark-ui/react/drawer'
+const A = () => (
+  <>
+    <Dialog.Root restoreFocus={false} />
+    <Drawer.Root restoreFocus />
+  </>
+)`,
+      'a.tsx',
+    )
+    expect(result.count).toBe(2)
+    expect(result.code).toContain('<Dialog.Root finalFocusEl={false} />')
+    expect(result.code).toContain('<Drawer.Root />')
+  })
+  it('flags a dynamic value', () => {
+    const result = run(
+      `import { FloatingPanel } from '@ark-ui/react/floating-panel'
+const A = () => <FloatingPanel.Root restoreFocus={keep} />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped[0]).toContain('finalFocusEl={false}')
+  })
+})
+
+describe('rating-group-step', () => {
+  it('maps allowHalf to step={0.5}', () => {
+    const result = renameRun('rating-group-step')(
+      `import { RatingGroup } from '@ark-ui/react/rating-group'
+const A = () => <RatingGroup.Root allowHalf count={5} />`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('<RatingGroup.Root step={0.5} count={5} />')
+  })
+})
+
+describe('editable-activation-mode', () => {
+  const run = renameRun('editable-activation-mode')
+  it('maps "none" to "manual"', () => {
+    const result = run(
+      `import { Editable } from '@ark-ui/react/editable'
+const A = () => <Editable.Root activationMode="none" />`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('activationMode="manual"')
+  })
+  it('flags "focus", which has no replacement', () => {
+    const result = run(
+      `import { Editable } from '@ark-ui/react/editable'
+const A = () => <Editable.Root activationMode="focus" />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped[0]).toContain('"focus" is removed')
+  })
+})
+
+describe('file-upload-page-drop', () => {
+  it('maps preventDocumentDrop={false} to pageDropBehavior="allow"', () => {
+    const result = renameRun('file-upload-page-drop')(
+      `import { FileUpload } from '@ark-ui/react/file-upload'
+const A = () => <FileUpload.Root preventDocumentDrop={false} />`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('<FileUpload.Root pageDropBehavior="allow" />')
+  })
+})
+
+describe('combobox-auto-highlight', () => {
+  const run = renameRun('combobox-auto-highlight')
+  it('maps inputBehavior="autohighlight" to autoHighlight', () => {
+    const result = run(
+      `import { Combobox } from '@ark-ui/react/combobox'
+const A = () => <Combobox.Root inputBehavior="autohighlight" />`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('<Combobox.Root autoHighlight={true} />')
+  })
+  it('flags autocomplete and alwaysSubmitOnEnter', () => {
+    const result = run(
+      `import { Combobox } from '@ark-ui/react/combobox'
+const A = () => <Combobox.Root inputBehavior="autocomplete" alwaysSubmitOnEnter />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped).toHaveLength(2)
+  })
+})
+
+describe('virtualizer-measure', () => {
+  it('removes measure from ListVirtualizer.Item', () => {
+    const result = renameRun('virtualizer-measure')(
+      `import { ListVirtualizer } from '@ark-ui/react/virtualizer'
+const A = () => <ListVirtualizer.Item item={item} measure />`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('<ListVirtualizer.Item item={item} />')
+  })
+})
+
+describe('manual-props', () => {
+  const run = renameRun('manual-props')
+  it('reports removed props without changing the file', () => {
+    const result = run(
+      `import { Dialog } from '@ark-ui/react/dialog'
+import { TagsInput } from '@ark-ui/react/tags-input'
+const A = () => (
+  <>
+    <Dialog.Root closeOnInteractOutside={false} trapFocus={false} />
+    <TagsInput.Root onFocusOutside={handle} />
+  </>
+)`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped).toEqual([
+      expect.stringContaining('closeOnInteractOutside is replaced by dismissable'),
+      expect.stringContaining('trapFocus is replaced by modal'),
+      expect.stringContaining('onFocusOutside is merged into onInteractOutside'),
+    ])
+  })
+  it('leaves props that still exist alone', () => {
+    const result = run(
+      `import { TagsInput } from '@ark-ui/react/tags-input'
+const A = () => <TagsInput.Root onInteractOutside={handle} />`,
+      'a.tsx',
+    )
+    expect(result.skipped).toEqual([])
+  })
+})
+
+describe('value mapping edge cases', () => {
+  const finalFocus = renameRun('final-focus')
+  it('reports a string "false" instead of treating it as false', () => {
+    const result = finalFocus(
+      `import { Dialog } from '@ark-ui/react/dialog'
+const A = () => <Dialog.Root restoreFocus="false" />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped).toHaveLength(1)
+  })
+  it('maps Popover autoFocus={false} and restoreFocus={false}', () => {
+    const result = finalFocus(
+      `import { Popover } from '@ark-ui/react/popover'
+const A = () => <Popover.Root autoFocus={false} restoreFocus={false} />`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('<Popover.Root initialFocusEl={false} finalFocusEl={false} />')
+  })
+  it('leaves a value that is already current untouched', () => {
+    const result = renameRun('editable-activation-mode')(
+      `import { Editable } from '@ark-ui/react/editable'
+const A = () => <Editable.Root activationMode="click" />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.count).toBe(0)
+  })
+  it('reports the removed Tooltip and Tour props with their own messages', () => {
+    const result = renameRun('manual-props')(
+      `import { Tooltip } from '@ark-ui/react/tooltip'
+import { Tour } from '@ark-ui/react/tour'
+const A = () => (
+  <>
+    <Tooltip.Root closeOnEscape={false} closeOnPointerDown={false} />
+    <Tour.Root stepId="intro" />
+  </>
+)`,
+      'a.tsx',
+    )
+    expect(result.skipped).toEqual([
+      expect.stringContaining('closeOnPointerDown is removed — closeOnClick'),
+      expect.stringContaining('Escape always closes the tooltip'),
+      expect.stringContaining('api.start(stepId)'),
+    ])
+  })
+})
