@@ -2,18 +2,23 @@ import * as drawer from '@zag-js/drawer'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/vue'
 import { type ComputedRef, type MaybeRefOrGetter, computed, toValue, useId } from 'vue'
 import { DEFAULT_ENVIRONMENT, DEFAULT_LOCALE, useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
+import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { EmitFn, Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
 import type { RootEmits } from './drawer.types.ts'
 import { useDrawerStackStore } from './use-drawer-stack-store.ts'
 
-export interface UseDrawerProps extends Optional<Omit<drawer.Props, 'dir' | 'getRootNode' | 'defaultSnapPoint'>, 'id'> {
+export interface UseDrawerProps extends Optional<
+  Omit<drawer.Props, 'dir' | 'getRootNode' | 'defaultSnapPoint' | 'parentId'>,
+  'id'
+> {
   defaultSnapPoint?: drawer.SnapPoint | null | undefined
 }
-export interface UseDrawerReturn extends ComputedRef<drawer.Api<PropTypes>> {}
+export interface UseDrawerReturn extends ComputedRef<drawer.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDrawer = (props: MaybeRefOrGetter<UseDrawerProps> = {}, emit?: EmitFn<RootEmits>): UseDrawerReturn => {
   const id = useId()
+  const parentId = usePopupParentContext()
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
   const locale = useLocaleContext(DEFAULT_LOCALE)
   const stack = useDrawerStackStore()
@@ -22,6 +27,7 @@ export const useDrawer = (props: MaybeRefOrGetter<UseDrawerProps> = {}, emit?: E
     const localeProps = toValue<UseDrawerProps>(props)
     return {
       id,
+      parentId,
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       stack,
@@ -45,5 +51,5 @@ export const useDrawer = (props: MaybeRefOrGetter<UseDrawerProps> = {}, emit?: E
   })
 
   const service = useMachine(drawer.machine, context as any)
-  return computed(() => drawer.connect(service, normalizeProps))
+  return computed(() => ({ ...drawer.connect(service, normalizeProps), id: service.scope.id }))
 }

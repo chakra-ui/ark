@@ -178,11 +178,6 @@
         "description": "How the drawer blocks the rest of the page while open:\n- `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers\n- `\"trap-focus\"`: traps focus, but the page stays usable\n- `false`: none of these"
       },
       "open": { "type": "boolean", "isRequired": false, "description": "Whether the drawer is open." },
-      "parentId": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
-      },
       "persistentElements": {
         "type": "(() => Element | null)[]",
         "isRequired": false,

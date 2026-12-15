@@ -10,6 +10,7 @@ export interface DialogRootEmits extends RootEmits {}
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
@@ -27,6 +28,7 @@ const props = withDefaults(defineProps<DialogRootProps>(), {
 
 const emits = defineEmits<DialogRootEmits>()
 const dialog = useDialog(props, emits)
+PopupParentProvider(dialog.value.id)
 
 const presence = usePresence(
   computed(() => ({

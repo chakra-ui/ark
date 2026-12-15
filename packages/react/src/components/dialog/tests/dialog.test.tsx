@@ -1,7 +1,9 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
+import { Dialog } from '../index.ts'
 import { ComponentUnderTest } from './basic.tsx'
+import { ComponentUnderTest as NestedInPopover, WithRootProvider } from './nested-in-popover.tsx'
 
 const user = userEvent.setup({ pointerEventsCheck: 0 })
 
@@ -98,5 +100,42 @@ describe('Dialog', () => {
     await user.click(screen.getByRole('button', { name: 'Close' }))
     await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
     await waitFor(() => expect(screen.getByRole('dialog', { hidden: true })).not.toHaveAttribute('hidden'))
+  })
+
+  it('should close with its parent popover when opened without a trigger', async () => {
+    const onDialogOpenChange = vi.fn()
+    const { rerender } = render(<NestedInPopover popoverOpen onDialogOpenChange={onDialogOpenChange} />)
+    expect(await screen.findByRole('dialog', { name: 'Nested dialog' })).toBeVisible()
+
+    rerender(<NestedInPopover popoverOpen={false} onDialogOpenChange={onDialogOpenChange} />)
+
+    await waitFor(() =>
+      expect(onDialogOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
+    )
+  })
+
+  it('should close with a parent popover rendered by RootProvider', async () => {
+    const onDialogOpenChange = vi.fn()
+    const { rerender } = render(<WithRootProvider popoverOpen onDialogOpenChange={onDialogOpenChange} />)
+    expect(await screen.findByRole('dialog', { name: 'Nested dialog' })).toBeVisible()
+
+    rerender(<WithRootProvider popoverOpen={false} onDialogOpenChange={onDialogOpenChange} />)
+
+    await waitFor(() =>
+      expect(onDialogOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
+    )
+  })
+
+  it('should keep a generated id when id is passed as undefined', async () => {
+    render(
+      <Dialog.Root defaultOpen id={undefined}>
+        <Dialog.Positioner>
+          <Dialog.Content>
+            <Dialog.Title>Title</Dialog.Title>
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Dialog.Root>,
+    )
+    expect((await screen.findByRole('dialog')).id).not.toContain('undefined')
   })
 })

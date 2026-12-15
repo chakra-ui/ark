@@ -2,6 +2,7 @@
 
 import { mergeProps } from '@zag-js/react'
 import type { ReactNode } from 'react'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import type { UsePresenceProps } from '../presence/index.ts'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
 import { splitPresenceProps } from '../presence/split-presence-props.ts'
@@ -22,8 +23,10 @@ export const PopoverRootProvider = (props: PopoverRootProviderProps) => {
   const presence = usePresence(mergeProps({ present: popover.open }, presenceProps))
 
   return (
-    <PopoverProvider value={popover}>
-      <PresenceProvider value={presence}>{children}</PresenceProvider>
-    </PopoverProvider>
+    <PopupParentProvider value={popover.id}>
+      <PopoverProvider value={popover}>
+        <PresenceProvider value={presence}>{children}</PresenceProvider>
+      </PopoverProvider>
+    </PopupParentProvider>
   )
 }

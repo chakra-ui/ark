@@ -5,6 +5,7 @@ import { useDrawer, type UseDrawerProps } from './use-drawer.ts'
 import { DrawerProvider } from './use-drawer-context.ts'
 import { RenderStrategyProvider, splitRenderStrategyProps } from '../../utils/render-strategy.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 
 export interface DrawerRootBaseProps extends UseDrawerProps, UsePresenceProps {}
 export interface DrawerRootProps extends DrawerRootBaseProps {
@@ -29,7 +30,6 @@ export const DrawerRoot = (props: DrawerRootProps) => {
     'onSnapPointChange',
     'onTriggerValueChange',
     'open',
-    'parentId',
     'persistentElements',
     'preventDragOnScroll',
     'role',
@@ -46,10 +46,12 @@ export const DrawerRoot = (props: DrawerRootProps) => {
   const presence = usePresence(mergeProps(presenceProps, () => ({ present: drawer().open })))
 
   return (
-    <DrawerProvider value={drawer}>
-      <RenderStrategyProvider value={renderStrategyProps}>
-        <PresenceProvider value={presence}>{localProps.children}</PresenceProvider>
-      </RenderStrategyProvider>
-    </DrawerProvider>
+    <PopupParentProvider value={drawer().id}>
+      <DrawerProvider value={drawer}>
+        <RenderStrategyProvider value={renderStrategyProps}>
+          <PresenceProvider value={presence}>{localProps.children}</PresenceProvider>
+        </RenderStrategyProvider>
+      </DrawerProvider>
+    </PopupParentProvider>
   )
 }

@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { PopupParentProvider } from '$lib/utils/popup-parent'
   import { PresenceProvider, usePresence } from '../presence/index.ts'
   import { splitPresenceProps } from '../presence/split-presence-props.svelte.ts'
   import { RenderStrategyPropsProvider, splitRenderStrategyProps } from '$lib/utils/render-strategy'
@@ -61,6 +62,8 @@
   }))
 
   const presence = usePresence(() => presenceMachineProps)
+
+  PopupParentProvider(() => drawer().id)
 
   DrawerProvider(drawer)
   RenderStrategyPropsProvider(() => renderStrategyProps)

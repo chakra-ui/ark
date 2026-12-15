@@ -397,11 +397,6 @@
         "isRequired": false,
         "description": "Whether to open the calendar when the input is clicked."
       },
-      "parentId": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
-      },
       "parse": {
         "type": "(value: string, details: LocaleDetails) => DateValue | undefined",
         "isRequired": false,

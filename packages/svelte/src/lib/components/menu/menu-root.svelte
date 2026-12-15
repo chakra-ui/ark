@@ -11,6 +11,7 @@
 </script>
 
 <script lang="ts">
+  import { PopupParentProvider } from '$lib/utils/popup-parent'
   import { createSplitProps } from '$lib/utils/create-split-props'
   import { PresenceProvider, splitPresenceProps, usePresence } from '../presence/index.ts'
   import { MenuProvider, useMenuContext } from './use-menu-context.ts'
@@ -52,7 +53,6 @@
       'onTriggerValueChange',
       'open',
       'pageSize',
-      'parentId',
       'persistentElements',
       'popupType',
       'positioning',
@@ -106,6 +106,8 @@
   })
 
   const triggerItemContext = $derived(parentApi?.().getTriggerItemProps(api))
+
+  PopupParentProvider(() => menu().id)
 
   MenuTriggerItemProvider(() => triggerItemContext)
   MenuMachineProvider(() => service)

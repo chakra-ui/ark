@@ -20,6 +20,7 @@ export interface DatePickerRootEmits extends RootEmits {}
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { ark } from '../factory.ts'
@@ -50,6 +51,7 @@ defineSlots<PolymorphicSlots<DatePickerRootState>>()
 const emits = defineEmits<DatePickerRootEmits>()
 
 const datePicker = useDatePicker(props, emits)
+PopupParentProvider(datePicker.value.id)
 
 const presence = usePresence(
   computed(() => ({
