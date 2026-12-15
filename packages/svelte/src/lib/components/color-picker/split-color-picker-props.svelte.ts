@@ -26,7 +26,6 @@ export const splitColorPickerProps = <T extends Optional<UseColorPickerProps, 'i
     'onValueChange',
     'onValueChangeEnd',
     'open',
-    'parentId',
     'persistentElements',
     'positioning',
     'readOnly',

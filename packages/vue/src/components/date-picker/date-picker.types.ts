@@ -141,11 +141,6 @@ export interface RootProps {
    */
   openOnClick?: boolean
   /**
-   * The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger
-   * that opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id.
-   */
-  parentId?: string | null
-  /**
    * Function to parse the date from the input back to a DateValue.
    */
   parse?: (value: string, details: datePicker.LocaleDetails) => datePicker.DateValue | undefined

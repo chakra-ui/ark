@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { PopupParentProvider } from '$lib/utils/popup-parent'
   import { mergeProps } from '@zag-js/svelte'
   import { Ark } from '../factory/index.ts'
   import { PresenceProvider, splitPresenceProps, usePresence, type UsePresenceProps } from '../presence/index.ts'
@@ -23,6 +24,8 @@
 
   const presence = usePresence(() => ({ present: value().open, ...presenceProps }))
   const mergedProps = $derived(mergeProps(value().getRootProps(), localProps))
+
+  PopupParentProvider(() => value().id)
 
   ColorPickerProvider(() => value())
   PresenceProvider(presence)

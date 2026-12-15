@@ -1,6 +1,7 @@
 import { mergeProps } from '@zag-js/solid'
 import type { JSX } from '@solidjs/web'
 import { createSplitProps } from '../../utils/create-split-props.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyProvider, splitRenderStrategyProps } from '../../utils/render-strategy.ts'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.tsx'
 import { type UseDialogProps, useDialog } from './use-dialog.ts'
@@ -27,7 +28,6 @@ export const DialogRoot = (props: DialogRootProps) => {
     'onOpenChange',
     'onTriggerValueChange',
     'open',
-    'parentId',
     'persistentElements',
     'role',
     'triggerValue',
@@ -37,10 +37,12 @@ export const DialogRoot = (props: DialogRootProps) => {
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
 
   return (
-    <DialogProvider value={api}>
-      <RenderStrategyProvider value={renderStrategyProps}>
-        <PresenceProvider value={apiPresence}>{localProps.children}</PresenceProvider>
-      </RenderStrategyProvider>
-    </DialogProvider>
+    <PopupParentProvider value={api().id}>
+      <DialogProvider value={api}>
+        <RenderStrategyProvider value={renderStrategyProps}>
+          <PresenceProvider value={apiPresence}>{localProps.children}</PresenceProvider>
+        </RenderStrategyProvider>
+      </DialogProvider>
+    </PopupParentProvider>
   )
 }

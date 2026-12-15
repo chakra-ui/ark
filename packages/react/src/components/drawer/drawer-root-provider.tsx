@@ -2,6 +2,7 @@
 
 import { mergeProps } from '@zag-js/react'
 import type { ReactNode } from 'react'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider, splitRenderStrategyProps } from '../../utils/render-strategy.ts'
 import type { PolymorphicProps } from '../factory.ts'
 import type { UsePresenceProps } from '../presence/index.ts'
@@ -24,10 +25,12 @@ export const DrawerRootProvider = (props: DrawerRootProviderProps) => {
   const presence = usePresence(mergeProps({ present: drawer.open }, presenceProps))
 
   return (
-    <DrawerProvider value={drawer}>
-      <RenderStrategyPropsProvider value={renderStrategyProps}>
-        <PresenceProvider value={presence}>{children}</PresenceProvider>
-      </RenderStrategyPropsProvider>
-    </DrawerProvider>
+    <PopupParentProvider value={drawer.id}>
+      <DrawerProvider value={drawer}>
+        <RenderStrategyPropsProvider value={renderStrategyProps}>
+          <PresenceProvider value={presence}>{children}</PresenceProvider>
+        </RenderStrategyPropsProvider>
+      </DrawerProvider>
+    </PopupParentProvider>
   )
 }

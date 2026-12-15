@@ -2,6 +2,7 @@
 
 import { mergeProps } from '@zag-js/react'
 import { type ReactNode, useCallback } from 'react'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { useEffectOnce } from '../../utils/use-effect-once.ts'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.ts'
 import type { UseMenuReturn } from './use-menu.ts'
@@ -36,12 +37,14 @@ export const MenuRootProvider = (props: MenuRootProviderProps) => {
   const triggerItemContext = useCallback(() => parentApi?.getTriggerItemProps(api), [api, parentApi])
 
   return (
-    <MenuTriggerItemProvider value={triggerItemContext}>
-      <MenuMachineProvider value={service}>
-        <MenuProvider value={api}>
-          <PresenceProvider value={presence}>{children}</PresenceProvider>
-        </MenuProvider>
-      </MenuMachineProvider>
-    </MenuTriggerItemProvider>
+    <PopupParentProvider value={menu.id}>
+      <MenuTriggerItemProvider value={triggerItemContext}>
+        <MenuMachineProvider value={service}>
+          <MenuProvider value={api}>
+            <PresenceProvider value={presence}>{children}</PresenceProvider>
+          </MenuProvider>
+        </MenuMachineProvider>
+      </MenuTriggerItemProvider>
+    </PopupParentProvider>
   )
 }

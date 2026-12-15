@@ -433,11 +433,6 @@
         "isRequired": false,
         "description": "Number of items Page Up / Page Down moves the highlight by"
       },
-      "parentId": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The id of the popup this one belongs to, or `null` to keep it top-level. Omitted, it's inferred from the trigger\nthat opened it. Set it when a portal hides the owner, like a framework passing the enclosing popup's id."
-      },
       "persistentElements": {
         "type": "(() => Element | null)[]",
         "isRequired": false,

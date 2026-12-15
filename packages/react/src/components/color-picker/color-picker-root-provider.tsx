@@ -2,6 +2,7 @@
 
 import { mergeProps } from '@zag-js/react'
 import { forwardRef } from 'react'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.ts'
@@ -28,11 +29,13 @@ export const ColorPickerRootProvider = forwardRef<HTMLDivElement, ColorPickerRoo
   const mergedProps = mergeProps(colorPicker.getRootProps(), localProps)
 
   return (
-    <ColorPickerProvider value={colorPicker}>
-      <PresenceProvider value={presence}>
-        <ark.div {...mergedProps} ref={ref} state={colorPicker.getRootState()} />
-      </PresenceProvider>
-    </ColorPickerProvider>
+    <PopupParentProvider value={colorPicker.id}>
+      <ColorPickerProvider value={colorPicker}>
+        <PresenceProvider value={presence}>
+          <ark.div {...mergedProps} ref={ref} state={colorPicker.getRootState()} />
+        </PresenceProvider>
+      </ColorPickerProvider>
+    </PopupParentProvider>
   )
 })
 

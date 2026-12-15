@@ -16,6 +16,7 @@
 </script>
 
 <script lang="ts">
+  import { PopupParentProvider } from '$lib/utils/popup-parent'
   import { mergeProps } from '@zag-js/svelte'
   import { createSplitProps } from '../../utils/create-split-props.js'
   import { Ark } from '../factory/index.js'
@@ -69,7 +70,6 @@
       'onVisibleRangeChange',
       'open',
       'openOnClick',
-      'parentId',
       'parse',
       'persistentElements',
       'placeholder',
@@ -115,6 +115,8 @@
   const datePicker = useDatePicker(() => resolvedProps)
   const presence = usePresence(() => ({ present: datePicker().open, ...presenceProps }))
   const mergedProps = $derived(mergeProps(datePicker().getRootProps(), localProps))
+
+  PopupParentProvider(() => datePicker().id)
 
   DatePickerProvider(datePicker)
   PresenceProvider(presence)

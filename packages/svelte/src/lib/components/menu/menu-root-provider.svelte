@@ -14,6 +14,7 @@
 </script>
 
 <script lang="ts">
+  import { PopupParentProvider } from '$lib/utils/popup-parent'
   import { PresenceProvider, splitPresenceProps, usePresence } from '../presence/index.ts'
   import { MenuProvider, useMenuContext } from './use-menu-context.ts'
   import { MenuMachineProvider, useMenuMachineContext } from './use-menu-machine-context.ts'
@@ -46,6 +47,8 @@
   })
 
   const triggerItemContext = $derived(parentApi?.().getTriggerItemProps(api))
+
+  PopupParentProvider(() => value().id)
 
   MenuTriggerItemProvider(() => triggerItemContext)
   MenuMachineProvider(() => service)
