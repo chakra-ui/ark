@@ -23,10 +23,6 @@ export const useSignaturePad = (props: MaybeFunction<UseSignaturePadProps>) => {
         label: field?.()?.ids.label,
         hiddenInput: field?.()?.ids.control,
       },
-      disabled: field?.()?.disabled,
-      invalid: field?.()?.invalid,
-      readOnly: field?.()?.readOnly,
-      required: field?.()?.required,
       field: field?.(),
       ...resolvedProps,
     }

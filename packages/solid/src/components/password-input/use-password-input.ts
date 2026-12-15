@@ -23,11 +23,7 @@ export const usePasswordInput = (props?: MaybeAccessor<UsePasswordInputProps>): 
     ids: {
       input: field?.().ids.control,
     },
-    disabled: field?.().disabled,
-    readOnly: field?.().readOnly,
-    required: field?.().required,
     field: field?.(),
-    invalid: field?.().invalid,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),
