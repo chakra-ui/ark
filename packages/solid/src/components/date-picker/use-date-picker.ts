@@ -10,7 +10,7 @@ export interface UseDatePickerProps extends Optional<
   Omit<datePicker.Props, 'dir' | 'field' | 'getRootNode' | 'parentId'>,
   'id'
 > {}
-export interface UseDatePickerReturn extends Accessor<datePicker.Api<PropTypes>> {}
+export interface UseDatePickerReturn extends Accessor<datePicker.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDatePicker = (props?: MaybeAccessor<UseDatePickerProps>): UseDatePickerReturn => {
   const id = createUniqueId()
@@ -28,5 +28,5 @@ export const useDatePicker = (props?: MaybeAccessor<UseDatePickerProps>): UseDat
   }))
 
   const service = useMachine(datePicker.machine, machineProps)
-  return createMemo(() => datePicker.connect(service, normalizeProps))
+  return createMemo(() => ({ ...datePicker.connect(service, normalizeProps), id: service.scope.id }))
 }

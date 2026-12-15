@@ -1,4 +1,5 @@
 import type { JSX } from '@solidjs/web'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { PresenceProvider, splitPresenceProps, usePresence, type UsePresenceProps } from '../presence/index.tsx'
 import type { UseDrawerReturn } from './use-drawer.ts'
 import { DrawerProvider } from './use-drawer-context.ts'
@@ -20,10 +21,12 @@ export const DrawerRootProvider = (props: DrawerRootProviderProps) => {
   const presence = usePresence(mergeProps(() => ({ present: drawerProps.value().open }), presenceProps))
 
   return (
-    <DrawerProvider value={drawerProps.value}>
-      <RenderStrategyProvider value={renderStrategyProps}>
-        <PresenceProvider value={presence}>{drawerProps.children}</PresenceProvider>
-      </RenderStrategyProvider>
-    </DrawerProvider>
+    <PopupParentProvider value={drawerProps.value().id}>
+      <DrawerProvider value={drawerProps.value}>
+        <RenderStrategyProvider value={renderStrategyProps}>
+          <PresenceProvider value={presence}>{drawerProps.children}</PresenceProvider>
+        </RenderStrategyProvider>
+      </DrawerProvider>
+    </PopupParentProvider>
   )
 }

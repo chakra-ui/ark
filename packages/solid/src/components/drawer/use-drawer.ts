@@ -13,7 +13,7 @@ export interface UseDrawerProps extends Optional<
 > {
   defaultSnapPoint?: drawer.SnapPoint | undefined
 }
-export interface UseDrawerReturn extends Accessor<drawer.Api<PropTypes>> {}
+export interface UseDrawerReturn extends Accessor<drawer.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDrawer = (props?: MaybeAccessor<UseDrawerProps>): UseDrawerReturn => {
   const locale = useLocaleContext()
@@ -32,5 +32,5 @@ export const useDrawer = (props?: MaybeAccessor<UseDrawerProps>): UseDrawerRetur
   }))
 
   const service = useMachine(drawer.machine, machineProps)
-  return createMemo(() => drawer.connect(service, normalizeProps))
+  return createMemo(() => ({ ...drawer.connect(service, normalizeProps), id: service.scope.id }))
 }

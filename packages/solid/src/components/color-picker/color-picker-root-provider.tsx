@@ -1,5 +1,6 @@
 import type { RootState } from '@zag-js/color-picker'
 import { mergeProps } from '@zag-js/solid'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.tsx'
@@ -23,10 +24,12 @@ export const ColorPickerRootProvider = (props: ColorPickerRootProviderProps) => 
   const mergedProps = mergeProps(() => colorPicker().getRootProps(), localProps)
 
   return (
-    <ColorPickerProvider value={colorPicker}>
-      <PresenceProvider value={apiPresence}>
-        <ark.div {...mergedProps} state={colorPicker().getRootState()} />
-      </PresenceProvider>
-    </ColorPickerProvider>
+    <PopupParentProvider value={colorPicker().id}>
+      <ColorPickerProvider value={colorPicker}>
+        <PresenceProvider value={apiPresence}>
+          <ark.div {...mergedProps} state={colorPicker().getRootState()} />
+        </PresenceProvider>
+      </ColorPickerProvider>
+    </PopupParentProvider>
   )
 }

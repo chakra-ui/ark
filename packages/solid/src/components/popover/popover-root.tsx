@@ -1,6 +1,5 @@
 import { mergeProps } from '@zag-js/solid'
 import type { JSX } from '@solidjs/web'
-import { createUniqueId } from 'solid-js'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.tsx'
@@ -31,12 +30,11 @@ export const PopoverRoot = (props: PopoverRootProps) => {
     'translations',
     'triggerValue',
   ])
-  const id = createUniqueId()
-  const api = usePopover(() => ({ ...usePopoverProps, id: usePopoverProps.id ?? id }))
+  const api = usePopover(usePopoverProps)
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
 
   return (
-    <PopupParentProvider value={usePopoverProps.id ?? id}>
+    <PopupParentProvider value={api().id}>
       <PopoverProvider value={api}>
         <PresenceProvider value={apiPresence}>{localProps.children}</PresenceProvider>
       </PopoverProvider>

@@ -1,6 +1,5 @@
 import { mergeProps } from '@zag-js/solid'
 import type { JSX } from '@solidjs/web'
-import { createUniqueId } from 'solid-js'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.tsx'
 import { useDrawer, type UseDrawerProps } from './use-drawer.ts'
 import { DrawerProvider } from './use-drawer-context.ts'
@@ -43,12 +42,11 @@ export const DrawerRoot = (props: DrawerRootProps) => {
     'translations',
     'triggerValue',
   ])
-  const id = createUniqueId()
-  const drawer = useDrawer(() => ({ ...useDrawerProps, id: useDrawerProps.id ?? id }))
+  const drawer = useDrawer(useDrawerProps)
   const presence = usePresence(mergeProps(presenceProps, () => ({ present: drawer().open })))
 
   return (
-    <PopupParentProvider value={useDrawerProps.id ?? id}>
+    <PopupParentProvider value={drawer().id}>
       <DrawerProvider value={drawer}>
         <RenderStrategyProvider value={renderStrategyProps}>
           <PresenceProvider value={presence}>{localProps.children}</PresenceProvider>

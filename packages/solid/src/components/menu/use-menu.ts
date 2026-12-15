@@ -15,6 +15,10 @@ export interface UseMenuProps extends Optional<
 export interface UseMenuReturn {
   api: Accessor<menu.Api<PropTypes>>
   service: menu.Service
+  /**
+   * The id of the menu's machine, passed to nested popups as their parent.
+   */
+  id: string | undefined
 }
 
 export const useMenu = (props?: MaybeAccessor<UseMenuProps>): UseMenuReturn => {
@@ -41,5 +45,6 @@ export const useMenu = (props?: MaybeAccessor<UseMenuProps>): UseMenuReturn => {
   return {
     api,
     service,
+    id: service.scope.id,
   }
 }

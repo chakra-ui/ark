@@ -11,7 +11,7 @@ export interface UseColorPickerProps extends Optional<
   Omit<colorPicker.Props, 'dir' | 'field' | 'getRootNode' | 'parentId'>,
   'id'
 > {}
-export interface UseColorPickerReturn extends Accessor<colorPicker.Api<PropTypes>> {}
+export interface UseColorPickerReturn extends Accessor<colorPicker.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useColorPicker = (props?: MaybeAccessor<UseColorPickerProps>): UseColorPickerReturn => {
   const id = createUniqueId()
@@ -34,5 +34,5 @@ export const useColorPicker = (props?: MaybeAccessor<UseColorPickerProps>): UseC
   }))
 
   const service = useMachine(colorPicker.machine, machineProps)
-  return createMemo(() => colorPicker.connect(service, normalizeProps))
+  return createMemo(() => ({ ...colorPicker.connect(service, normalizeProps), id: service.scope.id }))
 }

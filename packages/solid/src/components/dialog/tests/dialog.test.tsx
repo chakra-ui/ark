@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { createSignal } from 'solid-js'
 import { ComponentUnderTest } from './basic.tsx'
-import { ComponentUnderTest as NestedInPopover } from './nested-in-popover.tsx'
+import { ComponentUnderTest as NestedInPopover, WithRootProvider } from './nested-in-popover.tsx'
 
 describe('Dialog', () => {
   it('should show dialog content when opened', async () => {
@@ -44,6 +44,19 @@ describe('Dialog', () => {
     const onDialogOpenChange = vi.fn()
     const [popoverOpen, setPopoverOpen] = createSignal(true)
     render(() => <NestedInPopover popoverOpen={popoverOpen} onDialogOpenChange={onDialogOpenChange} />)
+    expect(await screen.findByRole('dialog', { name: 'Nested dialog' })).toBeVisible()
+
+    setPopoverOpen(false)
+
+    await waitFor(() =>
+      expect(onDialogOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
+    )
+  })
+
+  it('should close with a parent popover rendered by RootProvider', async () => {
+    const onDialogOpenChange = vi.fn()
+    const [popoverOpen, setPopoverOpen] = createSignal(true)
+    render(() => <WithRootProvider popoverOpen={popoverOpen} onDialogOpenChange={onDialogOpenChange} />)
     expect(await screen.findByRole('dialog', { name: 'Nested dialog' })).toBeVisible()
 
     setPopoverOpen(false)

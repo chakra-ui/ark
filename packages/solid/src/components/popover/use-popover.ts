@@ -7,7 +7,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 
 export interface UsePopoverProps extends Optional<Omit<popover.Props, 'dir' | 'getRootNode' | 'parentId'>, 'id'> {}
-export interface UsePopoverReturn extends Accessor<popover.Api<PropTypes>> {}
+export interface UsePopoverReturn extends Accessor<popover.Api<PropTypes> & { id: string | undefined }> {}
 
 export const usePopover = (props?: MaybeAccessor<UsePopoverProps>): UsePopoverReturn => {
   const id = createUniqueId()
@@ -24,5 +24,5 @@ export const usePopover = (props?: MaybeAccessor<UsePopoverProps>): UsePopoverRe
   }))
 
   const service = useMachine(popover.machine, machineProps)
-  return createMemo(() => popover.connect(service, normalizeProps))
+  return createMemo(() => ({ ...popover.connect(service, normalizeProps), id: service.scope.id }))
 }

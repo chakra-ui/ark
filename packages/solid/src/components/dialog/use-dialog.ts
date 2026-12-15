@@ -7,7 +7,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 
 export interface UseDialogProps extends Optional<Omit<dialog.Props, 'dir' | 'getRootNode' | 'parentId'>, 'id'> {}
-export interface UseDialogReturn extends Accessor<dialog.Api<PropTypes>> {}
+export interface UseDialogReturn extends Accessor<dialog.Api<PropTypes> & { id: string | undefined }> {}
 
 export const useDialog = (props?: MaybeAccessor<UseDialogProps>): UseDialogReturn => {
   const id = createUniqueId()
@@ -24,5 +24,5 @@ export const useDialog = (props?: MaybeAccessor<UseDialogProps>): UseDialogRetur
   }))
 
   const service = useMachine(dialog.machine, machineProps)
-  return createMemo(() => dialog.connect(service, normalizeProps))
+  return createMemo(() => ({ ...dialog.connect(service, normalizeProps), id: service.scope.id }))
 }
