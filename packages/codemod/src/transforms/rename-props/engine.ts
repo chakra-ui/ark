@@ -3,6 +3,7 @@ import type { JsxOpeningElement, JsxSelfClosingElement } from 'ts-morph'
 import type { TransformOptions, TransformResult } from '../../types.ts'
 import { arkLocalNames, getJsxBaseName, jsxTagArkOrigins } from '../../utils/ark-imports.ts'
 import { createTransformSourceFile } from '../../utils/ts-project.ts'
+import { literalOf } from './literal.ts'
 
 type JsxOpening = JsxOpeningElement | JsxSelfClosingElement
 
@@ -14,6 +15,8 @@ export interface PropRule {
   removes?: string[]
   ensure?: { name: string; value: string }[]
   require?: { name: string; from?: string; message: string }[]
+  replaces?: { from: string; to: string; values: Record<string, string | null>; message: string }[]
+  manual?: { name: string; message: string }[]
   renamePart?: string
 }
 
@@ -108,6 +111,25 @@ function applyRule(opening: JsxOpening, rule: PropRule, skipped: string[]): numb
       continue
     }
     skipped.push(`${where}: ${message}`)
+  }
+
+  for (const { from, to, values, message } of rule.replaces ?? []) {
+    const attr = getAttr(opening, from)
+    if (!attr) continue
+    const key = literalOf(attr.getInitializer()?.getText())
+    const next = values[key]
+    if (to === from && next != null && literalOf(next) === key) continue
+    if (next === undefined) {
+      skipped.push(`${where}: ${message}`)
+      continue
+    }
+    if (next === null) attr.remove()
+    else attr.replaceWithText(`${to}=${next}`)
+    changed++
+  }
+
+  for (const { name, message } of rule.manual ?? []) {
+    if (getAttr(opening, name)) skipped.push(`${where}: ${message}`)
   }
 
   if (rule.renamePart) {

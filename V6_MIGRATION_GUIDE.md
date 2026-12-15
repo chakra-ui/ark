@@ -67,25 +67,32 @@ with the `--cross-file` flag.
 
 Beyond `as-child-to-render`, prop renames ship for every framework — `react/*`, `solid/*`, `svelte/*`, and `vue/*`:
 
-| Transform                         | What it does                                                                             |
-| --------------------------------- | ---------------------------------------------------------------------------------------- |
-| `as-child-to-render`              | Lift the `asChild` child into a `render` prop                                            |
-| `carousel-props`                  | `slideCount` → `count`, `autoplay` → `autoPlay`                                          |
-| `floating-panel-placement`        | `resizeTriggerAxes` → `resizeTriggerPlacements`, `axis` → `placement`                    |
-| `image-cropper-placement`         | `handles` → `placements`, `position` → `placement`                                       |
-| `tabs-virtual-focus`              | `composite` → `virtualFocus` (value inverted)                                            |
-| `popover-portalled`               | removes the `portalled` prop                                                             |
-| `tags-input-editable`             | adds `editable` to keep the old default                                                  |
-| `pin-input-count`                 | `length` → `count`, or flags a missing `count`                                           |
-| `field-indicator`                 | `Field.RequiredIndicator` → `Field.Indicator type="required"`                            |
-| `date-picker-unavailable`         | `isDateUnavailable` → `unavailable`, `outsideDaySelectable` → `allowOutsideDaySelection` |
-| `floating-panel-default-position` | `getAnchorPosition` → `defaultPosition`                                                  |
-| `image-cropper-default-crop`      | `initialCrop` → `defaultCrop`                                                            |
-| `pin-input-validation-type`       | `type` → `validationType`                                                                |
-| `tags-input-normalize-value`      | `sanitizeValue` → `normalizeValue`                                                       |
-| `item-remove-trigger`             | `FileUpload.ItemDeleteTrigger` and `TagsInput.ItemDeleteTrigger` → `ItemRemoveTrigger`   |
-| `carousel-viewport`               | `Carousel.ItemGroup` → `Carousel.Viewport`                                               |
-| `css/data-attributes`             | merge scope/part selectors, rename the attributes zag v2 changed                         |
+| Transform                         | What it does                                                                                             |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `as-child-to-render`              | Lift the `asChild` child into a `render` prop                                                            |
+| `carousel-props`                  | `slideCount` → `count`, `autoplay` → `autoPlay`                                                          |
+| `floating-panel-placement`        | `resizeTriggerAxes` → `resizeTriggerPlacements`, `axis` → `placement`                                    |
+| `image-cropper-placement`         | `handles` → `placements`, `position` → `placement`                                                       |
+| `tabs-virtual-focus`              | `composite` → `virtualFocus` (value inverted)                                                            |
+| `popover-portalled`               | removes the `portalled` prop                                                                             |
+| `tags-input-editable`             | adds `editable` to keep the old default                                                                  |
+| `pin-input-count`                 | `length` → `count`, or flags a missing `count`                                                           |
+| `field-indicator`                 | `Field.RequiredIndicator` → `Field.Indicator type="required"`                                            |
+| `date-picker-unavailable`         | `isDateUnavailable` → `unavailable`, `outsideDaySelectable` → `allowOutsideDaySelection`                 |
+| `floating-panel-default-position` | `getAnchorPosition` → `defaultPosition`                                                                  |
+| `image-cropper-default-crop`      | `initialCrop` → `defaultCrop`                                                                            |
+| `pin-input-validation-type`       | `type` → `validationType`                                                                                |
+| `tags-input-normalize-value`      | `sanitizeValue` → `normalizeValue`                                                                       |
+| `item-remove-trigger`             | `FileUpload.ItemDeleteTrigger` and `TagsInput.ItemDeleteTrigger` → `ItemRemoveTrigger`                   |
+| `carousel-viewport`               | `Carousel.ItemGroup` → `Carousel.Viewport`                                                               |
+| `final-focus`                     | `restoreFocus={false}` → `finalFocusEl={false}`, Popover `autoFocus={false}` → `initialFocusEl={false}`  |
+| `rating-group-step`               | `RatingGroup` `allowHalf` → `step={0.5}`                                                                 |
+| `editable-activation-mode`        | `Editable` `activationMode="none"` → `"manual"`, flags `"focus"`                                         |
+| `file-upload-page-drop`           | `FileUpload` `preventDocumentDrop={false}` → `pageDropBehavior="allow"`                                  |
+| `combobox-auto-highlight`         | `Combobox` `inputBehavior="autohighlight"` → `autoHighlight`, flags autocomplete                         |
+| `virtualizer-measure`             | removes `measure` from the virtualizer items and rows                                                    |
+| `manual-props`                    | changes nothing; lists each removed prop that needs a hand rewrite (`dismissable`, `modal`, Editable, …) |
+| `css/data-attributes`             | merge scope/part selectors, rename the attributes zag v2 changed                                         |
 
 The rest is left to do by hand because it reshapes markup, values, or styles, not just props: the `popover` `Portal`
 wrapper, the `Combobox`/`Listbox`/`Select` `Content` → `Content` + `List` split, `Steps` moving to `items`, the numeric
@@ -389,31 +396,31 @@ import { dialogAnatomy } from '@ark-ui/react/anatomy'
 
 These come from zag v2 and apply to every framework. Most have a codemod (see [above](#automated-migration)).
 
-| Component        | v5                                                           | v6                                                             |
-| ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------- |
-| Combobox, Select | `composite`                                                  | `popupType`                                                    |
-| Tabs             | `composite`                                                  | removed, `virtualFocus` added                                  |
-| Carousel         | `autoplay`                                                   | `autoPlay`                                                     |
-| Carousel         | `padding`, `slideCount`                                      | removed, `count` added; set `padding` on the viewport in CSS   |
-| Carousel         | `ItemGroup`                                                  | `Viewport`                                                     |
-| FloatingPanel    | `axis`                                                       | `placement`                                                    |
-| FloatingPanel    | `resizeTriggerAxes`                                          | `resizeTriggerPlacements`                                      |
-| FloatingPanel    | `ResizeTriggerAxis`                                          | `HandlePosition`                                               |
-| ImageCropper     | `position`                                                   | `placement`                                                    |
-| ImageCropper     | `handles`                                                    | `placements`                                                   |
-| Popover          | `portalled`                                                  | removed                                                        |
-| PinInput         | `length`                                                     | `count` (now required)                                         |
-| PinInput         | `sanitizeValue`                                              | `normalizeValue`                                               |
-| PinInput         | `blurOnComplete`, `selectOnFocus`                            | removed; blur in `onValueComplete`                             |
-| Accordion        | `loopFocus`                                                  | removed; triggers are reached with `Tab`                       |
-| Accordion        | `collapsible` default                                        | `true`                                                         |
-| Combobox         | `disableLayer`                                               | `inline`                                                       |
-| Menu             | `composite`                                                  | `popupType`                                                    |
-| Slider           | `aria-label`, `aria-labelledby` arrays                       | `getAriaLabel`, `getAriaLabelledBy`                            |
-| Toc              | `multiple` default                                           | `false`                                                        |
-| Tour             | `"prev"` action                                              | `"previous"`                                                   |
-| Steps            | see [Steps](#steps-takes-items-and-addresses-steps-by-value) |                                                                |
-| NumberInput      | see [NumberInput](#numberinput-value-is-a-number)            |                                                                |
+| Component        | v5                                                           | v6                                                           |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Combobox, Select | `composite`                                                  | `popupType`                                                  |
+| Tabs             | `composite`                                                  | removed, `virtualFocus` added                                |
+| Carousel         | `autoplay`                                                   | `autoPlay`                                                   |
+| Carousel         | `padding`, `slideCount`                                      | removed, `count` added; set `padding` on the viewport in CSS |
+| Carousel         | `ItemGroup`                                                  | `Viewport`                                                   |
+| FloatingPanel    | `axis`                                                       | `placement`                                                  |
+| FloatingPanel    | `resizeTriggerAxes`                                          | `resizeTriggerPlacements`                                    |
+| FloatingPanel    | `ResizeTriggerAxis`                                          | `HandlePosition`                                             |
+| ImageCropper     | `position`                                                   | `placement`                                                  |
+| ImageCropper     | `handles`                                                    | `placements`                                                 |
+| Popover          | `portalled`                                                  | removed                                                      |
+| PinInput         | `length`                                                     | `count` (now required)                                       |
+| PinInput         | `sanitizeValue`                                              | `normalizeValue`                                             |
+| PinInput         | `blurOnComplete`, `selectOnFocus`                            | removed; blur in `onValueComplete`                           |
+| Accordion        | `loopFocus`                                                  | removed; triggers are reached with `Tab`                     |
+| Accordion        | `collapsible` default                                        | `true`                                                       |
+| Combobox         | `disableLayer`                                               | `inline`                                                     |
+| Menu             | `composite`                                                  | `popupType`                                                  |
+| Slider           | `aria-label`, `aria-labelledby` arrays                       | `getAriaLabel`, `getAriaLabelledBy`                          |
+| Toc              | `multiple` default                                           | `false`                                                      |
+| Tour             | `"prev"` action                                              | `"previous"`                                                 |
+| Steps            | see [Steps](#steps-takes-items-and-addresses-steps-by-value) |                                                              |
+| NumberInput      | see [NumberInput](#numberinput-value-is-a-number)            |                                                              |
 
 Context and hook APIs spell out "previous": `getPreviousTriggerProps()`, `goToPreviousPage()`,
 `translations.previousTriggerLabel`, `goToPreviousStep()`, `hasPreviousStep`, `selectPrevious()` and `scrollPrevious()`.

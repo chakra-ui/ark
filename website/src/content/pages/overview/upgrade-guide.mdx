@@ -29,24 +29,31 @@ npx @ark-ui/codemod react/as-child-to-render "src/**/*.tsx" --dry
 
 Each transform exists for `react/*`, `solid/*`, `svelte/*` and `vue/*`:
 
-| Transform                         | Change                                                                                   |
-| --------------------------------- | ---------------------------------------------------------------------------------------- |
-| `as-child-to-render`              | `asChild` → `render` (optional)                                                          |
-| `carousel-props`                  | `slideCount` → `count`, `autoplay` → `autoPlay`                                          |
-| `floating-panel-placement`        | `resizeTriggerAxes` → `resizeTriggerPlacements`, `axis` → `placement`                    |
-| `image-cropper-placement`         | `handles` → `placements`, `position` → `placement`                                       |
-| `tabs-virtual-focus`              | `composite` → `virtualFocus` (value inverted)                                            |
-| `popover-portalled`               | removes `portalled`                                                                      |
-| `tags-input-editable`             | adds `editable` to keep the old default                                                  |
-| `pin-input-count`                 | `length` → `count`, or flags a missing `count`                                           |
-| `field-indicator`                 | `Field.RequiredIndicator` → `Field.Indicator type="required"`                            |
-| `date-picker-unavailable`         | `isDateUnavailable` → `unavailable`, `outsideDaySelectable` → `allowOutsideDaySelection` |
-| `floating-panel-default-position` | `getAnchorPosition` → `defaultPosition`                                                  |
-| `image-cropper-default-crop`      | `initialCrop` → `defaultCrop`                                                            |
-| `pin-input-validation-type`       | `type` → `validationType`                                                                |
-| `tags-input-normalize-value`      | `sanitizeValue` → `normalizeValue`                                                       |
-| `item-remove-trigger`             | `FileUpload.ItemDeleteTrigger` and `TagsInput.ItemDeleteTrigger` → `ItemRemoveTrigger`   |
-| `carousel-viewport`               | `Carousel.ItemGroup` → `Carousel.Viewport`                                               |
+| Transform                         | Change                                                                                                   |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `as-child-to-render`              | `asChild` → `render` (optional)                                                                          |
+| `carousel-props`                  | `slideCount` → `count`, `autoplay` → `autoPlay`                                                          |
+| `floating-panel-placement`        | `resizeTriggerAxes` → `resizeTriggerPlacements`, `axis` → `placement`                                    |
+| `image-cropper-placement`         | `handles` → `placements`, `position` → `placement`                                                       |
+| `tabs-virtual-focus`              | `composite` → `virtualFocus` (value inverted)                                                            |
+| `popover-portalled`               | removes `portalled`                                                                                      |
+| `tags-input-editable`             | adds `editable` to keep the old default                                                                  |
+| `pin-input-count`                 | `length` → `count`, or flags a missing `count`                                                           |
+| `field-indicator`                 | `Field.RequiredIndicator` → `Field.Indicator type="required"`                                            |
+| `date-picker-unavailable`         | `isDateUnavailable` → `unavailable`, `outsideDaySelectable` → `allowOutsideDaySelection`                 |
+| `floating-panel-default-position` | `getAnchorPosition` → `defaultPosition`                                                                  |
+| `image-cropper-default-crop`      | `initialCrop` → `defaultCrop`                                                                            |
+| `pin-input-validation-type`       | `type` → `validationType`                                                                                |
+| `tags-input-normalize-value`      | `sanitizeValue` → `normalizeValue`                                                                       |
+| `item-remove-trigger`             | `FileUpload.ItemDeleteTrigger` and `TagsInput.ItemDeleteTrigger` → `ItemRemoveTrigger`                   |
+| `carousel-viewport`               | `Carousel.ItemGroup` → `Carousel.Viewport`                                                               |
+| `final-focus`                     | `restoreFocus={false}` → `finalFocusEl={false}`, Popover `autoFocus={false}` → `initialFocusEl={false}`  |
+| `rating-group-step`               | `RatingGroup` `allowHalf` → `step={0.5}`                                                                 |
+| `editable-activation-mode`        | `Editable` `activationMode="none"` → `"manual"`, flags `"focus"`                                         |
+| `file-upload-page-drop`           | `FileUpload` `preventDocumentDrop={false}` → `pageDropBehavior="allow"`                                  |
+| `combobox-auto-highlight`         | `Combobox` `inputBehavior="autohighlight"` → `autoHighlight`, flags autocomplete                         |
+| `virtualizer-measure`             | removes `measure` from the virtualizer items and rows                                                    |
+| `manual-props`                    | changes nothing; lists each removed prop that needs a hand rewrite (`dismissable`, `modal`, Editable, …) |
 
 Stylesheets and selectors have their own transform:
 
