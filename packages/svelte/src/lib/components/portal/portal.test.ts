@@ -3,6 +3,7 @@ import { flushSync, tick } from 'svelte'
 import { describe, expect, it } from 'vitest'
 import PortalContainerFixture from './tests/portal-container-fixture.svelte'
 import PortalFixture from './tests/portal-fixture.svelte'
+import PortalOwnerFixture from './tests/portal-owner-fixture.svelte'
 import PortalShadowRootFixture from './tests/portal-shadow-root-fixture.svelte'
 
 describe('Portal', () => {
@@ -21,6 +22,14 @@ describe('Portal', () => {
   it('should not mount children when unmounted before the deferred mount resolves', async () => {
     const { unmount } = render(PortalFixture)
     unmount()
+    await tick()
+    await tick()
+    flushSync()
+    expect(screen.queryByTestId('portal-content')).not.toBeInTheDocument()
+  })
+
+  it('should not re-render children after their owner is removed in the same update', async () => {
+    render(PortalOwnerFixture)
     await tick()
     await tick()
     flushSync()
