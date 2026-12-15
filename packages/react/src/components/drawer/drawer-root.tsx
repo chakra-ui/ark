@@ -1,7 +1,7 @@
 'use client'
 
 import { mergeProps } from '@zag-js/react'
-import { type ReactNode, useId } from 'react'
+import type { ReactNode } from 'react'
 import { RenderStrategyPropsProvider, splitRenderStrategyProps } from '../../utils/render-strategy.ts'
 import type { UsePresenceProps } from '../presence/index.ts'
 import { PopupParentProvider } from '../../utils/popup-parent.ts'
@@ -18,12 +18,11 @@ export interface DrawerRootProps extends DrawerRootBaseProps {
 export const DrawerRoot = (props: DrawerRootProps) => {
   const [presenceProps, { children, ...localProps }] = splitPresenceProps(props)
   const [renderStrategyProps] = splitRenderStrategyProps(presenceProps)
-  const id = useId()
-  const drawer = useDrawer({ ...localProps, id: localProps.id ?? id })
+  const drawer = useDrawer(localProps)
   const presence = usePresence(mergeProps({ present: drawer.open }, presenceProps))
 
   return (
-    <PopupParentProvider value={localProps.id ?? id}>
+    <PopupParentProvider value={drawer.id}>
       <DrawerProvider value={drawer}>
         <RenderStrategyPropsProvider value={renderStrategyProps}>
           <PresenceProvider value={presence}>{children}</PresenceProvider>

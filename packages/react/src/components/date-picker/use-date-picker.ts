@@ -12,7 +12,12 @@ export interface UseDatePickerProps extends Optional<
   'id'
 > {}
 
-export interface UseDatePickerReturn extends datePicker.Api<PropTypes> {}
+export interface UseDatePickerReturn extends datePicker.Api<PropTypes> {
+  /**
+   * The id of the popup's machine, passed to nested popups as their parent.
+   */
+  id: string | undefined
+}
 
 export const useDatePicker = (props?: UseDatePickerProps): UseDatePickerReturn => {
   const id = useId()
@@ -30,5 +35,5 @@ export const useDatePicker = (props?: UseDatePickerProps): UseDatePickerReturn =
   }
 
   const service = useMachine(datePicker.machine, machineProps)
-  return datePicker.connect(service, normalizeProps)
+  return { ...datePicker.connect(service, normalizeProps), id: service.scope.id }
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { mergeProps } from '@zag-js/react'
-import { forwardRef, useId } from 'react'
+import { forwardRef } from 'react'
 import type { Assign } from '../../types.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
@@ -50,13 +50,12 @@ export const ColorPickerRoot = forwardRef<HTMLDivElement, ColorPickerRootProps>(
     'translations',
     'value',
   ])
-  const id = useId()
-  const colorPicker = useColorPicker({ ...useColorPickerProps, id: useColorPickerProps.id ?? id })
+  const colorPicker = useColorPicker(useColorPickerProps)
   const presence = usePresence(mergeProps({ present: colorPicker.open }, presenceProps))
   const mergedProps = mergeProps(colorPicker.getRootProps(), localProps)
 
   return (
-    <PopupParentProvider value={useColorPickerProps.id ?? id}>
+    <PopupParentProvider value={colorPicker.id}>
       <ColorPickerProvider value={colorPicker}>
         <PresenceProvider value={presence}>
           <ark.div {...mergedProps} ref={ref} state={colorPicker.getRootState()} />

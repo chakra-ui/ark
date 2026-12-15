@@ -1,7 +1,7 @@
 'use client'
 
 import { mergeProps } from '@zag-js/react'
-import { forwardRef, useId } from 'react'
+import { forwardRef } from 'react'
 import type { Assign } from '../../types.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
@@ -70,13 +70,12 @@ export const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerRootProps>((p
     'showWeekNumbers',
     'maxSelectedDates',
   ])
-  const id = useId()
-  const datePicker = useDatePicker({ ...useDatePickerProps, id: useDatePickerProps.id ?? id })
+  const datePicker = useDatePicker(useDatePickerProps)
   const presence = usePresence(mergeProps({ present: datePicker.open }, presenceProps))
   const mergedProps = mergeProps(datePicker.getRootProps(), localProps)
 
   return (
-    <PopupParentProvider value={useDatePickerProps.id ?? id}>
+    <PopupParentProvider value={datePicker.id}>
       <DatePickerProvider value={datePicker}>
         <PresenceProvider value={presence}>
           <ark.div {...mergedProps} ref={ref} state={datePicker.getRootState()} />

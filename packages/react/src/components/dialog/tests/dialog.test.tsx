@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest } from './basic.tsx'
-import { ComponentUnderTest as NestedInPopover } from './nested-in-popover.tsx'
+import { ComponentUnderTest as NestedInPopover, WithRootProvider } from './nested-in-popover.tsx'
 
 const user = userEvent.setup({ pointerEventsCheck: 0 })
 
@@ -107,6 +107,18 @@ describe('Dialog', () => {
     expect(await screen.findByRole('dialog', { name: 'Nested dialog' })).toBeVisible()
 
     rerender(<NestedInPopover popoverOpen={false} onDialogOpenChange={onDialogOpenChange} />)
+
+    await waitFor(() =>
+      expect(onDialogOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
+    )
+  })
+
+  it('should close with a parent popover rendered by RootProvider', async () => {
+    const onDialogOpenChange = vi.fn()
+    const { rerender } = render(<WithRootProvider popoverOpen onDialogOpenChange={onDialogOpenChange} />)
+    expect(await screen.findByRole('dialog', { name: 'Nested dialog' })).toBeVisible()
+
+    rerender(<WithRootProvider popoverOpen={false} onDialogOpenChange={onDialogOpenChange} />)
 
     await waitFor(() =>
       expect(onDialogOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),

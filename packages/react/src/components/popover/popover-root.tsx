@@ -1,7 +1,7 @@
 'use client'
 
 import { mergeProps } from '@zag-js/react'
-import { type ReactNode, useId } from 'react'
+import type { ReactNode } from 'react'
 import type { UsePresenceProps } from '../presence/index.ts'
 import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
@@ -16,12 +16,11 @@ export interface PopoverRootProps extends PopoverRootBaseProps {
 
 export const PopoverRoot = (props: PopoverRootProps) => {
   const [presenceProps, { children, ...localProps }] = splitPresenceProps(props)
-  const id = useId()
-  const popover = usePopover({ ...localProps, id: localProps.id ?? id })
+  const popover = usePopover(localProps)
   const presence = usePresence(mergeProps({ present: popover.open }, presenceProps))
 
   return (
-    <PopupParentProvider value={localProps.id ?? id}>
+    <PopupParentProvider value={popover.id}>
       <PopoverProvider value={popover}>
         <PresenceProvider value={presence}>{children}</PresenceProvider>
       </PopoverProvider>

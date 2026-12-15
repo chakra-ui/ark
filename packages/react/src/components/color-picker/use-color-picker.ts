@@ -13,7 +13,12 @@ export interface UseColorPickerProps extends Optional<
   'id'
 > {}
 
-export interface UseColorPickerReturn extends colorPicker.Api<PropTypes> {}
+export interface UseColorPickerReturn extends colorPicker.Api<PropTypes> {
+  /**
+   * The id of the popup's machine, passed to nested popups as their parent.
+   */
+  id: string | undefined
+}
 
 export const useColorPicker = (props?: UseColorPickerProps): UseColorPickerReturn => {
   const id = useId()
@@ -36,5 +41,5 @@ export const useColorPicker = (props?: UseColorPickerProps): UseColorPickerRetur
   }
 
   const service = useMachine(colorPicker.machine, machineProps)
-  return colorPicker.connect(service, normalizeProps)
+  return { ...colorPicker.connect(service, normalizeProps), id: service.scope.id }
 }

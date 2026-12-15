@@ -14,6 +14,10 @@ export interface UseMenuProps extends Optional<
   'id'
 > {}
 export interface UseMenuReturn {
+  /**
+   * The id of the popup's machine, passed to nested popups as their parent.
+   */
+  id: string | undefined
   api: menu.Api<PropTypes>
   service: menu.Service
 }
@@ -38,5 +42,5 @@ export const useMenu = (props?: UseMenuProps): UseMenuReturn => {
   const service = useMachine(menu.machine, machineProps)
   const api = menu.connect(service, normalizeProps)
 
-  return { api, service }
+  return { api, service, id: service.scope.id }
 }

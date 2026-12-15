@@ -9,7 +9,12 @@ import type { Optional } from '../../types.ts'
 
 export interface UsePopoverProps extends Optional<Omit<popover.Props, 'dir' | 'getRootNode' | 'parentId'>, 'id'> {}
 
-export interface UsePopoverReturn extends popover.Api<PropTypes> {}
+export interface UsePopoverReturn extends popover.Api<PropTypes> {
+  /**
+   * The id of the popup's machine, passed to nested popups as their parent.
+   */
+  id: string | undefined
+}
 
 export const usePopover = (props?: UsePopoverProps): UsePopoverReturn => {
   const id = useId()
@@ -26,5 +31,5 @@ export const usePopover = (props?: UsePopoverProps): UsePopoverReturn => {
   }
 
   const service = useMachine(popover.machine, machineProps)
-  return popover.connect(service, normalizeProps)
+  return { ...popover.connect(service, normalizeProps), id: service.scope.id }
 }

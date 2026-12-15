@@ -14,7 +14,12 @@ export interface UseDrawerProps extends Optional<
 > {
   defaultSnapPoint?: drawer.SnapPoint | undefined
 }
-export interface UseDrawerReturn extends drawer.Api<PropTypes> {}
+export interface UseDrawerReturn extends drawer.Api<PropTypes> {
+  /**
+   * The id of the popup's machine, passed to nested popups as their parent.
+   */
+  id: string | undefined
+}
 
 export const useDrawer = (props?: UseDrawerProps): UseDrawerReturn => {
   const id = useId()
@@ -33,5 +38,5 @@ export const useDrawer = (props?: UseDrawerProps): UseDrawerReturn => {
   }
 
   const service = useMachine(drawer.machine, context as any)
-  return drawer.connect(service, normalizeProps)
+  return { ...drawer.connect(service, normalizeProps), id: service.scope.id }
 }

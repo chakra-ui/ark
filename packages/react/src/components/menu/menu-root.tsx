@@ -1,7 +1,7 @@
 'use client'
 
 import { mergeProps } from '@zag-js/react'
-import { type ReactNode, useCallback, useId } from 'react'
+import { type ReactNode, useCallback } from 'react'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { useEffectOnce } from '../../utils/use-effect-once.ts'
 import { PopupParentProvider } from '../../utils/popup-parent.ts'
@@ -54,8 +54,7 @@ export const MenuRoot = (props: MenuRootProps) => {
 
   const parentApi = useMenuContext()
   const parentMachine = useMenuMachineContext()
-  const id = useId()
-  const { api, service } = useMenu({ ...useMenuProps, id: useMenuProps.id ?? id })
+  const { api, service, id } = useMenu(useMenuProps)
   const presence = usePresence(mergeProps({ present: api.open }, presenceProps))
 
   useEffectOnce(() => {
@@ -69,7 +68,7 @@ export const MenuRoot = (props: MenuRootProps) => {
   const triggerItemContext = useCallback(() => parentApi?.getTriggerItemProps(api), [api, parentApi])
 
   return (
-    <PopupParentProvider value={useMenuProps.id ?? id}>
+    <PopupParentProvider value={id}>
       <MenuTriggerItemProvider value={triggerItemContext}>
         <MenuMachineProvider value={service}>
           <MenuProvider value={api}>

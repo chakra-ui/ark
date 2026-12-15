@@ -9,7 +9,12 @@ import type { Optional } from '../../types.ts'
 
 export interface UseDialogProps extends Optional<Omit<dialog.Props, 'getRootNode' | 'dir' | 'parentId'>, 'id'> {}
 
-export interface UseDialogReturn extends dialog.Api<PropTypes> {}
+export interface UseDialogReturn extends dialog.Api<PropTypes> {
+  /**
+   * The id of the popup's machine, passed to nested popups as their parent.
+   */
+  id: string | undefined
+}
 
 export const useDialog = (props?: UseDialogProps): UseDialogReturn => {
   const id = useId()
@@ -26,5 +31,5 @@ export const useDialog = (props?: UseDialogProps): UseDialogReturn => {
   }
 
   const service = useMachine(dialog.machine, machineProps)
-  return dialog.connect(service, normalizeProps)
+  return { ...dialog.connect(service, normalizeProps), id: service.scope.id }
 }
