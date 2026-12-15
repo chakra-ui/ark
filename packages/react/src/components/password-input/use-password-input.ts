@@ -24,10 +24,6 @@ export const usePasswordInput = (props?: UsePasswordInputProps): UsePasswordInpu
     ids: {
       input: field?.ids.control,
     },
-    disabled: field?.disabled,
-    readOnly: field?.readOnly,
-    required: field?.required,
-    invalid: field?.invalid,
     dir,
     getRootNode,
     field,

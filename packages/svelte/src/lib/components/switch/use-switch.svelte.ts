@@ -23,10 +23,6 @@ export const useSwitch = (props: MaybeFunction<UseSwitchProps>) => {
         label: field?.()?.ids.label,
         hiddenInput: field?.()?.ids.control,
       },
-      disabled: field?.()?.disabled,
-      readOnly: field?.()?.readOnly,
-      invalid: field?.()?.invalid,
-      required: field?.()?.required,
       field: field?.(),
       ...resolvedProps,
     }

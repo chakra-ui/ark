@@ -28,11 +28,7 @@ export const usePasswordInput = (props: MaybeRefOrGetter<UsePasswordInputProps> 
       ids: {
         input: field?.value.ids.control,
       },
-      disabled: field?.value.disabled,
-      readOnly: field?.value.readOnly,
-      required: field?.value.required,
       field: field?.value,
-      invalid: field?.value.invalid,
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),
