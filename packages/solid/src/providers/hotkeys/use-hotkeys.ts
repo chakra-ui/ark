@@ -1,6 +1,6 @@
 import { type CommandDefinition, type HotkeyStore, type Platform, normalizeHotkey } from '@zag-js/hotkeys'
 import { isEqual, warn } from '@zag-js/utils'
-import { createEffect, createMemo, createUniqueId, onCleanup, untrack } from 'solid-js'
+import { createEffect, createMemo, createUniqueId, onSettled, untrack } from 'solid-js'
 import type { MaybeAccessor } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { type UseHotkeyStoreProps, useHotkeyStore } from './use-hotkey-store.ts'
@@ -56,9 +56,9 @@ const toRegistration = (command: UseHotkeysCommand, platform: Platform): Registr
 })
 
 export const useHotkeys = (props: MaybeAccessor<UseHotkeysProps>) => {
-  const store = useHotkeyStore({ store: runIfFn(props).store })
+  const store = useHotkeyStore({ store: untrack(() => runIfFn(props).store) })
   const platform = usePlatform()
-  const instanceId = runIfFn(props).id ?? createUniqueId()
+  const instanceId = untrack(() => runIfFn(props).id) ?? createUniqueId()
 
   const latest = createMemo(() => runIfFn(props).commands)
   const registered = new Map<string, Registration>()
@@ -108,7 +108,7 @@ export const useHotkeys = (props: MaybeAccessor<UseHotkeysProps>) => {
     },
   )
 
-  onCleanup(() => {
+  onSettled(() => () => {
     for (const id of registered.keys()) store.unregister(id)
     registered.clear()
   })
