@@ -1,5 +1,5 @@
-import { render } from '@testing-library/react'
-import { Highlight } from '../index.ts'
+import { render, renderHook } from '@testing-library/react'
+import { Highlight, useHighlight } from '../index.ts'
 
 const text = 'React is great and React is fast'
 
@@ -34,5 +34,12 @@ describe('Highlight', () => {
     expect(container.querySelector('mark')).toHaveTextContent('great')
     rerender(<Highlight text={text} query="fast" />)
     expect(container.querySelector('mark')).toHaveTextContent('fast')
+  })
+
+  it('should return the same chunks when the props are an equal inline object', () => {
+    const { result, rerender } = renderHook(() => useHighlight({ text, query: 'React' }))
+    const first = result.current
+    rerender()
+    expect(result.current).toBe(first)
   })
 })
