@@ -5,7 +5,7 @@ import { ListVirtualizer, useListVirtualizer } from '../index.ts'
 const rect = { width: 400, height: 240, top: 0, left: 0, right: 400, bottom: 240, x: 0, y: 0, toJSON: () => ({}) }
 
 const MemoizedList = () => {
-  const virtualizer = useListVirtualizer({ count: 1000, estimatedSize: () => 48 })
+  const virtualizer = useListVirtualizer({ count: 1000, itemSize: 48 })
   const items = useMemo(
     () =>
       virtualizer.getVirtualItems().map((item) => (

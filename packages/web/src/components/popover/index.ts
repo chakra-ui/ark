@@ -17,12 +17,28 @@ import type {
   PopoverTrigger,
 } from './parts.js'
 
-export type { Api as PopoverApi } from '@zag-js/popover'
+export type {
+  Api as PopoverApi,
+  DismissDetails as PopoverDismissDetails,
+  Dismissable as PopoverDismissable,
+  OpenChangeReason as PopoverOpenChangeReason,
+} from '@zag-js/popover'
+export { isDismissedFromInside } from '@zag-js/popover'
 export interface PopoverElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'translations' | 'positioning'>,
+    Pick<
+      Props,
+      | 'ids'
+      | 'translations'
+      | 'positioning'
+      | 'dismissable'
+      | 'initialFocusEl'
+      | 'finalFocusEl'
+      | 'parentId'
+      | 'persistentElements'
+    >,
     StateProperties<Props, 'open'> {}
 
 declare global {

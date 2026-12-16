@@ -21,10 +21,10 @@ export function useToggle(props: MaybeRefOrGetter<UseToggleProps>, emit?: EmitFn
       id,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localProps),
-      onPressedChange: (value) => {
-        emit?.('pressedChange', value)
-        emit?.('update:pressed', value)
-        localProps.onPressedChange?.(value)
+      onPressedChange: (details) => {
+        emit?.('pressedChange', details)
+        emit?.('update:pressed', details.pressed)
+        localProps.onPressedChange?.(details)
       },
     }
   })

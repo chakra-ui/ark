@@ -13,12 +13,11 @@
   import { MeterProvider } from './use-meter-context.ts'
   import { useMeter } from './use-meter.svelte.ts'
 
-  let { ref = $bindable(null), value = $bindable(), ...props }: MeterRootProps = $props()
+  let { ref = $bindable(null), ...props }: MeterRootProps = $props()
   const providedId = $props.id()
 
   const [useMeterProps, localProps] = $derived(
     createSplitProps<Optional<UseMeterProps, 'id'>>()(props, [
-      'defaultValue',
       'formatOptions',
       'high',
       'id',
@@ -27,7 +26,6 @@
       'low',
       'max',
       'min',
-      'onValueChange',
       'optimum',
       'orientation',
       'translations',
@@ -37,11 +35,6 @@
   const resolvedProps = $derived<UseMeterProps>({
     ...useMeterProps,
     id: useMeterProps.id ?? providedId,
-    value,
-    onValueChange(details) {
-      useMeterProps.onValueChange?.(details)
-      if (value !== undefined) value = details.value
-    },
   })
 
   const meter = useMeter(() => resolvedProps)

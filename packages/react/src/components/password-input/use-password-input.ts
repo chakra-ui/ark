@@ -7,7 +7,10 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UsePasswordInputProps extends Optional<Omit<passwordInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UsePasswordInputProps extends Optional<
+  Omit<passwordInput.Props, 'dir' | 'field' | 'getRootNode'>,
+  'id'
+> {}
 export interface UsePasswordInputReturn extends passwordInput.Api<PropTypes> {}
 
 export const usePasswordInput = (props?: UsePasswordInputProps): UsePasswordInputReturn => {
@@ -21,12 +24,9 @@ export const usePasswordInput = (props?: UsePasswordInputProps): UsePasswordInpu
     ids: {
       input: field?.ids.control,
     },
-    disabled: field?.disabled,
-    readOnly: field?.readOnly,
-    required: field?.required,
-    invalid: field?.invalid,
     dir,
     getRootNode,
+    field,
     ...props,
   }
 

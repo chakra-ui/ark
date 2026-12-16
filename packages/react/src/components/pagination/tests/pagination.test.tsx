@@ -1,5 +1,5 @@
 import { act, render, screen } from '@testing-library/react'
-import user from '@testing-library/user-event'
+import { PaginationModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest } from './basic.tsx'
 import { ComponentUnderTest as LinkComponentUnderTest } from './link.tsx'
@@ -13,41 +13,51 @@ describe('Pagination', () => {
   })
 
   it('should update page when item is clicked', async () => {
-    render(<ComponentUnderTest count={100} pageSize={10} />)
+    const { container } = render(<ComponentUnderTest count={100} pageSize={10} />)
+    const pagination = new PaginationModel({ element: container })
 
-    const pageTwoLink = screen.getByLabelText('page 2')
-    expect(pageTwoLink).not.toHaveAttribute('aria-current', 'page')
+    await pagination.dontSeeItemIsCurrent(2)
 
-    await user.click(pageTwoLink)
-    expect(pageTwoLink).toHaveAttribute('aria-current', 'page')
+    await pagination.clickItem(2)
+    await pagination.seeItemIsCurrent(2)
   })
 
   it('should update page when next button is clicked', async () => {
-    render(<ComponentUnderTest count={100} pageSize={10} />)
+    const { container } = render(<ComponentUnderTest count={100} pageSize={10} />)
+    const pagination = new PaginationModel({ element: container })
 
-    const pageOneLink = screen.getByLabelText('page 1')
-    expect(pageOneLink).toHaveAttribute('aria-current', 'page')
+    await pagination.seeItemIsCurrent(1)
 
-    const nextPageLink = screen.getByText(/next/i)
-    await user.click(nextPageLink)
+    await pagination.clickTrigger('next')
 
-    const pageTwoLink = screen.getByLabelText('page 2')
-    expect(pageTwoLink).toHaveAttribute('aria-current', 'page')
+    await pagination.seeItemIsCurrent(2)
   })
 
   it('should update page when prev button is clicked', async () => {
-    render(<ComponentUnderTest count={100} pageSize={10} />)
+    const { container } = render(<ComponentUnderTest count={100} pageSize={10} />)
+    const pagination = new PaginationModel({ element: container })
 
-    const pageTwoLink = screen.getByLabelText('page 2')
+    await pagination.clickItem(2)
+    await pagination.seeItemIsCurrent(2)
 
-    await user.click(pageTwoLink)
-    expect(pageTwoLink).toHaveAttribute('aria-current', 'page')
+    await pagination.clickTrigger('previous')
 
-    const prevPageLink = screen.getByText(/prev/i)
-    await user.click(prevPageLink)
+    await pagination.seeItemIsCurrent(1)
+  })
 
-    const pageOneLink = screen.getByLabelText('page 1')
-    expect(pageOneLink).toHaveAttribute('aria-current', 'page')
+  it('should move between pages with Enter on next and previous', async () => {
+    const { container } = render(<ComponentUnderTest count={100} pageSize={10} />)
+    const pagination = new PaginationModel({ element: container, interactionType: 'keyboard' })
+
+    await pagination.seeTriggerIsDisabled('previous')
+
+    await pagination.clickTrigger('next')
+    await pagination.seeItemIsCurrent(2)
+    await pagination.seeTriggerIsFocused('next')
+    await pagination.dontSeeTriggerIsDisabled('previous')
+
+    await pagination.clickTrigger('previous')
+    await pagination.seeItemIsCurrent(1)
   })
 
   it('should render items and triggers as buttons by default', async () => {
@@ -58,21 +68,20 @@ describe('Pagination', () => {
   })
 
   it('should render items and triggers as links when type is link', async () => {
-    render(<LinkComponentUnderTest count={100} pageSize={10} page={2} />)
+    const { container } = render(<LinkComponentUnderTest count={100} pageSize={10} page={2} />)
+    const pagination = new PaginationModel({ element: container })
 
-    const pageThree = screen.getByLabelText('page 3')
-    expect(pageThree).toHaveProperty('tagName', 'A')
-    expect(pageThree).toHaveAttribute('href', '/page/3')
+    expect(screen.getByLabelText('page 3')).toHaveProperty('tagName', 'A')
+    await pagination.seeItemHref(3, '/page/3')
 
-    for (const [label, href] of [
-      ['first page', '/page/1'],
-      ['previous page', '/page/1'],
-      ['next page', '/page/3'],
-      ['last page', '/page/10'],
-    ]) {
-      const trigger = screen.getByLabelText(label)
-      expect(trigger).toHaveProperty('tagName', 'A')
-      expect(trigger).toHaveAttribute('href', href)
+    for (const [name, label, href] of [
+      ['first', 'first page', '/page/1'],
+      ['previous', 'previous page', '/page/1'],
+      ['next', 'next page', '/page/3'],
+      ['last', 'last page', '/page/10'],
+    ] as const) {
+      expect(screen.getByLabelText(label)).toHaveProperty('tagName', 'A')
+      await pagination.seeTriggerHref(name, href)
     }
   })
 

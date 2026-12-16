@@ -13,7 +13,7 @@ export const ValueState = () => (
       <Meter.Root
         key={server.name}
         className={`${styles.Root} ${styles.Graded}`}
-        defaultValue={server.load}
+        value={server.load}
         low={50}
         high={80}
         optimum={0}

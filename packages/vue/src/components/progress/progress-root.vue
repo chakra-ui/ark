@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { HTMLAttributes } from 'vue'
 import type { PolymorphicProps } from '../factory.ts'
-import type { RootEmits, RootProps } from './progress.types.ts'
+import type { RootProps } from './progress.types.ts'
 
 export interface ProgressRootBaseProps extends RootProps, PolymorphicProps {}
 export interface ProgressRootProps
@@ -11,7 +11,6 @@ export interface ProgressRootProps
      * @vue-ignore
      */
     HTMLAttributes {}
-export interface ProgressRootEmits extends RootEmits {}
 </script>
 
 <script setup lang="ts">
@@ -21,8 +20,7 @@ import { useProgress } from './use-progress.ts'
 import { ProgressProvider } from './use-progress-context.ts'
 
 const props = defineProps<ProgressRootProps>()
-const emits = defineEmits<ProgressRootEmits>()
-const progress = useProgress(props, emits)
+const progress = useProgress(props)
 
 ProgressProvider(progress)
 useForwardExpose()

@@ -22,8 +22,7 @@ export const Demo = () => {
           value={value}
           locale="en-US"
           formatOptions={{ style: 'currency', currency: 'USD' }}
-          trend
-          stagger="25ms"
+          spinTiming={{ stagger: '25ms' }}
           className={css({
             fontSize: '4xl',
             fontWeight: 'semibold',

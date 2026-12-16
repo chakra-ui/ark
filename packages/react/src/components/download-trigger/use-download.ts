@@ -1,6 +1,6 @@
 'use client'
 
-import { type FileMimeType, downloadFile } from '@zag-js/file-utils'
+import { type FileMimeType, downloadFile } from '@zag-js/utils/file'
 import { isFunction } from '@zag-js/utils'
 import { useEnvironmentContext } from '../../providers/environment/index.ts'
 import type { MaybePromise } from '../../types.ts'

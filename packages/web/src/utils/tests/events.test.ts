@@ -130,15 +130,14 @@ test('change events are composed through shadow roots but do not bubble', async 
   ])
 })
 
-test('preventing escapekeydown keeps the dialog open', async () => {
+test('a dismissable function that refuses keeps the dialog open', async () => {
   document.body.innerHTML = dialogMarkup('Confirm')
-  document.querySelector('ark-dialog')!.addEventListener(
-    'escapekeydown',
-    (event) => {
-      if (event.detail.key === 'Escape') event.preventDefault()
-    },
-    { once: true },
-  )
+  let refuse = true
+  document.querySelector('ark-dialog')!.dismissable = (details) => {
+    if (details.reason !== 'escape-key' || !refuse) return true
+    refuse = false
+    return false
+  }
 
   await user.click(await screen.findByRole('button', { name: 'Open' }))
   await waitFor(() => expect(screen.getByRole('dialog')).toBeVisible())

@@ -28,6 +28,7 @@ const ListboxImpl = <T extends CollectionItem>(props: ListboxRootProps<T>, ref: 
     'onSelect',
     'onValueChange',
     'orientation',
+    'pageSize',
     'scrollToIndexFn',
     'selectionMode',
     'selectOnHighlight',

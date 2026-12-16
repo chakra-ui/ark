@@ -15,7 +15,7 @@ export interface FormatNumberProps {
 </script>
 
 <script setup lang="ts">
-import { formatNumber } from '@zag-js/i18n-utils'
+import { formatNumber } from '@zag-js/utils/i18n'
 import { computed } from 'vue'
 import { DEFAULT_LOCALE, useLocaleContext } from '../../providers/index.ts'
 

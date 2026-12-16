@@ -1,4 +1,4 @@
-import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/json-tree-utils'
+import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/utils/json-tree'
 import { createMemo } from 'solid-js'
 import { splitProps } from '../../utils/split-props.ts'
 import type { JSX } from '@solidjs/web'

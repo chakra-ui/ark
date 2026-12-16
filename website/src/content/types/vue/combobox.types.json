@@ -35,6 +35,15 @@
       }
     }
   },
+  "HiddenInput": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      }
+    }
+  },
   "Input": {
     "props": {
       "asChild": {
@@ -130,17 +139,17 @@
         "isRequired": false,
         "description": "Whether to allow typing custom values in the input"
       },
-      "alwaysSubmitOnEnter": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether to allow bypassing the default two-step behavior (Enter to close combobox, then Enter to submit form)\nand instead submit the form immediately on Enter press. This is useful for single-field autocomplete forms\nwhere Enter should submit the form directly."
-      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
       },
       "autoFocus": { "type": "boolean", "isRequired": false, "description": "Whether to autofocus the input on mount" },
+      "autoHighlight": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether to highlight the first matching item as the user types"
+      },
       "closeOnSelect": {
         "type": "boolean",
         "isRequired": false,
@@ -174,6 +183,12 @@
         "description": "The initial value of the combobox's selected items when rendered.\nUse when you don't need to control the value of the combobox's selected items."
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the combobox is disabled" },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
       "form": { "type": "string", "isRequired": false, "description": "The associate form of the combobox." },
       "highlightedValue": {
         "type": "string",
@@ -190,12 +205,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Whether the list renders inline: always open, not positioned or dismissable"
-      },
-      "inputBehavior": {
-        "type": "'none' | 'autohighlight' | 'autocomplete'",
-        "defaultValue": "\"none\"",
-        "isRequired": false,
-        "description": "Defines the auto-completion behavior of the combobox.\n\n- `autohighlight`: The first focused item is highlighted as the user types\n- `autocomplete`: Navigating the listbox with the arrow keys selects the item and the input is updated"
       },
       "inputValue": {
         "type": "string",
@@ -220,6 +229,11 @@
         "isRequired": false,
         "description": "Whether to loop the keyboard navigation through the items"
       },
+      "maxSelected": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The maximum number of items that can be selected when `multiple` is `true`"
+      },
       "modelValue": { "type": "string[]", "isRequired": false, "description": "The v-model value of the combobox" },
       "multiple": {
         "type": "boolean",
@@ -229,12 +243,17 @@
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The `name` attribute of the combobox's input. Useful for form submission"
+        "description": "The `name` of the hidden input that submits the value. Render it with `Combobox.HiddenInput`"
       },
       "navigate": {
         "type": "(details: NavigateDetails) => void",
         "isRequired": false,
         "description": "Function to navigate to the selected item"
+      },
+      "onCreate": {
+        "type": "(details: CreateDetails) => string | void | PromiseLike<string | void>",
+        "isRequired": false,
+        "description": "Function called to create an item from the input text when it matches no item.\nReturn the new item's value to select it, or a Promise to create it on a server."
       },
       "open": { "type": "boolean", "isRequired": false, "description": "The controlled open state of the combobox" },
       "openOnChange": {
@@ -254,6 +273,12 @@
         "defaultValue": "true",
         "isRequired": false,
         "description": "Whether to open the combobox on arrow key press"
+      },
+      "pageSize": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "The number of items to move the highlight by with Page Up and Page Down"
       },
       "placeholder": {
         "type": "string",

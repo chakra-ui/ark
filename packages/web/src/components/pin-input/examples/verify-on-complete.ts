@@ -15,13 +15,13 @@ export function mount(root: HTMLElement) {
       </ark-pin-input-control>
       <ark-pin-input-hidden-input></ark-pin-input-hidden-input>
     </ark-pin-input>
-    <p hidden data-invalid>Invalid code</p>
-    <p hidden data-verified>Code verified</p>`
+    <p hidden data-invalid-text>Invalid code</p>
+    <p hidden data-verified-text>Code verified</p>`
   const el = host.querySelector('ark-pin-input')!
   const setStatus = (invalid: boolean, verified: boolean) => {
     el.toggleAttribute('invalid', invalid)
-    host.querySelector<HTMLElement>('[data-invalid]')!.hidden = !invalid
-    host.querySelector<HTMLElement>('[data-verified]')!.hidden = !verified
+    host.querySelector<HTMLElement>('[data-invalid-text]')!.hidden = !invalid
+    host.querySelector<HTMLElement>('[data-verified-text]')!.hidden = !verified
   }
   el.addEventListener('valuechange', () => setStatus(false, false))
   el.addEventListener('valuecomplete', (event) => {

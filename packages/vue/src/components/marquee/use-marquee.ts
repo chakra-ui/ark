@@ -24,10 +24,10 @@ export const useMarquee = (
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),
-      onPauseChange: (details) => {
-        emit?.('pauseChange', details)
-        emit?.('update:paused', details.paused)
-        localeProps.onPauseChange?.(details)
+      onPlayingChange: (details) => {
+        emit?.('playingChange', details)
+        emit?.('update:playing', details.playing)
+        localeProps.onPlayingChange?.(details)
       },
       onLoopComplete: () => {
         emit?.('loopComplete')

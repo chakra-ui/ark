@@ -7,7 +7,7 @@ const items = Array.from({ length: 10000 }, (_, index) => `Item ${index + 1}`)
 export const List = () => {
   const virtualizer = useListVirtualizer({
     count: items.length,
-    estimatedSize: () => 48,
+    itemSize: 48,
   })
 
   return (

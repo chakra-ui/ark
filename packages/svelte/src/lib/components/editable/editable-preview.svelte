@@ -1,9 +1,7 @@
 <script module lang="ts">
-  import type { RootState } from '@zag-js/editable'
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types'
 
-  export interface EditablePreviewState extends RootState {}
-  export interface EditablePreviewBaseProps extends PolymorphicProps<'span', EditablePreviewState>, RefAttribute {}
+  export interface EditablePreviewBaseProps extends PolymorphicProps<'span'>, RefAttribute {}
   export interface EditablePreviewProps extends Assign<HTMLProps<'span'>, EditablePreviewBaseProps> {}
 </script>
 
@@ -18,10 +16,4 @@
   const mergedProps = $derived(mergeProps(editable().getPreviewProps(), props))
 </script>
 
-<Ark as="span" bind:ref {...mergedProps} state={editable().getRootState()}>
-  {#if props.children}
-    {@render props.children()}
-  {:else}
-    {editable().valueText}
-  {/if}
-</Ark>
+<Ark as="span" bind:ref {...mergedProps} />

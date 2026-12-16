@@ -21,8 +21,8 @@
   </Carousel.Control>
   <Carousel.Context>
     {#snippet render(api)}
-      <Carousel.ItemGroup
-        class={styles.ItemGroup}
+      <Carousel.Viewport
+        class={styles.Viewport}
         onpointerover={() => api().pause()}
         onpointerleave={() => api().play()}
       >
@@ -31,7 +31,7 @@
             <img src={image.src} alt={image.alt} width="500" height="300" />
           </Carousel.Item>
         {/each}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
     {/snippet}
   </Carousel.Context>
   <Carousel.IndicatorGroup class={styles.IndicatorGroup}>

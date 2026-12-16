@@ -24,12 +24,7 @@ export const Indicator = withContext<HTMLDivElement, Assign<HTMLStyledProps<'div
   'indicator',
 )
 
-export const ItemControl = withContext<
-  HTMLDivElement,
-  Assign<HTMLStyledProps<'div'>, SegmentGroup.ItemControlBaseProps>
->(SegmentGroup.ItemControl, 'itemControl')
-
-export const Item = withContext<HTMLLabelElement, Assign<HTMLStyledProps<'label'>, SegmentGroup.ItemBaseProps>>(
+export const Item = withContext<HTMLButtonElement, Assign<HTMLStyledProps<'button'>, SegmentGroup.ItemBaseProps>>(
   SegmentGroup.Item,
   'item',
 )
@@ -45,4 +40,4 @@ export const Label = withContext<HTMLSpanElement, Assign<HTMLStyledProps<'span'>
 )
 
 export const Context = SegmentGroup.Context
-export const ItemHiddenInput = SegmentGroup.ItemHiddenInput
+export const HiddenInput = SegmentGroup.HiddenInput

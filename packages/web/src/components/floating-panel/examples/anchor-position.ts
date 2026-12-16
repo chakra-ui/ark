@@ -38,7 +38,7 @@ const panel = (attrs = '', body = '<p>Some content</p>', lazy = false) => /* htm
 export function mount(root: HTMLElement) {
   root.innerHTML = panel()
   const el = root.querySelector('ark-floating-panel')!
-  el.getAnchorPosition = ({ triggerRect }) => {
+  el.defaultPosition = ({ triggerRect }) => {
     if (!triggerRect) return { x: 0, y: 0 }
     return { x: triggerRect.x + triggerRect.width / 2, y: triggerRect.y + triggerRect.height / 2 }
   }

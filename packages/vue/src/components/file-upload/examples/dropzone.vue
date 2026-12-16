@@ -3,7 +3,7 @@ import { FileUpload } from '@ark-ui/vue/file-upload'
 </script>
 
 <template>
-  <FileUpload.Root :maxFiles="5">
+  <FileUpload.Root multiple :maxFiles="5">
     <FileUpload.Label>File Upload</FileUpload.Label>
     <FileUpload.Dropzone>
       <div>Drag and drop files here</div>
@@ -20,7 +20,7 @@ import { FileUpload } from '@ark-ui/vue/file-upload'
           </FileUpload.ItemPreview>
           <FileUpload.ItemName />
           <FileUpload.ItemSizeText />
-          <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+          <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
         </FileUpload.Item>
       </FileUpload.Context>
     </FileUpload.ItemGroup>

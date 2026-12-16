@@ -1,88 +1,108 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
+import { TooltipModel } from '@zag-js/testing/vitest'
 import { ComponentUnderTest } from './basic.tsx'
 
 describe('Tooltip', () => {
   it('should show the tooltip on pointerover and close on pointer leave', async () => {
-    render(() => <ComponentUnderTest />)
+    const { container } = render(() => <ComponentUnderTest />)
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    expect(screen.getByRole('tooltip')).toBeInTheDocument()
+    await user.unhover(screen.getByText('hover me'))
+    await tooltip.dontSeeContent()
+  })
 
-    await user.unhover(tooltipTrigger)
+  it('should show on focus and hide on blur', async () => {
+    const { container } = render(() => <ComponentUnderTest />)
+    const tooltip = new TooltipModel({ element: container })
 
-    await waitFor(() => expect(screen.queryByText('content')).not.toBeVisible())
+    await user.tab()
+    await tooltip.seeContent()
+    await tooltip.seeTriggerIsDescribed()
+
+    await tooltip.blurTrigger()
+    await tooltip.dontSeeContent()
   })
 
   it('should show on pointerover if isDisabled has a falsy value', async () => {
-    render(() => <ComponentUnderTest disabled={false} />)
+    const { container } = render(() => <ComponentUnderTest disabled={false} />)
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
-
-    await screen.findByRole('tooltip')
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
     expect(screen.getByText('hover me')).toBeInTheDocument()
   })
 
   it('should hide the tooltip when escape is pressed', async () => {
-    render(() => <ComponentUnderTest closeOnEscape />)
+    const { container } = render(() => <ComponentUnderTest />)
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    await screen.findByRole('tooltip')
-    expect(screen.getByText('content')).toBeInTheDocument()
-
-    await user.keyboard('[Escape]')
-    await waitFor(() => expect(screen.queryByText('content')).not.toBeVisible())
+    await tooltip.pressKey('Escape')
+    await tooltip.dontSeeContent()
   })
 
-  it('should not hide the tooltip when escape is pressed if closeOnEsc is set to false', async () => {
-    render(() => <ComponentUnderTest closeOnEscape={false} />)
+  it('should hide the tooltip when the trigger is clicked', async () => {
+    const pointer = user.setup()
+    const { container } = render(() => <ComponentUnderTest />)
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await pointer.hover(screen.getByText('hover me'))
+    await tooltip.seeContent()
 
-    await screen.findByRole('tooltip')
-    expect(screen.getByText('content')).toBeInTheDocument()
+    await pointer.click(screen.getByText('hover me'))
+    await tooltip.dontSeeContent()
+  })
 
-    await user.keyboard('[Escape]')
-    expect(screen.getByRole('tooltip')).toBeInTheDocument()
+  it('should not hide the tooltip when the trigger is clicked if closeOnClick is set to false', async () => {
+    const pointer = user.setup()
+    const { container } = render(() => <ComponentUnderTest closeOnClick={false} />)
+    const tooltip = new TooltipModel({ element: container })
+
+    await pointer.hover(screen.getByText('hover me'))
+    await tooltip.seeContent()
+
+    await pointer.click(screen.getByText('hover me'))
+    await tooltip.seeContent()
   })
 
   it('should have pointer-events none style if interactive is set to false', async () => {
-    render(() => <ComponentUnderTest interactive={false} />)
+    const { container } = render(() => <ComponentUnderTest interactive={false} />)
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    const tooltipContent = screen.getByText('content')
-    expect(tooltipContent).toHaveStyle({ 'pointer-events': 'none' })
+    expect(screen.getByText('content')).toHaveStyle({ 'pointer-events': 'none' })
   })
 
   it('should lazy render the tooltip', async () => {
-    render(() => <ComponentUnderTest lazyMount />)
+    const { container } = render(() => <ComponentUnderTest lazyMount />)
+    const tooltip = new TooltipModel({ element: container })
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    expect(screen.getByRole('tooltip')).toBeInTheDocument()
-
-    await user.keyboard('[Escape]')
-    await waitFor(() => expect(screen.queryByRole('tooltip', { hidden: true })).not.toBeVisible())
+    await tooltip.pressKey('Escape')
+    await tooltip.dontSeeContent()
+    expect(screen.getByRole('tooltip', { hidden: true })).toBeInTheDocument()
   })
 
   it('should lazy mount and unmount on exit', async () => {
-    render(() => <ComponentUnderTest lazyMount unmountOnExit />)
+    const { container } = render(() => <ComponentUnderTest lazyMount unmountOnExit />)
+    const tooltip = new TooltipModel({ element: container })
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    await user.keyboard('[Escape]')
+    await tooltip.pressKey('Escape')
     await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument())
   })
 })

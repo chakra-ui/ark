@@ -49,13 +49,18 @@ export interface RootProps {
    */
   orientation?: 'horizontal' | 'vertical'
   /**
+   * Whether the indicator moves to the hovered tab as a preview. It goes back to the selected tab
+   * when the pointer leaves the list. Hovering doesn't change the value.
+   */
+  previewOnHover?: boolean
+  /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */
   translations?: tabs.IntlTranslations
   /**
    * Whether the tabs use virtual focus instead of roving tabindex.
    *
-   * When `true`, triggers receive no DOM focus — arrow keys update `focusedValue`
+   * When `true`, triggers receive no DOM focus: arrow keys update `focusedValue`
    * and all triggers remain `tabIndex: -1`. Useful when tabs live inside another
    * widget that manages focus (e.g. a combobox).
    *

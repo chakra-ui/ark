@@ -21,7 +21,7 @@ const transformFiles = async (files: File[]) => {
 </script>
 
 <template>
-  <FileUpload.Root accept="image/*" :maxFiles="5" :transformFiles="transformFiles">
+  <FileUpload.Root accept="image/*" multiple :maxFiles="5" :transformFiles="transformFiles">
     <FileUpload.Label>File Upload with Compression</FileUpload.Label>
     <FileUpload.Trigger>Choose Images</FileUpload.Trigger>
 
@@ -33,7 +33,7 @@ const transformFiles = async (files: File[]) => {
           </FileUpload.ItemPreview>
           <FileUpload.ItemName />
           <FileUpload.ItemSizeText />
-          <FileUpload.ItemDeleteTrigger>Remove</FileUpload.ItemDeleteTrigger>
+          <FileUpload.ItemRemoveTrigger>Remove</FileUpload.ItemRemoveTrigger>
         </FileUpload.Item>
       </FileUpload.Context>
     </FileUpload.ItemGroup>

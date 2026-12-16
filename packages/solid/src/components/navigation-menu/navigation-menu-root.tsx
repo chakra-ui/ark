@@ -26,6 +26,7 @@ export const NavigationMenuRoot = (props: NavigationMenuRootProps) => {
     'onValueChange',
     'openDelay',
     'orientation',
+    'positioning',
     'translations',
     'value',
   ])

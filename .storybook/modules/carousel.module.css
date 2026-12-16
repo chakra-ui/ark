@@ -15,11 +15,6 @@
 }
 
 .Viewport {
-  overflow: hidden;
-  border-radius: 0.5rem;
-}
-
-.ItemGroup {
   display: flex;
   flex: 1;
   min-width: 0;

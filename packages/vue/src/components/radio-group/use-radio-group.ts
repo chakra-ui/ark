@@ -8,7 +8,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldsetContext } from '../fieldset/index.ts'
 import type { RootEmits } from './radio-group.types.ts'
 
-export interface UseRadioGroupProps extends Optional<Omit<radioGroup.Props, 'dir' | 'getRootNode'>, 'id'> {
+export interface UseRadioGroupProps extends Optional<Omit<radioGroup.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {
   /**
    * The v-model value of the radio group
    */

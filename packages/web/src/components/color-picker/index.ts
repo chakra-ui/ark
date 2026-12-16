@@ -32,13 +32,23 @@ import type {
   ColorPickerView,
 } from './parts.js'
 
-export type { Api as ColorPickerApi, Color, ColorFormat } from '@zag-js/color-picker'
+export type {
+  Api as ColorPickerApi,
+  Color,
+  ColorFormat,
+  DismissDetails as ColorPickerDismissDetails,
+  Dismissable as ColorPickerDismissable,
+  OpenChangeReason as ColorPickerOpenChangeReason,
+} from '@zag-js/color-picker'
 export { parse as parseColor } from '@zag-js/color-picker'
 export interface ColorPickerElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'positioning'>,
+    Pick<
+      Props,
+      'ids' | 'positioning' | 'dismissable' | 'initialFocusEl' | 'finalFocusEl' | 'parentId' | 'persistentElements'
+    >,
     StateProperties<Props, 'format' | 'open'> {
   value: string
 }

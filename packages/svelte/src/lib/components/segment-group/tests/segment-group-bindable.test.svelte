@@ -10,9 +10,8 @@
   {#each ['react', 'solid', 'vue'] as item (item)}
     <SegmentGroup.Item value={item}>
       <SegmentGroup.ItemText>{item}</SegmentGroup.ItemText>
-      <SegmentGroup.ItemControl />
-      <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
   {/each}
+  <SegmentGroup.HiddenInput />
 </SegmentGroup.Root>
 <output data-testid="value">{String(value)}</output>

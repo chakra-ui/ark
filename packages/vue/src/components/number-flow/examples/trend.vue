@@ -44,8 +44,7 @@ onUnmounted(() => clearInterval(id))
       </span>
     </div>
     <NumberFlow.Root
-      v-model="price"
-      :trend="true"
+      :value="price"
       :format-options="{ style: 'currency', currency: 'USD' }"
       :class="[styles.Root, styles.Display, styles.Trend]"
     >

@@ -1,6 +1,6 @@
 'use client'
 
-import { isFocusVisible, trackFocusVisible } from '@zag-js/focus-visible'
+import { isFocusVisible, trackFocusVisible } from '@zag-js/dom-query/focus-visible'
 import { useCallback, useSyncExternalStore } from 'react'
 import { useEnvironmentContext } from '../environment/index.ts'
 

@@ -14,13 +14,13 @@
       <button class={button.Root} onclick={() => api().scrollToIndex(3)}>Go to slide 4</button>
     {/snippet}
   </Carousel.Context>
-  <Carousel.ItemGroup class={styles.ItemGroup}>
+  <Carousel.Viewport class={styles.Viewport}>
     {#each slides as _, index}
       <Carousel.Item class={styles.Item} {index}>
         <div class={styles.Slide}>Slide {index + 1}</div>
       </Carousel.Item>
     {/each}
-  </Carousel.ItemGroup>
+  </Carousel.Viewport>
   <Carousel.Control class={styles.Control}>
     <Carousel.PrevTrigger class={styles.Trigger}>
       <ArrowLeftIcon />

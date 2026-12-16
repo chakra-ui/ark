@@ -47,8 +47,9 @@
   const visibleNodes = $derived(tree().getVisibleNodes())
 
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: visibleNodes.length,
-    estimatedSize: () => ROW_HEIGHT,
+    itemSize: ROW_HEIGHT,
     overscan: 10,
   }))
 </script>

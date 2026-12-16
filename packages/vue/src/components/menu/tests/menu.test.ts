@@ -1,5 +1,5 @@
-import { userEvent as user } from '@testing-library/user-event'
-import { fireEvent, render, screen, waitFor } from '@testing-library/vue'
+import { render, screen, waitFor } from '@testing-library/vue'
+import { MenuModel } from '@zag-js/testing/vitest'
 import SeparatorAsChildComponentUnderTest from './menu-separator-as-child.test.vue'
 import NestedComponentUnderTest from './menu-nested.test.vue'
 import ComponentUnderTest from './menu.test.vue'
@@ -12,51 +12,73 @@ describe('Menu', () => {
   })
 
   it('should not fire onValueChange on disabled MenuItems', async () => {
-    const { emitted } = render(ComponentUnderTest)
+    const { container, emitted } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
     expect(emitted()).not.toHaveProperty('valueChange')
 
-    const menuItem = screen.getByText(/svelte/i)
-    fireEvent.click(menuItem)
+    await menu.clickItem('svelte')
 
     expect(emitted()).not.toHaveProperty('valueChange')
   })
 
   it('should apply correct role to MenuItemGroup', async () => {
-    render(ComponentUnderTest)
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
 
-    const button = screen.getByRole('button', { name: /open menu/i })
-    await user.click(button)
+    await menu.clickTrigger()
+    await menu.seeContent()
 
     await waitFor(() => expect(screen.getAllByRole('group')).toHaveLength(2))
   })
 
   it('should accept a custom placement', async () => {
-    render(ComponentUnderTest, { props: { dir: 'rtl', positioning: { placement: 'left-start' } } })
+    const { container } = render(ComponentUnderTest, {
+      props: { dir: 'rtl', positioning: { placement: 'left-start' } },
+    })
+    const menu = new MenuModel({ element: container })
 
-    const button = screen.getByRole('button', { name: /open menu/i })
-    await user.click(button)
+    await menu.clickTrigger()
+    await menu.seeContent()
 
-    const menuList = screen.getByRole('menu')
-    expect(menuList).toHaveAttribute('data-placement', 'left-start')
+    expect(screen.getByRole('menu')).toHaveAttribute('data-placement', 'left-start')
   })
 
   it('should control the open state', async () => {
-    render(ComponentUnderTest, { props: { open: true } })
+    const { container } = render(ComponentUnderTest, { props: { open: true } })
+    const menu = new MenuModel({ element: container })
 
-    await waitFor(() => expect(screen.getByText('JS Frameworks')).toBeVisible())
+    await menu.seeContent()
+    await menu.seeInContent('JS Frameworks')
+  })
+
+  it('should navigate the items with the keyboard and close on Escape', async () => {
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container, interactionType: 'keyboard' })
+
+    await menu.clickTrigger()
+    await menu.seeContent()
+    await menu.seeItemIsHighlighted('Check me')
+
+    await menu.pressKey('ArrowDown')
+    await menu.seeItemIsHighlighted('react')
+
+    await menu.pressKey('Escape')
+    await menu.dontSeeContent()
+    await menu.seeTriggerIsFocused()
   })
 
   it('should be able to lazy mount', async () => {
-    render(ComponentUnderTest, { props: { lazyMount: true } })
+    const { container } = render(ComponentUnderTest, { props: { lazyMount: true } })
+    const menu = new MenuModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    const trigger = screen.getByRole('button', { name: 'Open menu' })
-
-    await user.click(trigger)
+    await menu.clickTrigger()
+    await menu.seeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
-    await user.click(trigger)
+    await menu.clickTrigger()
+    await menu.dontSeeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
@@ -67,49 +89,57 @@ describe('Menu', () => {
   })
 
   it('should lazy mount and unmount on exit', async () => {
-    render(ComponentUnderTest, { props: { lazyMount: true, unmountOnExit: true } })
+    const { container } = render(ComponentUnderTest, { props: { lazyMount: true, unmountOnExit: true } })
+    const menu = new MenuModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    const trigger = screen.getByRole('button', { name: 'Open menu' })
-
-    await user.click(trigger)
+    await menu.clickTrigger()
+    await menu.seeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
-    await user.click(trigger)
+    await menu.clickTrigger()
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
   })
 
   it('should open on context menu', async () => {
-    render(ComponentUnderTest, { props: { contextMenu: true } })
+    const { container } = render(ComponentUnderTest, { props: { contextMenu: true } })
+    const menu = new MenuModel({ element: container })
 
-    const button = screen.getByRole('button', { name: /Open Context Menu/i })
-
-    fireEvent.contextMenu(button)
-    await waitFor(() => expect(screen.getByText(/Ark UI/i)).toBeVisible())
+    await menu.rightClickContextTrigger()
+    await menu.seeContent()
+    expect(screen.getByText(/Ark UI/i)).toBeVisible()
   })
 
   it('should open on nested menu', async () => {
-    render(ComponentUnderTest)
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
 
-    const button = screen.getByRole('button', { name: /open menu/i })
+    await menu.clickTrigger()
+    await menu.seeContent()
 
-    await user.click(button)
-    await waitFor(() => expect(screen.getByText(/Ark UI/i)).toBeVisible())
-
-    await user.click(screen.getByText(/CSS Frameworks/i))
+    await menu.clickItem('CSS Frameworks')
     await waitFor(() => expect(screen.getByText(/Panda/i)).toBeVisible())
   })
 
   it('should select a radio option', async () => {
-    render(ComponentUnderTest)
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
 
-    const menuButton = screen.getByRole('button', { name: /open menu/i })
-    await user.click(menuButton)
+    await menu.clickTrigger()
+    await menu.seeContent()
 
-    const radioButton = screen.getByRole('menuitemradio', { name: /react/i })
-    await user.click(radioButton)
-    await waitFor(() => expect(radioButton).toHaveAttribute('aria-checked', 'true'))
+    await menu.clickItem('react')
+    await menu.seeItemIsChecked('react')
+  })
+
+  it('should select a radio option with the keyboard', async () => {
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container, interactionType: 'keyboard' })
+
+    await menu.selectOption('vue')
+    await menu.seeItemIsChecked('vue')
+    await menu.dontSeeItemIsChecked('react')
   })
 
   it('should render the slotted element when Separator uses asChild', () => {
@@ -119,13 +149,18 @@ describe('Menu', () => {
     expect(separator).toHaveAttribute('data-menu-separator')
   })
 
-  it('should emit requestDismiss when the parent layer closes', async () => {
-    const onRequestDismiss = vi.fn()
-    const { rerender } = render(NestedComponentUnderTest, { props: { dialogOpen: true, onRequestDismiss } })
-    await user.click(screen.getByText('click me'))
-    await waitFor(() => expect(screen.getByText('Edit')).toBeVisible())
+  it('should close with the parent-close reason when the parent layer closes', async () => {
+    const onOpenChange = vi.fn()
+    const { container, rerender } = render(NestedComponentUnderTest, { props: { dialogOpen: true, onOpenChange } })
+    const menu = new MenuModel({ element: container })
+
+    await menu.clickTrigger()
+    await menu.seeContent()
+    await menu.seeItem('Edit')
 
     await rerender({ dialogOpen: false })
-    await waitFor(() => expect(onRequestDismiss).toHaveBeenCalledTimes(1))
+    await waitFor(() =>
+      expect(onOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: false, reason: 'parent-close' })),
+    )
   })
 })

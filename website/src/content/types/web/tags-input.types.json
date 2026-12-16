@@ -63,7 +63,7 @@
       },
       "editable": {
         "type": "boolean",
-        "defaultValue": "true",
+        "defaultValue": "false",
         "isRequired": false,
         "description": "Whether a tag can be edited after creation, by pressing `Enter` or double clicking."
       },
@@ -91,7 +91,7 @@
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The name attribute for the input. Useful for form submissions"
+        "description": "The `name` each tag submits under. Render one `getHiddenInputProps({ value })` per tag."
       },
       "form": {
         "type": "string",
@@ -135,20 +135,10 @@
         "isRequired": false,
         "description": "Fired when the max tag count is reached or the `validateTag` function returns `false`"
       },
-      "pointerdownoutside": {
-        "type": "CustomEvent<PointerDownOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the pointer is pressed down outside the component"
-      },
-      "focusoutside": {
-        "type": "CustomEvent<FocusOutsideEvent>",
-        "isRequired": false,
-        "description": "Fired when the focus is moved outside the component"
-      },
       "interactoutside": {
-        "type": "CustomEvent<InteractOutsideEvent>",
+        "type": "CustomEvent<InteractOutsideDetails & { source: InputSource; }>",
         "isRequired": false,
-        "description": "Fired when an interaction happens outside the component"
+        "description": "Called when a press or focus happens outside, before the input blurs. Call `preventDefault()` to keep it focused."
       }
     },
     "properties": {
@@ -157,11 +147,11 @@
         "isRequired": false,
         "description": "Returns a boolean that determines whether a tag can be added.\nUseful for preventing duplicates or invalid tag values."
       },
-      "sanitizeValue": {
+      "normalizeValue": {
         "type": "(value: string) => string",
         "isRequired": false,
         "defaultValue": "(value) => value.trim()",
-        "description": "Function to sanitize the tag value before adding.\nUseful for trimming whitespace, normalizing case, or stripping special characters."
+        "description": "Function to normalize a tag before it's validated and added, such as trimming or lowercasing it."
       },
       "ids": {
         "type": "ElementIds",
@@ -203,6 +193,23 @@
         "type": "TagsInputApi<PropTypes>",
         "isRequired": false,
         "description": "The Zag API of the component. `undefined` until it connects."
+      }
+    },
+    "methods": {
+      "addValue": {
+        "type": "(value: string) => void",
+        "isRequired": false,
+        "description": "Function to add a tag to the tags."
+      },
+      "removeValue": {
+        "type": "(value: string) => void",
+        "isRequired": false,
+        "description": "Removes every tag equal to `value`"
+      },
+      "clearValue": {
+        "type": "() => void",
+        "isRequired": false,
+        "description": "Removes every tag"
       }
     }
   },
@@ -319,28 +326,6 @@
       }
     }
   },
-  "ItemDeleteTrigger": {
-    "tag": "ark-tags-input-item-delete-trigger",
-    "props": {
-      "as-child": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Apply the props to the first child element instead of this element."
-      },
-      "for": {
-        "type": "string",
-        "isRequired": false,
-        "description": "The id of the root this part belongs to, when it is not a descendant."
-      }
-    },
-    "properties": {
-      "state": {
-        "type": "ItemState",
-        "isRequired": false,
-        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
-      }
-    }
-  },
   "ItemInput": {
     "tag": "ark-tags-input-item-input",
     "props": {
@@ -365,6 +350,28 @@
   },
   "ItemPreview": {
     "tag": "ark-tags-input-item-preview",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "ItemState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "ItemRemoveTrigger": {
+    "tag": "ark-tags-input-item-remove-trigger",
     "props": {
       "as-child": {
         "type": "boolean",

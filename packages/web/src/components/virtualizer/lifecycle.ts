@@ -1,7 +1,6 @@
 interface VirtualizerLike {
   init: (scrollElement: HTMLElement) => void
   destroy: () => void
-  getScrollHandler: () => (event: Event) => void
 }
 
 export interface VirtualizerLifecycle {
@@ -18,14 +17,11 @@ export function withLifecycle<T extends VirtualizerLike>(virtualizer: T): T & Vi
   const attach = (scrollElement: HTMLElement) => {
     detach?.()
 
-    const onScroll = virtualizer.getScrollHandler()
-    scrollElement.addEventListener('scroll', onScroll, { passive: true })
     virtualizer.init(scrollElement)
 
     const cleanup = () => {
       if (detach !== cleanup) return
       detach = undefined
-      scrollElement.removeEventListener('scroll', onScroll)
       destroyVirtualizer()
     }
 

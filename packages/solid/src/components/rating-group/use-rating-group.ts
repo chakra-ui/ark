@@ -6,7 +6,7 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UseRatingGroupProps extends Optional<Omit<ratingGroup.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseRatingGroupProps extends Optional<Omit<ratingGroup.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseRatingGroupReturn extends Accessor<ratingGroup.Api<PropTypes>> {}
 
 export const useRatingGroup = (props?: MaybeAccessor<UseRatingGroupProps>): UseRatingGroupReturn => {
@@ -21,9 +21,7 @@ export const useRatingGroup = (props?: MaybeAccessor<UseRatingGroupProps>): UseR
       label: field?.().ids.label,
       hiddenInput: field?.().ids.control,
     },
-    disabled: field?.().disabled,
-    readOnly: field?.().readOnly,
-    required: field?.().required,
+    field: field?.(),
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),

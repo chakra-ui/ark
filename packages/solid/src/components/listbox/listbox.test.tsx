@@ -66,7 +66,11 @@ describe('Listbox', () => {
 
     await user.click(await screen.findByRole('option', { name: 'React' }))
 
-    expect(onValueChange).toHaveBeenNthCalledWith(1, { items: [{ label: 'React', value: 'react' }], value: ['react'] })
+    expect(onValueChange).toHaveBeenNthCalledWith(1, {
+      items: [{ label: 'React', value: 'react' }],
+      value: ['react'],
+      reason: 'item-select',
+    })
   })
 
   it('should invoke onSelect callback when an option is selected', async () => {
@@ -134,6 +138,7 @@ describe('Listbox', () => {
         { label: 'Solid', value: 'solid' },
       ],
       value: ['react', 'solid'],
+      reason: 'item-select',
     })
   })
 })

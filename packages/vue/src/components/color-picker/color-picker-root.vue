@@ -20,6 +20,7 @@ export interface ColorPickerRootEmits extends RootEmits {}
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { ark } from '../factory.ts'
@@ -31,19 +32,22 @@ const props = withDefaults(defineProps<ColorPickerRootProps>(), {
   closeOnSelect: undefined,
   defaultOpen: undefined,
   disabled: undefined,
+  dismissable: undefined,
   invalid: undefined,
   open: undefined,
-  openAutoFocus: undefined,
   readOnly: undefined,
   required: undefined,
   inline: undefined,
-} satisfies BooleanDefaults<RootProps>)
+  initialFocusEl: undefined,
+  finalFocusEl: undefined,
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'finalFocusEl' | 'initialFocusEl'>)
 
 defineSlots<PolymorphicSlots<ColorPickerRootState>>()
 
 const emits = defineEmits<ColorPickerRootEmits>()
 
 const colorPicker = useColorPicker(props, emits)
+PopupParentProvider(colorPicker.value.id)
 
 const presence = usePresence(
   computed(() => ({

@@ -1,10 +1,12 @@
 import { userEvent as user } from '@testing-library/user-event'
 import { render, screen, waitFor } from '@testing-library/vue'
+import { MenuModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import ComponentUnderTest from './menu-filter.test.vue'
 
-const openMenu = async () => {
-  await user.click(screen.getByRole('button', { name: 'Actions' }))
+const openMenu = async (menu: MenuModel) => {
+  await menu.clickTrigger()
+  await menu.seeContent()
   const input = screen.getByRole('searchbox', { name: 'Filter actions' })
   await waitFor(() => expect(input).toHaveFocus())
   return input
@@ -15,13 +17,14 @@ const getHighlighted = () => document.querySelector<HTMLElement>('[role^="menuit
 describe('Menu / Filtering', () => {
   it('should have no a11y violations', async () => {
     const { container } = render(ComponentUnderTest)
-    await openMenu()
+    await openMenu(new MenuModel({ element: container }))
     expect(await axe(container)).toHaveNoViolations()
   })
 
   it('should render a dialog that holds the search box and a menu list', async () => {
-    render(ComponentUnderTest)
-    const input = await openMenu()
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    const input = await openMenu(menu)
 
     const list = screen.getByRole('menu')
     expect(screen.getByRole('dialog')).toContainElement(input)
@@ -31,109 +34,116 @@ describe('Menu / Filtering', () => {
   })
 
   it('should filter the items and navigate them from the input', async () => {
-    const { emitted } = render(ComponentUnderTest)
-    const input = await openMenu()
+    const { container, emitted } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    const input = await openMenu(menu)
 
-    await user.type(input, 'save')
+    await menu.type('save')
     await waitFor(() =>
       expect(screen.getAllByRole('menuitem').map((el) => el.textContent?.trim())).toEqual(['Save', 'Save as']),
     )
 
-    await user.keyboard('[ArrowDown]')
-    await waitFor(() => expect(getHighlighted()).toHaveTextContent('Save'))
+    await menu.pressKey('ArrowDown')
+    await menu.seeHighlightedItem('Save')
     expect(input).toHaveFocus()
     expect(input).toHaveAttribute('aria-activedescendant', getHighlighted()?.id)
 
-    await user.keyboard('[Enter]')
+    await menu.pressKey('Enter')
     await waitFor(() => expect(emitted('select')).toEqual([[expect.objectContaining({ value: 'save' })]]))
   })
 
   it('should move between the input and the ends of the list', async () => {
-    render(ComponentUnderTest)
-    await openMenu()
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    await openMenu(menu)
 
-    await user.keyboard('[ArrowUp]')
-    await waitFor(() => expect(getHighlighted()).toHaveTextContent('Keep offline'))
+    await menu.pressKey('ArrowUp')
+    await menu.seeHighlightedItem('Keep offline')
 
-    await user.keyboard('[ArrowDown]')
-    await waitFor(() => expect(getHighlighted()).toBeUndefined())
+    await menu.pressKey('ArrowDown')
+    await menu.dontSeeHighlightedItem()
 
-    await user.keyboard('[ArrowDown]')
-    await waitFor(() => expect(getHighlighted()).toHaveTextContent('New file'))
+    await menu.pressKey('ArrowDown')
+    await menu.seeHighlightedItem('New file')
   })
 
   it('should keep typing keys in the input', async () => {
-    render(ComponentUnderTest)
-    const input = await openMenu()
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    const input = await openMenu(menu)
 
-    await user.keyboard('[ArrowDown]')
-    await user.type(input, 'save as')
+    await menu.pressKey('ArrowDown')
+    await menu.type('save as')
     expect(input).toHaveValue('save as')
   })
 
   it('should clear a highlight that the query filters out', async () => {
-    render(ComponentUnderTest)
-    const input = await openMenu()
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    await openMenu(menu)
 
-    await user.keyboard('[ArrowDown]')
-    await waitFor(() => expect(getHighlighted()).toHaveTextContent('New file'))
+    await menu.pressKey('ArrowDown')
+    await menu.seeHighlightedItem('New file')
 
-    await user.type(input, 'save')
-    await waitFor(() => expect(getHighlighted()).toBeUndefined())
+    await menu.type('save')
+    await menu.dontSeeHighlightedItem()
   })
 
   it('should highlight the first match with autoHighlight', async () => {
-    render(ComponentUnderTest, { props: { autoHighlight: true } })
-    const input = await openMenu()
+    const { container } = render(ComponentUnderTest, { props: { autoHighlight: true } })
+    const menu = new MenuModel({ element: container })
+    await openMenu(menu)
 
-    expect(getHighlighted()).toBeUndefined()
-    await user.type(input, 'ren')
-    await waitFor(() => expect(getHighlighted()).toHaveTextContent('Rename'))
+    await menu.dontSeeHighlightedItem()
+    await menu.type('ren')
+    await menu.seeHighlightedItem('Rename')
   })
 
   it('should report why the highlight changed', async () => {
-    const { emitted } = render(ComponentUnderTest)
-    await openMenu()
+    const { container, emitted } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    await openMenu(menu)
 
-    await user.keyboard('[ArrowDown]')
+    await menu.pressKey('ArrowDown')
     await waitFor(() =>
       expect(emitted('highlightChange')?.at(-1)).toEqual([{ highlightedValue: 'new-file', reason: 'keyboard' }]),
     )
 
-    await user.hover(screen.getByRole('menuitem', { name: 'Rename' }))
+    await menu.hoverItem('Rename')
     await waitFor(() =>
       expect(emitted('highlightChange')?.at(-1)).toEqual([{ highlightedValue: 'rename', reason: 'pointer' }]),
     )
   })
 
   it('should keep focus in the input when an item is pressed', async () => {
-    render(ComponentUnderTest)
-    const input = await openMenu()
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    const input = await openMenu(menu)
 
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Keep offline' }))
-    await waitFor(() =>
-      expect(screen.getByRole('menuitemcheckbox', { name: 'Keep offline' })).toHaveAttribute('aria-checked', 'true'),
-    )
+    await menu.clickItem('Keep offline')
+    await menu.seeItemIsChecked('Keep offline')
     expect(input).toHaveFocus()
   })
 
   it('should close and return focus to the trigger on Shift+Tab', async () => {
-    render(ComponentUnderTest)
-    await openMenu()
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    await openMenu(menu)
 
     await user.keyboard('{Shift>}[Tab]{/Shift}')
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Actions' })).toHaveFocus())
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    await menu.seeTriggerIsFocused()
+    await menu.dontSeeContent()
   })
 
   it('should reset the query when the menu closes', async () => {
-    render(ComponentUnderTest)
-    const input = await openMenu()
+    const { container } = render(ComponentUnderTest)
+    const menu = new MenuModel({ element: container })
+    await openMenu(menu)
 
-    await user.type(input, 'save')
-    await user.keyboard('[Escape]')
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-    await openMenu()
+    await menu.type('save')
+    await menu.pressKey('Escape')
+    await menu.dontSeeContent()
+    await openMenu(menu)
     expect(screen.getByRole('searchbox')).toHaveValue('')
     expect(screen.getAllByRole('menuitem')).toHaveLength(4)
   })

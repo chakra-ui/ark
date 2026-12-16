@@ -20,6 +20,7 @@ export interface DatePickerRootEmits extends RootEmits {}
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { ark } from '../factory.ts'
@@ -28,6 +29,8 @@ import { useDatePicker } from './use-date-picker.ts'
 import { DatePickerProvider } from './use-date-picker-context.ts'
 
 const props = withDefaults(defineProps<DatePickerRootProps>(), {
+  allowOutsideDaySelection: undefined,
+  allowUnavailableInRange: undefined,
   closeOnSelect: undefined,
   defaultOpen: undefined,
   disabled: undefined,
@@ -36,17 +39,19 @@ const props = withDefaults(defineProps<DatePickerRootProps>(), {
   invalid: undefined,
   open: undefined,
   openOnClick: undefined,
-  outsideDaySelectable: undefined,
   readOnly: undefined,
   required: undefined,
   showWeekNumbers: undefined,
-} satisfies BooleanDefaults<RootProps>)
+  initialFocusEl: undefined,
+  finalFocusEl: undefined,
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'finalFocusEl' | 'initialFocusEl'>)
 
 defineSlots<PolymorphicSlots<DatePickerRootState>>()
 
 const emits = defineEmits<DatePickerRootEmits>()
 
 const datePicker = useDatePicker(props, emits)
+PopupParentProvider(datePicker.value.id)
 
 const presence = usePresence(
   computed(() => ({

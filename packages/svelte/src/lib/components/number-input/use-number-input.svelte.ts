@@ -6,7 +6,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, ensureProps, runIfFn } from '@zag-js/utils'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseNumberInputProps extends Omit<numberInput.Props, 'dir' | 'getRootNode'> {}
+export interface UseNumberInputProps extends Omit<numberInput.Props, 'dir' | 'field' | 'getRootNode'> {}
 
 export interface UseNumberInputReturn extends Accessor<numberInput.Api<PropTypes>> {}
 
@@ -25,10 +25,7 @@ export const useNumberInput = (props: MaybeFunction<UseNumberInputProps>): UseNu
       },
       dir: locale().dir,
       locale: locale().locale,
-      disabled: field?.()?.disabled,
-      readOnly: field?.()?.readOnly,
-      invalid: field?.()?.invalid,
-      required: field?.()?.required,
+      field: field?.(),
       getRootNode: env().getRootNode,
       ...resolvedProps,
     }

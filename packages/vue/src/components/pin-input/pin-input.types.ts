@@ -35,6 +35,11 @@ export interface RootProps {
    */
   ids?: pinInput.ElementIds
   /**
+   * The keyboard to show on touch devices.
+   * Defaults to `numeric` for a numeric `validationType` or OTP inputs, and `text` otherwise.
+   */
+  inputMode?: 'numeric' | 'decimal' | 'tel' | 'text' | 'none'
+  /**
    * Whether the pin input is in the invalid state
    */
   invalid?: boolean
@@ -65,11 +70,6 @@ export interface RootProps {
    */
   pattern?: string
   /**
-   * The placeholder text for the input
-   * @default "○"
-   */
-  placeholder?: string
-  /**
    * Whether the pin input is in the valid state
    */
   readOnly?: boolean
@@ -82,10 +82,10 @@ export interface RootProps {
    */
   translations?: pinInput.IntlTranslations
   /**
-   * The type of value the pin-input should allow
+   * Which characters the inputs accept.
    * @default "numeric"
    */
-  type?: 'alphanumeric' | 'numeric' | 'alphabetic'
+  validationType?: 'numeric' | 'alphanumeric' | 'alphabetic'
 }
 
 export type RootEmits = {

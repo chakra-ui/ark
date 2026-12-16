@@ -1,6 +1,6 @@
 <script module lang="ts">
   import type { Assign, HTMLProps, PolymorphicProps, RefAttribute } from '$lib/types'
-  import type { ColorStringFormat } from '@zag-js/color-utils'
+  import type { ColorStringFormat } from '@zag-js/utils/color'
 
   export interface ColorPickerValueTextBaseProps extends PolymorphicProps<'span'>, RefAttribute {
     format?: ColorStringFormat

@@ -15,11 +15,10 @@ export const DrawerTrigger = (props: DrawerTriggerProps) => {
   const [triggerProps, localProps] = createSplitProps<TriggerProps>()(props, ['value'])
   const drawer = useDrawerContext()
   const presence = usePresenceContext()
-  const mergedProps = mergeProps(
-    () => drawer().getTriggerProps(triggerProps),
-    () => ({ 'aria-controls': presence().unmounted && null }),
-    localProps,
-  )
+  const mergedProps = mergeProps(() => {
+    const triggerPropsRaw = drawer().getTriggerProps(triggerProps)
+    return { ...triggerPropsRaw, 'aria-controls': presence().unmounted ? undefined : triggerPropsRaw['aria-controls'] }
+  }, localProps)
 
   return <ark.button {...mergedProps} state={drawer().getTriggerState(triggerProps)} />
 }

@@ -5,7 +5,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 
-export interface UseAngleSliderProps extends Optional<Omit<angleSlider.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseAngleSliderProps extends Optional<Omit<angleSlider.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseAngleSliderReturn extends Accessor<angleSlider.Api<PropTypes>> {}
 
 export const useAngleSlider = (props?: MaybeAccessor<UseAngleSliderProps>): UseAngleSliderReturn => {

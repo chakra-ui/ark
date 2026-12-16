@@ -1,6 +1,6 @@
 import { Clipboard } from '@ark-ui/solid/clipboard'
-import { render, screen } from '@solidjs/testing-library'
-import user from '@testing-library/user-event'
+import { render } from '@solidjs/testing-library'
+import { ClipboardModel } from '@zag-js/testing/vitest'
 import { CheckIcon, ClipboardCopyIcon } from 'lucide-solid'
 
 const ComponentUnderTest = () => (
@@ -19,9 +19,11 @@ const ComponentUnderTest = () => (
 
 describe('Clipboard', () => {
   it('should copy the value into the clipboard', async () => {
-    render(() => <ComponentUnderTest />)
+    const { container } = render(() => <ComponentUnderTest />)
+    const clipboard = new ClipboardModel({ element: container })
 
-    await user.click(screen.getByRole('button', { name: 'Copy to clipboard' }))
-    expect(window.navigator.clipboard.writeText).toHaveBeenCalledWith('https://ark-ui.com')
+    await clipboard.clickTrigger()
+    await clipboard.seeIsCopied()
+    expect(await navigator.clipboard.readText()).toBe('https://ark-ui.com')
   })
 })

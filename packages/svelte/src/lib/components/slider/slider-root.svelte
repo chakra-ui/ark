@@ -23,6 +23,7 @@
     createSplitProps<Optional<UseSliderProps, 'id'>>()(props, [
       'id',
       'ids',
+      'scale',
       'value',
       'min',
       'max',

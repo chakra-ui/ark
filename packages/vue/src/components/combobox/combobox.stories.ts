@@ -15,7 +15,6 @@ import TextareaMentionExample from './examples/textarea-mention.vue'
 import WithFieldExample from './examples/with-field.vue'
 import HighlightMatchingTextExample from './examples/highlight-matching-text.vue'
 import AutoHighlightExample from './examples/auto-highlight.vue'
-import InlineAutocompleteExample from './examples/inline-autocomplete.vue'
 import LimitResultsExample from './examples/limit-results.vue'
 import VirtualizedExample from './examples/virtualized.vue'
 import AsyncSearchExample from './examples/async-search.vue'
@@ -120,13 +119,6 @@ export const CustomObject = {
 export const AutoHighlight = {
   render: () => ({
     components: { Component: AutoHighlightExample },
-    template: '<Component />',
-  }),
-}
-
-export const InlineAutocomplete = {
-  render: () => ({
-    components: { Component: InlineAutocompleteExample },
     template: '<Component />',
   }),
 }

@@ -14,28 +14,23 @@
   import { NumberFlowProvider } from './use-number-flow-context.ts'
   import { useNumberFlow } from './use-number-flow.svelte.ts'
 
-  let { ref = $bindable(null), value = $bindable(), ...props }: NumberFlowRootProps = $props()
+  let { ref = $bindable(null), ...props }: NumberFlowRootProps = $props()
   const providedId = $props.id()
 
   const [useNumberFlowProps, localProps] = $derived(
     createSplitProps<Optional<UseNumberFlowProps, 'id'>>()(props, [
-      'continuous',
-      'defaultValue',
+      'aria-live',
       'formatOptions',
       'id',
       'ids',
-      'live',
       'locale',
-      'onAnimationComplete',
-      'onAnimationStart',
-      'onValueChange',
+      'onSpinEnd',
+      'onSpinStart',
       'prefix',
-      'respectMotionPreference',
+      'spinMode',
       'spinTiming',
-      'stagger',
       'suffix',
       'transformTiming',
-      'trend',
       'value',
     ]),
   )
@@ -43,11 +38,6 @@
   const resolvedProps = $derived<UseNumberFlowProps>({
     ...useNumberFlowProps,
     id: useNumberFlowProps.id ?? providedId,
-    value,
-    onValueChange(details) {
-      useNumberFlowProps.onValueChange?.(details)
-      if (value !== undefined) value = details.value
-    },
   })
 
   const numberFlow = useNumberFlow(() => resolvedProps)

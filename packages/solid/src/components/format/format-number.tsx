@@ -1,4 +1,4 @@
-import { formatNumber } from '@zag-js/i18n-utils'
+import { formatNumber } from '@zag-js/utils/i18n'
 import { createMemo } from 'solid-js'
 import { useLocaleContext } from '../../providers/index.tsx'
 

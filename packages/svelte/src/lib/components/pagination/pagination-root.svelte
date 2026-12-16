@@ -23,6 +23,7 @@
       'count',
       'defaultPage',
       'defaultPageSize',
+      'disabled',
       'getPageUrl',
       'id',
       'ids',

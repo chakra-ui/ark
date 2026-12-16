@@ -1,5 +1,5 @@
 import { screen, waitFor } from '@testing-library/dom'
-import userEvent from '@testing-library/user-event'
+import { TabsModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Controlled } from '../examples/controlled.js'
@@ -7,8 +7,6 @@ import { mount as DisabledTab } from '../examples/disabled-tab.js'
 import { mount as LazyMount } from '../examples/lazy-mount.js'
 import { mount as ManualActivation } from '../examples/manual-activation.js'
 import { mount } from '../../../test-utils.js'
-
-const user = userEvent.setup()
 
 const tab = (name: string) => screen.getByRole('tab', { name })
 
@@ -18,112 +16,114 @@ const account = /Make changes to your account/
 const password = /Change your password/
 
 test('clicking a tab selects it and shows its content', async () => {
-  mount(Basic)
-  await waitFor(() => expect(tab('Account')).toHaveAttribute('aria-selected', 'true'))
-  expect(screen.getByText(account)).toBeVisible()
-  expect(screen.getByText(password)).not.toBeVisible()
+  const tabs = new TabsModel({ element: mount(Basic) })
+  await tabs.seeTriggerIsSelected('Account')
+  await tabs.seeContent('Account')
+  await tabs.dontSeeContent('Password')
 
-  await user.click(tab('Password'))
+  await tabs.clickTrigger('Password')
 
-  await waitFor(() => expect(tab('Password')).toHaveAttribute('aria-selected', 'true'))
-  expect(tab('Account')).toHaveAttribute('aria-selected', 'false')
-  expect(screen.getByText(password)).toBeVisible()
-  expect(screen.getByText(account)).not.toBeVisible()
+  await tabs.seeTriggerIsSelected('Password')
+  await tabs.dontSeeTriggerIsSelected('Account')
+  await tabs.seeContent('Password')
+  await tabs.dontSeeContent('Account')
 })
 
 test('arrow keys select the next tab and wrap around by default', async () => {
-  mount(Basic)
-  await waitFor(() => expect(tab('Account')).toHaveAttribute('aria-selected', 'true'))
-  await user.tab()
-  expect(tab('Account')).toHaveFocus()
+  const tabs = new TabsModel({ element: mount(Basic) })
+  await tabs.seeTriggerIsSelected('Account')
+  await tabs.pressKey('Tab')
+  await tabs.seeTriggerIsFocused('Account')
 
-  await user.keyboard('{ArrowRight}')
-  await waitFor(() => expect(tab('Password')).toHaveAttribute('aria-selected', 'true'))
+  await tabs.pressKey('ArrowRight')
+  await tabs.seeTriggerIsSelected('Password')
 
-  await user.keyboard('{End}')
-  await waitFor(() => expect(tab('Billing')).toHaveFocus())
+  await tabs.pressKey('End')
+  await tabs.seeTriggerIsFocused('Billing')
 
-  await user.keyboard('{ArrowRight}')
-  await waitFor(() => expect(tab('Account')).toHaveFocus())
-  expect(tab('Account')).toHaveAttribute('aria-selected', 'true')
+  await tabs.pressKey('ArrowRight')
+  await tabs.seeTriggerIsFocused('Account')
+  await tabs.seeTriggerIsSelected('Account')
 })
 
 test('arrow keys follow the reading direction in rtl', async () => {
-  mount((root) => {
-    root.dir = 'rtl'
-    Basic(root)
+  const tabs = new TabsModel({
+    element: mount((root) => {
+      root.dir = 'rtl'
+      Basic(root)
+    }),
   })
-  await waitFor(() => expect(tab('Account')).toHaveAttribute('aria-selected', 'true'))
-  await user.tab()
+  await tabs.seeTriggerIsSelected('Account')
+  await tabs.pressKey('Tab')
 
-  await user.keyboard('{ArrowLeft}')
+  await tabs.pressKey('ArrowLeft')
 
-  await waitFor(() => expect(tab('Password')).toHaveAttribute('aria-selected', 'true'))
+  await tabs.seeTriggerIsSelected('Password')
 })
 
 test('focus stops at the last tab when loop-focus is false', async () => {
-  mount(Basic)
+  const tabs = new TabsModel({ element: mount(Basic) })
   document.querySelector('ark-tabs')!.setAttribute('loop-focus', 'false')
-  await waitFor(() => expect(tab('Account')).toHaveAttribute('aria-selected', 'true'))
-  await user.tab()
+  await tabs.seeTriggerIsSelected('Account')
+  await tabs.pressKey('Tab')
 
-  await user.keyboard('{End}')
-  await waitFor(() => expect(tab('Billing')).toHaveFocus())
+  await tabs.pressKey('End')
+  await tabs.seeTriggerIsFocused('Billing')
 
-  await user.keyboard('{ArrowRight}')
+  await tabs.pressKey('ArrowRight')
   await settle()
-  expect(tab('Billing')).toHaveFocus()
+  await tabs.seeTriggerIsFocused('Billing')
 })
 
 test('keyboard navigation skips a disabled tab', async () => {
-  mount(DisabledTab)
+  const tabs = new TabsModel({ element: mount(DisabledTab) })
   await waitFor(() => expect(tab('Password')).toBeDisabled())
-  await user.tab()
+  await tabs.pressKey('Tab')
 
-  await user.keyboard('{ArrowRight}')
+  await tabs.pressKey('ArrowRight')
 
-  await waitFor(() => expect(tab('Billing')).toHaveFocus())
-  expect(tab('Password')).toHaveAttribute('aria-selected', 'false')
+  await tabs.seeTriggerIsFocused('Billing')
+  await tabs.dontSeeTriggerIsSelected('Password')
 })
 
 test('manual activation moves focus with arrows and selects on Enter', async () => {
-  mount(ManualActivation)
-  await waitFor(() => expect(tab('Account')).toHaveAttribute('aria-selected', 'true'))
-  await user.tab()
+  const tabs = new TabsModel({ element: mount(ManualActivation) })
+  await tabs.seeTriggerIsSelected('Account')
+  await tabs.pressKey('Tab')
 
-  await user.keyboard('{ArrowRight}')
+  await tabs.pressKey('ArrowRight')
 
-  await waitFor(() => expect(tab('Password')).toHaveFocus())
-  expect(tab('Account')).toHaveAttribute('aria-selected', 'true')
+  await tabs.seeTriggerIsFocused('Password')
+  await tabs.seeTriggerIsSelected('Account')
 
-  await user.keyboard('{Enter}')
+  await tabs.pressKey('Enter')
 
-  await waitFor(() => expect(tab('Password')).toHaveAttribute('aria-selected', 'true'))
+  await tabs.seeTriggerIsSelected('Password')
 })
 
 test('a controlled tabs element reports the selection through valuechange', async () => {
-  mount(Controlled)
+  const tabs = new TabsModel({ element: mount(Controlled) })
   const root = document.querySelector('ark-tabs')!
-  await waitFor(() => expect(tab('Account')).toHaveAttribute('aria-selected', 'true'))
+  await tabs.seeTriggerIsSelected('Account')
 
-  await user.click(tab('Billing'))
+  await tabs.clickTrigger('Billing')
 
   await waitFor(() => expect(document.querySelector('output')).toHaveTextContent('value: billing'))
-  expect(tab('Billing')).toHaveAttribute('aria-selected', 'true')
+  await tabs.seeTriggerIsSelected('Billing')
 
   root.setAttribute('value', 'password')
 
-  await waitFor(() => expect(tab('Password')).toHaveAttribute('aria-selected', 'true'))
-  expect(screen.getByText(password)).toBeVisible()
+  await tabs.seeTriggerIsSelected('Password')
+  await tabs.seeContent('Password')
 })
 
 test('unmount-on-exit keeps only the selected content in the DOM', async () => {
-  mount(LazyMount)
-  await waitFor(() => expect(screen.getByText(account)).toBeVisible())
+  const tabs = new TabsModel({ element: mount(LazyMount) })
+  await tabs.seeContent('Account')
   expect(screen.queryByText(password)).not.toBeInTheDocument()
 
-  await user.click(tab('Password'))
+  await tabs.clickTrigger('Password')
 
-  await waitFor(() => expect(screen.getByText(password)).toBeVisible())
+  await tabs.seeContent('Password')
   await waitFor(() => expect(screen.queryByText(account)).not.toBeInTheDocument())
 })

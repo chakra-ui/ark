@@ -9,11 +9,11 @@ const slides = Array.from({ length: 6 })
 <template>
   <Carousel.Root :class="styles.Root" :count="slides.length" :slides-per-page="1.5" spacing="48px">
     <span :class="styles.StatusText">spacing='48px'</span>
-    <Carousel.ItemGroup :class="styles.ItemGroup">
+    <Carousel.Viewport :class="styles.Viewport">
       <Carousel.Item v-for="(_, index) in slides" :key="index" :class="styles.Item" :index="index">
         <div :class="styles.Slide">{{ index + 1 }}</div>
       </Carousel.Item>
-    </Carousel.ItemGroup>
+    </Carousel.Viewport>
     <Carousel.Control :class="styles.Control" data-align="center">
       <Carousel.PrevTrigger :class="styles.Trigger">
         <ArrowLeftIcon />

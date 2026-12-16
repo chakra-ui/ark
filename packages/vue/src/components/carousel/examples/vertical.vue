@@ -22,11 +22,11 @@ const images = [
         <ArrowDownIcon />
       </Carousel.NextTrigger>
     </Carousel.Control>
-    <Carousel.ItemGroup :class="styles.ItemGroup">
+    <Carousel.Viewport :class="styles.Viewport">
       <Carousel.Item v-for="(image, index) in images" :key="index" :class="styles.Item" :index="index">
         <img :src="image.src" :alt="image.alt" width="500" height="300" />
       </Carousel.Item>
-    </Carousel.ItemGroup>
+    </Carousel.Viewport>
     <Carousel.IndicatorGroup :class="styles.IndicatorGroup">
       <Carousel.Indicator v-for="(_, index) in images" :key="index" :class="styles.Indicator" :index="index" />
     </Carousel.IndicatorGroup>

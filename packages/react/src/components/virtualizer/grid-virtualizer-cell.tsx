@@ -25,12 +25,9 @@ export const GridVirtualizerCell = forwardRef<HTMLDivElement, GridVirtualizerCel
   const [{ column }, localProps] = splitCellProps(props, ['column'])
   const virtualizer = useGridVirtualizerContext()
   const row = useGridVirtualizerRowContext()
-  const mergedProps = mergeProps(
-    { ...virtualizer.getCellAriaAttrs(row.row, column.column), style: virtualizer.getCellStyleInRow(column) },
-    localProps,
-  )
+  const mergedProps = mergeProps(virtualizer.getCellProps(row, column), localProps)
 
-  return <ark.div {...mergedProps} data-index={column.column} ref={ref} />
+  return <ark.div {...mergedProps} ref={ref} />
 })
 
 GridVirtualizerCell.displayName = 'GridVirtualizerCell'

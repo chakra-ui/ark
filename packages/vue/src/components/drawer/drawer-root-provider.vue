@@ -14,6 +14,7 @@ export interface DrawerRootProviderEmits extends PresenceEmits {}
 </script>
 
 <script setup lang="ts">
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { computed } from 'vue'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { DrawerProvider } from './use-drawer-context.ts'
@@ -22,6 +23,8 @@ import { PresenceProvider, usePresence } from '../presence/index.ts'
 
 const props = defineProps<DrawerRootProviderProps>()
 const emits = defineEmits<DrawerRootProviderEmits>()
+
+PopupParentProvider(props.value.id)
 const drawer = computed(() => props.value)
 
 const presence = usePresence(

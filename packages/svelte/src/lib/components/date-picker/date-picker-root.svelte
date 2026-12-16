@@ -16,6 +16,7 @@
 </script>
 
 <script lang="ts">
+  import { PopupParentProvider } from '$lib/utils/popup-parent'
   import { mergeProps } from '@zag-js/svelte'
   import { createSplitProps } from '../../utils/create-split-props.js'
   import { Ark } from '../factory/index.js'
@@ -36,6 +37,8 @@
   const [presenceProps, datePickerProps] = $derived(splitPresenceProps(props))
   const [useDatePickerProps, localProps] = $derived(
     createSplitProps<Optional<UseDatePickerProps, 'id'>>()(datePickerProps, [
+      'allowOutsideDaySelection',
+      'allowUnavailableInRange',
       'closeOnSelect',
       'createCalendar',
       'defaultFocusedValue',
@@ -43,14 +46,15 @@
       'defaultValue',
       'defaultView',
       'disabled',
+      'finalFocusEl',
       'fixedWeeks',
       'focusedValue',
       'format',
       'id',
       'ids',
+      'initialFocusEl',
       'inline',
       'invalid',
-      'isDateUnavailable',
       'locale',
       'max',
       'maxSelectedDates',
@@ -66,8 +70,8 @@
       'onVisibleRangeChange',
       'open',
       'openOnClick',
-      'outsideDaySelectable',
       'parse',
+      'persistentElements',
       'placeholder',
       'positioning',
       'readOnly',
@@ -77,6 +81,7 @@
       'startOfWeek',
       'timeZone',
       'translations',
+      'unavailable',
       'value',
       'view',
     ]),
@@ -110,6 +115,8 @@
   const datePicker = useDatePicker(() => resolvedProps)
   const presence = usePresence(() => ({ present: datePicker().open, ...presenceProps }))
   const mergedProps = $derived(mergeProps(datePicker().getRootProps(), localProps))
+
+  PopupParentProvider(() => datePicker().id)
 
   DatePickerProvider(datePicker)
   PresenceProvider(presence)

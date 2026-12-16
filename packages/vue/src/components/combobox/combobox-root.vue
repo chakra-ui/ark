@@ -40,11 +40,12 @@ import { ComboboxProvider } from './use-combobox-context.ts'
 
 const props = withDefaults(defineProps<ComboboxRootProps<T>>(), {
   allowCustomValue: undefined,
-  alwaysSubmitOnEnter: undefined,
   autoFocus: undefined,
+  autoHighlight: undefined,
   closeOnSelect: undefined,
   defaultOpen: undefined,
   disabled: undefined,
+  dismissable: undefined,
   inline: undefined,
   loading: undefined,
   invalid: undefined,

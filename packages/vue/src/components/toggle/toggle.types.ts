@@ -1,3 +1,5 @@
+import type * as toggle from '@zag-js/toggle'
+
 export interface RootProps {
   /**
    * The default pressed state of the toggle.
@@ -21,7 +23,7 @@ export type RootEmits = {
   /**
    * Event handler called when the pressed state of the toggle changes.
    */
-  pressedChange: [pressed: boolean]
+  pressedChange: [details: toggle.PressedChangeDetails]
   /**
    * The callback fired when the pressed state changes.
    */

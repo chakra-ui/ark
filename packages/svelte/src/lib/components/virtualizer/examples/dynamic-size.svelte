@@ -7,16 +7,19 @@
     lines: Array.from({ length: (index % 4) + 1 }, (_, line) => `Line ${line + 1} of item ${index + 1}`),
   }))
 
+  const id = $props.id()
+
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: items.length,
-    estimatedSize: () => 64,
+    estimatedItemSize: 64,
   }))
 </script>
 
 <ListVirtualizer.Root value={virtualizer} class={styles.Root}>
   <ListVirtualizer.Content>
     {#each virtualizer.getVirtualItems() as item (item.key)}
-      <ListVirtualizer.Item {item} measure class={`${styles.ItemDynamic} ${item.index % 2 ? styles.ItemAlt : ''}`}>
+      <ListVirtualizer.Item {item} class={`${styles.ItemDynamic} ${item.index % 2 ? styles.ItemAlt : ''}`}>
         <strong>{items[item.index].title}</strong>
         {#each items[item.index].lines as line (line)}
           <p>{line}</p>

@@ -39,7 +39,7 @@
       'flip',
       'id',
       'ids',
-      'initialCrop',
+      'defaultCrop',
       'maxHeight',
       'maxWidth',
       'maxZoom',

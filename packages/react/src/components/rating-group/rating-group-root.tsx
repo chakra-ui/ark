@@ -15,7 +15,6 @@ const splitRootProps = createSplitProps<UseRatingGroupProps>()
 
 export const RatingGroupRoot = forwardRef<HTMLDivElement, RatingGroupRootProps>((props, ref) => {
   const [useRatingProps, localProps] = splitRootProps(props, [
-    'allowHalf',
     'autoFocus',
     'count',
     'defaultValue',
@@ -23,11 +22,13 @@ export const RatingGroupRoot = forwardRef<HTMLDivElement, RatingGroupRootProps>(
     'form',
     'id',
     'ids',
+    'invalid',
     'name',
     'onHoverChange',
     'onValueChange',
     'readOnly',
     'required',
+    'step',
     'translations',
     'value',
   ])

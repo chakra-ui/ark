@@ -47,7 +47,7 @@ export const Virtualized = () => {
 
   const virtualizer = useListVirtualizer(() => ({
     count: visibleNodes().length,
-    estimatedSize: () => ROW_HEIGHT,
+    itemSize: ROW_HEIGHT,
     overscan: 10,
   }))
 

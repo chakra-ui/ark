@@ -22,7 +22,6 @@
           bind:open={() => open || slider().dragging, (value) => (open = value)}
           openDelay={0}
           closeOnClick={false}
-          closeOnPointerDown={false}
           positioning={{ placement: 'top' }}
         >
           <Tooltip.Trigger>

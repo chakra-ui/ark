@@ -15,7 +15,7 @@ export interface FocusTrapEmits extends BaseEmits {}
 </script>
 
 <script setup lang="ts">
-import { trapFocus, type FocusTrapOptions } from '@zag-js/focus-trap'
+import { trapFocus, type FocusTrapOptions } from '@zag-js/dom-query/focus-trap'
 import { watchEffect, ref, onWatcherCleanup, onBeforeUnmount } from 'vue'
 import { ark } from '../factory.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'

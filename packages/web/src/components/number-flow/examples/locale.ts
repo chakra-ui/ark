@@ -9,28 +9,28 @@ export function mount(root: HTMLElement) {
     <div class="${styles.Grid}">
       <div class="${styles.Stat}">
         <span class="${styles.Label}">English</span>
-        <ark-number-flow class="${styles.Root}" default-value="1234567.89" locale="en-US">
+        <ark-number-flow class="${styles.Root}" value="1234567.89" locale="en-US">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>
       </div>
       <div class="${styles.Stat}">
         <span class="${styles.Label}">Deutsch</span>
-        <ark-number-flow class="${styles.Root}" default-value="1234567.89" locale="de-DE">
+        <ark-number-flow class="${styles.Root}" value="1234567.89" locale="de-DE">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>
       </div>
       <div class="${styles.Stat}">
         <span class="${styles.Label}">العربية</span>
-        <ark-number-flow class="${styles.Root}" default-value="1234567.89" locale="ar-EG">
+        <ark-number-flow class="${styles.Root}" value="1234567.89" locale="ar-EG">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>
       </div>
       <div class="${styles.Stat}">
         <span class="${styles.Label}">हिन्दी</span>
-        <ark-number-flow class="${styles.Root}" default-value="1234567.89" locale="hi-IN-u-nu-deva">
+        <ark-number-flow class="${styles.Root}" value="1234567.89" locale="hi-IN-u-nu-deva">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>

@@ -16,7 +16,7 @@ const slideItem = ({ label }: { label: string }) => /* html */ `
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
     <ark-carousel class="${styles.Root}" page="0">
-      <ark-carousel-item-group class="${styles.ItemGroup}">${slides.map((label) => slideItem({ label })).join('')}</ark-carousel-item-group>
+      <ark-carousel-viewport class="${styles.Viewport}">${slides.map((label) => slideItem({ label })).join('')}</ark-carousel-viewport>
       <ark-carousel-control class="${styles.Control}">
         <ark-carousel-prev-trigger><button class="${styles.Trigger}">${icon(ArrowLeft)}</button></ark-carousel-prev-trigger>
         <ark-carousel-indicator-group class="${styles.IndicatorGroup}"><template><ark-carousel-indicator><button class="${styles.Indicator}"></button></ark-carousel-indicator></template></ark-carousel-indicator-group>
@@ -28,7 +28,7 @@ export function mount(root: HTMLElement) {
   carouselEl.addEventListener('pagechange', (event) => {
     carouselEl.setAttribute('page', String(event.detail.page))
   })
-  const group = carouselEl.querySelector('ark-carousel-item-group')!
+  const group = carouselEl.querySelector('ark-carousel-viewport')!
   root.querySelector('[data-add]')!.addEventListener('click', () => {
     const count = group.children.length
     group.insertAdjacentHTML('beforeend', slideItem({ label: `Slide ${count + 1}` }))

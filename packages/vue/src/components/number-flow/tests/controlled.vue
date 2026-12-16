@@ -6,7 +6,7 @@ const value = ref(99)
 </script>
 
 <template>
-  <NumberFlow.Root v-model="value" locale="en-US">
+  <NumberFlow.Root :value="value" locale="en-US">
     <NumberFlow.Segments />
     <NumberFlow.HiddenValueText />
   </NumberFlow.Root>

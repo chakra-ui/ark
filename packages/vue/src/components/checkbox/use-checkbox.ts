@@ -8,7 +8,7 @@ import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './checkbox.ts'
 import { useCheckboxGroupContext } from './use-checkbox-group-context.tsx'
 
-export interface UseCheckboxProps extends Optional<Omit<checkbox.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseCheckboxProps extends Optional<Omit<checkbox.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseCheckboxReturn extends ComputedRef<checkbox.Api<PropTypes>> {}
 
 export const useCheckbox = (props: MaybeRefOrGetter<UseCheckboxProps> = {}, emit?: EmitFn<RootEmits>) => {
@@ -32,10 +32,7 @@ export const useCheckbox = (props: MaybeRefOrGetter<UseCheckboxProps> = {}, emit
         label: field?.value.ids.label,
         hiddenInput: field?.value.ids.control,
       },
-      disabled: field?.value.disabled,
-      readOnly: field?.value.readOnly,
-      invalid: field?.value.invalid,
-      required: field?.value.required,
+      field: field?.value,
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localProps),

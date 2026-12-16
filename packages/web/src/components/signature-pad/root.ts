@@ -10,7 +10,7 @@ defineRoot<signaturePad.Api>({
   machine: signaturePad.machine,
   connect: signaturePad.connect,
 
-  attributes: ['paths', 'default-paths', 'name', 'disabled', 'readonly', 'required', ...drawingAttributes],
+  attributes: ['paths', 'default-paths', 'name', 'disabled', 'readonly', 'required', 'invalid', ...drawingAttributes],
   properties: ['ids', 'translations'],
   ownProperties: ['drawing'],
 
@@ -26,6 +26,7 @@ defineRoot<signaturePad.Api>({
       disabled: el.hasAttribute('disabled'),
       readOnly: el.hasAttribute('readonly'),
       required: el.hasAttribute('required'),
+      invalid: el.hasAttribute('invalid'),
       drawing: drawingOf(el, (el as { drawing?: signaturePad.DrawingOptions }).drawing),
     }),
 

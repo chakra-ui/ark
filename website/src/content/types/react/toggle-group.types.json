@@ -3,7 +3,8 @@
     "props": {
       "value": {
         "type": "string",
-        "isRequired": true
+        "isRequired": true,
+        "description": "The value of the item."
       },
       "asChild": {
         "type": "boolean",
@@ -12,7 +13,8 @@
       },
       "disabled": {
         "type": "boolean",
-        "isRequired": false
+        "isRequired": false,
+        "description": "Whether the item is disabled."
       },
       "render": {
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<ToggleGroupItemState>",
@@ -44,7 +46,7 @@
       "disabled": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether the toggle is disabled."
+        "description": "Whether the toggle group and all its items are disabled."
       },
       "id": {
         "type": "string",
@@ -54,7 +56,7 @@
       "ids": {
         "type": "ElementIds",
         "isRequired": false,
-        "description": "The ids of the elements in the toggle. Useful for composition."
+        "description": "The ids of the elements in the toggle group. Useful for composition."
       },
       "loopFocus": {
         "type": "boolean",
@@ -65,12 +67,12 @@
       "multiple": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether to allow multiple toggles to be selected."
+        "description": "Whether several items can be pressed at once."
       },
       "onValueChange": {
         "type": "(details: ValueChangeDetails) => void",
         "isRequired": false,
-        "description": "Function to call when the toggle is clicked."
+        "description": "Function called when the pressed items change."
       },
       "orientation": {
         "type": "Orientation",

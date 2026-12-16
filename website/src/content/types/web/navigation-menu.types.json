@@ -20,13 +20,13 @@
       },
       "open-delay": {
         "type": "number",
-        "defaultValue": "200",
+        "defaultValue": "50",
         "isRequired": false,
-        "description": "The delay before the menu opens"
+        "description": "How long the pointer rests on a trigger before the menu opens"
       },
       "close-delay": {
         "type": "number",
-        "defaultValue": "300",
+        "defaultValue": "50",
         "isRequired": false,
         "description": "The delay before the menu closes"
       },
@@ -44,6 +44,23 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Whether to disable the pointer leave close"
+      },
+      "placement": {
+        "type": "Placement",
+        "isRequired": false,
+        "defaultValue": "\"bottom\"",
+        "description": "The placement of the floating element relative to its anchor."
+      },
+      "gutter": {
+        "type": "number",
+        "isRequired": false,
+        "defaultValue": "8",
+        "description": "The gap between the floating element and its anchor."
+      },
+      "same-width": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the floating element matches the width of its anchor."
       },
       "as-child": {
         "type": "boolean",
@@ -73,6 +90,11 @@
         "type": "IntlTranslations",
         "isRequired": false,
         "description": "Specifies the localized strings that identifies the accessibility elements and their states"
+      },
+      "positioning": {
+        "type": "PositioningOptions",
+        "isRequired": false,
+        "description": "How the shared viewport is placed against the open item's trigger.\nDefaults to below the trigger in a horizontal menu, and beside it in a vertical menu."
       },
       "value": {
         "type": "string",
@@ -331,7 +353,7 @@
       "align": {
         "type": "'center' | 'start' | 'end'",
         "isRequired": false,
-        "description": "Placement of the viewport for css variables `(--viewport-x, --viewport-y)`."
+        "description": "How the viewport aligns with the trigger. `positioning.placement` takes precedence."
       },
       "as-child": {
         "type": "boolean",

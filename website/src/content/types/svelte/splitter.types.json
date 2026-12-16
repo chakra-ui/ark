@@ -92,6 +92,12 @@
         "isRequired": false,
         "description": "The percentage to resize the panel by when an arrow key is pressed."
       },
+      "largeStep": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "The percentage to resize the panel by when `Shift` and an arrow key are pressed."
+      },
       "nonce": {
         "type": "string",
         "isRequired": false,

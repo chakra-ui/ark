@@ -1,0 +1,23 @@
+{
+  "Root": {
+    "tag": "ark-json-tree-view",
+    "props": {
+      "default-expanded-depth": { "type": "string", "isRequired": false },
+      "max-preview-items": { "type": "string", "isRequired": false },
+      "collapse-strings-after-length": {
+        "type": "string",
+        "isRequired": false
+      },
+      "group-arrays-after-length": { "type": "string", "isRequired": false },
+      "show-nonenumerable": { "type": "boolean", "isRequired": false },
+      "quotes-on-keys": { "type": "boolean", "isRequired": false },
+      "selection-mode": { "type": "string", "isRequired": false }
+    },
+    "properties": {}
+  },
+  "Tree": {
+    "tag": "ark-json-tree-view-tree",
+    "props": { "indent-guide": { "type": "boolean", "isRequired": false } },
+    "properties": {}
+  }
+}

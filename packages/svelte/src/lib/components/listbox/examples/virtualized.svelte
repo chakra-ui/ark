@@ -8,9 +8,12 @@
     items: Array.from({ length: 10000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` })),
   })
 
+  const id = $props.id()
+
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: collection.size,
-    estimatedSize: () => 32,
+    itemSize: 32,
     overscan: 10,
   }))
 </script>
@@ -22,7 +25,7 @@
 >
   <Listbox.Label class={styles.Label}>Items</Listbox.Label>
   <Listbox.Content class={styles.Content}>
-    <Listbox.List class={styles.Scroller} style={`--total-size: ${virtualizer.getTotalSize()}px`}>
+    <Listbox.List class={styles.Scroller}>
       {#snippet render(props)}
         <ListVirtualizer.Root {...props()} value={virtualizer}>
           <ListVirtualizer.Content>

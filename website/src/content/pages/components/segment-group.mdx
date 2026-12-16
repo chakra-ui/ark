@@ -12,12 +12,12 @@ description: Organizes and navigates between sections in a view.
 
 ```tsx
 <SegmentGroup.Root>
+  <SegmentGroup.Label />
   <SegmentGroup.Indicator />
   <SegmentGroup.Item>
     <SegmentGroup.ItemText />
-    <SegmentGroup.ItemControl />
-    <SegmentGroup.ItemHiddenInput />
   </SegmentGroup.Item>
+  <SegmentGroup.HiddenInput />
 </SegmentGroup.Root>
 ```
 
@@ -45,12 +45,13 @@ Pass `disabled` to a `SegmentGroup.Item` to disable that segment.
 
 ## API Reference
 
-<ComponentTypes id="radio-group" replace={{ 'radio-group': 'segment-group', 'radio group': 'segment group' }} />
+<ComponentTypes id="segment-group" />
 
 ## Accessibility
 
-Complies with the [Radio WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
+Complies with the [Radio WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/). Each item is a
+`button` with the `radio` role, and the value submits through one hidden input.
 
 ### Keyboard Support
 
-<KeyBindingsTable id="radio-group" />
+<KeyBindingsTable id="segmented-control" />

@@ -13,7 +13,6 @@ export interface DatePickerRangeTextProps
 </script>
 
 <script setup lang="ts">
-import { uniq } from '@zag-js/utils'
 import { computed } from 'vue'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { ark } from '../factory.ts'
@@ -24,7 +23,9 @@ const datePicker = useDatePickerContext()
 
 const visibleRangeText = computed(() => {
   const { start, end } = datePicker.value.visibleRangeText
-  return uniq([start, end]).filter(Boolean).join(' - ')
+  return Array.from(new Set([start, end]))
+    .filter(Boolean)
+    .join(' - ')
 })
 
 useForwardExpose()

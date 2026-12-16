@@ -71,6 +71,109 @@
       }
     }
   },
+  "Root": {
+    "emits": {
+      "enterComplete": {
+        "type": "[]",
+        "isRequired": true,
+        "description": "Function called when the animation ends in the open state"
+      },
+      "exitComplete": {
+        "type": "[]",
+        "isRequired": true,
+        "description": "Function called when the animation ends in the closed state"
+      },
+      "openChange": {
+        "type": "[details: OpenChangeDetails]",
+        "isRequired": true,
+        "description": "Function invoked when the popover opens or closes"
+      },
+      "triggerValueChange": {
+        "type": "[details: TriggerValueChangeDetails]",
+        "isRequired": true,
+        "description": "Function called when the trigger value changes."
+      },
+      "update:open": {
+        "type": "[open: boolean]",
+        "isRequired": true,
+        "description": "The callback fired when the open state changes."
+      },
+      "update:triggerValue": {
+        "type": "[triggerValue: string | null]",
+        "isRequired": true,
+        "description": "The callback fired when the trigger value changes."
+      }
+    },
+    "props": {
+      "defaultOpen": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "The initial open state of the popover when rendered.\nUse when you don't need to control the open state of the popover."
+      },
+      "defaultTriggerValue": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The initial trigger value when rendered.\nUse when you don't need to control the trigger value."
+      },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => MaybeElement)",
+        "isRequired": false,
+        "description": "The element to focus when the popover closes. Set `false` to leave focus where it is, or return `null` to focus\nthe trigger."
+      },
+      "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
+      "ids": {
+        "type": "ElementIds",
+        "isRequired": false,
+        "description": "The ids of the elements in the popover. Useful for composition."
+      },
+      "initialFocusEl": {
+        "type": "false | (() => false | HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the popover opens. Set or return `false` to leave focus where it is, or return `null`\nto focus the first tabbable element in the content. The content is focused instead in a fully modal popover."
+      },
+      "lazyMount": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to enable lazy mounting"
+      },
+      "modal": {
+        "type": "ModalMode",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "How the popover blocks the rest of the page while open:\n- `true`: traps focus, locks scroll, blocks outside pointers and hides the page from screen readers\n- `\"trap-focus\"`: traps focus, but the page stays usable\n- `false`: none of these"
+      },
+      "open": { "type": "boolean", "isRequired": false, "description": "The controlled open state of the popover" },
+      "persistentElements": {
+        "type": "(() => Element | null)[]",
+        "isRequired": false,
+        "description": "Elements that keep pointer events and don't trigger a dismiss."
+      },
+      "positioning": {
+        "type": "PositioningOptions",
+        "isRequired": false,
+        "description": "The user provided options used to position the popover content"
+      },
+      "translations": {
+        "type": "IntlTranslations",
+        "isRequired": false,
+        "description": "Specifies the localized strings that identifies the accessibility elements and their states"
+      },
+      "triggerValue": { "type": "string", "isRequired": false, "description": "The controlled trigger value" },
+      "unmountOnExit": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether to unmount on exit."
+      }
+    }
+  },
   "RootProvider": {
     "emits": {
       "enterComplete": {

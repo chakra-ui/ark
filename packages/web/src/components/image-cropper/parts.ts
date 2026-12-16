@@ -31,7 +31,7 @@ export const ImageCropperHandle = definePart<Api>({
   tag: 'ark-image-cropper-handle',
   root,
   attributes: ['placement'],
-  props: (api, el) => api.getHandleProps({ placement: str<imageCropper.HandlePosition>(el, 'placement') ?? 'se' }),
+  props: (api, el) => api.getHandleProps({ placement: str<imageCropper.HandlePlacement>(el, 'placement') ?? 'se' }),
 })
 
 export const ImageCropperGrid = definePart<Api>({

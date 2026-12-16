@@ -9,7 +9,7 @@ import type {
   FileUploadDropzone,
   FileUploadHiddenInput,
   FileUploadItem,
-  FileUploadItemDeleteTrigger,
+  FileUploadItemRemoveTrigger,
   FileUploadItemGroup,
   FileUploadItemName,
   FileUploadItemPreview,
@@ -40,7 +40,7 @@ declare global {
     'ark-file-upload-item-size-text': InstanceType<typeof FileUploadItemSizeText>
     'ark-file-upload-item-preview': InstanceType<typeof FileUploadItemPreview>
     'ark-file-upload-item-preview-image': InstanceType<typeof FileUploadItemPreviewImage>
-    'ark-file-upload-item-delete-trigger': InstanceType<typeof FileUploadItemDeleteTrigger>
+    'ark-file-upload-item-remove-trigger': InstanceType<typeof FileUploadItemRemoveTrigger>
     'ark-file-upload-label': InstanceType<typeof FileUploadLabel>
   }
 }

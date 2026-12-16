@@ -48,7 +48,18 @@ test('the code is redrawn when the value attribute or property changes', async (
   await waitFor(() => expect(pattern()).not.toHaveAttribute('d', fromAttribute))
 })
 
+const stubCanvas = () => {
+  const context = { fillStyle: '', fillRect: () => {}, drawImage: () => {} } as unknown as CanvasRenderingContext2D
+  const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
+  const toDataURL = vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/png;base64,')
+  onTestFinished(() => {
+    getContext.mockRestore()
+    toDataURL.mockRestore()
+  })
+}
+
 test('the download trigger saves the code as an image', async () => {
+  stubCanvas()
   mount(Download)
   const downloaded = downloads()
   await waitFor(() => expect(patternPath()).toMatch(/^M/))

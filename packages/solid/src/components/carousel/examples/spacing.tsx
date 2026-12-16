@@ -9,7 +9,7 @@ export const Spacing = () => {
   return (
     <Carousel.Root class={styles.Root} count={slides.length} slidesPerPage={1.5} spacing="48px">
       <span class={styles.StatusText}>spacing='48px'</span>
-      <Carousel.ItemGroup class={styles.ItemGroup}>
+      <Carousel.Viewport class={styles.Viewport}>
         <For each={slides} keyed={false}>
           {(_, index) => (
             <Carousel.Item class={styles.Item} index={index}>
@@ -17,7 +17,7 @@ export const Spacing = () => {
             </Carousel.Item>
           )}
         </For>
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Control class={styles.Control} data-align="center">
         <Carousel.PrevTrigger class={styles.Trigger}>
           <ArrowLeftIcon />

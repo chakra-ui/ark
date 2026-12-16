@@ -9,10 +9,12 @@ const errorMessages: Record<FileUploadFileError, string> = {
   FILE_TOO_SMALL: 'File too small (min 1KB)',
   FILE_INVALID: 'Invalid file',
   FILE_EXISTS: 'File already exists',
+  TRANSFORM_FAILED: 'Could not process file',
 }
 
 export const ErrorHandling = () => (
   <FileUpload.Root
+    multiple
     maxFiles={3}
     maxFileSize={1024 * 1024}
     minFileSize={1024}
@@ -56,9 +58,9 @@ export const ErrorHandling = () => (
                     </FileUpload.ItemPreview>
                     <FileUpload.ItemName className={styles.ItemName} />
                     <FileUpload.ItemSizeText className={styles.ItemSizeText} />
-                    <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+                    <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
                       <XIcon />
-                    </FileUpload.ItemDeleteTrigger>
+                    </FileUpload.ItemRemoveTrigger>
                   </FileUpload.Item>
                 ))}
               </FileUpload.ItemGroup>

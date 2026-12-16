@@ -18,15 +18,21 @@
         "isRequired": false,
         "description": "The total number of ratings."
       },
-      "allow-half": {
-        "type": "boolean",
+      "step": {
+        "type": "number",
+        "defaultValue": "1",
         "isRequired": false,
-        "description": "Whether to allow half stars."
+        "description": "The amount the rating changes by. Use `0.5` for half stars."
       },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
         "description": "Whether the rating is disabled."
+      },
+      "invalid": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the rating is invalid."
       },
       "readonly": { "type": "boolean", "isRequired": false },
       "required": {

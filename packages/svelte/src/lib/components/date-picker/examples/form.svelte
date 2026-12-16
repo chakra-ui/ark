@@ -17,7 +17,7 @@
 </script>
 
 <form class="stack" onsubmit={handleSubmit}>
-  <DatePicker.Root name="date" isDateUnavailable={isWeekend} class={styles.Root}>
+  <DatePicker.Root name="date" unavailable={isWeekend} class={styles.Root}>
     <DatePicker.Label class={styles.Label}>Appointment date</DatePicker.Label>
     <DatePicker.Control class={styles.Control}>
       <DatePicker.Input class={styles.Input} />

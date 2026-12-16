@@ -9,11 +9,10 @@ defineRoot<meter.Api>({
   machine: meter.machine,
   connect: meter.connect,
 
-  attributes: ['value', 'default-value', 'min', 'max', 'low', 'high', 'optimum', 'orientation', 'locale'],
+  attributes: ['value', 'min', 'max', 'low', 'high', 'optimum', 'orientation', 'locale'],
   properties: ['ids', 'formatOptions', 'translations'],
   props: (el) => ({
     value: num(el, 'value'),
-    defaultValue: num(el, 'default-value'),
     min: num(el, 'min'),
     max: num(el, 'max'),
     low: num(el, 'low'),
@@ -22,10 +21,6 @@ defineRoot<meter.Api>({
     orientation: str<meter.Orientation>(el, 'orientation') ?? 'horizontal',
     locale: str(el, 'locale'),
   }),
-
-  events: {
-    onValueChange: 'valuechange',
-  },
 
   rootProps: (api) => api.getRootProps(),
 })

@@ -13,7 +13,7 @@ import { FileUpload } from '@ark-ui/vue/file-upload'
         <FileUpload.Item v-for="file in acceptedFiles" :file="file" :key="file.name">
           <FileUpload.ItemName />
           <FileUpload.ItemSizeText />
-          <FileUpload.ItemDeleteTrigger>Remove</FileUpload.ItemDeleteTrigger>
+          <FileUpload.ItemRemoveTrigger>Remove</FileUpload.ItemRemoveTrigger>
         </FileUpload.Item>
       </FileUpload.Context>
     </FileUpload.ItemGroup>

@@ -83,17 +83,16 @@ const collection = createPageListCollection({
 ```
 
 Render breadcrumbs with `path` and a result's location with `getAncestors`. To make Escape go back before the dialog
-closes, call `back()` from `onEscapeKeyDown`:
+closes, call `back()` from `dismissable` and return `false`:
 
 ```tsx
 const command = useCommand({ collection })
 
 <Dialog.Root
-  onEscapeKeyDown={(event) => {
-    if (command.canGoBack) {
-      event.preventDefault()
-      command.back()
-    }
+  dismissable={(details) => {
+    if (details.reason !== 'escape-key' || !command.canGoBack) return true
+    command.back()
+    return false
   }}
 >
   {/* ... */}

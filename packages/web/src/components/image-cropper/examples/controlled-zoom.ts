@@ -37,14 +37,14 @@ export function mount(root: HTMLElement) {
   const cropper = root.querySelector('ark-image-cropper')!
   const text = root.querySelector('[data-zoom-text]')!
 
-  for (const item of root.querySelectorAll<HTMLButtonElement>('button[data-zoom]')) {
-    item.addEventListener('click', () => {
-      cropper.setAttribute('zoom', String(cropper.zoom + Number(item.dataset.zoom)))
-    })
+  const setZoom = (zoom: number) => {
+    cropper.setAttribute('zoom', String(zoom))
+    text.textContent = `${zoom.toFixed(1)}x`
   }
 
-  cropper.addEventListener('zoomchange', (event) => {
-    cropper.setAttribute('zoom', String(event.detail.zoom))
-    text.textContent = `${event.detail.zoom.toFixed(1)}x`
-  })
+  for (const item of root.querySelectorAll<HTMLButtonElement>('button[data-zoom]')) {
+    item.addEventListener('click', () => setZoom(cropper.zoom + Number(item.dataset.zoom)))
+  }
+
+  cropper.addEventListener('zoomchange', (event) => setZoom(event.detail.zoom))
 }

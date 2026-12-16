@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { HTMLAttributes } from 'vue'
 import type { PolymorphicProps } from '../factory.ts'
-import type { RootEmits, RootProps } from './meter.types.ts'
+import type { RootProps } from './meter.types.ts'
 
 export interface MeterRootBaseProps extends RootProps, PolymorphicProps {}
 export interface MeterRootProps
@@ -11,7 +11,6 @@ export interface MeterRootProps
      * @vue-ignore
      */
     HTMLAttributes {}
-export interface MeterRootEmits extends RootEmits {}
 </script>
 
 <script setup lang="ts">
@@ -21,8 +20,7 @@ import { useMeter } from './use-meter.ts'
 import { MeterProvider } from './use-meter-context.ts'
 
 const props = defineProps<MeterRootProps>()
-const emits = defineEmits<MeterRootEmits>()
-const meter = useMeter(props, emits)
+const meter = useMeter(props)
 
 MeterProvider(meter)
 useForwardExpose()

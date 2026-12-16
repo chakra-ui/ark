@@ -7,14 +7,14 @@ import { mount as ControlledExample } from './examples/controlled.js'
 import { mount as ControlledInputValueExample } from './examples/controlled-input-value.js'
 import { mount as DelimiterExample } from './examples/delimiter.js'
 import { mount as DisabledExample } from './examples/disabled.js'
-import { mount as DisabledEditingExample } from './examples/disabled-editing.js'
+import { mount as EditableExample } from './examples/editable.js'
 import { mount as InvalidExample } from './examples/invalid.js'
 import { mount as MaxTagLengthExample } from './examples/max-tag-length.js'
 import { mount as MaxWithOverflowExample } from './examples/max-with-overflow.js'
 import { mount as PasteBehaviorExample } from './examples/paste-behavior.js'
 import { mount as ProgrammaticControlExample } from './examples/programmatic-control.js'
 import { mount as ReadonlyExample } from './examples/readonly.js'
-import { mount as SanitizeValueExample } from './examples/sanitize-value.js'
+import { mount as NormalizeValueExample } from './examples/normalize-value.js'
 import { mount as ValidationExample } from './examples/validation.js'
 import { mount as WithFieldExample } from './examples/with-field.js'
 
@@ -38,7 +38,7 @@ export const Delimiter: StoryObj = { name: 'Delimiter', render: renderExample(De
 
 export const Disabled: StoryObj = { name: 'Disabled', render: renderExample(DisabledExample) }
 
-export const DisabledEditing: StoryObj = { name: 'Disabled Editing', render: renderExample(DisabledEditingExample) }
+export const Editable: StoryObj = { name: 'Editable', render: renderExample(EditableExample) }
 
 export const Invalid: StoryObj = { name: 'Invalid', render: renderExample(InvalidExample) }
 
@@ -55,7 +55,7 @@ export const ProgrammaticControl: StoryObj = {
 
 export const Readonly: StoryObj = { name: 'Readonly', render: renderExample(ReadonlyExample) }
 
-export const SanitizeValue: StoryObj = { name: 'Sanitize Value', render: renderExample(SanitizeValueExample) }
+export const NormalizeValue: StoryObj = { name: 'Normalize Value', render: renderExample(NormalizeValueExample) }
 
 export const Validation: StoryObj = { name: 'Validation', render: renderExample(ValidationExample) }
 

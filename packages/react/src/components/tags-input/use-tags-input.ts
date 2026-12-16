@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseTagsInputProps extends Optional<Omit<tagsInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseTagsInputProps extends Optional<Omit<tagsInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseTagsInputReturn extends tagsInput.Api<PropTypes> {}
 
 export const useTagsInput = (props?: UseTagsInputProps): UseTagsInputReturn => {
@@ -23,10 +23,7 @@ export const useTagsInput = (props?: UseTagsInputProps): UseTagsInputReturn => {
       hiddenInput: field?.ids.control,
     },
     dir,
-    disabled: field?.disabled,
-    invalid: field?.invalid,
-    readOnly: field?.readOnly,
-    required: field?.required,
+    field,
     getRootNode,
     ...props,
   }

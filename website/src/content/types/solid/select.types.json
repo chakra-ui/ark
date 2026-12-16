@@ -332,6 +332,17 @@
         "description": "Whether the value can be cleared by clicking the selected item.\n\n**Note:** this is only applicable for single selection"
       },
       "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the select is disabled" },
+      "dismissable": {
+        "type": "Dismissable",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+      },
+      "finalFocusEl": {
+        "type": "false | (() => HTMLElement | null)",
+        "isRequired": false,
+        "description": "The element to focus when the select closes. Set `false` to leave focus where it is, or return `null` to\nfocus the trigger."
+      },
       "form": { "type": "string", "isRequired": false, "description": "The associate form of the underlying select." },
       "highlightedValue": {
         "type": "string",
@@ -350,9 +361,9 @@
         "description": "Whether to synchronize the present change immediately or defer it to the next frame"
       },
       "initialFocusEl": {
-        "type": "() => HTMLElement | null",
+        "type": "false | (() => false | HTMLElement | null)",
         "isRequired": false,
-        "description": "Element to receive focus when the select is opened. Defaults to the first\ntabbable element inside the content (typically the list)."
+        "description": "The element to focus when the select opens. Set or return `false` to leave focus where it is, or return\n`null` to focus the first tabbable element in the content, usually the list."
       },
       "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the select is invalid" },
       "lazyMount": {
@@ -366,6 +377,11 @@
         "defaultValue": "false",
         "isRequired": false,
         "description": "Whether to loop the keyboard navigation through the options"
+      },
+      "maxSelected": {
+        "type": "number",
+        "isRequired": false,
+        "description": "With `multiple`, the most items that can be selected.\nOnce reached, the other items are disabled until one is deselected."
       },
       "multiple": { "type": "boolean", "isRequired": false, "description": "Whether to allow multiple selection" },
       "name": {
@@ -383,30 +399,15 @@
         "isRequired": false,
         "description": "Function called when the animation ends in the closed state"
       },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
-      },
       "onHighlightChange": {
         "type": "(details: HighlightChangeDetails<T>) => void",
         "isRequired": false,
         "description": "The callback fired when the highlighted item changes."
       },
-      "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
       "onOpenChange": {
         "type": "(details: OpenChangeDetails) => void",
         "isRequired": false,
         "description": "Function called when the popup is opened"
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
       },
       "onSelect": {
         "type": "(details: SelectionDetails) => void",
@@ -419,11 +420,17 @@
         "description": "The callback fired when the selected item changes."
       },
       "open": { "type": "boolean", "isRequired": false, "description": "Whether the select menu is open" },
+      "pageSize": {
+        "type": "number",
+        "defaultValue": "10",
+        "isRequired": false,
+        "description": "Number of items Page Up / Page Down moves the highlight by"
+      },
       "popupType": {
         "type": "'dialog' | 'listbox'",
         "defaultValue": "\"listbox\"",
         "isRequired": false,
-        "description": "The ARIA pattern of the popup. Drives `aria-haspopup` on the trigger and\nthe `role` of the content element.\n- `\"listbox\"` (default) — content is a passthrough wrapper; the list bears `role=\"listbox\"`.\n- `\"dialog\"` — content is announced as a dialog; useful when composing search inputs, tabs, or other widgets inside the popup."
+        "description": "The ARIA pattern of the popup. Drives `aria-haspopup` on the trigger and\nthe `role` of the content element.\n- `\"listbox\"` (default): content is a passthrough wrapper; the list bears `role=\"listbox\"`.\n- `\"dialog\"`: content is announced as a dialog; useful when composing search inputs, tabs, or other widgets inside the popup."
       },
       "positioning": {
         "type": "PositioningOptions",

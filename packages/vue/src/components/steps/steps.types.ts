@@ -2,15 +2,6 @@ import type * as steps from '@zag-js/steps'
 
 export interface RootProps {
   /**
-   * The controlled values of the completed steps
-   */
-  completedValues?: string[]
-  /**
-   * The initial values of the completed steps when rendered.
-   * Use when you don't need to control the completed steps.
-   */
-  defaultCompletedValues?: string[]
-  /**
    * The initial value of the stepper when rendered.
    * Use when you don't need to control the value of the stepper.
    */
@@ -52,11 +43,6 @@ export type RootEmits = {
    * With a controlled value, it fires on each request, whether or not you apply it.
    */
   complete: [details: steps.CompleteDetails]
-  /**
-   * Callback to be called when the completed steps change.
-   * Also fires on `goToNext`, which marks the step it leaves as completed.
-   */
-  completedChange: [details: steps.CompletedChangeDetails]
   /**
    * Callback to be called when navigation is blocked
    */

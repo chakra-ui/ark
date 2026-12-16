@@ -1,11 +1,6 @@
 export type { ValueChangeDetails } from '@zag-js/radio-group'
 export { default as Context, type RadioGroupContextProps as ContextProps } from './radio-group-context.vue'
 export {
-  default as Indicator,
-  type RadioGroupIndicatorProps as IndicatorProps,
-  type RadioGroupIndicatorBaseProps as IndicatorBaseProps,
-} from './radio-group-indicator.vue'
-export {
   default as ItemContext,
   type RadioGroupItemContextProps as ItemContextProps,
 } from './radio-group-item-context.vue'

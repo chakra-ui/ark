@@ -61,21 +61,6 @@
     }
   },
   "ItemContext": { "props": { "render": { "type": "Snippet<[UseTagsInputItemContext]>", "isRequired": true } } },
-  "ItemDeleteTrigger": {
-    "props": {
-      "asChild": {
-        "type": "Snippet<[PropsFn<'button'>]>",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
-      },
-      "ref": { "type": "Element", "isRequired": false },
-      "render": {
-        "type": "Snippet<[PropsFn<'button'>, EmptyState]>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
-      }
-    }
-  },
   "ItemInput": {
     "props": {
       "asChild": {
@@ -119,6 +104,21 @@
       "ref": { "type": "Element", "isRequired": false },
       "render": {
         "type": "Snippet<[PropsFn<'div'>, TagsInputItemState]>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
+      }
+    }
+  },
+  "ItemRemoveTrigger": {
+    "props": {
+      "asChild": {
+        "type": "Snippet<[PropsFn<'button'>]>",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
+      },
+      "ref": { "type": "Element", "isRequired": false },
+      "render": {
+        "type": "Snippet<[PropsFn<'button'>, EmptyState]>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
       }
@@ -238,12 +238,13 @@
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The name attribute for the input. Useful for form submissions"
+        "description": "The `name` each tag submits under. Render one `getHiddenInputProps({ value })` per tag."
       },
-      "onFocusOutside": {
-        "type": "(event: FocusOutsideEvent) => void",
+      "normalizeValue": {
+        "type": "(value: string) => string",
+        "defaultValue": "(value) => value.trim()",
         "isRequired": false,
-        "description": "Function called when the focus is moved outside the component"
+        "description": "Function to normalize a tag before it's validated and added, such as trimming or lowercasing it."
       },
       "onHighlightChange": {
         "type": "(details: HighlightChangeDetails) => void",
@@ -256,14 +257,9 @@
         "description": "Callback fired when the input value is updated"
       },
       "onInteractOutside": {
-        "type": "(event: InteractOutsideEvent) => void",
+        "type": "(details: InteractOutsideDetails) => void",
         "isRequired": false,
-        "description": "Function called when an interaction happens outside the component"
-      },
-      "onPointerDownOutside": {
-        "type": "(event: PointerDownOutsideEvent) => void",
-        "isRequired": false,
-        "description": "Function called when the pointer is pressed down outside the component"
+        "description": "Called when a press or focus happens outside, before the input blurs. Call `preventDefault()` to keep it focused."
       },
       "onValueChange": {
         "type": "(details: ValueChangeDetails) => void",
@@ -288,12 +284,6 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
       },
       "required": { "type": "boolean", "isRequired": false, "description": "Whether the tags input is required" },
-      "sanitizeValue": {
-        "type": "(value: string) => string",
-        "defaultValue": "(value) => value.trim()",
-        "isRequired": false,
-        "description": "Function to sanitize the tag value before adding.\nUseful for trimming whitespace, normalizing case, or stripping special characters."
-      },
       "translations": {
         "type": "IntlTranslations",
         "isRequired": false,

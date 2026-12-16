@@ -1,4 +1,4 @@
-import { createSharedMutationObserver } from '@zag-js/dom-query'
+import { createSharedMutationObserver } from '@zag-js/dom-query/observe'
 import type { TocItem } from '@zag-js/toc'
 
 export const root = 'ark-toc'

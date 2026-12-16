@@ -13,7 +13,7 @@ export const ComponentUnderTest = (props: RatingGroup.RootProps) => (
               <RatingGroup.Item index={index()}>
                 <RatingGroup.ItemContext>
                   {(api) => {
-                    if (api().half) return 'half'
+                    if (api().fill > 0 && api().fill < 1) return 'half'
                     if (api().highlighted) return 'highlighted'
                     return 'empty'
                   }}
@@ -40,7 +40,7 @@ export const RatingGroupWithField = (props: Field.RootProps) => (
                 <RatingGroup.Item index={index()}>
                   <RatingGroup.ItemContext>
                     {(api) => {
-                      if (api().half) return 'half'
+                      if (api().fill > 0 && api().fill < 1) return 'half'
                       if (api().highlighted) return 'highlighted'
                       return 'empty'
                     }}

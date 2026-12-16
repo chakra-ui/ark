@@ -18,6 +18,7 @@ export const PaginationRoot = forwardRef<HTMLElement, PaginationRootProps>((prop
     'count',
     'defaultPage',
     'defaultPageSize',
+    'disabled',
     'getPageUrl',
     'id',
     'ids',

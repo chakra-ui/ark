@@ -1,5 +1,20 @@
 {
   "Context": { "props": { "render": { "type": "Snippet<[UseSegmentGroupContext]>", "isRequired": true } } },
+  "HiddenInput": {
+    "props": {
+      "asChild": {
+        "type": "Snippet<[PropsFn<'input'>]>",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
+      },
+      "ref": { "type": "Element", "isRequired": false },
+      "render": {
+        "type": "Snippet<[PropsFn<'input'>, EmptyState]>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
+      }
+    }
+  },
   "Indicator": {
     "props": {
       "asChild": {
@@ -16,49 +31,19 @@
     }
   },
   "ItemContext": { "props": { "render": { "type": "Snippet<[UseSegmentGroupItemContext]>", "isRequired": true } } },
-  "ItemControl": {
-    "props": {
-      "asChild": {
-        "type": "Snippet<[PropsFn<'span'>]>",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
-      },
-      "ref": { "type": "Element", "isRequired": false },
-      "render": {
-        "type": "Snippet<[PropsFn<'span'>, EmptyState]>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
-      }
-    }
-  },
-  "ItemHiddenInput": {
-    "props": {
-      "asChild": {
-        "type": "Snippet<[PropsFn<'input'>]>",
-        "isRequired": false,
-        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
-      },
-      "ref": { "type": "Element", "isRequired": false },
-      "render": {
-        "type": "Snippet<[PropsFn<'input'>, EmptyState]>",
-        "isRequired": false,
-        "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
-      }
-    }
-  },
   "Item": {
     "props": {
-      "value": { "type": "string", "isRequired": true },
+      "value": { "type": "string", "isRequired": true, "description": "The value of the item" },
       "asChild": {
-        "type": "Snippet<[PropsFn<'label'>]>",
+        "type": "Snippet<[PropsFn<'button'>]>",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
       },
-      "disabled": { "type": "boolean", "isRequired": false },
-      "invalid": { "type": "boolean", "isRequired": false },
+      "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the item is disabled" },
+      "invalid": { "type": "boolean", "isRequired": false, "description": "Whether the item is invalid" },
       "ref": { "type": "Element", "isRequired": false },
       "render": {
-        "type": "Snippet<[PropsFn<'label'>, SegmentGroupItemState]>",
+        "type": "Snippet<[PropsFn<'button'>, SegmentGroupItemState]>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
       }
@@ -104,41 +89,61 @@
       "defaultValue": {
         "type": "string",
         "isRequired": false,
-        "description": "The initial value of the checked radio when rendered.\nUse when you don't need to control the value of the radio group."
+        "description": "The initial value of the checked item when rendered.\nUse when you don't need to control the value of the segmented control."
       },
       "disabled": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the radio group will be disabled"
+        "description": "If `true`, the segmented control will be disabled"
       },
-      "form": { "type": "string", "isRequired": false, "description": "The associate form of the underlying input." },
+      "form": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the form the hidden input belongs to"
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "ElementIds",
         "isRequired": false,
-        "description": "The ids of the elements in the radio. Useful for composition."
+        "description": "The ids of the elements in the segmented control. Useful for composition."
       },
       "invalid": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the radio group is marked as invalid."
+        "description": "If `true`, the segmented control is marked as invalid."
+      },
+      "loopFocus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether arrow keys wrap from the last item to the first"
       },
       "name": {
         "type": "string",
         "isRequired": false,
-        "description": "The name of the input fields in the radio\n(Useful for form submission)."
+        "description": "The name of the hidden input, for form submission"
       },
       "onValueChange": {
         "type": "(details: ValueChangeDetails) => void",
         "isRequired": false,
-        "description": "Function called once a radio is checked"
+        "description": "Function called once an item is checked"
       },
       "orientation": {
         "type": "'horizontal' | 'vertical'",
+        "defaultValue": "\"horizontal\"",
         "isRequired": false,
-        "description": "Orientation of the radio group"
+        "description": "Orientation of the segmented control"
       },
-      "readOnly": { "type": "boolean", "isRequired": false, "description": "Whether the radio group is read-only" },
+      "previewOnHover": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the indicator moves to the hovered item as a preview. It goes back to the checked item\nwhen the pointer leaves the control. Hovering doesn't change the value."
+      },
+      "readOnly": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the segmented control is read-only. Arrow keys still move focus, but nothing changes the value."
+      },
       "ref": { "type": "Element", "isRequired": false },
       "render": {
         "type": "Snippet<[PropsFn<'div'>, SegmentGroupRootState]>",
@@ -148,9 +153,9 @@
       "required": {
         "type": "boolean",
         "isRequired": false,
-        "description": "If `true`, the radio group is marked as required."
+        "description": "If `true`, the segmented control is marked as required."
       },
-      "value": { "type": "string", "isRequired": false, "description": "The controlled value of the radio group" }
+      "value": { "type": "string", "isRequired": false, "description": "The controlled value of the segmented control" }
     }
   },
   "RootProvider": {

@@ -1,10 +1,11 @@
 export { resizeTriggerPlacements } from '@zag-js/floating-panel'
 export type {
-  AnchorPositionDetails,
   ElementIds,
-  HandlePosition,
+  HandlePlacement,
   IntlTranslations,
   OpenChangeDetails,
+  OpenChangeReason,
+  OpenPositionDetails,
   Point,
   PositionChangeDetails,
   Size,

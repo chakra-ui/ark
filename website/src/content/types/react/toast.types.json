@@ -103,7 +103,7 @@
         "type": "boolean",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether to pause toast when the user leaves the browser tab"
+        "description": "Whether to pause the toasts while the page is hidden or its window loses focus, like when the user\nswitches tabs or apps"
       },
       "placement": {
         "type": "Placement",

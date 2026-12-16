@@ -1,4 +1,4 @@
-import { formatRelativeTime } from '@zag-js/i18n-utils'
+import { formatRelativeTime } from '@zag-js/utils/i18n'
 import { createMemo } from 'solid-js'
 import { useLocaleContext } from '../../providers/locale/index.tsx'
 

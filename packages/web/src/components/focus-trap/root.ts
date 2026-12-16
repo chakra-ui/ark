@@ -1,4 +1,4 @@
-import { trapFocus, type FocusTrapOptions } from '@zag-js/focus-trap'
+import { trapFocus, type FocusTrapOptions } from '@zag-js/dom-query/focus-trap'
 
 import { adoptDisplay } from '../../utils/define.js'
 import { emit } from '../../utils/events.js'

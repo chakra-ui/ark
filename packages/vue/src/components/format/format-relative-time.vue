@@ -20,7 +20,7 @@ export interface FormatRelativeTimeProps {
 </script>
 
 <script setup lang="ts">
-import { formatRelativeTime } from '@zag-js/i18n-utils'
+import { formatRelativeTime } from '@zag-js/utils/i18n'
 import { computed } from 'vue'
 import { DEFAULT_LOCALE, useLocaleContext } from '../../providers/index.ts'
 

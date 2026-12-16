@@ -11,7 +11,7 @@ import { useFieldContext } from '../field/index.ts'
 export interface UseEditableProps extends Optional<Omit<editable.Props, 'dir' | 'getRootNode'>, 'id'> {}
 export interface UseEditableReturn extends editable.Api<PropTypes> {}
 
-export const useEditable = (props?: UseEditableProps): UseEditableReturn => {
+export const useEditable = (props: UseEditableProps): UseEditableReturn => {
   const id = useId()
   const { getRootNode } = useEnvironmentContext()
   const { dir } = useLocaleContext()
@@ -20,14 +20,11 @@ export const useEditable = (props?: UseEditableProps): UseEditableReturn => {
   const machineProps: editable.Props = {
     id,
     ids: {
-      label: field?.ids.label,
       input: field?.ids.control,
     },
     dir,
     disabled: field?.disabled,
-    invalid: field?.invalid,
-    readOnly: field?.readOnly,
-    required: field?.required,
+    canEdit: field?.readOnly ? () => false : undefined,
     getRootNode,
     ...props,
   }

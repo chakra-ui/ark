@@ -7,15 +7,13 @@ export interface RootProps<T extends CollectionItem> {
    */
   allowCustomValue?: boolean
   /**
-   * Whether to allow bypassing the default two-step behavior (Enter to close combobox, then Enter to submit form)
-   * and instead submit the form immediately on Enter press. This is useful for single-field autocomplete forms
-   * where Enter should submit the form directly.
-   */
-  alwaysSubmitOnEnter?: boolean
-  /**
    * Whether to autofocus the input on mount
    */
   autoFocus?: boolean
+  /**
+   * Whether to highlight the first matching item as the user types
+   */
+  autoHighlight?: boolean
   /**
    * Whether to close the combobox when an item is selected.
    */
@@ -51,6 +49,12 @@ export interface RootProps<T extends CollectionItem> {
    */
   disabled?: boolean
   /**
+   * Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each
+   * attempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes.
+   * @default true
+   */
+  dismissable?: combobox.Props['dismissable']
+  /**
    * The associate form of the combobox.
    */
   form?: string
@@ -83,15 +87,6 @@ export interface RootProps<T extends CollectionItem> {
    */
   inline?: boolean
   /**
-   * Defines the auto-completion behavior of the combobox.
-   *
-   * - `autohighlight`: The first focused item is highlighted as the user types
-   * - `autocomplete`: Navigating the listbox with the arrow keys selects the item and the input is updated
-   *
-   * @default "none"
-   */
-  inputBehavior?: 'autohighlight' | 'autocomplete' | 'none'
-  /**
    * The controlled value of the combobox's input
    */
   inputValue?: string
@@ -112,6 +107,10 @@ export interface RootProps<T extends CollectionItem> {
    */
   loopFocus?: boolean
   /**
+   * The maximum number of items that can be selected when `multiple` is `true`
+   */
+  maxSelected?: number
+  /**
    * The v-model value of the combobox
    */
   modelValue?: string[]
@@ -123,13 +122,18 @@ export interface RootProps<T extends CollectionItem> {
    */
   multiple?: boolean
   /**
-   * The `name` attribute of the combobox's input. Useful for form submission
+   * The `name` of the hidden input that submits the value. Render it with `Combobox.HiddenInput`
    */
   name?: string
   /**
    * Function to navigate to the selected item
    */
   navigate?: (details: combobox.NavigateDetails) => void
+  /**
+   * Function called to create an item from the input text when it matches no item.
+   * Return the new item's value to select it, or a Promise to create it on a server.
+   */
+  onCreate?: combobox.Props['onCreate']
   /**
    * The controlled open state of the combobox
    */
@@ -149,6 +153,11 @@ export interface RootProps<T extends CollectionItem> {
    * @default true
    */
   openOnKeyPress?: boolean
+  /**
+   * The number of items to move the highlight by with Page Up and Page Down
+   * @default 10
+   */
+  pageSize?: number
   /**
    * The placeholder text of the combobox's input
    */
@@ -208,10 +217,6 @@ export type RootEmits<T extends CollectionItem> = {
    */
   exitComplete: []
   /**
-   * Function called when the focus is moved outside the component
-   */
-  focusOutside: [event: combobox.FocusOutsideEvent]
-  /**
    * Function called when an item is highlighted using the pointer
    * or keyboard navigation.
    */
@@ -221,17 +226,9 @@ export type RootEmits<T extends CollectionItem> = {
    */
   inputValueChange: [details: combobox.InputValueChangeDetails]
   /**
-   * Function called when an interaction happens outside the component
-   */
-  interactOutside: [event: combobox.InteractOutsideEvent]
-  /**
    * Function called when the popup is opened
    */
   openChange: [details: combobox.OpenChangeDetails]
-  /**
-   * Function called when the pointer is pressed down outside the component
-   */
-  pointerDownOutside: [event: combobox.PointerDownOutsideEvent]
   /**
    * Function called when a new item is selected
    */

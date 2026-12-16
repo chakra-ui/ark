@@ -7,7 +7,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './file-upload.ts'
 
-export interface UseFileUploadProps extends Optional<Omit<fileUpload.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseFileUploadProps extends Optional<Omit<fileUpload.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 
 export interface UseFileUploadReturn extends ComputedRef<fileUpload.Api<PropTypes>> {}
 
@@ -30,12 +30,9 @@ export const useFileUpload = (
         hiddenInput: field?.value.ids.control,
       },
       dir: locale.value.dir,
-      disabled: field?.value.disabled,
-      invalid: field?.value.invalid,
       locale: locale.value.locale,
-      readOnly: field?.value.readOnly,
-      required: field?.value.required,
       getRootNode: env?.value.getRootNode,
+      field: field?.value,
       ...cleanProps(localeProps),
       onFileChange: (details) => {
         emit?.('update:acceptedFiles', details.acceptedFiles)
@@ -49,6 +46,10 @@ export const useFileUpload = (
       onFileReject: (details) => {
         emit?.('fileReject', details)
         localeProps.onFileReject?.(details)
+      },
+      onFileRemove: (details) => {
+        emit?.('fileRemove', details)
+        localeProps.onFileRemove?.(details)
       },
     }
   })

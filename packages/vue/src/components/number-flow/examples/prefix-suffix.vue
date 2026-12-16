@@ -22,14 +22,14 @@ onUnmounted(() => clearInterval(id))
   <div :class="styles.Grid">
     <div :class="styles.Stat">
       <span :class="styles.Label">Throughput</span>
-      <NumberFlow.Root v-model="throughput" prefix="~" suffix=" req/s" :class="styles.Root">
+      <NumberFlow.Root :value="throughput" prefix="~" suffix=" req/s" :class="styles.Root">
         <NumberFlow.Segments />
         <NumberFlow.HiddenValueText />
       </NumberFlow.Root>
     </div>
     <div :class="styles.Stat">
       <span :class="styles.Label">p95 latency</span>
-      <NumberFlow.Root v-model="latency" suffix=" ms" :class="styles.Root">
+      <NumberFlow.Root :value="latency" suffix=" ms" :class="styles.Root">
         <NumberFlow.Segments />
         <NumberFlow.HiddenValueText />
       </NumberFlow.Root>

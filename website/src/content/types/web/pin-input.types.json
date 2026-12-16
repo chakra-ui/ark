@@ -12,17 +12,16 @@
         "isRequired": false,
         "description": "The initial value of the the pin input when rendered.\nUse when you don't need to control the value of the pin input."
       },
-      "placeholder": {
-        "type": "string",
-        "defaultValue": "\"○\"",
-        "isRequired": false,
-        "description": "The placeholder text for the input"
-      },
-      "type": {
+      "validation-type": {
         "type": "'numeric' | 'alphanumeric' | 'alphabetic'",
         "defaultValue": "\"numeric\"",
         "isRequired": false,
-        "description": "The type of value the pin-input should allow"
+        "description": "Which characters the inputs accept."
+      },
+      "input-mode": {
+        "type": "'text' | 'tel' | 'none' | 'numeric' | 'decimal'",
+        "isRequired": false,
+        "description": "The keyboard to show on touch devices.\nDefaults to `numeric` for a numeric `validationType` or OTP inputs, and `text` otherwise."
       },
       "pattern": {
         "type": "string",

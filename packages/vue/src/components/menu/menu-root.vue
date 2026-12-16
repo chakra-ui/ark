@@ -11,6 +11,7 @@ export interface MenuRootEmits extends RootEmits {}
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
@@ -23,14 +24,19 @@ const props = withDefaults(defineProps<MenuRootProps>(), {
   autoHighlight: undefined,
   closeOnSelect: undefined,
   defaultOpen: undefined,
+  dismissable: undefined,
+  finalFocusEl: undefined,
+  initialFocusEl: undefined,
   loopFocus: undefined,
+  modal: undefined,
   open: undefined,
   typeahead: undefined,
-} satisfies BooleanDefaults<RootProps>)
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'initialFocusEl' | 'finalFocusEl'>)
 
 const emits = defineEmits<MenuRootEmits>()
 
-const { api, machine } = useMenu(props, emits)
+const { api, machine, id } = useMenu(props, emits)
+PopupParentProvider(id)
 
 const presence = usePresence(
   computed(() => ({

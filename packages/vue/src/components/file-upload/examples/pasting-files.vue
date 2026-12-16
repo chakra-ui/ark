@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { FileUpload, useFileUpload } from '@ark-ui/vue/file-upload'
 
-const fileUpload = useFileUpload({ maxFiles: 3, accept: 'image/*' })
+const fileUpload = useFileUpload({ multiple: true, maxFiles: 3, accept: 'image/*' })
 </script>
 
 <template>
@@ -16,7 +16,7 @@ const fileUpload = useFileUpload({ maxFiles: 3, accept: 'image/*' })
         <FileUpload.ItemPreview type="image/*">
           <FileUpload.ItemPreviewImage />
         </FileUpload.ItemPreview>
-        <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+        <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
       </FileUpload.Item>
     </FileUpload.ItemGroup>
     <FileUpload.HiddenInput />

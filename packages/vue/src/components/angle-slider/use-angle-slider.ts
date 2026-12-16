@@ -6,7 +6,7 @@ import type { Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
 import type { RootEmits } from './angle-slider.types.ts'
 
-export interface UseAngleSliderProps extends Optional<angleSlider.Props, 'id'> {
+export interface UseAngleSliderProps extends Optional<Omit<angleSlider.Props, 'field'>, 'id'> {
   /**
    * The v-model value of the angle slider
    */

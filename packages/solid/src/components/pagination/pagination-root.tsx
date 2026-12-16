@@ -13,6 +13,7 @@ export const PaginationRoot = (props: PaginationRootProps) => {
     'count',
     'defaultPage',
     'defaultPageSize',
+    'disabled',
     'getPageUrl',
     'id',
     'ids',

@@ -33,7 +33,7 @@
         "description": "The default pressed state of the toggle."
       },
       "onPressedChange": {
-        "type": "(pressed: boolean) => void",
+        "type": "(details: PressedChangeDetails) => void",
         "isRequired": false,
         "description": "Event handler called when the pressed state of the toggle changes."
       },

@@ -22,11 +22,12 @@ const props = withDefaults(defineProps<FloatingPanelRootProps>(), {
   lockAspectRatio: undefined,
   persistRect: undefined,
   resizable: undefined,
-  restoreFocus: undefined,
   allowOverflow: undefined,
   disabled: undefined,
   draggable: undefined,
-} satisfies BooleanDefaults<RootProps>)
+  finalFocusEl: undefined,
+  initialFocusEl: undefined,
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'finalFocusEl' | 'initialFocusEl'>)
 
 const emits = defineEmits<FloatingPanelRootEmits>()
 

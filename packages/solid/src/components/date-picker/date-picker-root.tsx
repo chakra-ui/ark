@@ -1,6 +1,7 @@
 import type { RootState } from '@zag-js/date-picker'
 import { mergeProps } from '@zag-js/solid'
 import { createSplitProps } from '../../utils/create-split-props.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.tsx'
 import { type UseDatePickerProps, useDatePicker } from './use-date-picker.ts'
@@ -15,6 +16,8 @@ export interface DatePickerRootProps extends HTMLProps<'div'>, DatePickerRootBas
 export const DatePickerRoot = (props: DatePickerRootProps) => {
   const [presenceProps, datePickerProps] = splitPresenceProps(props)
   const [useDatePickerProps, localProps] = createSplitProps<UseDatePickerProps>()(datePickerProps, [
+    'allowOutsideDaySelection',
+    'allowUnavailableInRange',
     'closeOnSelect',
     'createCalendar',
     'defaultFocusedValue',
@@ -22,14 +25,15 @@ export const DatePickerRoot = (props: DatePickerRootProps) => {
     'defaultValue',
     'defaultView',
     'disabled',
+    'finalFocusEl',
     'fixedWeeks',
     'focusedValue',
     'format',
     'id',
     'ids',
+    'initialFocusEl',
     'inline',
     'invalid',
-    'isDateUnavailable',
     'locale',
     'max',
     'maxSelectedDates',
@@ -45,8 +49,8 @@ export const DatePickerRoot = (props: DatePickerRootProps) => {
     'onVisibleRangeChange',
     'open',
     'openOnClick',
-    'outsideDaySelectable',
     'parse',
+    'persistentElements',
     'placeholder',
     'positioning',
     'readOnly',
@@ -56,6 +60,7 @@ export const DatePickerRoot = (props: DatePickerRootProps) => {
     'startOfWeek',
     'timeZone',
     'translations',
+    'unavailable',
     'value',
     'view',
   ])
@@ -64,10 +69,12 @@ export const DatePickerRoot = (props: DatePickerRootProps) => {
   const mergedProps = mergeProps(() => api().getRootProps(), localProps)
 
   return (
-    <DatePickerProvider value={api}>
-      <PresenceProvider value={apiPresence}>
-        <ark.div {...mergedProps} state={api().getRootState()} />
-      </PresenceProvider>
-    </DatePickerProvider>
+    <PopupParentProvider value={api().id}>
+      <DatePickerProvider value={api}>
+        <PresenceProvider value={apiPresence}>
+          <ark.div {...mergedProps} state={api().getRootState()} />
+        </PresenceProvider>
+      </DatePickerProvider>
+    </PopupParentProvider>
   )
 }

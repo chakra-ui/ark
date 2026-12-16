@@ -48,8 +48,9 @@ const visibleNodes = computed(() => tree.value.getVisibleNodes())
 const virtualizer = useListVirtualizer(
   computed(() => ({
     count: visibleNodes.value.length,
-    estimatedSize: () => ROW_HEIGHT,
+    itemSize: ROW_HEIGHT,
     overscan: 10,
+    aria: false,
   })),
 )
 </script>
@@ -64,15 +65,13 @@ const virtualizer = useListVirtualizer(
     <TreeView.Tree
       :ref="virtualizer.ref"
       :class="styles.Tree"
-      :style="{ ...virtualizer.getContainerStyle(), height: '400px' }"
-      @scroll="virtualizer.handleScroll"
+      :style="[virtualizer.getRootProps().style, { height: '400px' }]"
     >
-      <div :style="virtualizer.getContentStyle()">
+      <div v-bind="virtualizer.getContentProps()">
         <div
           v-for="virtualItem in virtualizer.getVirtualItems()"
           :key="visibleNodes[virtualItem.index].node.id"
-          :data-index="virtualItem.index"
-          :style="virtualizer.getItemStyle(virtualItem)"
+          v-bind="virtualizer.getItemProps(virtualItem)"
         >
           <TreeView.NodeProvider
             :node="visibleNodes[virtualItem.index].node"

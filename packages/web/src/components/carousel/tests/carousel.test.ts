@@ -15,7 +15,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 50))
 
 const layout = (root: HTMLElement, { perPage = 1, vertical = false } = {}) => {
   const size = 500
-  const group = root.querySelector<HTMLElement>('ark-carousel-item-group')!
+  const group = root.querySelector<HTMLElement>('ark-carousel-viewport')!
   const items = Array.from(root.querySelectorAll<HTMLElement>('ark-carousel-item'))
   const itemSize = size / perPage
   const [offset, scroll] = vertical ? ['offsetHeight', 'scrollHeight'] : ['offsetWidth', 'scrollWidth']
@@ -123,7 +123,7 @@ test('arrow keys move between pages while the slides have focus', async () => {
   await expectPage(1)
 
   await user.tab()
-  expect(document.querySelector('ark-carousel-item-group')).toHaveFocus()
+  expect(document.querySelector('ark-carousel-viewport')).toHaveFocus()
 
   await user.keyboard('{ArrowRight}')
   await expectPage(2)
@@ -198,8 +198,8 @@ test('autoplay advances on an interval until it is stopped', async () => {
   try {
     const fakeUser = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     const carousel = await mountWithLayout(Autoplay)
-    const statuschange = vi.fn()
-    carousel.addEventListener('autoplaystatuschange', statuschange)
+    const playingchange = vi.fn()
+    carousel.addEventListener('playingchange', playingchange)
     const trigger = await screen.findByRole('button', { name: 'Stop slide rotation' })
     await waitFor(() => expect(trigger).toHaveAttribute('data-pressed', ''))
     expect(carousel.page).toBe(0)
@@ -211,7 +211,7 @@ test('autoplay advances on an interval until it is stopped', async () => {
 
     await waitFor(() => expect(trigger).toHaveAccessibleName('Start slide rotation'))
     expect(trigger).not.toHaveAttribute('data-pressed')
-    expect(statuschange.mock.lastCall?.[0].detail.isPlaying).toBe(false)
+    expect(playingchange.mock.lastCall?.[0].detail.playing).toBe(false)
     await vi.advanceTimersByTimeAsync(10_000)
     expect(carousel.page).toBe(1)
 

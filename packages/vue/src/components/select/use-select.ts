@@ -9,7 +9,7 @@ import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './select.ts'
 
 export interface UseSelectProps<T extends CollectionItem> extends Optional<
-  Omit<select.Props<T>, 'dir' | 'getRootNode' | 'collection'>,
+  Omit<select.Props<T>, 'dir' | 'field' | 'getRootNode' | 'collection'>,
   'id'
 > {
   /**
@@ -42,13 +42,10 @@ export const useSelect = <T extends CollectionItem>(
         label: field?.value.ids.label,
         hiddenSelect: field?.value.ids.control,
       },
-      disabled: field?.value.disabled,
-      readOnly: field?.value.readOnly,
-      invalid: field?.value.invalid,
-      required: field?.value.required,
       dir: locale.value.dir,
       value: localProps.modelValue,
       getRootNode: env?.value.getRootNode,
+      field: field?.value,
       ...cleanProps(localProps),
       onValueChange: (details) => {
         emit?.('valueChange', details)
@@ -64,18 +61,6 @@ export const useSelect = <T extends CollectionItem>(
         emit?.('openChange', details)
         emit?.('update:open', details.open)
         localProps.onOpenChange?.(details)
-      },
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localProps.onFocusOutside?.(details)
-      },
-      onInteractOutside: (details) => {
-        emit?.('interactOutside', details)
-        localProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localProps.onPointerDownOutside?.(details)
       },
       onSelect(details) {
         emit?.('select', details)

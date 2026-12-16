@@ -11,6 +11,7 @@
 </script>
 
 <script lang="ts">
+  import { PopupParentProvider } from '$lib/utils/popup-parent'
   import { createSplitProps } from '$lib/utils/create-split-props'
   import { PresenceProvider, splitPresenceProps, usePresence } from '../presence/index.ts'
   import { MenuProvider, useMenuContext } from './use-menu-context.ts'
@@ -30,32 +31,30 @@
   const [useMenuProps, localProps] = $derived(
     createSplitProps<Optional<UseMenuProps, 'id'>>()(menuProps, [
       'anchorPoint',
-      'autoHighlight',
       'aria-label',
       'autoHighlight',
       'closeOnSelect',
       'collection',
-      'popupType',
       'defaultHighlightedValue',
       'defaultOpen',
-      'finalFocusEl',
       'defaultTriggerValue',
+      'dismissable',
+      'finalFocusEl',
       'highlightedValue',
       'id',
       'ids',
       'initialFocusEl',
       'loopFocus',
+      'modal',
       'navigate',
-      'onEscapeKeyDown',
-      'onFocusOutside',
       'onHighlightChange',
-      'onInteractOutside',
       'onOpenChange',
-      'onPointerDownOutside',
-      'onRequestDismiss',
       'onSelect',
       'onTriggerValueChange',
       'open',
+      'pageSize',
+      'persistentElements',
+      'popupType',
       'positioning',
       'scrollToIndexFn',
       'triggerValue',
@@ -107,6 +106,8 @@
   })
 
   const triggerItemContext = $derived(parentApi?.().getTriggerItemProps(api))
+
+  PopupParentProvider(() => menu().id)
 
   MenuTriggerItemProvider(() => triggerItemContext)
   MenuMachineProvider(() => service)

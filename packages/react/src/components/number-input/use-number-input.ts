@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseNumberInputProps extends Optional<Omit<numberInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseNumberInputProps extends Optional<Omit<numberInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseNumberInputReturn extends numberInput.Api<PropTypes> {}
 
 export const useNumberInput = (props?: UseNumberInputProps): UseNumberInputReturn => {
@@ -22,13 +22,10 @@ export const useNumberInput = (props?: UseNumberInputProps): UseNumberInputRetur
       label: field?.ids.label,
       input: field?.ids.control,
     },
-    disabled: field?.disabled,
-    readOnly: field?.readOnly,
-    required: field?.required,
-    invalid: field?.invalid,
     dir,
     locale,
     getRootNode,
+    field,
     ...props,
   }
 

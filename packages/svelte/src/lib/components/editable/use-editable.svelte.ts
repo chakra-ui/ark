@@ -15,18 +15,15 @@ export const useEditable = (props: MaybeFunction<UseEditableProps>): UseEditable
   const field = useFieldContext()
 
   const machineProps = $derived.by(() => {
-    const resolvedProps = runIfFn(props) || {}
+    const resolvedProps = runIfFn(props)
     return {
       getRootNode: env().getRootNode,
       dir: locale().dir,
       ids: {
-        label: field?.()?.ids.label,
         input: field?.()?.ids.control,
       },
       disabled: field?.()?.disabled,
-      invalid: field?.()?.invalid,
-      readOnly: field?.()?.readOnly,
-      required: field?.()?.required,
+      canEdit: field?.()?.readOnly ? () => false : undefined,
       ...resolvedProps,
     }
   })

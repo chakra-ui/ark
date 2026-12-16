@@ -14,7 +14,14 @@ export const TagsInputHiddenInput = forwardRef<HTMLInputElement, TagsInputHidden
   const mergedProps = mergeProps(tagsInput.getHiddenInputProps(), props)
   const field = useFieldContext()
 
-  return <ark.input aria-describedby={field?.ariaDescribedby} {...mergedProps} ref={ref} />
+  return (
+    <>
+      <ark.input aria-describedby={field?.ariaDescribedby} {...mergedProps} ref={ref} />
+      {tagsInput.value.map((value, index) => (
+        <input key={index} {...tagsInput.getHiddenInputProps({ value })} />
+      ))}
+    </>
+  )
 })
 
 TagsInputHiddenInput.displayName = 'TagsInputHiddenInput'

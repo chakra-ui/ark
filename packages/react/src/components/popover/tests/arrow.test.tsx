@@ -1,5 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react'
-import user from '@testing-library/user-event'
+import { PopoverModel } from '@zag-js/testing/vitest'
 import { Arrow as ComponentUnderTest } from '../examples/arrow.tsx'
 import { Popover } from '../index.ts'
 
@@ -20,8 +20,10 @@ const Decoy = () => (
 const arrowEl = () => document.querySelector<HTMLElement>('[data-popover-arrow]')
 describe('Popover / arrow', () => {
   it('should position the rendered arrow', async () => {
-    render(<ComponentUnderTest />)
-    await user.click(screen.getByRole('button', { name: 'Click Me' }))
+    const { container } = render(<ComponentUnderTest />)
+    const popover = new PopoverModel({ element: container })
+    await popover.clickTrigger()
+    await popover.seeContent()
 
     await waitFor(() => expect(arrowEl()).toBeInTheDocument())
     await waitFor(() => {
@@ -31,8 +33,10 @@ describe('Popover / arrow', () => {
   })
 
   it('should ignore an arrow belonging to another overlay', async () => {
-    render(<Decoy />)
-    await user.click(screen.getByRole('button', { name: 'Open' }))
+    const { container } = render(<Decoy />)
+    const popover = new PopoverModel({ element: container })
+    await popover.clickTrigger()
+    await popover.seeContent()
 
     const own = await screen.findByTestId('own-arrow')
     await waitFor(() => expect(own.style.left || own.style.top).toBeTruthy())

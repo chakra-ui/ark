@@ -16,7 +16,7 @@ export const Virtualized = () => {
 
   const virtualizer = useListVirtualizer(() => ({
     count: collection().size,
-    estimatedSize: () => 36,
+    itemSize: 36,
     overscan: 10,
   }))
 
@@ -49,7 +49,6 @@ export const Virtualized = () => {
           <Combobox.Content class={styles.Content}>
             <Combobox.List
               class={styles.Scroller}
-              style={{ '--total-size': `${virtualizer.getTotalSize()}px` }}
               render={(props) => <ListVirtualizer.Root {...props()} value={virtualizer} />}
             >
               <ListVirtualizer.Content>

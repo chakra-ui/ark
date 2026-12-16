@@ -5,7 +5,7 @@
 
 <Progress.Root
   class={styles.Root}
-  defaultValue={42}
+  value={42}
   translations={{
     value: ({ value, max }) => (value == null ? 'Loading...' : `${value} of ${max} items loaded`),
   }}

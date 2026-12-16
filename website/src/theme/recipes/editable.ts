@@ -5,15 +5,11 @@ export const editable = defineSlotRecipe({
   className: 'editable',
   slots: editableAnatomy.keys(),
   base: {
-    root: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '1.5',
+    input: {
       width: '100%',
     },
-    control: {
-      display: 'flex',
-      gap: '2',
+    preview: {
+      width: '100%',
     },
   },
 })

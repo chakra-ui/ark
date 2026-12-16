@@ -168,13 +168,13 @@ export const FileUploadItemPreviewImage = definePart<fileUpload.Api, fileUpload.
   state: (api, el) => itemStateOf(api, el),
 })
 
-export const FileUploadItemDeleteTrigger = definePart<fileUpload.Api, fileUpload.ItemState | undefined>({
-  tag: 'ark-file-upload-item-delete-trigger',
+export const FileUploadItemRemoveTrigger = definePart<fileUpload.Api, fileUpload.ItemState | undefined>({
+  tag: 'ark-file-upload-item-remove-trigger',
   root,
   target: wrappedButton,
   props: (api, el) => {
     const item = itemOf(el)
-    return item ? api.getItemDeleteTriggerProps(item) : {}
+    return item ? api.getItemRemoveTriggerProps(item) : {}
   },
   state: (api, el) => itemStateOf(api, el),
 })

@@ -6,7 +6,6 @@ const splitFn = createSplitProps<Optional<UseRatingGroupProps, 'id'>>()
 
 export const splitRatingGroupProps = <T extends Optional<UseRatingGroupProps, 'id'>>(props: T) =>
   splitFn(props, [
-    'allowHalf',
     'autoFocus',
     'count',
     'defaultValue',
@@ -14,11 +13,13 @@ export const splitRatingGroupProps = <T extends Optional<UseRatingGroupProps, 'i
     'form',
     'id',
     'ids',
+    'invalid',
     'name',
     'onHoverChange',
     'onValueChange',
     'readOnly',
     'required',
+    'step',
     'translations',
     'value',
   ])

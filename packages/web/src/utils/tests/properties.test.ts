@@ -9,28 +9,28 @@ test('a function property keeps working through connection, replacement, reconne
   const christmas = parseDate('2026-12-25')
   const isUnavailable = () => picker.api!.getDayTableCellState({ value: christmas }).unavailable
 
-  picker.isDateUnavailable = (date) => date.day === 25
+  picker.unavailable = (date) => date.day === 25
 
-  expect(Object.hasOwn(picker, 'isDateUnavailable')).toBe(false)
-  expect(picker.isDateUnavailable).toBeTypeOf('function')
+  expect(Object.hasOwn(picker, 'unavailable')).toBe(false)
+  expect(picker.unavailable).toBeTypeOf('function')
 
   document.body.append(picker)
   await picker.ready
 
   expect(isUnavailable()).toBe(true)
 
-  picker.isDateUnavailable = () => false
+  picker.unavailable = () => false
 
   expect(isUnavailable()).toBe(false)
 
   picker.remove()
-  picker.isDateUnavailable = () => true
+  picker.unavailable = () => true
   document.body.append(picker)
   await picker.ready
 
   expect(isUnavailable()).toBe(true)
 
-  picker.isDateUnavailable = undefined
+  picker.unavailable = undefined
 
   expect(isUnavailable()).toBe(false)
 })

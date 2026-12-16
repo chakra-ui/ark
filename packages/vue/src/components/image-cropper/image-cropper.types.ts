@@ -14,6 +14,11 @@ export interface RootProps {
    */
   cropShape?: 'rectangle' | 'circle'
   /**
+   * The initial rectangle of the crop area.
+   * If not provided, a smart default will be computed based on viewport size and aspect ratio.
+   */
+  defaultCrop?: import('@zag-js/types').Rect
+  /**
    * The initial flip state to apply to the image.
    * @default { horizontal: false, vertical: false }
    */
@@ -45,11 +50,6 @@ export interface RootProps {
    * The ids of the image cropper elements
    */
   ids?: imageCropper.ElementIds
-  /**
-   * The initial rectangle of the crop area.
-   * If not provided, a smart default will be computed based on viewport size and aspect ratio.
-   */
-  initialCrop?: import('@zag-js/types').Rect
   /**
    * The maximum height of the crop area
    * @default Infinity
@@ -96,7 +96,7 @@ export interface RootProps {
    */
   nudgeStepShift?: number
   /**
-   * The controlled rotation of the image in degrees (0 - 360).
+   * The controlled rotation of the image in degrees, from 0 up to 360.
    */
   rotation?: number
   /**

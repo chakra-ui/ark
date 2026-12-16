@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UsePinInputProps extends Optional<Omit<pinInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UsePinInputProps extends Optional<Omit<pinInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UsePinInputReturn extends pinInput.Api<PropTypes> {}
 
 export const usePinInput = (props: UsePinInputProps): UsePinInputReturn => {
@@ -22,12 +22,9 @@ export const usePinInput = (props: UsePinInputProps): UsePinInputReturn => {
       label: field?.ids.label,
       hiddenInput: field?.ids.control,
     },
-    disabled: field?.disabled,
-    readOnly: field?.readOnly,
-    required: field?.required,
-    invalid: field?.invalid,
     dir,
     getRootNode,
+    field,
     ...props,
   }
 

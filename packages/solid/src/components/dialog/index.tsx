@@ -1,10 +1,11 @@
 export type {
-  FocusOutsideEvent as DialogFocusOutsideEvent,
-  InteractOutsideEvent as DialogInteractOutsideEvent,
+  DismissDetails as DialogDismissDetails,
+  Dismissable as DialogDismissable,
   OpenChangeDetails as DialogOpenChangeDetails,
-  PointerDownOutsideEvent as DialogPointerDownOutsideEvent,
+  OpenChangeReason as DialogOpenChangeReason,
   TriggerValueChangeDetails as DialogTriggerValueChangeDetails,
 } from '@zag-js/dialog'
+export { isDismissedFromInside } from '@zag-js/dialog'
 export {
   DialogBackdrop,
   type DialogBackdropBaseProps,

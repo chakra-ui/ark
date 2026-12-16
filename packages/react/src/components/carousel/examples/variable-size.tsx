@@ -21,7 +21,7 @@ export const VariableSize = () => {
           <ArrowRightIcon />
         </Carousel.NextTrigger>
       </Carousel.Control>
-      <Carousel.ItemGroup className={styles.ItemGroup}>
+      <Carousel.Viewport className={styles.Viewport}>
         {items.map((item, index) => (
           <Carousel.Item key={item.id} index={index} snapAlign="center">
             <div className={styles.Slide} style={{ width: item.width, height: '6rem' }}>
@@ -29,7 +29,7 @@ export const VariableSize = () => {
             </div>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Context>
         {(api) => (
           <Carousel.IndicatorGroup className={styles.IndicatorGroup}>

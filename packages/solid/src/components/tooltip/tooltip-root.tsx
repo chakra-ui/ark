@@ -12,24 +12,20 @@ export interface TooltipRootProps extends TooltipRootBaseProps {
 export const TooltipRoot = (props: TooltipRootProps) => {
   const [presenceProps, tooltipProps] = splitPresenceProps(props)
   const [useTooltipProps, localProps] = createSplitProps<UseTooltipProps>()(tooltipProps, [
-    'aria-label',
     'closeDelay',
     'closeOnClick',
-    'closeOnEscape',
-    'closeOnPointerDown',
-    'closeOnScroll',
     'defaultOpen',
+    'defaultTriggerValue',
     'disabled',
     'id',
     'ids',
     'interactive',
     'onOpenChange',
+    'onTriggerValueChange',
     'open',
     'openDelay',
     'positioning',
     'triggerValue',
-    'defaultTriggerValue',
-    'onTriggerValueChange',
   ])
 
   const api = useTooltip(useTooltipProps)

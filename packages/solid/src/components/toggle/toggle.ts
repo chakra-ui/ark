@@ -1,3 +1,4 @@
+export type { PressedChangeDetails } from '@zag-js/toggle'
 export { ToggleContext as Context, type ToggleContextProps as ContextProps } from './toggle-context.tsx'
 export {
   ToggleIndicator as Indicator,

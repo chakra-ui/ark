@@ -7,7 +7,7 @@ import ControlledExample from './examples/controlled.svelte'
 import ControlledInputValueExample from './examples/controlled-input-value.svelte'
 import DelimiterExample from './examples/delimiter.svelte'
 import DisabledExample from './examples/disabled.svelte'
-import DisabledEditingExample from './examples/disabled-editing.svelte'
+import EditableExample from './examples/editable.svelte'
 import InvalidExample from './examples/invalid.svelte'
 import MaxTagLengthExample from './examples/max-tag-length.svelte'
 import MaxWithOverflowExample from './examples/max-with-overflow.svelte'
@@ -15,7 +15,7 @@ import PasteBehaviorExample from './examples/paste-behavior.svelte'
 import ProgrammaticControlExample from './examples/programmatic-control.svelte'
 import ReadonlyExample from './examples/readonly.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
-import SanitizeValueExample from './examples/sanitize-value.svelte'
+import NormalizeValueExample from './examples/normalize-value.svelte'
 import ValidationExample from './examples/validation.svelte'
 import WithComboboxExample from './examples/with-combobox.svelte'
 import WithFieldExample from './examples/with-field.svelte'
@@ -68,9 +68,9 @@ export const Disabled = {
   }),
 }
 
-export const DisabledEditing = {
+export const Editable = {
   render: () => ({
-    Component: DisabledEditingExample,
+    Component: EditableExample,
   }),
 }
 
@@ -110,9 +110,9 @@ export const Readonly = {
   }),
 }
 
-export const SanitizeValue = {
+export const NormalizeValue = {
   render: () => ({
-    Component: SanitizeValueExample,
+    Component: NormalizeValueExample,
   }),
 }
 

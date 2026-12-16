@@ -1,5 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
-import user from '@testing-library/user-event'
+import { ToggleGroupModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest } from './basic.tsx'
 
@@ -11,27 +11,33 @@ describe('ToggleGroup', () => {
     expect(results).toHaveNoViolations()
   })
 
-  it('should handle default value', () => {
-    render(<ComponentUnderTest defaultValue={['a']} />)
+  it('should handle default value', async () => {
+    const { container } = render(<ComponentUnderTest defaultValue={['a']} />)
+    const toggleGroup = new ToggleGroupModel({ element: container })
 
-    expect(screen.getByText('A')).toHaveAttribute('aria-pressed', 'true')
+    await toggleGroup.seeItemIsPressed('A')
   })
 
   it('should handle onValueChange', async () => {
     const onValueChange = vi.fn()
-    render(<ComponentUnderTest onValueChange={onValueChange} />)
+    const { container } = render(<ComponentUnderTest onValueChange={onValueChange} />)
+    const toggleGroup = new ToggleGroupModel({ element: container })
 
-    await user.click(screen.getByText('A'))
-    expect(onValueChange).toHaveBeenCalledWith(expect.objectContaining({ value: ['a'] }))
+    await toggleGroup.clickItem('A')
+    await toggleGroup.seeItemIsPressed('A')
+    await waitFor(() => expect(onValueChange).toHaveBeenCalledWith(expect.objectContaining({ value: ['a'] })))
   })
 
   it('should handle multiple selection', async () => {
     const onValueChange = vi.fn()
-    render(<ComponentUnderTest multiple onValueChange={onValueChange} />)
+    const { container } = render(<ComponentUnderTest multiple onValueChange={onValueChange} />)
+    const toggleGroup = new ToggleGroupModel({ element: container })
 
-    await user.click(screen.getByText('A'))
-    await user.click(screen.getByText('B'))
-    expect(onValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ value: ['a', 'b'] }))
+    await toggleGroup.clickItem('A')
+    await toggleGroup.clickItem('B')
+    await toggleGroup.seeItemIsPressed('A')
+    await toggleGroup.seeItemIsPressed('B')
+    await waitFor(() => expect(onValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ value: ['a', 'b'] })))
   })
 
   it('should handle disabled state', () => {
@@ -42,30 +48,45 @@ describe('ToggleGroup', () => {
     expect(screen.getByText('C')).toBeDisabled()
   })
 
+  it('should move focus with arrow, Home and End keys and toggle with Enter', async () => {
+    const { container } = render(<ComponentUnderTest />)
+    const toggleGroup = new ToggleGroupModel({ element: container, interactionType: 'keyboard' })
+
+    await toggleGroup.focusItem('A')
+    await toggleGroup.pressKey('ArrowRight')
+    await toggleGroup.seeItemIsFocused('B')
+
+    await toggleGroup.pressKey('End')
+    await toggleGroup.seeItemIsFocused('C')
+
+    await toggleGroup.pressKey('Home')
+    await toggleGroup.seeItemIsFocused('A')
+
+    await toggleGroup.clickItem('B')
+    await toggleGroup.seeItemIsPressed('B')
+    await toggleGroup.dontSeeItemIsPressed('A')
+  })
+
   it('should loop focus by default', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const toggleGroup = new ToggleGroupModel({ element: container })
 
-    const firstToggle = screen.getByText('A')
-    const lastToggle = screen.getByText('C')
+    await toggleGroup.clickItem('C')
+    await toggleGroup.seeItemIsFocused('C')
 
-    await user.click(lastToggle)
-    await waitFor(() => expect(lastToggle).toHaveFocus())
-
-    await user.keyboard('[ArrowRight]')
-    await waitFor(() => expect(firstToggle).toHaveFocus())
+    await toggleGroup.pressKey('ArrowRight')
+    await toggleGroup.seeItemIsFocused('A')
   })
 
   it('should not loop focus if disabled', async () => {
-    render(<ComponentUnderTest loopFocus={false} />)
+    const { container } = render(<ComponentUnderTest loopFocus={false} />)
+    const toggleGroup = new ToggleGroupModel({ element: container })
 
-    const firstToggle = screen.getByText('A')
-    const lastToggle = screen.getByText('C')
+    await toggleGroup.clickItem('C')
+    await toggleGroup.seeItemIsFocused('C')
 
-    await user.click(lastToggle)
-    await waitFor(() => expect(lastToggle).toHaveFocus())
-
-    await user.keyboard('[ArrowRight]')
-    await waitFor(() => expect(firstToggle).not.toHaveFocus())
-    expect(lastToggle).toHaveFocus()
+    await toggleGroup.pressKey('ArrowRight')
+    await toggleGroup.dontSeeItemIsFocused('A')
+    await toggleGroup.seeItemIsFocused('C')
   })
 })

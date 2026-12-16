@@ -7,7 +7,7 @@ import { createSplitProps } from '../../utils/create-split-props.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.ts'
 import { type UseSegmentGroupProps, useSegmentGroup } from './use-segment-group.ts'
 import { SegmentGroupProvider } from './use-segment-group-context.ts'
-import type { RootState } from '@zag-js/radio-group'
+import type { RootState } from '@zag-js/segmented-control'
 
 export interface SegmentGroupRootState extends RootState {}
 
@@ -24,9 +24,11 @@ export const SegmentGroupRoot = forwardRef<HTMLDivElement, SegmentGroupRootProps
     'id',
     'ids',
     'invalid',
+    'loopFocus',
     'name',
     'onValueChange',
     'orientation',
+    'previewOnHover',
     'readOnly',
     'required',
     'value',

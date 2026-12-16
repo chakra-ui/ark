@@ -1,4 +1,4 @@
-import { createSharedMutationObserver } from '@zag-js/dom-query'
+import { createSharedMutationObserver } from '@zag-js/dom-query/observe'
 import type * as marquee from '@zag-js/marquee'
 import { definePart } from '../../utils/define.js'
 import { contentIndexOf, contentTag, root, syncCopies } from './shared.js'

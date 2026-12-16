@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseRatingGroupProps extends Optional<Omit<rating.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseRatingGroupProps extends Optional<Omit<rating.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseRatingGroupReturn extends rating.Api<PropTypes> {}
 
 export const useRatingGroup = (props?: UseRatingGroupProps): UseRatingGroupReturn => {
@@ -23,10 +23,8 @@ export const useRatingGroup = (props?: UseRatingGroupProps): UseRatingGroupRetur
       hiddenInput: field?.ids.control,
     },
     dir,
-    disabled: field?.disabled,
-    readOnly: field?.readOnly,
-    required: field?.required,
     getRootNode,
+    field,
     ...props,
   }
 

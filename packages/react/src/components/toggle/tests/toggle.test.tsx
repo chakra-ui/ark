@@ -26,7 +26,7 @@ describe('Toggle', () => {
 
     await user.click(button)
     await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'false'))
-    expect(onPressedChange.mock.calls).toEqual([[true], [false]])
+    expect(onPressedChange.mock.calls).toEqual([[{ pressed: true }], [{ pressed: false }]])
   })
 
   it('should start pressed with defaultPressed', () => {
@@ -41,7 +41,7 @@ describe('Toggle', () => {
     const button = screen.getByRole('button', { name: 'Bold' })
 
     await user.click(button)
-    await waitFor(() => expect(onPressedChange).toHaveBeenCalledWith(true))
+    await waitFor(() => expect(onPressedChange).toHaveBeenCalledWith({ pressed: true }))
     expect(button).toHaveAttribute('aria-pressed', 'false')
 
     rerender(<ComponentUnderTest pressed onPressedChange={onPressedChange} />)

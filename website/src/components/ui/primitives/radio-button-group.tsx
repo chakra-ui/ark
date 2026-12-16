@@ -10,11 +10,6 @@ const { withProvider, withContext } = createStyleContext(radioButtonGroup)
 export interface RootProps extends Assign<HTMLStyledProps<'div'>, RadioGroup.RootProps>, RadioButtonGroupVariantProps {}
 export const Root = withProvider<HTMLDivElement, RootProps>(RadioGroup.Root, 'root')
 
-export const Indicator = withContext<HTMLDivElement, Assign<HTMLStyledProps<'div'>, RadioGroup.IndicatorProps>>(
-  RadioGroup.Indicator,
-  'indicator',
-)
-
 export const ItemControl = withContext<HTMLDivElement, Assign<HTMLStyledProps<'div'>, RadioGroup.ItemControlProps>>(
   RadioGroup.ItemControl,
   'itemControl',

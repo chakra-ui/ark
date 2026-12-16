@@ -6,14 +6,15 @@ export const root = 'ark-steps'
 
 export const itemTag = 'ark-steps-item'
 
-export const itemAttributes = ['value', 'disabled', 'optional', 'editable', 'invalid']
+export const itemAttributes = ['value', 'hidden', 'optional', 'locked', 'invalid', 'completed']
 
 const toItem = (el: Element): steps.StepItem => ({
   value: el.getAttribute('value') ?? '',
-  disabled: el.hasAttribute('disabled'),
+  hidden: el.hasAttribute('hidden'),
   optional: el.hasAttribute('optional'),
-  editable: el.getAttribute('editable') !== 'false',
+  locked: el.hasAttribute('locked'),
   invalid: el.hasAttribute('invalid'),
+  completed: el.hasAttribute('completed'),
 })
 
 export const readItems = (el: HTMLElement): steps.StepItem[] => {

@@ -16,7 +16,7 @@
 </script>
 
 <script lang="ts">
-  import { isRTL } from '@zag-js/i18n-utils'
+  import { isRTL } from '@zag-js/utils/i18n'
   import { LocaleContextProvider } from './use-locale-context.ts'
 
   let { locale, children }: LocaleProviderProps = $props()

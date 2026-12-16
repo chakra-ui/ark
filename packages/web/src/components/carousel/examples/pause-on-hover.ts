@@ -25,16 +25,16 @@ export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
     <ark-carousel class="${styles.Root}" auto-play loop>
       <ark-carousel-control class="${styles.Control}"><span class="${styles.StatusText}">Autoplay is: playing</span></ark-carousel-control>
-      <ark-carousel-item-group class="${styles.ItemGroup}">${images.map(imageItem).join('')}</ark-carousel-item-group>
+      <ark-carousel-viewport class="${styles.Viewport}">${images.map(imageItem).join('')}</ark-carousel-viewport>
       <ark-carousel-indicator-group class="${styles.IndicatorGroup}">${images.map(() => indicator()).join('')}</ark-carousel-indicator-group>
     </ark-carousel>`
   const carouselEl = root.querySelector('ark-carousel')!
   const status = carouselEl.querySelector(`.${styles.StatusText}`)!
-  carouselEl.addEventListener('autoplaystatuschange', (event) => {
-    const { isPlaying } = event.detail
-    status.textContent = `Autoplay is: ${isPlaying ? 'playing' : 'paused'}`
+  carouselEl.addEventListener('playingchange', (event) => {
+    const { playing } = event.detail
+    status.textContent = `Autoplay is: ${playing ? 'playing' : 'paused'}`
   })
-  const group = carouselEl.querySelector('ark-carousel-item-group')!
+  const group = carouselEl.querySelector('ark-carousel-viewport')!
   group.addEventListener('pointerover', () => carouselEl.api?.pause())
   group.addEventListener('pointerleave', () => carouselEl.api?.play())
   root.replaceChildren(carouselEl)

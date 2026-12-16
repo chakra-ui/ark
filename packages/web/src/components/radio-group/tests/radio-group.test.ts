@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import { RadioGroupModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Controlled } from '../examples/controlled.js'
@@ -19,102 +20,111 @@ const item = (value: string) => document.querySelector(`ark-radio-group-item[val
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50))
 
 test('the group is labelled and starts with the default value checked', async () => {
-  mount(Basic)
+  const radioGroup = new RadioGroupModel({ element: mount(Basic) })
 
-  await waitFor(() => expect(radio('React')).toBeChecked())
+  await radioGroup.seeItemIsChecked('React')
+  await radioGroup.seeIsLabelled()
   expect(screen.getByRole('radiogroup', { name: 'Framework' })).toBe(group())
   expect(group()).toHaveAttribute('aria-orientation', 'vertical')
-  expect(item('React')).toHaveAttribute('data-state', 'checked')
-  expect(radio('Solid')).not.toBeChecked()
+  await radioGroup.dontSeeItemIsChecked('Solid')
 })
 
 test('clicking an item checks it and unchecks the previous one', async () => {
-  mount(Basic)
-  await waitFor(() => expect(radio('React')).toBeChecked())
+  const radioGroup = new RadioGroupModel({ element: mount(Basic) })
+  await radioGroup.seeItemIsChecked('React')
 
-  await user.click(screen.getByText('Vue', { exact: true }))
+  await radioGroup.clickItem('Vue')
 
-  await waitFor(() => expect(radio('Vue')).toBeChecked())
-  expect(radio('React')).not.toBeChecked()
-  expect(item('Vue')).toHaveAttribute('data-state', 'checked')
-  expect(item('React')).toHaveAttribute('data-state', 'unchecked')
+  await radioGroup.seeItemIsChecked('Vue')
+  await radioGroup.dontSeeItemIsChecked('React')
+})
+
+test('Space checks the focused item', async () => {
+  const radioGroup = new RadioGroupModel({ element: mount(Basic), interactionType: 'keyboard' })
+  await radioGroup.seeItemIsChecked('React')
+
+  await radioGroup.clickItem('Solid')
+
+  await radioGroup.seeItemIsFocused('Solid')
+  await radioGroup.seeItemIsChecked('Solid')
+  await radioGroup.dontSeeItemIsChecked('React')
 })
 
 test('clicking the group label focuses the checked radio', async () => {
-  mount(Basic)
-  await waitFor(() => expect(radio('React')).toBeChecked())
+  const radioGroup = new RadioGroupModel({ element: mount(Basic) })
+  await radioGroup.seeItemIsChecked('React')
 
   await user.click(screen.getByText('Framework'))
 
-  await waitFor(() => expect(radio('React')).toHaveFocus())
+  await radioGroup.seeItemIsFocused('React')
 })
 
 test('arrow keys move the selection and skip a disabled item', async () => {
-  mount(Disabled)
-  await waitFor(() => expect(radio('Solid')).toBeDisabled())
-  await user.tab()
-  expect(radio('React')).toHaveFocus()
+  const radioGroup = new RadioGroupModel({ element: mount(Disabled) })
+  await radioGroup.seeItemIsDisabled('Solid')
+  await radioGroup.pressKey('Tab')
+  await radioGroup.seeItemIsFocused('React')
 
   await user.keyboard('{ArrowDown}')
 
-  await waitFor(() => expect(radio('Vue')).toBeChecked())
-  expect(radio('Vue')).toHaveFocus()
+  await radioGroup.seeItemIsChecked('Vue')
+  await radioGroup.seeItemIsFocused('Vue')
 
   await user.keyboard('{ArrowUp}')
 
-  await waitFor(() => expect(radio('React')).toBeChecked())
+  await radioGroup.seeItemIsChecked('React')
 })
 
 test('a disabled item cannot be checked', async () => {
-  mount(Disabled)
-  await waitFor(() => expect(radio('Solid')).toBeDisabled())
+  const radioGroup = new RadioGroupModel({ element: mount(Disabled) })
+  await radioGroup.seeItemIsDisabled('Solid')
   expect(item('Solid')).toHaveAttribute('data-disabled', '')
 
-  await user.click(screen.getByText('Solid', { exact: true }))
+  await radioGroup.clickItem('Solid')
   await settle()
 
-  expect(radio('Solid')).not.toBeChecked()
-  expect(radio('React')).toBeChecked()
+  await radioGroup.dontSeeItemIsChecked('Solid')
+  await radioGroup.seeItemIsChecked('React')
 })
 
 test('disabled and readonly set on the group after mount stop changes', async () => {
-  mount(Basic)
-  await waitFor(() => expect(radio('React')).toBeChecked())
+  const radioGroup = new RadioGroupModel({ element: mount(Basic) })
+  await radioGroup.seeItemIsChecked('React')
 
   group().setAttribute('readonly', '')
   await waitFor(() => expect(group()).toHaveAttribute('aria-readonly', 'true'))
 
-  await user.click(screen.getByText('Solid', { exact: true }))
+  await radioGroup.clickItem('Solid')
   await settle()
-  expect(radio('Solid')).not.toBeChecked()
-  expect(item('Solid')).toHaveAttribute('data-state', 'unchecked')
+  await radioGroup.dontSeeItemIsChecked('Solid')
+  // happy-dom doesn't restore the previous radio when the click is prevented, so only the state is checked here
   expect(item('React')).toHaveAttribute('data-state', 'checked')
 
   group().removeAttribute('readonly')
   group().setAttribute('disabled', '')
 
   await waitFor(() => expect(group()).toHaveAttribute('aria-disabled', 'true'))
-  for (const name of ['React', 'Solid', 'Vue']) expect(radio(name)).toBeDisabled()
+  for (const name of ['React', 'Solid', 'Vue']) await radioGroup.seeItemIsDisabled(name)
 })
 
 test('a controlled group reports the change through valuechange and follows its value attribute', async () => {
-  mount(Controlled)
+  const radioGroup = new RadioGroupModel({ element: mount(Controlled) })
   await waitFor(() => expect(document.querySelectorAll('input[type=radio]')).toHaveLength(3))
   expect(document.querySelector('input:checked')).toBeNull()
 
-  await user.click(screen.getByText('Solid', { exact: true }))
+  await radioGroup.clickItem('Solid')
 
   await waitFor(() => expect(document.querySelector('output')).toHaveTextContent('value: Solid'))
-  expect(radio('Solid')).toBeChecked()
+  await radioGroup.seeItemIsChecked('Solid')
 
   group().setAttribute('value', 'Vue')
 
-  await waitFor(() => expect(radio('Vue')).toBeChecked())
-  expect(radio('Solid')).not.toBeChecked()
+  await radioGroup.seeItemIsChecked('Vue')
+  await radioGroup.dontSeeItemIsChecked('Solid')
 
   group().setAttribute('value', '')
 
-  await waitFor(() => expect(item('Vue')).toHaveAttribute('data-state', 'unchecked'))
+  await radioGroup.dontSeeItemIsChecked('Vue')
 })
 
 test('orientation and an inherited rtl direction reach the group and its items', async () => {
@@ -130,13 +140,13 @@ test('orientation and an inherited rtl direction reach the group and its items',
 })
 
 test('a radio group inside a fieldset is selectable and disabled with the fieldset', async () => {
-  mount(WithFieldset)
+  const radioGroup = new RadioGroupModel({ element: mount(WithFieldset) })
   expect(await screen.findByRole('group', { name: 'Select a framework' })).toBeVisible()
   await waitFor(() => expect(document.querySelectorAll('input[type=radio]')).toHaveLength(3))
 
-  await user.click(screen.getByText('Solid', { exact: true }))
+  await radioGroup.clickItem('Solid')
 
-  await waitFor(() => expect(radio('Solid')).toBeChecked())
+  await radioGroup.seeItemIsChecked('Solid')
 
   document.querySelector('ark-fieldset')!.setAttribute('disabled', '')
 

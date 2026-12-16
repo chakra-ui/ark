@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte'
 import user from '@testing-library/user-event'
+import { ComboboxModel } from '@zag-js/testing/vitest'
 import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import ComponentUnderTest from './combobox.test.svelte'
@@ -16,31 +17,61 @@ describe('Combobox', () => {
   })
 
   it('should show options on click', async () => {
-    render(ComponentUnderTest)
+    const { container } = render(ComponentUnderTest)
+    const combobox = new ComboboxModel({ element: container, label: 'Framework' })
     expect(await screen.findByRole('option', { hidden: true, name: 'React' })).not.toBeVisible()
 
-    await fireEvent.click(screen.getByText('Open'))
+    await combobox.clickTrigger()
 
+    await combobox.seeContent()
     await waitFor(() => expect(screen.getByText('Open')).toHaveAttribute('aria-expanded', 'true'))
     await waitFor(() => expect(screen.getByRole('option', { name: 'React' })).toBeVisible())
   })
 
   it('should handle item selection', async () => {
-    render(ComponentUnderTest)
+    const { container } = render(ComponentUnderTest)
+    const combobox = new ComboboxModel({ element: container, label: 'Framework' })
 
-    await fireEvent.click(screen.getByText('Open'))
-    await waitFor(() => expect(screen.getByRole('option', { name: 'React' })).toBeVisible())
+    await combobox.clickTrigger()
+    await combobox.seeContent()
 
     await fireEvent.click(screen.getByRole('option', { name: 'React' }))
-    await waitFor(() => expect(screen.getByRole('combobox')).toHaveValue('React'))
+    await combobox.seeInputValue('React')
+  })
+
+  it('should select an item with the keyboard', async () => {
+    const { container } = render(ComponentUnderTest)
+    const combobox = new ComboboxModel({ element: container, label: 'Framework', interactionType: 'keyboard' })
+
+    await combobox.focusInput()
+    await combobox.pressKey('ArrowDown')
+    await combobox.seeContent()
+    await combobox.pressKey('ArrowDown')
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Solid' })).toHaveAttribute('data-highlighted'))
+
+    await combobox.pressKey('Enter')
+    await combobox.seeInputValue('Solid')
+    await combobox.dontSeeContent()
+  })
+
+  it('should close the list on Escape', async () => {
+    const { container } = render(ComponentUnderTest)
+    const combobox = new ComboboxModel({ element: container, label: 'Framework', interactionType: 'keyboard' })
+
+    await combobox.clickTrigger()
+    await combobox.seeContent()
+    await combobox.focusInput()
+    await combobox.pressKey('Escape')
+    await combobox.dontSeeContent()
   })
 
   it('should call onValueChange when item is selected', async () => {
     const onValueChange = vi.fn()
-    render(ComponentUnderTest, { props: { onValueChange } })
+    const { container } = render(ComponentUnderTest, { props: { onValueChange } })
+    const combobox = new ComboboxModel({ element: container, label: 'Framework' })
 
-    await fireEvent.click(screen.getByText('Open'))
-    await waitFor(() => expect(screen.getByRole('option', { name: 'React' })).toBeVisible())
+    await combobox.clickTrigger()
+    await combobox.seeContent()
 
     await fireEvent.click(screen.getByRole('option', { name: 'React' }))
     await waitFor(() => expect(onValueChange).toHaveBeenCalledTimes(1))
@@ -49,44 +80,52 @@ describe('Combobox', () => {
 
   it('should open menu when onOpenChange is called', async () => {
     const onOpenChange = vi.fn()
-    render(ComponentUnderTest, { props: { onOpenChange } })
+    const { container } = render(ComponentUnderTest, { props: { onOpenChange } })
+    const combobox = new ComboboxModel({ element: container, label: 'Framework' })
 
-    await fireEvent.click(screen.getByText('Open'))
+    await combobox.clickTrigger()
+    await combobox.seeContent()
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledTimes(1))
     expect(onOpenChange).toHaveBeenCalledWith(expect.objectContaining({ open: true }))
   })
 
   it('should be read-only when readOnly is true', async () => {
     const onOpenChange = vi.fn()
-    render(ComponentUnderTest, { props: { readOnly: true, onOpenChange } })
+    const { container } = render(ComponentUnderTest, { props: { readOnly: true, onOpenChange } })
+    const combobox = new ComboboxModel({ element: container, label: 'Framework' })
 
-    await user.click(screen.getByText('Open'))
+    await combobox.clickTrigger()
 
-    expect(screen.getByRole('combobox')).toHaveAttribute('readonly')
+    await combobox.seeInputIsReadOnly()
+    await combobox.dontSeeContent()
     expect(screen.getByText('Open')).toHaveAttribute('aria-expanded', 'false')
     expect(await screen.findByText('React')).not.toBeVisible()
     expect(onOpenChange).not.toHaveBeenCalled()
   })
 
   it('should be able to lazy mount its items', async () => {
-    render(ComponentUnderTest, { props: { lazyMount: true } })
+    const { container } = render(ComponentUnderTest, { props: { lazyMount: true } })
+    const combobox = new ComboboxModel({ element: container, label: 'Framework' })
     await settle()
     expect(screen.queryByText('React')).not.toBeInTheDocument()
 
-    await fireEvent.click(screen.getByText('Open'))
-    await waitFor(() => expect(screen.queryByTestId('positioner')).toBeVisible())
+    await combobox.clickTrigger()
+    await combobox.seeContent()
+    expect(screen.getByTestId('positioner')).toBeVisible()
     expect(screen.getByRole('option', { name: 'React' })).toBeVisible()
   })
 
   it('should be able to lazy mount and unmount its items', async () => {
-    render(ComponentUnderTest, { props: { lazyMount: true, unmountOnExit: true } })
+    const { container } = render(ComponentUnderTest, { props: { lazyMount: true, unmountOnExit: true } })
+    const combobox = new ComboboxModel({ element: container, label: 'Framework' })
     await settle()
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await fireEvent.click(screen.getByText('Open'))
-    expect(await screen.findByTestId('positioner')).toBeInTheDocument()
+    await combobox.clickTrigger()
+    await combobox.seeContent()
+    expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
-    await fireEvent.click(screen.getByText('Open'))
+    await combobox.clickTrigger()
     await waitFor(() => expect(screen.queryByTestId('positioner')).not.toBeInTheDocument())
   })
 })
@@ -98,13 +137,13 @@ describe('Combobox / Field', () => {
   })
 
   it('should set combobox as disabled', async () => {
-    render(ComboboxWithField, { props: { disabled: true } })
-    expect(await screen.findByRole('combobox', { name: /label/i })).toBeDisabled()
+    const { container } = render(ComboboxWithField, { props: { disabled: true } })
+    await new ComboboxModel({ element: container, label: /label/i }).seeInputIsDisabled()
   })
 
   it('should set combobox as readonly', async () => {
-    render(ComboboxWithField, { props: { readOnly: true } })
-    expect(await screen.findByRole('combobox', { name: /label/i })).toHaveAttribute('readonly')
+    const { container } = render(ComboboxWithField, { props: { readOnly: true } })
+    await new ComboboxModel({ element: container, label: /label/i }).seeInputIsReadOnly()
   })
 
   it('should display helper text', async () => {

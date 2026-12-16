@@ -5,7 +5,7 @@ import button from 'styles/button.module.css'
 import styles from 'styles/popover.module.css'
 
 export const CloseBehavior = () => (
-  <Popover.Root closeOnEscape closeOnInteractOutside>
+  <Popover.Root dismissable={false}>
     <Popover.Trigger class={button.Root}>Click Me</Popover.Trigger>
     <Portal>
       <Popover.Positioner class={styles.Positioner}>
@@ -15,7 +15,7 @@ export const CloseBehavior = () => (
           </Popover.CloseTrigger>
           <Popover.Title class={styles.Title}>Quick Actions</Popover.Title>
           <Popover.Description class={styles.Description}>
-            Press Escape or click outside to close this popover.
+            Escape and outside clicks are ignored. Use the close button to dismiss.
           </Popover.Description>
         </Popover.Content>
       </Popover.Positioner>

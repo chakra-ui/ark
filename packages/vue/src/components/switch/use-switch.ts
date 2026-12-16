@@ -7,7 +7,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './switch.ts'
 
-export interface UseSwitchProps extends Optional<Omit<zagSwitch.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseSwitchProps extends Optional<Omit<zagSwitch.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 
 export interface UseSwitchReturn extends ComputedRef<zagSwitch.Api<PropTypes>> {}
 
@@ -26,10 +26,7 @@ export const useSwitch = (props: MaybeRefOrGetter<UseSwitchProps> = {}, emit?: E
         label: field?.value.ids.label,
         hiddenInput: field?.value.ids.control,
       },
-      disabled: field?.value.disabled,
-      readOnly: field?.value.readOnly,
-      invalid: field?.value.invalid,
-      required: field?.value.required,
+      field: field?.value,
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localProps),

@@ -22,7 +22,7 @@
       <ArrowRightIcon />
     </Carousel.NextTrigger>
   </Carousel.Control>
-  <Carousel.ItemGroup class={styles.ItemGroup}>
+  <Carousel.Viewport class={styles.Viewport}>
     {#each items as item, index}
       <Carousel.Item {index} snapAlign="center">
         <div class={styles.Slide} style:width={item.width} style:height="6rem">
@@ -30,7 +30,7 @@
         </div>
       </Carousel.Item>
     {/each}
-  </Carousel.ItemGroup>
+  </Carousel.Viewport>
   <Carousel.Context>
     {#snippet render(api)}
       <Carousel.IndicatorGroup class={styles.IndicatorGroup}>

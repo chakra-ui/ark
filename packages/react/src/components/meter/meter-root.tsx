@@ -15,7 +15,6 @@ const splitRootProps = createSplitProps<UseMeterProps>()
 
 export const MeterRoot = forwardRef<HTMLDivElement, MeterRootProps>((props, ref) => {
   const [meterProps, localProps] = splitRootProps(props, [
-    'defaultValue',
     'formatOptions',
     'high',
     'id',
@@ -24,7 +23,6 @@ export const MeterRoot = forwardRef<HTMLDivElement, MeterRootProps>((props, ref)
     'low',
     'max',
     'min',
-    'onValueChange',
     'optimum',
     'orientation',
     'translations',

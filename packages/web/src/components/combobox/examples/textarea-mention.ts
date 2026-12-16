@@ -1,4 +1,4 @@
-import { getCaretPosition } from '@zag-js/dom-query'
+import { getCaretPosition } from '@zag-js/dom-query/caret'
 
 import { createListCollection } from '@ark-ui/web/combobox'
 import { createFilter } from '@ark-ui/web/locale'
@@ -30,7 +30,7 @@ function getMention(textarea: HTMLTextAreaElement) {
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-  <ark-combobox class="${styles.Root}" value="" filter="none" allow-custom-value input-behavior="autohighlight" selection-behavior="preserve" open-on-key-press="false">
+  <ark-combobox class="${styles.Root}" value="" filter="none" allow-custom-value auto-highlight selection-behavior="preserve" open-on-key-press="false">
     <ark-combobox-label class="${styles.Label}">Comment</ark-combobox-label>
     <ark-combobox-input as-child>
       <textarea class="${field.Textarea}" rows="4" placeholder="Type @ to mention someone"></textarea>

@@ -17,14 +17,14 @@ export type {
   CropData as ImageCropperCropData,
   FlipState as ImageCropperFlipState,
   GetCroppedImageOptions as ImageCropperGetCroppedImageOptions,
-  HandlePosition as ImageCropperHandlePosition,
+  HandlePlacement as ImageCropperHandlePlacement,
 } from '@zag-js/image-cropper'
 export { placements as imageCropperPlacements } from '@zag-js/image-cropper'
 export interface ImageCropperElement
   extends
     ActionMethods<Api, 'zoomBy' | 'rotateBy' | 'flipHorizontally' | 'flipVertically' | 'resize' | 'setCrop' | 'reset'>,
     RootElement<Api, Props>,
-    Pick<Props, 'ids' | 'translations' | 'initialCrop'>,
+    Pick<Props, 'ids' | 'translations' | 'defaultCrop'>,
     StateProperties<Props, 'zoom' | 'rotation' | 'flip'> {}
 
 declare global {

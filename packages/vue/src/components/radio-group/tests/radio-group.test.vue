@@ -18,7 +18,6 @@ const localProps = useForwardPropsEmits(props, emits)
 <template>
   <RadioGroup.Root v-bind="localProps">
     <RadioGroup.Label>Framework</RadioGroup.Label>
-    <RadioGroup.Indicator />
     <RadioGroup.Item v-for="item in items" :key="item.value" :value="item.value" :disabled="item.disabled">
       <RadioGroup.ItemText>{{ item.label }}</RadioGroup.ItemText>
       <RadioGroup.ItemControl />

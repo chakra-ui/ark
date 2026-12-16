@@ -6,7 +6,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UsePasswordInputProps extends Omit<passwordInput.Props, 'dir' | 'getRootNode'> {}
+export interface UsePasswordInputProps extends Omit<passwordInput.Props, 'dir' | 'field' | 'getRootNode'> {}
 export interface UsePasswordInputReturn extends Accessor<passwordInput.Api<PropTypes>> {}
 
 export const usePasswordInput = (props: MaybeFunction<UsePasswordInputProps>): UsePasswordInputReturn => {
@@ -21,10 +21,7 @@ export const usePasswordInput = (props: MaybeFunction<UsePasswordInputProps>): U
         input: field?.()?.ids.control,
       },
       dir: locale().dir,
-      disabled: field?.()?.disabled,
-      readOnly: field?.()?.readOnly,
-      invalid: field?.()?.invalid,
-      required: field?.()?.required,
+      field: field?.(),
       getRootNode: env().getRootNode,
       ...resolvedProps,
     }

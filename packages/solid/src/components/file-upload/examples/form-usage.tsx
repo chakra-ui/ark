@@ -14,7 +14,7 @@ export const FormUsage = () => {
         window.alert(JSON.stringify({ files: files.map((f) => f.name) }))
       }}
     >
-      <FileUpload.Root maxFiles={5} name="files" class={styles.Root}>
+      <FileUpload.Root multiple maxFiles={5} name="files" class={styles.Root}>
         <FileUpload.Label class={styles.Label}>File Upload</FileUpload.Label>
         <FileUpload.Trigger class={styles.Trigger}>
           <PaperclipIcon /> Choose file(s)
@@ -33,9 +33,9 @@ export const FormUsage = () => {
                     </FileUpload.ItemPreview>
                     <FileUpload.ItemName class={styles.ItemName} />
                     <FileUpload.ItemSizeText class={styles.ItemSizeText} />
-                    <FileUpload.ItemDeleteTrigger class={styles.ItemDeleteTrigger}>
+                    <FileUpload.ItemRemoveTrigger class={styles.ItemDeleteTrigger}>
                       <XIcon />
-                    </FileUpload.ItemDeleteTrigger>
+                    </FileUpload.ItemRemoveTrigger>
                   </FileUpload.Item>
                 )}
               </For>

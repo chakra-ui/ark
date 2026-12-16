@@ -60,10 +60,11 @@ choose other fallbacks, such as above or below.
 
 ### Close Behavior
 
-The popover closes on blur and on <kbd>esc</kbd>.
+The popover closes on <kbd>esc</kbd> and when you click or focus outside. Use `dismissable` to change that:
 
-- Set `closeOnInteractOutside={false}` to keep it open when clicking or focusing outside.
-- Set `closeOnEsc={false}` to keep it open on <kbd>esc</kbd>.
+- `dismissable={false}` keeps it open until a close trigger or `setOpen(false)` closes it
+- a function decides on each attempt from its `reason` (`escape-key`, `interact-outside`, `focus-outside` or
+  `parent-close`). Return `false` to keep it open.
 
 <Example id="close-behavior" />
 
@@ -76,7 +77,7 @@ Set `modal` to `true` to make the popover:
 - disable pointer interactions outside
 - hide content behind it from screen readers
 
-`modal={true}` also sets `portalled` to `true`.
+Set `modal="trap-focus"` to only trap focus, leaving the page scrollable and usable.
 
 <Example id="modal" />
 

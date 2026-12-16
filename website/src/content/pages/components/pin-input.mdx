@@ -26,7 +26,7 @@ description: For pin or verification codes with auto-focus transfer and masking 
 
 ### Placeholder
 
-Set `placeholder` to replace the default `○`.
+Inputs show no placeholder by default. Set `placeholder` on each `PinInput.Input` to show one.
 
 <Example id="custom-placeholder" />
 
@@ -52,7 +52,7 @@ Set `mask` to `true` to hide sensitive values, like `<input type="password"/>`.
 
 - `onValueChange`: the value changed.
 - `onValueComplete`: all fields are filled, by typing or pasting.
-- `onValueInvalid`: the entered value doesn't match the `type`.
+- `onValueInvalid`: the entered value doesn't match the `validationType`.
 
 ### Verify on Complete
 

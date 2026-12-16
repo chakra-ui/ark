@@ -101,7 +101,7 @@ const handleValueChange = (details: Combobox.ValueChangeDetails) => {
               :collection="collection"
               open
               disable-layer
-              input-behavior="autohighlight"
+              auto-highlight
               selection-behavior="preserve"
               :loop-focus="false"
               placeholder="Search commands…"

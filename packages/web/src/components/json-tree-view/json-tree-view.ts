@@ -8,7 +8,7 @@ import {
   keyPathToKey,
   nodeToString,
   nodeToValue,
-} from '@zag-js/json-tree-utils'
+} from '@zag-js/utils/json-tree'
 import * as tree from '@zag-js/tree-view'
 import type { TreeViewElement } from '../tree-view/index.js'
 import '../tree-view/index.js'

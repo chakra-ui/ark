@@ -54,15 +54,15 @@ expectType<string | null>(document.querySelector('ark-tabs')!.value)
 expectType<string[]>(document.querySelector('ark-date-picker')!.value)
 
 const picker = document.querySelector('ark-date-picker')!
-picker.isDateUnavailable = (date, locale) => date.day === 1 && locale === 'en-US'
+picker.unavailable = (date, locale) => date.day === 1 && locale === 'en-US'
 picker.format = (date) => String(date.day)
-picker.isDateUnavailable = undefined
+picker.unavailable = undefined
 // @ts-expect-error A date predicate must return a boolean.
-picker.isDateUnavailable = () => 'unavailable'
+picker.unavailable = () => 'unavailable'
 // @ts-expect-error Formatters are synchronous string producers.
 picker.format = async () => '2026-12-25'
 picker.addEventListener('openchange', (event) => expectType<boolean>(event.detail.open))
-document.querySelector('ark-dialog')!.addEventListener('escapekeydown', (event) => expectType<string>(event.detail.key))
+document.querySelector('ark-dialog')!.dismissable = (details) => details.reason !== 'interact-outside'
 
 const tree = document.querySelector('ark-tree-view')!
 tree.onBeforeRename = ({ value }) => value.trim().length > 0

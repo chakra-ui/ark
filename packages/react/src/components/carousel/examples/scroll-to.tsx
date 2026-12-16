@@ -13,13 +13,13 @@ export const ScrollTo = () => {
           </button>
         )}
       </Carousel.Context>
-      <Carousel.ItemGroup className={styles.ItemGroup}>
+      <Carousel.Viewport className={styles.Viewport}>
         {Array.from({ length: 5 }, (_, index) => (
           <Carousel.Item className={styles.Item} key={index} index={index}>
             <div className={styles.Slide}>Slide {index + 1}</div>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Control className={styles.Control}>
         <Carousel.PrevTrigger className={styles.Trigger}>
           <ArrowLeftIcon />

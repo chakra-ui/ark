@@ -23,6 +23,7 @@ export interface ColorPickerRootProviderEmits extends PresenceEmits {}
 </script>
 
 <script setup lang="ts">
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { computed } from 'vue'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
@@ -34,6 +35,8 @@ const props = defineProps<ColorPickerRootProviderProps>()
 
 defineSlots<PolymorphicSlots<ColorPickerRootProviderState>>()
 const emits = defineEmits<ColorPickerRootProviderEmits>()
+
+PopupParentProvider(props.value.id)
 
 const colorPicker = computed(() => props.value)
 

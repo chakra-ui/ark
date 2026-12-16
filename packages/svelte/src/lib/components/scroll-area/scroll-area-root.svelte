@@ -19,7 +19,7 @@
   const providedId = $props.id()
 
   const [scrollAreaProps, localProps] = $derived(
-    createSplitProps<Optional<UseScrollAreaProps, 'id'>>()(props, ['id', 'ids']),
+    createSplitProps<Optional<UseScrollAreaProps, 'id'>>()(props, ['edgeThreshold', 'id', 'ids', 'orientation']),
   )
 
   const resolvedProps = $derived<UseScrollAreaProps>({

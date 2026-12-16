@@ -25,6 +25,7 @@ export const TabsRoot = (props: TabsRootProps) => {
     'onFocusChange',
     'onValueChange',
     'orientation',
+    'previewOnHover',
     'translations',
     'value',
     'virtualFocus',

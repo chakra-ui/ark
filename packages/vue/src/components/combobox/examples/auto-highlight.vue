@@ -29,12 +29,7 @@ const handleInputChange = (details: Combobox.InputValueChangeDetails) => {
 </script>
 
 <template>
-  <Combobox.Root
-    :class="styles.Root"
-    :collection="collection"
-    @input-value-change="handleInputChange"
-    input-behavior="autohighlight"
-  >
+  <Combobox.Root :class="styles.Root" :collection="collection" @input-value-change="handleInputChange" auto-highlight>
     <Combobox.Label :class="styles.Label">Department</Combobox.Label>
     <Combobox.Control :class="styles.Control">
       <Combobox.Input :class="styles.Input" placeholder="e.g. Engineering" />

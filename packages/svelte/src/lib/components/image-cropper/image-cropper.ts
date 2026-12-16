@@ -3,7 +3,7 @@ export type {
   FlipChangeDetails,
   FlipState,
   GetCroppedImageOptions,
-  HandlePosition,
+  HandlePlacement,
   RotationChangeDetails,
   ZoomChangeDetails,
 } from '@zag-js/image-cropper'

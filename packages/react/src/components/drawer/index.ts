@@ -1,8 +1,12 @@
 export type {
+  DismissDetails as DrawerDismissDetails,
+  Dismissable as DrawerDismissable,
   OpenChangeDetails as DrawerOpenChangeDetails,
+  OpenChangeReason as DrawerOpenChangeReason,
   SnapPointChangeDetails as DrawerSnapPointChangeDetails,
   TriggerValueChangeDetails as DrawerTriggerValueChangeDetails,
 } from '@zag-js/drawer'
+export { isDismissedFromInside } from '@zag-js/drawer'
 export {
   DrawerBackdrop,
   type DrawerBackdropBaseProps,

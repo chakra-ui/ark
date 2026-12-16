@@ -30,6 +30,42 @@ export const ComboboxInput = definePart<combobox.Api>({
   props: (api, el) => ({ ...describedBy(el), ...api.getInputProps() }),
 })
 
+const firstInput = (el: HTMLElement) =>
+  el.querySelector<HTMLInputElement>(':scope > input:not([data-value])') ??
+  el.insertBefore(el.ownerDocument.createElement('input'), el.firstChild)
+
+function syncValueInputs(api: combobox.Api, el: HTMLElement) {
+  const values = api.multiple ? api.value : []
+  const { name, form, disabled } = api.getHiddenInputProps({ value: '' }) as {
+    name?: string
+    form?: string
+    disabled?: boolean
+  }
+
+  const inputs = Array.from(el.querySelectorAll<HTMLInputElement>(':scope > input[data-value]'))
+  for (const input of inputs.slice(values.length)) input.remove()
+
+  values.forEach((value, index) => {
+    const input = inputs[index] ?? el.appendChild(el.ownerDocument.createElement('input'))
+    input.type = 'hidden'
+    input.setAttribute('data-value', '')
+    input.value = value
+    input.disabled = !!disabled
+    if (name) input.setAttribute('name', name)
+    else input.removeAttribute('name')
+    if (form) input.setAttribute('form', form)
+    else input.removeAttribute('form')
+  })
+}
+
+export const ComboboxHiddenInput = definePart<combobox.Api>({
+  tag: 'ark-combobox-hidden-input',
+  root,
+  target: firstInput,
+  props: (api, el) => ({ ...describedBy(el), ...api.getHiddenInputProps() }),
+  render: (api, el) => syncValueInputs(api, el),
+})
+
 export const ComboboxTrigger = definePart<combobox.Api, combobox.TriggerState>({
   tag: 'ark-combobox-trigger',
   root,

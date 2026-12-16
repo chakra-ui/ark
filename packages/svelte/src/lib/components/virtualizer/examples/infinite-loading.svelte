@@ -16,9 +16,12 @@
 
   const list = useAsyncList<string>({ autoReload: true, load: loadPage })
 
+  const id = $props.id()
+
   const virtualizer = useListVirtualizer(() => ({
+    id,
     count: list().items.length,
-    estimatedSize: () => 48,
+    itemSize: 48,
     onRangeChange: ({ range }) => {
       const current = list()
       if (range.endIndex >= current.items.length - 10 && current.cursor !== undefined && !current.isLoading) {

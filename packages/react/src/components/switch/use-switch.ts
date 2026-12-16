@@ -7,7 +7,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import type { Optional } from '../../types.ts'
 import { useFieldContext } from '../field/index.ts'
 
-export interface UseSwitchProps extends Optional<Omit<zagSwitch.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseSwitchProps extends Optional<Omit<zagSwitch.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseSwitchReturn extends zagSwitch.Api<PropTypes> {}
 
 export const useSwitch = (props?: UseSwitchProps): UseSwitchReturn => {
@@ -23,11 +23,8 @@ export const useSwitch = (props?: UseSwitchProps): UseSwitchReturn => {
       hiddenInput: field?.ids.control,
     },
     dir,
-    disabled: field?.disabled,
-    readOnly: field?.readOnly,
-    invalid: field?.invalid,
-    required: field?.required,
     getRootNode,
+    field,
     ...props,
   }
 

@@ -7,7 +7,7 @@ import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 import { useCheckboxGroupContext } from './use-checkbox-group-context.tsx'
 
-export interface UseCheckboxProps extends Optional<Omit<checkbox.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseCheckboxProps extends Optional<Omit<checkbox.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {}
 export interface UseCheckboxReturn extends Accessor<checkbox.Api<PropTypes>> {}
 
 export const useCheckbox = (ownProps: MaybeAccessor<UseCheckboxProps> = {}): UseCheckboxReturn => {
@@ -29,10 +29,7 @@ export const useCheckbox = (ownProps: MaybeAccessor<UseCheckboxProps> = {}): Use
       label: field?.().ids.label,
       hiddenInput: field?.().ids.control,
     },
-    disabled: field?.().disabled,
-    readOnly: field?.().readOnly,
-    invalid: field?.().invalid,
-    required: field?.().required,
+    field: field?.(),
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...props(),

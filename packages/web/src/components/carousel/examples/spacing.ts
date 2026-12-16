@@ -15,7 +15,7 @@ export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
     <ark-carousel class="${styles.Root}" slides-per-page="1.5" spacing="48px">
       <span class="${styles.StatusText}">spacing='48px'</span>
-      <ark-carousel-item-group class="${styles.ItemGroup}">${slides.map((label) => slideItem({ label })).join('')}</ark-carousel-item-group>
+      <ark-carousel-viewport class="${styles.Viewport}">${slides.map((label) => slideItem({ label })).join('')}</ark-carousel-viewport>
       <ark-carousel-control class="${styles.Control}">
         <ark-carousel-prev-trigger><button class="${styles.Trigger}">${icon(ArrowLeft)}</button></ark-carousel-prev-trigger>
         <ark-carousel-indicator-group class="${styles.IndicatorGroup}"><template><ark-carousel-indicator><button class="${styles.Indicator}"></button></ark-carousel-indicator></template></ark-carousel-indicator-group>

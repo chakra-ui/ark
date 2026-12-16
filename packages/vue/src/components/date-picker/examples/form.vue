@@ -15,7 +15,7 @@ const handleSubmit = (e: Event) => {
 
 <template>
   <form class="stack" @submit="handleSubmit">
-    <DatePicker.Root name="date" :is-date-unavailable="isWeekend" :class="styles.Root">
+    <DatePicker.Root name="date" :unavailable="isWeekend" :class="styles.Root">
       <DatePicker.Label :class="styles.Label">Appointment date</DatePicker.Label>
       <DatePicker.Control :class="styles.Control">
         <DatePicker.Input :class="styles.Input" />

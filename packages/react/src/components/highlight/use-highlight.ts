@@ -1,6 +1,6 @@
 'use client'
 
-import { type HighlightChunk, type HighlightWordProps, highlightWord } from '@zag-js/highlight-word'
+import { type HighlightChunk, type HighlightWordProps, highlightWord } from '@zag-js/utils/search'
 import { useMemo } from 'react'
 
 export interface UseHighlightProps extends HighlightWordProps {}

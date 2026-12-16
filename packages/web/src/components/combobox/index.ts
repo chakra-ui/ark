@@ -9,6 +9,7 @@ import type {
   ComboboxLabel,
   ComboboxControl,
   ComboboxInput,
+  ComboboxHiddenInput,
   ComboboxTrigger,
   ComboboxClearTrigger,
   ComboboxPositioner,
@@ -24,7 +25,12 @@ import type {
 
 type PropTypes = Api extends Api<infer P> ? P : never
 
-export type { Api as ComboboxApi } from '@zag-js/combobox'
+export type {
+  Api as ComboboxApi,
+  DismissDetails as ComboboxDismissDetails,
+  Dismissable as ComboboxDismissable,
+  OpenChangeReason as ComboboxOpenChangeReason,
+} from '@zag-js/combobox'
 export {
   createListCollection,
   type CollectionItem,
@@ -37,7 +43,7 @@ export interface ComboboxElement<T extends CollectionItem = CollectionItem>
     ActionMethods<Api<PropTypes, T>, 'clearValue' | 'syncSelectedItems'>,
     RootElement<Api<PropTypes, T>, Props<T>>,
     FunctionProperties<Props<T>>,
-    Pick<Props<T>, 'ids' | 'translations' | 'positioning' | 'openOnChange'>,
+    Pick<Props<T>, 'ids' | 'translations' | 'positioning' | 'openOnChange' | 'dismissable'>,
     StateProperties<Props<T>, 'open' | 'value' | 'inputValue'> {
   /**
    * The items to choose from, e.g. from `createListCollection`. Assign a new collection to update the list.
@@ -57,6 +63,7 @@ declare global {
     'ark-combobox-label': InstanceType<typeof ComboboxLabel>
     'ark-combobox-control': InstanceType<typeof ComboboxControl>
     'ark-combobox-input': InstanceType<typeof ComboboxInput>
+    'ark-combobox-hidden-input': InstanceType<typeof ComboboxHiddenInput>
     'ark-combobox-trigger': InstanceType<typeof ComboboxTrigger>
     'ark-combobox-clear-trigger': InstanceType<typeof ComboboxClearTrigger>
     'ark-combobox-positioner': InstanceType<typeof ComboboxPositioner>

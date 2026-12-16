@@ -1,6 +1,7 @@
 import { mergeProps } from '@zag-js/solid'
 import type { JSX } from '@solidjs/web'
 import { createSplitProps } from '../../utils/create-split-props.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyProvider, splitRenderStrategyProps } from '../../utils/render-strategy.ts'
 import { PresenceProvider, type UsePresenceProps, splitPresenceProps, usePresence } from '../presence/index.tsx'
 import { type UseDialogProps, useDialog } from './use-dialog.ts'
@@ -16,39 +17,32 @@ export const DialogRoot = (props: DialogRootProps) => {
   const [renderStrategyProps] = splitRenderStrategyProps(presenceProps)
   const [useDialogProps, localProps] = createSplitProps<UseDialogProps>()(dialogProps, [
     'aria-label',
-    'closeOnEscape',
-    'closeOnInteractOutside',
     'defaultOpen',
+    'defaultTriggerValue',
+    'dismissable',
     'finalFocusEl',
     'id',
     'ids',
     'initialFocusEl',
     'modal',
-    'onEscapeKeyDown',
-    'onFocusOutside',
-    'onInteractOutside',
     'onOpenChange',
-    'onPointerDownOutside',
-    'onRequestDismiss',
+    'onTriggerValueChange',
     'open',
     'persistentElements',
-    'preventScroll',
-    'restoreFocus',
     'role',
-    'trapFocus',
     'triggerValue',
-    'defaultTriggerValue',
-    'onTriggerValueChange',
   ])
 
   const api = useDialog(useDialogProps)
   const apiPresence = usePresence(mergeProps(presenceProps, () => ({ present: api().open })))
 
   return (
-    <DialogProvider value={api}>
-      <RenderStrategyProvider value={renderStrategyProps}>
-        <PresenceProvider value={apiPresence}>{localProps.children}</PresenceProvider>
-      </RenderStrategyProvider>
-    </DialogProvider>
+    <PopupParentProvider value={api().id}>
+      <DialogProvider value={api}>
+        <RenderStrategyProvider value={renderStrategyProps}>
+          <PresenceProvider value={apiPresence}>{localProps.children}</PresenceProvider>
+        </RenderStrategyProvider>
+      </DialogProvider>
+    </PopupParentProvider>
   )
 }

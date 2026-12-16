@@ -21,10 +21,10 @@ export const CarouselControl = definePart<carousel.Api>({
   props: (api) => api.getControlProps(),
 })
 
-export const CarouselItemGroup = definePart<carousel.Api>({
-  tag: 'ark-carousel-item-group',
+export const CarouselViewport = definePart<carousel.Api>({
+  tag: 'ark-carousel-viewport',
   root,
-  props: (api) => api.getItemGroupProps(),
+  props: (api) => api.getViewportProps(),
 })
 
 export const CarouselItem = definePart<carousel.Api, carousel.ItemState>({

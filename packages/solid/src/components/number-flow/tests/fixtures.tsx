@@ -15,14 +15,15 @@ export const Controlled = () => {
 }
 
 export const Provider = (props: UseNumberFlowProps) => {
-  const numberFlow = useNumberFlow(props)
+  const [value, setValue] = createSignal(props.value)
+  const numberFlow = useNumberFlow(() => ({ ...props, value: value() }))
   return (
     <>
       <NumberFlow.RootProvider value={numberFlow}>
         <NumberFlow.Segments />
         <NumberFlow.HiddenValueText />
       </NumberFlow.RootProvider>
-      <button onClick={() => numberFlow().setValue(13.5)}>Update</button>
+      <button onClick={() => setValue(13.5)}>Update</button>
     </>
   )
 }

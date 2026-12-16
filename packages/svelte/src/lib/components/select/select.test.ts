@@ -1,8 +1,9 @@
 import { render, screen, waitFor } from '@testing-library/svelte'
-import user from '@testing-library/user-event'
+import { SelectModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { describe, expect, it } from 'vitest'
 import ComponentUnderTest from './examples/basic.svelte'
+import ControlledComponent from './examples/controlled.svelte'
 import FieldComponent from './tests/select-field.test.svelte'
 import HiddenInputComponent from './tests/select-hidden-input.test.svelte'
 
@@ -20,13 +21,41 @@ describe('Select', () => {
   })
 
   it('should open dropdown when clicked', async () => {
-    render(ComponentUnderTest)
-    const trigger = screen.getByRole('combobox')
+    const { container } = render(ComponentUnderTest)
+    const select = new SelectModel({ element: container, label: 'Framework' })
 
-    await user.click(trigger)
+    await select.clickTrigger()
+    await select.seeContent()
 
     expect(screen.getByRole('option', { name: 'React' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'Svelte' })).toBeInTheDocument()
+  })
+
+  it('should handle item selection', async () => {
+    const { container } = render(ComponentUnderTest)
+    const select = new SelectModel({ element: container, label: 'Framework' })
+
+    await select.selectOption('React')
+    await select.seeValueText('React')
+  })
+
+  it('should select an item with the keyboard', async () => {
+    const { container } = render(ComponentUnderTest)
+    const select = new SelectModel({ element: container, label: 'Framework', interactionType: 'keyboard' })
+
+    await select.selectOption('Vue')
+    await select.seeValueText('Vue')
+    await select.seeTriggerIsFocused()
+  })
+
+  it('should not select a disabled item', async () => {
+    const { container } = render(ControlledComponent)
+    const select = new SelectModel({ element: container, label: 'Framework' })
+
+    await select.clickTrigger()
+    await select.seeItemIsDisabled('Svelte')
+    await select.clickItem('Svelte')
+    await select.dontSeeItemIsSelected('Svelte')
   })
 
   it('should not leak the placeholder prop to the DOM', () => {
@@ -48,8 +77,7 @@ describe('Select', () => {
 
     expect(form().getAll('framework')).toEqual([''])
 
-    await user.click(screen.getByRole('combobox', { name: 'Framework' }))
-    await user.click(screen.getByRole('option', { name: 'Solid' }))
+    await new SelectModel({ element: screen.getByTestId('form'), label: 'Framework' }).selectOption('Solid')
     await waitFor(() => expect(form().getAll('framework')).toEqual(['Solid']))
   })
 

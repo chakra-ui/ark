@@ -8,7 +8,7 @@
       "matchAll": {
         "type": "boolean",
         "isRequired": false,
-        "description": "Whether to match multiple instances of the query"
+        "description": "Whether to match every occurrence. Defaults to `true` for an array query."
       }
     }
   }

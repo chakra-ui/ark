@@ -24,21 +24,11 @@ const splitRootProps = createSplitProps<RootProps>()
 export const GridVirtualizerRoot = forwardRef<HTMLDivElement, GridVirtualizerRootProps>((props, ref) => {
   const [{ value: virtualizer }, localProps] = splitRootProps(props, ['value'])
   const composedRef = useComposedRefs(virtualizer.ref, ref)
-  const mergedProps = mergeProps(
-    { ...virtualizer.getContainerAriaAttrs(), style: virtualizer.getContainerStyle() },
-    localProps,
-  )
+  const mergedProps = mergeProps(virtualizer.getRootProps(), localProps)
 
   return (
     <GridVirtualizerProvider value={virtualizer}>
-      <ark.div
-        {...mergedProps}
-        ref={composedRef}
-        onScroll={(event) => {
-          virtualizer.getScrollHandler()(event)
-          localProps.onScroll?.(event)
-        }}
-      />
+      <ark.div {...mergedProps} ref={composedRef} />
     </GridVirtualizerProvider>
   )
 })

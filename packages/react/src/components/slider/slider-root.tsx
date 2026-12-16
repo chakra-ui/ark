@@ -38,6 +38,7 @@ export const SliderRoot = forwardRef<HTMLDivElement, SliderRootProps>((props, re
     'orientation',
     'origin',
     'readOnly',
+    'scale',
     'step',
     'thumbAlignment',
     'thumbCollisionBehavior',

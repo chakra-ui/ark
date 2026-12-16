@@ -69,12 +69,6 @@
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
       },
-      "measure": {
-        "type": "boolean",
-        "defaultValue": "false",
-        "isRequired": false,
-        "description": "Whether to measure the rendered height of the row and use it instead of the estimate."
-      },
       "render": {
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
         "isRequired": false,
@@ -111,12 +105,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "measure": {
-        "type": "boolean",
-        "defaultValue": "false",
-        "isRequired": false,
-        "description": "Whether to measure the rendered size of the item and use it instead of the estimate."
       },
       "render": {
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
@@ -175,12 +163,6 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
-      },
-      "measure": {
-        "type": "boolean",
-        "defaultValue": "false",
-        "isRequired": false,
-        "description": "Whether to measure the rendered size of the item and use it instead of the estimate."
       },
       "render": {
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",

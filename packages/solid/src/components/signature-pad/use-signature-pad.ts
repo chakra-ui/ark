@@ -6,7 +6,10 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UseSignaturePadProps extends Optional<Omit<signaturePad.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UseSignaturePadProps extends Optional<
+  Omit<signaturePad.Props, 'dir' | 'field' | 'getRootNode'>,
+  'id'
+> {}
 export interface UseSignaturePadReturn extends Accessor<signaturePad.Api<PropTypes>> {}
 
 export const useSignaturePad = (props?: MaybeAccessor<UseSignaturePadProps>): UseSignaturePadReturn => {
@@ -21,11 +24,9 @@ export const useSignaturePad = (props?: MaybeAccessor<UseSignaturePadProps>): Us
       label: field?.().ids.label,
       hiddenInput: field?.().ids.control,
     },
-    disabled: field?.().disabled,
-    readOnly: field?.().readOnly,
-    required: field?.().required,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
+    field: field?.(),
     ...runIfFn(props),
   }))
 

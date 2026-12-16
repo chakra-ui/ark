@@ -9,14 +9,14 @@ export function mount(root: HTMLElement) {
     <div class="${styles.Grid}">
       <div class="${styles.Stat}">
         <span class="${styles.Label}">Throughput</span>
-        <ark-number-flow class="${styles.Root}" default-value="1280" prefix="~" suffix=" req/s">
+        <ark-number-flow class="${styles.Root}" value="1280" prefix="~" suffix=" req/s">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>
       </div>
       <div class="${styles.Stat}">
         <span class="${styles.Label}">p95 latency</span>
-        <ark-number-flow class="${styles.Root}" default-value="42" suffix=" ms">
+        <ark-number-flow class="${styles.Root}" value="42" suffix=" ms">
       <ark-number-flow-segments></ark-number-flow-segments>
       <ark-number-flow-value-text></ark-number-flow-value-text>
     </ark-number-flow>

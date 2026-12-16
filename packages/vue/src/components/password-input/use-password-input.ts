@@ -7,7 +7,10 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './password-input.types.ts'
 
-export interface UsePasswordInputProps extends Optional<Omit<passwordInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UsePasswordInputProps extends Optional<
+  Omit<passwordInput.Props, 'dir' | 'field' | 'getRootNode'>,
+  'id'
+> {}
 
 export interface UsePasswordInputReturn extends ComputedRef<passwordInput.Api<PropTypes>> {}
 
@@ -25,10 +28,7 @@ export const usePasswordInput = (props: MaybeRefOrGetter<UsePasswordInputProps> 
       ids: {
         input: field?.value.ids.control,
       },
-      disabled: field?.value.disabled,
-      readOnly: field?.value.readOnly,
-      required: field?.value.required,
-      invalid: field?.value.invalid,
+      field: field?.value,
       dir: locale.value.dir,
       getRootNode: env?.value.getRootNode,
       ...cleanProps(localeProps),

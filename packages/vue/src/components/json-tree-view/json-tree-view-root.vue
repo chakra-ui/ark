@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { JsonNode } from '@zag-js/json-tree-utils'
+import type { JsonNode } from '@zag-js/utils/json-tree'
 import type { HTMLAttributes } from 'vue'
 import type { BooleanDefaults } from '../../types.ts'
 import type { TreeViewRootBaseProps } from '../tree-view/index.ts'
@@ -30,7 +30,7 @@ export interface JsonTreeViewRootProps
 </script>
 
 <script setup lang="ts">
-import { getRootNode, nodeToString, nodeToValue } from '@zag-js/json-tree-utils'
+import { getRootNode, nodeToString, nodeToValue } from '@zag-js/utils/json-tree'
 import { computed } from 'vue'
 import { useEmitAsProps } from '../../utils/use-emits-as-props.ts'
 import { createSplitProps } from '../create-split-props.ts'

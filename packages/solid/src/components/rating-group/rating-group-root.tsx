@@ -9,7 +9,6 @@ export interface RatingGroupRootProps extends HTMLProps<'div'>, RatingGroupRootB
 
 export const RatingGroupRoot = (props: RatingGroupRootProps) => {
   const [useRatingProps, localProps] = createSplitProps<UseRatingGroupProps>()(props, [
-    'allowHalf',
     'autoFocus',
     'count',
     'defaultValue',
@@ -17,11 +16,13 @@ export const RatingGroupRoot = (props: RatingGroupRootProps) => {
     'form',
     'id',
     'ids',
+    'invalid',
     'name',
     'onHoverChange',
     'onValueChange',
     'readOnly',
     'required',
+    'step',
     'translations',
     'value',
   ])

@@ -1,48 +1,63 @@
 import user from '@testing-library/user-event'
-import { render, screen } from '@testing-library/vue'
+import { render } from '@testing-library/vue'
+import { SliderModel } from '@zag-js/testing/vitest'
 import ComponentUnderTest from './slider.test.vue'
 
 describe('Slider', () => {
   it('should be possible to control it with the arrow keys', async () => {
-    render(ComponentUnderTest)
-    const [leftThumb, rightThumb] = screen.getAllByRole('slider', { hidden: true })
-    leftThumb.focus()
-    await user.keyboard('[ArrowRight]')
-    expect(leftThumb).toHaveAttribute('aria-valuenow', '-19')
-    await user.keyboard('[ArrowLeft]')
-    expect(leftThumb).toHaveAttribute('aria-valuenow', '-20')
-    rightThumb.focus()
-    await user.keyboard('[ArrowRight]')
-    expect(rightThumb).toHaveAttribute('aria-valuenow', '21')
-    await user.keyboard('[ArrowLeft]')
-    expect(rightThumb).toHaveAttribute('aria-valuenow', '20')
+    const { container } = render(ComponentUnderTest)
+    const slider = new SliderModel({ element: container })
+    await slider.focusThumb(0)
+    await slider.pressKey('ArrowRight')
+    await slider.seeThumbValue(0, -19)
+    await slider.pressKey('ArrowLeft')
+    await slider.seeThumbValue(0, -20)
+    await slider.focusThumb(1)
+    await slider.pressKey('ArrowRight')
+    await slider.seeThumbValue(1, 21)
+    await slider.pressKey('ArrowLeft')
+    await slider.seeThumbValue(1, 20)
+  })
+
+  it('should jump to the ends of its range with Home and End', async () => {
+    const { container } = render(ComponentUnderTest)
+    const slider = new SliderModel({ element: container })
+
+    await slider.focusThumb(0)
+    await slider.pressKey('Home')
+    await slider.seeThumbValue(0, -50)
+
+    await slider.focusThumb(1)
+    await slider.pressKey('End')
+    await slider.seeThumbValue(1, 50)
+    await slider.seeThumbIsFocused(1)
   })
 
   describe('prop: largeStep', () => {
     it('should step by the default largeStep (10 * step) when Shift is held', async () => {
-      render(ComponentUnderTest)
-      const [leftThumb] = screen.getAllByRole('slider', { hidden: true })
-      leftThumb.focus()
+      const { container } = render(ComponentUnderTest)
+      const slider = new SliderModel({ element: container })
+      await slider.focusThumb(0)
       await user.keyboard('{Shift>}[ArrowRight]{/Shift}')
-      expect(leftThumb).toHaveAttribute('aria-valuenow', '-10')
+      await slider.seeThumbValue(0, -10)
     })
 
     it('should step by the default largeStep when PageUp/PageDown is pressed', async () => {
-      render(ComponentUnderTest)
-      const [leftThumb] = screen.getAllByRole('slider', { hidden: true })
-      leftThumb.focus()
-      await user.keyboard('[PageUp]')
-      expect(leftThumb).toHaveAttribute('aria-valuenow', '-10')
-      await user.keyboard('[PageDown]')
-      expect(leftThumb).toHaveAttribute('aria-valuenow', '-20')
+      const { container } = render(ComponentUnderTest)
+      const slider = new SliderModel({ element: container })
+      await slider.focusThumb(0)
+      await slider.pressKey('PageUp')
+      await slider.seeThumbValue(0, -10)
+      await slider.pressKey('PageDown')
+      await slider.seeThumbValue(0, -20)
     })
 
     it('should use an explicit largeStep when Shift is held', async () => {
-      render(ComponentUnderTest, { props: { largeStep: 5 } })
-      const [leftThumb] = screen.getAllByRole('slider', { hidden: true })
-      leftThumb.focus()
+      const { container } = render(ComponentUnderTest, { props: { largeStep: 5 } })
+      const slider = new SliderModel({ element: container })
+      await slider.focusThumb(0)
       await user.keyboard('{Shift>}[ArrowRight]{/Shift}')
-      expect(leftThumb).toHaveAttribute('aria-valuenow', '-15')
+      await slider.seeThumbValue(0, -15)
     })
   })
 

@@ -6,7 +6,10 @@ import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
 import { useFieldContext } from '../field/index.tsx'
 
-export interface UsePasswordInputProps extends Optional<Omit<passwordInput.Props, 'dir' | 'getRootNode'>, 'id'> {}
+export interface UsePasswordInputProps extends Optional<
+  Omit<passwordInput.Props, 'dir' | 'field' | 'getRootNode'>,
+  'id'
+> {}
 export interface UsePasswordInputReturn extends Accessor<passwordInput.Api<PropTypes>> {}
 
 export const usePasswordInput = (props?: MaybeAccessor<UsePasswordInputProps>): UsePasswordInputReturn => {
@@ -20,10 +23,7 @@ export const usePasswordInput = (props?: MaybeAccessor<UsePasswordInputProps>): 
     ids: {
       input: field?.().ids.control,
     },
-    disabled: field?.().disabled,
-    readOnly: field?.().readOnly,
-    required: field?.().required,
-    invalid: field?.().invalid,
+    field: field?.(),
     dir: locale().dir,
     getRootNode: environment().getRootNode,
     ...runIfFn(props),

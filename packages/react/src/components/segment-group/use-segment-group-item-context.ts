@@ -1,6 +1,6 @@
 'use client'
 
-import type { ItemState } from '@zag-js/radio-group'
+import type { ItemState } from '@zag-js/segmented-control'
 import { createContext } from '../../utils/create-context.ts'
 
 export interface UseSegmentGroupItemContext extends ItemState {}

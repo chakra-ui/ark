@@ -11,9 +11,14 @@ import type {
   HoverCardTrigger,
 } from './parts.js'
 
-export type { Api as HoverCardApi } from '@zag-js/hover-card'
+export type {
+  Api as HoverCardApi,
+  DismissDetails as HoverCardDismissDetails,
+  Dismissable as HoverCardDismissable,
+  OpenChangeReason as HoverCardOpenChangeReason,
+} from '@zag-js/hover-card'
 export interface HoverCardElement
-  extends RootElement<Api, Props>, Pick<Props, 'ids' | 'positioning'>, StateProperties<Props, 'open'> {}
+  extends RootElement<Api, Props>, Pick<Props, 'ids' | 'positioning' | 'dismissable'>, StateProperties<Props, 'open'> {}
 
 declare global {
   interface HTMLElementTagNameMap {

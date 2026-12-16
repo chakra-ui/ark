@@ -18,11 +18,16 @@
         "isRequired": false,
         "description": "The orientation of the splitter. Can be `horizontal` or `vertical`"
       },
-      "disabled": { "type": "boolean", "isRequired": false },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether resizing is disabled for the whole splitter"
+      },
       "keyboard-resize-by": {
         "type": "number",
+        "defaultValue": "1",
         "isRequired": false,
-        "description": "The number of pixels to resize the panel by when the keyboard is used."
+        "description": "The percentage to resize the panel by when an arrow key is pressed."
       },
       "nonce": {
         "type": "string",

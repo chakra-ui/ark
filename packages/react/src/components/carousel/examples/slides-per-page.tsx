@@ -15,13 +15,13 @@ export const SlidesPerPage = () => {
           <ArrowRightIcon />
         </Carousel.NextTrigger>
       </Carousel.Control>
-      <Carousel.ItemGroup className={styles.ItemGroup}>
+      <Carousel.Viewport className={styles.Viewport}>
         {slides.map((_, index) => (
           <Carousel.Item className={styles.Item} key={index} index={index}>
             <div className={styles.Slide}>Slide {index + 1}</div>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Context>
         {(api) => (
           <Carousel.IndicatorGroup className={styles.IndicatorGroup}>

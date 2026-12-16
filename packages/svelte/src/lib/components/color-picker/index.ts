@@ -2,11 +2,11 @@ export { parse as parseColor } from '@zag-js/color-picker'
 export type {
   Color,
   ColorFormat as ColorPickerColorFormat,
-  FocusOutsideEvent as ColorPickerFocusOutsideEvent,
+  DismissDetails as ColorPickerDismissDetails,
+  Dismissable as ColorPickerDismissable,
   FormatChangeDetails as ColorPickerFormatChangeDetails,
-  InteractOutsideEvent as ColorPickerInteractOutsideEvent,
   OpenChangeDetails as ColorPickerOpenChangeDetails,
-  PointerDownOutsideEvent as ColorPickerPointerDownOutsideEvent,
+  OpenChangeReason as ColorPickerOpenChangeReason,
   ValueChangeDetails as ColorPickerValueChangeDetails,
 } from '@zag-js/color-picker'
 export {

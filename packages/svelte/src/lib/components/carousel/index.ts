@@ -1,7 +1,7 @@
 export type {
-  AutoplayStatusDetails as CarouselAutoplayStatusDetails,
   DragStatusDetails as CarouselDragStatusDetails,
   PageChangeDetails as CarouselPageChangeDetails,
+  PlayingChangeDetails as CarouselPlayingChangeDetails,
 } from '@zag-js/carousel'
 export {
   default as CarouselAutoplayIndicator,
@@ -42,10 +42,10 @@ export {
   type CarouselItemState,
 } from './carousel-item.svelte'
 export {
-  default as CarouselItemGroup,
-  type CarouselItemGroupBaseProps,
-  type CarouselItemGroupProps,
-} from './carousel-item-group.svelte'
+  default as CarouselViewport,
+  type CarouselViewportBaseProps,
+  type CarouselViewportProps,
+} from './carousel-viewport.svelte'
 export {
   default as CarouselNextTrigger,
   type CarouselNextTriggerBaseProps,

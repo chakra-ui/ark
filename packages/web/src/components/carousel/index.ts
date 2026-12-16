@@ -10,7 +10,7 @@ import type {
   CarouselIndicator,
   CarouselIndicatorGroup,
   CarouselItem,
-  CarouselItemGroup,
+  CarouselViewport,
   CarouselNextTrigger,
   CarouselPrevTrigger,
   CarouselProgressText,
@@ -22,7 +22,7 @@ export interface CarouselElement
     ActionMethods<Api, 'scrollNext' | 'scrollPrevious'>,
     RootElement<Api, Props>,
     Pick<Props, 'ids' | 'translations'>,
-    StateProperties<Props, 'page'> {}
+    StateProperties<Props, 'page' | 'playing'> {}
 
 declare global {
   interface HTMLElementTagNameMap {
@@ -36,7 +36,7 @@ declare global {
     'ark-carousel-indicator': InstanceType<typeof CarouselIndicator>
     'ark-carousel-progress-text': InstanceType<typeof CarouselProgressText>
     'ark-carousel-control': InstanceType<typeof CarouselControl>
-    'ark-carousel-item-group': InstanceType<typeof CarouselItemGroup>
+    'ark-carousel-viewport': InstanceType<typeof CarouselViewport>
   }
 }
 

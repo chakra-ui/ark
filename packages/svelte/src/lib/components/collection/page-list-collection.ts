@@ -1,7 +1,12 @@
-import { type CollectionItem, PageListCollection, type PageListCollectionOptions } from '@zag-js/collection'
+import {
+  type CollectionItem,
+  type PageListCollection,
+  createPageListCollection as createZagPageListCollection,
+  type PageListCollectionOptions,
+} from '@zag-js/collection'
 
 export const createPageListCollection = <T extends CollectionItem>(
   options: PageListCollectionOptions<T>,
-): PageListCollection<T> => new PageListCollection(options)
+): PageListCollection<T> => createZagPageListCollection(options)
 
 export type { PageListCollection, PageListCollectionOptions }

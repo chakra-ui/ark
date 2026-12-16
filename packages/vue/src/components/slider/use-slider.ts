@@ -6,7 +6,7 @@ import type { EmitFn, Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
 import type { RootEmits } from './slider.ts'
 
-export interface UseSliderProps extends Optional<slider.Props, 'id'> {
+export interface UseSliderProps extends Optional<Omit<slider.Props, 'field'>, 'id'> {
   /**
    * The v-model value of the slider
    */

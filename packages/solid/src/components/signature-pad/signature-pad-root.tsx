@@ -18,12 +18,12 @@ export const SignaturePadRoot = (props: SignaturePadRootProps) => {
     'defaultPaths',
     'drawing',
     'disabled',
+    'invalid',
     'readOnly',
     'name',
     'onDraw',
     'onDrawEnd',
     'paths',
-    'readOnly',
     'required',
     'translations',
   ])

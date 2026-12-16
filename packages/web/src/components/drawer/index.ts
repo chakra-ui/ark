@@ -21,18 +21,25 @@ import type { DrawerIndent, DrawerIndentBackground, DrawerStackElement } from '.
 
 export type {
   Api as DrawerApi,
+  DismissDetails as DrawerDismissDetails,
+  Dismissable as DrawerDismissable,
   DrawerStack,
   DrawerStackApi,
   DrawerStackSnapshot,
+  OpenChangeReason as DrawerOpenChangeReason,
   SnapPoint as DrawerSnapPoint,
 } from '@zag-js/drawer'
+export { isDismissedFromInside } from '@zag-js/drawer'
 export type { DrawerStackElement } from './stack.js'
 
 export interface DrawerElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'stack'>,
+    Pick<
+      Props,
+      'ids' | 'stack' | 'dismissable' | 'persistentElements' | 'initialFocusEl' | 'finalFocusEl' | 'parentId'
+    >,
     StateProperties<Props, 'open' | 'snapPoint'> {}
 
 declare global {

@@ -23,7 +23,7 @@ const virtualizer = useGridVirtualizerContext()
 
 useForwardExpose()
 
-const contentProps = computed(() => ({ style: virtualizer.value.getContentStyle() }))
+const contentProps = computed(() => virtualizer.value.getContentProps())
 </script>
 
 <template>

@@ -14,11 +14,11 @@ const images = [
 
 <template>
   <Carousel.Root :class="styles.Root" :count="images.length" auto-play loop>
-    <Carousel.ItemGroup :class="styles.ItemGroup">
+    <Carousel.Viewport :class="styles.Viewport">
       <Carousel.Item v-for="(image, index) in images" :key="index" :class="styles.Item" :index="index">
         <img :src="image.src" :alt="image.alt" width="500" height="300" />
       </Carousel.Item>
-    </Carousel.ItemGroup>
+    </Carousel.Viewport>
     <Carousel.Control :class="styles.Control" data-justify="center">
       <Carousel.PrevTrigger :class="styles.Trigger">
         <ArrowLeftIcon />

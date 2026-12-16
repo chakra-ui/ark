@@ -1,12 +1,12 @@
 import { render, screen, waitFor, cleanup } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { Controlled, Provider } from './fixtures.tsx'
 
 afterEach(cleanup)
 
-const defaults = { defaultValue: 12.5, locale: 'en-US', spinTiming: { duration: '1ms' } }
+const defaults = { value: 12.5, locale: 'en-US', spinTiming: { duration: '1ms' } }
 
 describe('Number Flow', () => {
   it('renders one accessible formatted value and hides decorative tracks', async () => {
@@ -44,19 +44,19 @@ describe('Number Flow', () => {
     expect(document.querySelectorAll('[data-number-flow-digit]')).toHaveLength(4)
   })
 
-  it('updates an uncontrolled value through the provider API', async () => {
-    const onValueChange = vi.fn()
-    render(() => <Provider {...{ ...defaults, onValueChange }} />)
+  it('rolls to the value passed to the hook', async () => {
+    render(() => <Provider {...defaults} />)
     await user.click(screen.getByRole('button', { name: 'Update' }))
     await waitFor(() => expect(screen.getByRole('img', { name: '13.5' })).toBeInTheDocument())
-    expect(onValueChange).toHaveBeenCalledWith({ value: 13.5 })
   })
 
-  it('announces live values after the animation settles', async () => {
-    render(() => <Provider {...{ ...defaults, live: true }} />)
+  it('announces values through aria-live after the spin settles', async () => {
+    const { container } = render(() => <Provider {...defaults} aria-live="polite" />)
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('12.5'))
+    const valueText = container.querySelector('[data-number-flow-value-text]')
+    expect(valueText).toHaveAttribute('aria-live', 'polite')
+    await waitFor(() => expect(valueText).toHaveTextContent('12.5'))
     await user.click(screen.getByRole('button', { name: 'Update' }))
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('13.5'))
+    await waitFor(() => expect(valueText).toHaveTextContent('13.5'))
   })
 })

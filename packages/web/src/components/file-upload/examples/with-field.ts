@@ -13,7 +13,7 @@ const icon = (node: typeof X, attrs: Record<string, string> = {}) =>
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
   <ark-field class="${field.Root}">
-    <ark-file-upload max-files="5" class="${styles.Root}">
+    <ark-file-upload multiple max-files="5" class="${styles.Root}">
       <ark-file-upload-label class="${styles.Label}">Attachments</ark-file-upload-label>
       <ark-file-upload-dropzone class="${styles.Dropzone}">
         ${icon(Upload, { class: styles.DropzoneIcon })}
@@ -31,7 +31,7 @@ export function mount(root: HTMLElement) {
             <ark-file-upload-item-preview type=".*" class="${styles.ItemPreview}">${icon(File)}</ark-file-upload-item-preview>
             <ark-file-upload-item-name class="${styles.ItemName}"></ark-file-upload-item-name>
             <ark-file-upload-item-size-text class="${styles.ItemSizeText}"></ark-file-upload-item-size-text>
-            <ark-file-upload-item-delete-trigger><button class="${styles.ItemDeleteTrigger}">${icon(X)}</button></ark-file-upload-item-delete-trigger>
+            <ark-file-upload-item-remove-trigger><button class="${styles.ItemDeleteTrigger}">${icon(X)}</button></ark-file-upload-item-remove-trigger>
           </ark-file-upload-item>
         </template>
       </ark-file-upload-item-group>

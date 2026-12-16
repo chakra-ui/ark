@@ -1,115 +1,131 @@
 import user from '@testing-library/user-event'
 import { render, screen, waitFor } from '@testing-library/vue'
+import { TooltipModel } from '@zag-js/testing/vitest'
 import ComponentUnderTest from './tooltip.test.vue'
 
 describe('Tooltip', () => {
   it('should show the tooltip on pointerover and close on pointer leave', async () => {
-    render(ComponentUnderTest)
+    const { container } = render(ComponentUnderTest)
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    expect(screen.getByRole('tooltip')).toBeInTheDocument()
+    await user.unhover(screen.getByText('hover me'))
+    await tooltip.dontSeeContent()
+  })
 
-    await user.unhover(tooltipTrigger)
-    await waitFor(() => expect(screen.queryByText('content')).not.toBeVisible())
+  it('should show on focus and hide on blur', async () => {
+    const { container } = render(ComponentUnderTest)
+    const tooltip = new TooltipModel({ element: container })
+
+    await user.tab()
+    await tooltip.seeContent()
+    await tooltip.seeTriggerIsDescribed()
+
+    await tooltip.blurTrigger()
+    await tooltip.dontSeeContent()
   })
 
   it('should show on pointerover if isDisabled has a falsy value', async () => {
-    render(ComponentUnderTest, {
+    const { container } = render(ComponentUnderTest, {
       props: {
         disabled: false,
       },
     })
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
-
-    await screen.findByRole('tooltip')
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
     expect(screen.getByText('hover me')).toBeVisible()
   })
 
   it('should hide the tooltip when escape is pressed', async () => {
-    render(ComponentUnderTest, {
-      props: {
-        closeOnEscape: true,
-      },
-    })
+    const { container } = render(ComponentUnderTest)
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    await screen.findByRole('tooltip')
-    expect(screen.getByText('content')).toBeInTheDocument()
-
-    await user.keyboard('[Escape]')
-    await waitFor(() => expect(screen.queryByText('content')).not.toBeVisible())
+    await tooltip.pressKey('Escape')
+    await tooltip.dontSeeContent()
   })
 
-  it('should not hide the tooltip when escape is pressed if closeOnEsc is set to false', async () => {
-    render(ComponentUnderTest, {
+  it('should hide the tooltip when the trigger is clicked', async () => {
+    const pointer = user.setup()
+    const { container } = render(ComponentUnderTest)
+    const tooltip = new TooltipModel({ element: container })
+
+    await pointer.hover(screen.getByText('hover me'))
+    await tooltip.seeContent()
+
+    await pointer.click(screen.getByText('hover me'))
+    await tooltip.dontSeeContent()
+  })
+
+  it('should not hide the tooltip when the trigger is clicked if closeOnClick is set to false', async () => {
+    const pointer = user.setup()
+    const { container } = render(ComponentUnderTest, {
       props: {
-        closeOnEscape: false,
+        closeOnClick: false,
       },
     })
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await pointer.hover(screen.getByText('hover me'))
+    await tooltip.seeContent()
 
-    await screen.findByRole('tooltip')
-    expect(screen.getByText('content')).toBeInTheDocument()
-
-    await user.keyboard('[Escape]')
-    expect(screen.getByRole('tooltip')).toBeInTheDocument()
+    await pointer.click(screen.getByText('hover me'))
+    await tooltip.seeContent()
   })
 
   it('should have pointer-events none style if interactive is set to false', async () => {
-    render(ComponentUnderTest, {
+    const { container } = render(ComponentUnderTest, {
       props: {
         interactive: false,
       },
     })
+    const tooltip = new TooltipModel({ element: container })
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    const tooltipContent = screen.getByText('content')
-    expect(tooltipContent).toHaveStyle({ 'pointer-events': 'none' })
+    expect(screen.getByText('content')).toHaveStyle({ 'pointer-events': 'none' })
   })
 
   it('should lazy render the tooltip', async () => {
-    render(ComponentUnderTest, {
+    const { container } = render(ComponentUnderTest, {
       props: {
         lazyMount: true,
       },
     })
+    const tooltip = new TooltipModel({ element: container })
 
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
 
-    const tooltipTrigger = screen.getByText('hover me')
-    await user.hover(tooltipTrigger)
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    expect(screen.getByRole('tooltip')).toBeInTheDocument()
-
-    await user.unhover(tooltipTrigger)
-    await waitFor(() => expect(screen.queryByRole('tooltip', { hidden: true })).not.toBeVisible())
+    await user.unhover(screen.getByText('hover me'))
+    await tooltip.dontSeeContent()
+    expect(screen.getByRole('tooltip', { hidden: true })).toBeInTheDocument()
   })
 
   it('should lazy mount and unmount on exit', async () => {
-    render(ComponentUnderTest, {
+    const { container } = render(ComponentUnderTest, {
       props: {
         lazyMount: true,
         unmountOnExit: true,
       },
     })
+    const tooltip = new TooltipModel({ element: container })
 
-    const trigger = screen.getByText('hover me')
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
 
-    await user.hover(trigger)
-    await waitFor(() => expect(screen.getByRole('tooltip')).toBeVisible())
+    await tooltip.hoverTrigger()
+    await tooltip.seeContent()
 
-    await user.unhover(trigger)
+    await user.unhover(screen.getByText('hover me'))
     await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument())
   })
 })

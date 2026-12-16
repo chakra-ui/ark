@@ -1,5 +1,5 @@
 import { screen, waitFor } from '@testing-library/dom'
-import userEvent from '@testing-library/user-event'
+import { SwitchModel } from '@zag-js/testing/vitest'
 
 import '@ark-ui/web/field'
 
@@ -10,69 +10,67 @@ import { mount as InitialChecked } from '../examples/initial-checked.js'
 import { mount as WithField } from '../examples/with-field.js'
 import { mount } from '../../../test-utils.js'
 
-const user = userEvent.setup()
-
 const input = () => document.querySelector<HTMLInputElement>('input[type=checkbox]')!
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50))
 
 test('clicking the label toggles the switch', async () => {
-  mount(Basic)
-  await waitFor(() => expect(input()).not.toBeChecked())
+  const switchModel = new SwitchModel({ element: mount(Basic) })
+  await switchModel.dontSeeIsChecked()
 
-  await user.click(screen.getByText('Label'))
+  await switchModel.clickLabel()
 
-  await waitFor(() => expect(input()).toBeChecked())
+  await switchModel.seeIsChecked()
   expect(document.querySelector('ark-switch-control')).toHaveAttribute('data-state', 'checked')
 
-  await user.click(screen.getByText('Label'))
+  await switchModel.clickLabel()
 
-  await waitFor(() => expect(input()).not.toBeChecked())
+  await switchModel.dontSeeIsChecked()
 })
 
 test('Space toggles the focused switch', async () => {
-  mount(Basic)
-  await waitFor(() => expect(input()).not.toBeChecked())
-  await user.tab()
-  expect(input()).toHaveFocus()
+  const switchModel = new SwitchModel({ element: mount(Basic) })
+  await switchModel.dontSeeIsChecked()
+  await switchModel.pressKey('Tab')
+  await switchModel.seeIsFocused()
 
-  await user.keyboard(' ')
+  await switchModel.pressKey(' ')
 
-  await waitFor(() => expect(input()).toBeChecked())
+  await switchModel.seeIsChecked()
 })
 
 test('default-checked starts the switch on', async () => {
-  mount(InitialChecked)
+  const switchModel = new SwitchModel({ element: mount(InitialChecked) })
 
-  await waitFor(() => expect(input()).toBeChecked())
+  await switchModel.seeIsChecked()
 })
 
 test('a disabled switch disables its input and ignores clicks', async () => {
-  mount(Disabled)
-  await waitFor(() => expect(input()).toBeDisabled())
+  const switchModel = new SwitchModel({ element: mount(Disabled) })
+  await switchModel.seeIsDisabled()
   const changed = vi.fn()
   document.querySelector('ark-switch')!.addEventListener('checkedchange', changed)
 
-  await user.click(screen.getByText('Label'))
+  await switchModel.clickLabel({ force: true })
   await settle()
 
-  expect(input()).not.toBeChecked()
+  await switchModel.dontSeeIsChecked()
   expect(changed).not.toHaveBeenCalled()
 })
 
 test('a controlled switch reports changes through checkedchange', async () => {
-  mount(Controlled)
+  const switchModel = new SwitchModel({ element: mount(Controlled) })
   const root = document.querySelector('ark-switch')!
-  await waitFor(() => expect(input()).not.toBeChecked())
+  await switchModel.dontSeeIsChecked()
 
-  await user.click(screen.getByText('Label'))
+  await switchModel.clickLabel()
 
   await waitFor(() => expect(document.querySelector('output')).toHaveTextContent('checked: true'))
-  expect(input()).toBeChecked()
+  await switchModel.seeIsChecked()
 
   root.setAttribute('checked', 'false')
 
-  await waitFor(() => expect(input()).not.toBeChecked())
+  await switchModel.dontSeeIsChecked()
   expect(document.querySelector('ark-switch-control')).toHaveAttribute('data-state', 'unchecked')
 })
 
@@ -96,8 +94,8 @@ test('an invalid required field marks the switch and shows the error text', asyn
 })
 
 test('a disabled field disables the switch', async () => {
-  mount(WithField)
+  const switchModel = new SwitchModel({ element: mount(WithField) })
   document.querySelector('ark-field')!.setAttribute('disabled', '')
 
-  await waitFor(() => expect(input()).toBeDisabled())
+  await switchModel.seeIsDisabled()
 })

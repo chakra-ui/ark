@@ -4,7 +4,7 @@ import styles from 'styles/meter.module.css'
 export const ValueText = () => (
   <Meter.Root
     className={styles.Root}
-    defaultValue={3}
+    value={3}
     max={5}
     translations={{ value: ({ value, max }) => `${value} of ${max} tasks` }}
   >

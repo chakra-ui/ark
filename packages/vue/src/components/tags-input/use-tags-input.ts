@@ -7,7 +7,7 @@ import { cleanProps } from '../../utils/clean-props.ts'
 import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './tags-input.types.ts'
 
-export interface UseTagsInputProps extends Optional<Omit<tagsInput.Props, 'dir' | 'getRootNode'>, 'id'> {
+export interface UseTagsInputProps extends Optional<Omit<tagsInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {
   /**
    * The v-model value of the tags input
    */
@@ -34,10 +34,7 @@ export const useTagsInput = (
         label: field?.value.ids.label,
         hiddenInput: field?.value.ids.control,
       },
-      disabled: field?.value.disabled,
-      invalid: field?.value.invalid,
-      readOnly: field?.value.readOnly,
-      required: field?.value.required,
+      field: field?.value,
       dir: locale.value.dir,
       value: localProps.modelValue,
       getRootNode: env?.value.getRootNode,
@@ -46,10 +43,6 @@ export const useTagsInput = (
         emit?.('valueChange', details)
         emit?.('update:modelValue', details.value)
         localProps.onValueChange?.(details)
-      },
-      onFocusOutside: (details) => {
-        emit?.('focusOutside', details)
-        localProps.onFocusOutside?.(details)
       },
       onHighlightChange: (details) => {
         emit?.('highlightChange', details)
@@ -63,10 +56,6 @@ export const useTagsInput = (
       onInteractOutside: (details) => {
         emit?.('interactOutside', details)
         localProps.onInteractOutside?.(details)
-      },
-      onPointerDownOutside: (details) => {
-        emit?.('pointerDownOutside', details)
-        localProps.onPointerDownOutside?.(details)
       },
       onValueInvalid: (details) => {
         emit?.('valueInvalid', details)

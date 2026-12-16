@@ -28,7 +28,12 @@ import type {
   MenuTriggerItem,
 } from './parts.js'
 
-export type { Api as MenuApi } from '@zag-js/menu'
+export type {
+  Api as MenuApi,
+  DismissDetails as MenuDismissDetails,
+  Dismissable as MenuDismissable,
+  OpenChangeReason as MenuOpenChangeReason,
+} from '@zag-js/menu'
 export type { MenuCollectionItem } from './shared.js'
 export {
   createListCollection,
@@ -41,7 +46,10 @@ export interface MenuElement
   extends
     RootElement<Api, Props>,
     FunctionProperties<Props>,
-    Pick<Props, 'ids' | 'positioning'>,
+    Pick<
+      Props,
+      'ids' | 'positioning' | 'dismissable' | 'persistentElements' | 'initialFocusEl' | 'finalFocusEl' | 'parentId'
+    >,
     StateProperties<Props, 'open'> {
   /**
    * Items to render into the list, e.g. from `createListCollection`. Assign a new collection to update the list.

@@ -1,4 +1,4 @@
-export type { AutoplayStatusDetails, DragStatusDetails, PageChangeDetails } from '@zag-js/carousel'
+export type { DragStatusDetails, PageChangeDetails, PlayingChangeDetails } from '@zag-js/carousel'
 export {
   CarouselAutoplayIndicator as AutoplayIndicator,
   type CarouselAutoplayIndicatorBaseProps as AutoplayIndicatorBaseProps,
@@ -38,10 +38,10 @@ export {
   type CarouselItemState as ItemState,
 } from './carousel-item.tsx'
 export {
-  CarouselItemGroup as ItemGroup,
-  type CarouselItemGroupBaseProps as ItemGroupBaseProps,
-  type CarouselItemGroupProps as ItemGroupProps,
-} from './carousel-item-group.tsx'
+  CarouselViewport as Viewport,
+  type CarouselViewportBaseProps as ViewportBaseProps,
+  type CarouselViewportProps as ViewportProps,
+} from './carousel-viewport.tsx'
 export {
   CarouselNextTrigger as NextTrigger,
   type CarouselNextTriggerBaseProps as NextTriggerBaseProps,

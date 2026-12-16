@@ -5,7 +5,7 @@
 
 <Meter.Root
   class={styles.Root}
-  defaultValue={3}
+  value={3}
   max={5}
   translations={{ value: ({ value, max }) => `${value} of ${max} tasks` }}
 >

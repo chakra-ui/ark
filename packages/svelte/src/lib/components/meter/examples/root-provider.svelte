@@ -4,7 +4,8 @@
   import styles from 'styles/meter.module.css'
 
   const id = $props.id()
-  const meter = useMeter({ id, defaultValue: 40 })
+  let value = $state(40)
+  const meter = useMeter(() => ({ id, value }))
 </script>
 
 <div class={styles.Stack}>
@@ -16,8 +17,8 @@
     </Meter.Track>
   </Meter.RootProvider>
   <div class="hstack">
-    <button type="button" class={button.Root} onclick={() => meter().setValue(meter().value - 10)}>-10</button>
-    <button type="button" class={button.Root} onclick={() => meter().setValue(meter().value + 10)}>+10</button>
-    <button type="button" class={button.Root} onclick={() => meter().setToMax()}>Complete</button>
+    <button type="button" class={button.Root} onclick={() => (value = Math.max(value - 10, meter().min))}>-10</button>
+    <button type="button" class={button.Root} onclick={() => (value = Math.min(value + 10, meter().max))}>+10</button>
+    <button type="button" class={button.Root} onclick={() => (value = meter().max)}>Complete</button>
   </div>
 </div>

@@ -6,20 +6,23 @@ const tabs = renameRun('tabs-virtual-focus', 'svelte')
 const popover = renameRun('popover-portalled', 'svelte')
 const tagsInput = renameRun('tags-input-editable', 'svelte')
 const pinInput = renameRun('pin-input-count', 'svelte')
+const pinInputType = renameRun('pin-input-validation-type', 'svelte')
+const itemRemoveTrigger = renameRun('item-remove-trigger', 'svelte')
+const carouselViewport = renameRun('carousel-viewport', 'svelte')
 
 const wrap = (component: string, markup: string) =>
   `<script>import { ${component} } from '@ark-ui/svelte/${component.toLowerCase()}'</script>\n${markup}`
 
 describe('svelte carousel-props', () => {
-  it('renames slideCount, autoplay and padding', () => {
+  it('renames slideCount and autoplay, and leaves padding', () => {
     const result = carousel(
       wrap('Carousel', `<Carousel.Root slideCount={5} autoplay padding="16px">x</Carousel.Root>`),
       'a.svelte',
     )
-    expect(result.count).toBe(3)
+    expect(result.count).toBe(2)
     expect(result.code).toContain('count={5}')
     expect(result.code).toContain('autoPlay')
-    expect(result.code).toContain('itemSpacing="16px"')
+    expect(result.code).toContain('padding="16px"')
     expect(result.code).not.toContain('slideCount')
   })
 
@@ -119,5 +122,71 @@ describe('svelte attributes containing >', () => {
     expect(result.code).toContain(
       `<Field.Indicator title="a>b" class={x > 1 ? 'a' : 'b'} type="required">y</Field.Indicator>`,
     )
+  })
+})
+
+describe('svelte zag next.5 renames', () => {
+  it('renames type on PinInput.Root only', () => {
+    const result = pinInputType(
+      wrap('PinInput', `<PinInput.Root type="numeric"><PinInput.Input index={0} type="text" /></PinInput.Root>`),
+      'a.svelte',
+    )
+    expect(result.count).toBe(1)
+    expect(result.code).toContain('<PinInput.Root validationType="numeric">')
+    expect(result.code).toContain('<PinInput.Input index={0} type="text" />')
+  })
+
+  it('renames a self-closing ItemDeleteTrigger', () => {
+    const result = itemRemoveTrigger(wrap('FileUpload', `<FileUpload.ItemDeleteTrigger />`), 'a.svelte')
+    expect(result.code).toContain('<FileUpload.ItemRemoveTrigger />')
+  })
+})
+
+describe('svelte carousel-viewport', () => {
+  it('renames ItemGroup opening and closing tags', () => {
+    const result = carouselViewport(wrap('Carousel', `<Carousel.ItemGroup>x</Carousel.ItemGroup>`), 'a.svelte')
+    expect(result.code).toContain('<Carousel.Viewport>x</Carousel.Viewport>')
+  })
+})
+
+describe('svelte replaces', () => {
+  it('maps restoreFocus={false} to finalFocusEl={false}', () => {
+    const result = renameRun('final-focus', 'svelte')(
+      wrap('Dialog', `<Dialog.Root restoreFocus={false} />`),
+      'a.svelte',
+    )
+    expect(result.code).toContain('<Dialog.Root finalFocusEl={false} />')
+  })
+  it('flags a dynamic preventDocumentDrop', () => {
+    const result = renameRun('file-upload-page-drop', 'svelte')(
+      `<script>import { FileUpload } from '@ark-ui/svelte/file-upload'</script>\n<FileUpload.Root preventDocumentDrop={block} />`,
+      'a.svelte',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped[0]).toContain('pageDropBehavior')
+  })
+})
+
+describe('svelte manual-props', () => {
+  it('reports removed props', () => {
+    const result = renameRun('manual-props', 'svelte')(
+      wrap('Popover', `<Popover.Root closeOnEscape={false} />`),
+      'a.svelte',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped[0]).toContain('closeOnEscape is replaced by dismissable')
+  })
+})
+
+describe('svelte edge cases', () => {
+  it('reports bind: and shorthand props it cannot rewrite', () => {
+    const result = renameRun('manual-props', 'svelte')(
+      `<script>import { Editable } from '@ark-ui/svelte/editable'</script>\n<Editable.Root bind:edit />`,
+      'a.svelte',
+    )
+    expect(result.skipped[0]).toContain('edit is replaced by editingValue')
+    const shorthand = renameRun('final-focus', 'svelte')(wrap('Dialog', `<Dialog.Root {restoreFocus} />`), 'a.svelte')
+    expect(shorthand.code).toBeNull()
+    expect(shorthand.skipped).toHaveLength(1)
   })
 })

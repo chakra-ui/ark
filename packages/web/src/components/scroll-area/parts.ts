@@ -1,4 +1,4 @@
-import { createSharedMutationObserver } from '@zag-js/dom-query'
+import { createSharedMutationObserver } from '@zag-js/dom-query/observe'
 import type * as scrollArea from '@zag-js/scroll-area'
 import { definePart } from '../../utils/define.js'
 import { type Api, orientationOf, root, scrollbarTag } from './shared.js'

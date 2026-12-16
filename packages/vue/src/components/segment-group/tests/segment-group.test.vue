@@ -21,8 +21,7 @@ const items = ref([
     <SegmentGroup.Indicator />
     <SegmentGroup.Item v-for="item in items" :key="item.value" :value="item.value" :disabled="item.disabled">
       <SegmentGroup.ItemText>{{ item.label }}</SegmentGroup.ItemText>
-      <SegmentGroup.ItemControl />
-      <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
+    <SegmentGroup.HiddenInput />
   </SegmentGroup.Root>
 </template>

@@ -16,7 +16,13 @@ const onSubmit = handleSubmit((values) => {
 
 <template>
   <form class="stack" @submit="onSubmit">
-    <FileUpload.Root :maxFiles="5" name="files" :class="styles.Root" @file-change="(e) => setValue(e.acceptedFiles)">
+    <FileUpload.Root
+      multiple
+      :maxFiles="5"
+      name="files"
+      :class="styles.Root"
+      @file-change="(e) => setValue(e.acceptedFiles)"
+    >
       <FileUpload.Label :class="styles.Label">File Upload</FileUpload.Label>
       <FileUpload.Trigger :class="styles.Trigger">
         <PaperclipIcon />
@@ -33,9 +39,9 @@ const onSubmit = handleSubmit((values) => {
             </FileUpload.ItemPreview>
             <FileUpload.ItemName :class="styles.ItemName" />
             <FileUpload.ItemSizeText :class="styles.ItemSizeText" />
-            <FileUpload.ItemDeleteTrigger :class="styles.ItemDeleteTrigger">
+            <FileUpload.ItemRemoveTrigger :class="styles.ItemDeleteTrigger">
               <XIcon />
-            </FileUpload.ItemDeleteTrigger>
+            </FileUpload.ItemRemoveTrigger>
           </FileUpload.Item>
         </FileUpload.Context>
       </FileUpload.ItemGroup>

@@ -31,6 +31,7 @@ export const TabsRoot = forwardRef<HTMLDivElement, TabsRootProps>((props, ref) =
     'onFocusChange',
     'onValueChange',
     'orientation',
+    'previewOnHover',
     'translations',
     'value',
     'virtualFocus',

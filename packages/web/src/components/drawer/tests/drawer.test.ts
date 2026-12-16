@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import { DrawerModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Controlled } from '../examples/controlled.js'
@@ -12,44 +13,38 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-const findOpenDrawer = async () => {
-  const dialog = await screen.findByRole('dialog')
-  await waitFor(() => expect(dialog).toBeVisible())
-  return dialog
-}
-
 test('the trigger opens the drawer and Escape closes it, returning focus', async () => {
-  mount(Basic)
+  const drawer = new DrawerModel({ element: mount(Basic) })
   const trigger = await screen.findByRole('button', { name: 'Open' })
 
-  await user.click(trigger)
+  await drawer.clickTrigger()
 
-  const dialog = await findOpenDrawer()
+  await drawer.seeContent()
+  const dialog = screen.getByRole('dialog')
   expect(trigger).toHaveAttribute('aria-expanded', 'true')
   expect(dialog).toHaveAccessibleName('Drawer Title')
   await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true))
 
-  await user.keyboard('{Escape}')
+  await drawer.pressKey('Escape')
 
-  await waitFor(() => expect(dialog).not.toBeVisible())
+  await drawer.dontSeeContent()
   expect(trigger).toHaveAttribute('aria-expanded', 'false')
-  await waitFor(() => expect(trigger).toHaveFocus())
+  await drawer.seeTriggerIsFocused()
 })
 
 test('the close button closes the drawer and each change is reported', async () => {
-  mount(Basic)
-  const drawer = document.querySelector('ark-drawer')!
+  const drawer = new DrawerModel({ element: mount(Basic) })
   const changes: boolean[] = []
-  drawer.addEventListener('openchange', (event) => changes.push(event.detail.open))
+  document.querySelector('ark-drawer')!.addEventListener('openchange', (event) => changes.push(event.detail.open))
 
-  await user.click(await screen.findByRole('button', { name: 'Open' }))
+  await drawer.clickTrigger()
 
-  const dialog = await findOpenDrawer()
+  await drawer.seeContent()
   expect(changes.at(-1)).toBe(true)
 
-  await user.click(screen.getByRole('button', { name: 'Close' }))
+  await drawer.clickCloseTrigger()
 
-  await waitFor(() => expect(dialog).not.toBeVisible())
+  await drawer.dontSeeContent()
   expect(changes.at(-1)).toBe(false)
 })
 
@@ -57,7 +52,8 @@ test('a controlled drawer stays open until its open attribute changes', async ()
   mount(Controlled)
   const drawer = document.querySelector('ark-drawer')!
   await user.click(await screen.findByRole('button', { name: 'Open Drawer' }))
-  const dialog = await findOpenDrawer()
+  const dialog = await screen.findByRole('dialog')
+  await waitFor(() => expect(dialog).toBeVisible())
   expect(document.querySelector('output')).toHaveTextContent('Open: true')
   const requested: boolean[] = []
   drawer.addEventListener(
@@ -80,23 +76,23 @@ test('a controlled drawer stays open until its open attribute changes', async ()
 })
 
 test('a drawer inside a stack activates the indent and its background while open', async () => {
-  mount(IndentBackground)
+  const drawer = new DrawerModel({ element: mount(IndentBackground) })
   const indent = document.querySelector('ark-drawer-indent')!
   const background = document.querySelector('ark-drawer-indent-background')!
   await waitFor(() => expect(indent).toHaveAttribute('data-inactive'))
   expect(background).toHaveAttribute('data-inactive')
   expect(indent).not.toHaveAttribute('data-active')
 
-  await user.click(await screen.findByRole('button', { name: 'Open Drawer' }))
-  const dialog = await findOpenDrawer()
-  expect(dialog).toHaveAccessibleName('Notifications')
+  await drawer.clickTrigger()
+  await drawer.seeContent()
+  expect(screen.getByRole('dialog')).toHaveAccessibleName('Notifications')
 
   await waitFor(() => expect(indent).toHaveAttribute('data-active'))
   expect(background).toHaveAttribute('data-active')
   expect(indent).not.toHaveAttribute('data-inactive')
   expect(document.querySelector('ark-drawer-stack')!.snapshot.openCount).toBe(1)
 
-  await user.click(screen.getByRole('button', { name: 'Close' }))
+  await drawer.clickCloseTrigger()
 
   await waitFor(() => expect(indent).toHaveAttribute('data-inactive'))
   expect(background).toHaveAttribute('data-inactive')
@@ -105,12 +101,12 @@ test('a drawer inside a stack activates the indent and its background while open
 
 test('a drawer outside a stack leaves the indent of another stack alone', async () => {
   mount(IndentBackground)
-  mount(Basic)
+  const drawer = new DrawerModel({ element: mount(Basic) })
   const indent = document.querySelector('ark-drawer-indent')!
   await waitFor(() => expect(indent).toHaveAttribute('data-inactive'))
 
-  await user.click(await screen.findByRole('button', { name: 'Open' }))
-  await findOpenDrawer()
+  await drawer.clickTrigger()
+  await drawer.seeContent()
 
   expect(indent).toHaveAttribute('data-inactive')
 })

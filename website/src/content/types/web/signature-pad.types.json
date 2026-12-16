@@ -28,6 +28,11 @@
         "isRequired": false,
         "description": "Whether the signature pad is required."
       },
+      "invalid": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the signature pad is invalid."
+      },
       "drawing-fill": { "type": "string", "isRequired": false },
       "drawing-size": { "type": "number", "isRequired": false },
       "drawing-thinning": { "type": "number", "isRequired": false },

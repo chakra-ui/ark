@@ -5,6 +5,7 @@ import { useDrawer, type UseDrawerProps } from './use-drawer.ts'
 import { DrawerProvider } from './use-drawer-context.ts'
 import { RenderStrategyProvider, splitRenderStrategyProps } from '../../utils/render-strategy.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 
 export interface DrawerRootBaseProps extends UseDrawerProps, UsePresenceProps {}
 export interface DrawerRootProps extends DrawerRootBaseProps {
@@ -15,47 +16,42 @@ export const DrawerRoot = (props: DrawerRootProps) => {
   const [presenceProps, drawerProps] = splitPresenceProps(props)
   const [renderStrategyProps] = splitRenderStrategyProps(presenceProps)
   const [useDrawerProps, localProps] = createSplitProps<UseDrawerProps>()(drawerProps, [
+    'closeThreshold',
+    'defaultOpen',
+    'defaultSnapPoint',
+    'defaultTriggerValue',
+    'dismissable',
+    'finalFocusEl',
     'id',
     'ids',
-    'open',
-    'defaultOpen',
-    'onOpenChange',
-    'closeOnInteractOutside',
-    'closeOnEscape',
-    'snapPoints',
-    'swipeDirection',
-    'snapToSequentialPoints',
-    'swipeVelocityThreshold',
-    'closeThreshold',
-    'preventDragOnScroll',
-    'stack',
-    'snapPoint',
-    'defaultSnapPoint',
-    'onSnapPointChange',
-    'modal',
-    'trapFocus',
-    'restoreFocus',
-    'preventScroll',
     'initialFocusEl',
-    'finalFocusEl',
-    'role',
-    'onInteractOutside',
-    'onEscapeKeyDown',
-    'onPointerDownOutside',
-    'onFocusOutside',
-    'onRequestDismiss',
-    'triggerValue',
-    'defaultTriggerValue',
+    'modal',
+    'onOpenChange',
+    'onSnapPointChange',
     'onTriggerValueChange',
+    'open',
+    'persistentElements',
+    'preventDragOnScroll',
+    'role',
+    'snapPoint',
+    'snapPoints',
+    'snapToSequentialPoints',
+    'stack',
+    'swipeDirection',
+    'swipeVelocityThreshold',
+    'translations',
+    'triggerValue',
   ])
   const drawer = useDrawer(useDrawerProps)
   const presence = usePresence(mergeProps(presenceProps, () => ({ present: drawer().open })))
 
   return (
-    <DrawerProvider value={drawer}>
-      <RenderStrategyProvider value={renderStrategyProps}>
-        <PresenceProvider value={presence}>{localProps.children}</PresenceProvider>
-      </RenderStrategyProvider>
-    </DrawerProvider>
+    <PopupParentProvider value={drawer().id}>
+      <DrawerProvider value={drawer}>
+        <RenderStrategyProvider value={renderStrategyProps}>
+          <PresenceProvider value={presence}>{localProps.children}</PresenceProvider>
+        </RenderStrategyProvider>
+      </DrawerProvider>
+    </PopupParentProvider>
   )
 }

@@ -46,6 +46,7 @@
       'timeZone',
       'hideTimeZone',
       'translations',
+      'unavailable',
       'value',
       'defaultValue',
       'hourCycle',
@@ -57,7 +58,6 @@
       'defaultPlaceholderValue',
       'format',
       'createCalendar',
-      'isDateUnavailable',
     ]),
   )
 

@@ -21,9 +21,9 @@ export const InitialFiles = () => (
               </div>
               <FileUpload.ItemName className={styles.ItemName} />
               <FileUpload.ItemSizeText className={styles.ItemSizeText} />
-              <FileUpload.ItemDeleteTrigger className={styles.ItemDeleteTrigger}>
+              <FileUpload.ItemRemoveTrigger className={styles.ItemDeleteTrigger}>
                 <XIcon />
-              </FileUpload.ItemDeleteTrigger>
+              </FileUpload.ItemRemoveTrigger>
             </FileUpload.Item>
           ))
         }

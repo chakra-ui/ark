@@ -18,7 +18,7 @@
 
   let { ref = $bindable(null), value, ...props }: WindowVirtualizerRootProps = $props()
 
-  const mergedProps = $derived(mergeProps(value.getContainerAriaAttrs(), { style: value.getContainerStyle() }, props))
+  const mergedProps = $derived(mergeProps(value.getRootProps(), props))
 
   WindowVirtualizerProvider(() => value)
 

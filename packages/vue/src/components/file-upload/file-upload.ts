@@ -6,6 +6,8 @@ export type {
   FileError,
   FileMimeType,
   FileRejection,
+  FileRemoveDetails,
+  PageDropBehavior,
 } from '@zag-js/file-upload'
 export {
   default as ClearTrigger,
@@ -25,10 +27,10 @@ export {
   type FileUploadHiddenInputProps as HiddenInputProps,
 } from './file-upload-hidden-input.vue'
 export {
-  default as ItemDeleteTrigger,
-  type FileUploadItemDeleteTriggerBaseProps as ItemDeleteTriggerBaseProps,
-  type FileUploadItemDeleteTriggerProps as ItemDeleteTriggerProps,
-} from './file-upload-item-delete-trigger.vue'
+  default as ItemRemoveTrigger,
+  type FileUploadItemRemoveTriggerBaseProps as ItemRemoveTriggerBaseProps,
+  type FileUploadItemRemoveTriggerProps as ItemRemoveTriggerProps,
+} from './file-upload-item-remove-trigger.vue'
 export {
   default as ItemGroup,
   type FileUploadItemGroupBaseProps as ItemGroupBaseProps,

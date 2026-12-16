@@ -4,7 +4,7 @@ import { definePresenceRoot } from '../../utils/presence.js'
 import { root } from './shared.js'
 
 definePresenceRoot<hoverCard.Api>({
-  properties: ['ids', 'positioning'],
+  properties: ['ids', 'positioning', 'dismissable'],
 
   tag: root,
   machine: hoverCard.machine,
@@ -16,6 +16,7 @@ definePresenceRoot<hoverCard.Api>({
     'open-delay',
     'close-delay',
     'disabled',
+    'dismissable',
     'trigger-value',
     'default-trigger-value',
     ...positioningAttributes,
@@ -32,6 +33,7 @@ definePresenceRoot<hoverCard.Api>({
     openDelay: num(el, 'open-delay'),
     closeDelay: num(el, 'close-delay'),
     disabled: el.hasAttribute('disabled'),
+    dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
     triggerValue: el.hasAttribute('trigger-value') ? str(el, 'trigger-value') || null : undefined,
     defaultTriggerValue: str(el, 'default-trigger-value'),
     positioning: positioning(el),
@@ -39,8 +41,5 @@ definePresenceRoot<hoverCard.Api>({
   events: {
     onOpenChange: 'openchange',
     onTriggerValueChange: 'triggervaluechange',
-    onPointerDownOutside: 'pointerdownoutside',
-    onFocusOutside: 'focusoutside',
-    onInteractOutside: 'interactoutside',
   },
 })

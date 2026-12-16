@@ -8,7 +8,7 @@ const messages = {
 }
 
 export const Context = () => (
-  <Meter.Root className={`${styles.Root} ${styles.Graded}`} defaultValue={86} low={60} high={85} optimum={0}>
+  <Meter.Root className={`${styles.Root} ${styles.Graded}`} value={86} low={60} high={85} optimum={0}>
     <Meter.Label className={styles.Label}>Disk usage</Meter.Label>
     <Meter.ValueText className={styles.ValueText} />
     <Meter.Track className={styles.Track}>

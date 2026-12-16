@@ -49,7 +49,7 @@ describe('Virtualizer', () => {
     const [items, setItems] = createSignal(Array.from({ length: 200 }, (_, index) => `Item ${index + 1}`))
     const errors: unknown[] = []
     const Shrinking = () => {
-      const virtualizer = useListVirtualizer(() => ({ count: items().length, estimatedSize: () => 48 }))
+      const virtualizer = useListVirtualizer(() => ({ count: items().length, itemSize: 48 }))
       return (
         <ListVirtualizer.Root value={virtualizer}>
           <ListVirtualizer.Content>

@@ -16,9 +16,9 @@ export const MaxWithOverflow = () => {
                   <TagsInput.Item index={index} value={value()} class={styles.Item}>
                     <TagsInput.ItemPreview class={styles.ItemPreview}>
                       <TagsInput.ItemText class={styles.ItemText}>{value()}</TagsInput.ItemText>
-                      <TagsInput.ItemDeleteTrigger class={styles.ItemDeleteTrigger}>
+                      <TagsInput.ItemRemoveTrigger class={styles.ItemRemoveTrigger}>
                         <XIcon />
-                      </TagsInput.ItemDeleteTrigger>
+                      </TagsInput.ItemRemoveTrigger>
                     </TagsInput.ItemPreview>
                     <TagsInput.ItemInput class={styles.ItemInput} />
                   </TagsInput.Item>

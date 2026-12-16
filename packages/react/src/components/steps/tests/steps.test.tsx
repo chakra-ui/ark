@@ -1,5 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
-import user from '@testing-library/user-event'
+import { StepsModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { Basic } from '../examples/basic.tsx'
 import { Controlled } from '../examples/controlled.tsx'
@@ -8,7 +8,6 @@ import { Vertical } from '../examples/vertical.tsx'
 
 const part = (name: string) => document.querySelector(`[data-steps-${name}]`)
 const tab = (name: string) => screen.getByRole('tab', { name: new RegExp(name) })
-const completedText = 'Steps Complete - Thank you for filling out the form!'
 
 describe('Steps', () => {
   it('should have no a11y violations', async () => {
@@ -18,43 +17,77 @@ describe('Steps', () => {
     expect(results).toHaveNoViolations()
   })
 
-  it('should start on the first step', () => {
-    render(<Basic />)
+  it('should start on the first step', async () => {
+    const { container } = render(<Basic />)
+    const steps = new StepsModel({ element: container })
 
+    await steps.seeStepIsCurrent('First')
     expect(tab('First')).toHaveAttribute('aria-selected', 'true')
-    expect(tab('First')).toHaveAttribute('aria-current', 'step')
     expect(tab('Second')).toHaveAttribute('aria-selected', 'false')
-    expect(screen.getByText('First - Contact Info')).toBeVisible()
-    expect(screen.getByText('Second - Date & Time')).not.toBeVisible()
-    expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled()
+    await steps.seeContent('First')
+    await steps.dontSeeContent('Second')
+    await steps.seePreviousTriggerIsDisabled()
   })
 
   it('should move between steps with next and back and report the current step', async () => {
-    render(<Controlled />)
+    const { container } = render(<Controlled />)
+    const steps = new StepsModel({ element: container })
     const output = screen.getByText(/current step:/)
 
-    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await steps.clickNextTrigger()
 
     await waitFor(() => expect(output).toHaveTextContent('current step: second'))
+    await steps.seeStepIsCurrent('Second')
     expect(tab('Second')).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByText('Second - Date & Time')).toBeVisible()
-    expect(screen.getByText('First - Contact Info')).not.toBeVisible()
+    await steps.seeContent('Second')
+    await steps.dontSeeContent('First')
+    await steps.seeStepIsComplete('First')
     expect(tab('First').closest('[data-steps-item]')).toHaveAttribute('data-complete', '')
 
-    await user.click(screen.getByRole('button', { name: 'Back' }))
+    await steps.clickPreviousTrigger()
 
     await waitFor(() => expect(output).toHaveTextContent('current step: first'))
-    expect(screen.getByText('First - Contact Info')).toBeVisible()
+    await steps.seeContent('First')
+  })
+
+  it('should move between steps with next and back from the keyboard', async () => {
+    const { container } = render(<Basic />)
+    const steps = new StepsModel({ element: container, interactionType: 'keyboard' })
+
+    await steps.clickNextTrigger()
+    await steps.seeStepIsCurrent('Second')
+    await steps.seeContent('Second')
+
+    await steps.clickPreviousTrigger()
+    await steps.seeStepIsCurrent('First')
+    await steps.seeContent('First')
+  })
+
+  it('should move focus between triggers with arrow, Home and End keys', async () => {
+    const { container } = render(<Basic />)
+    const steps = new StepsModel({ element: container, interactionType: 'keyboard' })
+
+    await steps.focusTrigger('First')
+    await steps.pressKey('ArrowRight')
+    await steps.seeTriggerIsFocused('Second')
+
+    await steps.pressKey('End')
+    await steps.seeTriggerIsFocused('Third')
+
+    await steps.pressKey('Home')
+    await steps.seeTriggerIsFocused('First')
   })
 
   it('should jump to a step when its trigger is clicked', async () => {
-    render(<Basic />)
+    const { container } = render(<Basic />)
+    const steps = new StepsModel({ element: container })
 
-    await user.click(tab('Third'))
+    await steps.clickTrigger('Third')
 
-    await waitFor(() => expect(tab('Third')).toHaveAttribute('aria-selected', 'true'))
+    await steps.seeStepIsCurrent('Third')
+    expect(tab('Third')).toHaveAttribute('aria-selected', 'true')
     expect(tab('Third').closest('[data-steps-item]')).toHaveAttribute('data-current', '')
-    expect(screen.getByText('Third - Select Rooms')).toBeVisible()
+    await steps.seeContent('Third')
   })
 
   it('should link each tab to its panel', () => {
@@ -66,26 +99,29 @@ describe('Steps', () => {
   })
 
   it('should show the completed content after the last step', async () => {
-    render(<Basic />)
-    const next = screen.getByRole('button', { name: 'Next' })
-    expect(screen.getByText(completedText)).not.toBeVisible()
+    const { container } = render(<Basic />)
+    const steps = new StepsModel({ element: container })
+    await steps.dontSeeCompletedContent()
 
-    for (let i = 0; i < 3; i++) await user.click(next)
+    for (let i = 0; i < 3; i++) await steps.clickNextTrigger()
 
-    await waitFor(() => expect(screen.getByText(completedText)).toBeVisible())
-    expect(next).toBeDisabled()
+    await steps.seeCompletedContent()
+    await steps.seeInCompletedContent('Steps Complete - Thank you for filling out the form!')
+    await steps.seeNextTriggerIsDisabled()
     expect(part('root')).toHaveAttribute('data-complete', '')
     expect(document.querySelectorAll('[data-steps-indicator][data-complete]')).toHaveLength(3)
   })
 
   it('should expose the current index through useSteps', async () => {
-    render(<RootProvider />)
+    const { container } = render(<RootProvider />)
+    const steps = new StepsModel({ element: container })
     const output = screen.getByText(/current step:/)
     expect(output).toHaveTextContent('current step: 1')
 
-    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await steps.clickNextTrigger()
 
     await waitFor(() => expect(output).toHaveTextContent('current step: 2'))
+    await steps.seeStepIsCurrent('Second')
     expect(tab('Second')).toHaveAttribute('aria-selected', 'true')
   })
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { ColorStringFormat } from '@zag-js/color-utils'
+import type { ColorStringFormat } from '@zag-js/utils/color'
 import { type HTMLAttributes, computed } from 'vue'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
 

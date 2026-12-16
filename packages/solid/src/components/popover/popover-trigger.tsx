@@ -15,10 +15,12 @@ export const PopoverTrigger = (props: PopoverTriggerProps) => {
   const [triggerProps, localProps] = createSplitProps<TriggerProps>()(props, ['value'])
   const api = usePopoverContext()
   const presenceApi = usePresenceContext()
-  const mergedProps = mergeProps(
-    () => api().getTriggerProps(triggerProps),
-    () => ({ 'aria-controls': presenceApi().unmounted && null }),
-    localProps,
-  )
+  const mergedProps = mergeProps(() => {
+    const triggerPropsRaw = api().getTriggerProps(triggerProps)
+    return {
+      ...triggerPropsRaw,
+      'aria-controls': presenceApi().unmounted ? undefined : triggerPropsRaw['aria-controls'],
+    }
+  }, localProps)
   return <ark.button {...mergedProps} state={api().getTriggerState(triggerProps)} />
 }

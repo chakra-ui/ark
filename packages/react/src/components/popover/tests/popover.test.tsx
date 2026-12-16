@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import user from '@testing-library/user-event'
+import { PopoverModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest } from './basic.tsx'
 import { ControlledComponentUnderTest } from './controlled.tsx'
@@ -13,45 +14,61 @@ describe('Popover', () => {
   })
 
   it('should open and close the popover', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const popover = new PopoverModel({ element: container })
 
-    await user.click(screen.getByText('click me'))
-    await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument())
+    await popover.clickTrigger()
+    await popover.seeContent()
 
-    await user.click(screen.getByText('close'))
-    await waitFor(() => {
-      expect(screen.queryByText('title')).not.toBeVisible()
-    })
+    await popover.clickCloseTrigger()
+    await popover.dontSeeContent()
+  })
+
+  it('should hide the popover when escape is pressed', async () => {
+    const { container } = render(<ComponentUnderTest />)
+    const popover = new PopoverModel({ element: container, interactionType: 'keyboard' })
+
+    await popover.clickTrigger()
+    await popover.seeContent()
+
+    await popover.pressKey('Escape')
+    await popover.dontSeeContent()
+    await popover.seeTriggerIsFocused()
   })
 
   it('should focus the first focusable element', async () => {
-    render(<ComponentUnderTest />)
+    const { container } = render(<ComponentUnderTest />)
+    const popover = new PopoverModel({ element: container })
 
-    await user.click(screen.getByText('click me'))
-    await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument())
+    await popover.clickTrigger()
+    await popover.seeContent()
+    await popover.seeFocusInside()
+    await waitFor(() => expect(screen.getByRole('button', { name: 'close' })).toHaveFocus())
   })
 
   it('should allow controlled usage', async () => {
-    render(<ControlledComponentUnderTest />)
-    expect(screen.queryByText('title')).not.toBeVisible()
+    const { container } = render(<ControlledComponentUnderTest />)
+    const popover = new PopoverModel({ element: container })
+    await popover.dontSeeContent()
 
     await user.click(screen.getByRole('button', { name: /toggle/i }))
-    await waitFor(() => expect(screen.getByRole('dialog')).toBeVisible())
+    await popover.seeContent()
 
     await user.click(screen.getByRole('button', { name: /toggle/i }))
-    await waitFor(() => {
-      expect(screen.queryByText('title')).not.toBeVisible()
-    })
+    await popover.dontSeeContent()
   })
 
   it('should be able to lazy mount', async () => {
-    render(<ComponentUnderTest lazyMount />)
+    const { container } = render(<ComponentUnderTest lazyMount />)
+    const popover = new PopoverModel({ element: container })
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'click me' }))
-    await waitFor(() => expect(screen.getByTestId('positioner')).toBeVisible())
+    await popover.clickTrigger()
+    await popover.seeContent()
+    expect(screen.getByTestId('positioner')).toBeVisible()
 
-    await user.click(screen.getByRole('button', { name: 'close' }))
+    await popover.clickCloseTrigger()
+    await popover.dontSeeContent()
     expect(screen.getByTestId('positioner')).toBeInTheDocument()
   })
 
@@ -61,19 +78,21 @@ describe('Popover', () => {
   })
 
   it('should lazy mount and unmount on exit', async () => {
-    render(<ComponentUnderTest lazyMount unmountOnExit />)
+    const { container } = render(<ComponentUnderTest lazyMount unmountOnExit />)
+    const popover = new PopoverModel({ element: container })
 
     expect(screen.queryByTestId('positioner')).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'click me' }))
-    await waitFor(() => expect(screen.getByTestId('positioner')).toBeInTheDocument())
+    await popover.clickTrigger()
+    await popover.seeContent()
+    expect(screen.getByTestId('positioner')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'close' }))
+    await popover.clickCloseTrigger()
     await waitFor(() => expect(screen.queryByTestId('positioner')).not.toBeInTheDocument())
   })
 
   it('should open by default', async () => {
-    render(<ComponentUnderTest defaultOpen />)
-    expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    const { container } = render(<ComponentUnderTest defaultOpen />)
+    await new PopoverModel({ element: container }).seeContent()
   })
 })

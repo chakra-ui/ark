@@ -41,7 +41,7 @@ const guideLinks = [
 
 export const Viewport = () => (
   <div className={styles.Frame}>
-    <NavigationMenu.Root className={styles.Root}>
+    <NavigationMenu.Root className={styles.Root} positioning={{ gutter: 10 }}>
       <NavigationMenu.List className={styles.List}>
         <NavigationMenu.Item className={styles.Item} value="overview">
           <NavigationMenu.Trigger className={styles.Trigger}>

@@ -1,7 +1,7 @@
 import { Combobox, useCombobox, useListCollection } from '@ark-ui/react/combobox'
 import { useFilter } from '@ark-ui/react/locale'
 import { Portal } from '@ark-ui/react/portal'
-import { getCaretPosition } from '@zag-js/dom-query'
+import { getCaretPosition } from '@zag-js/dom-query/caret'
 import { useRef } from 'react'
 import styles from 'styles/combobox.module.css'
 import field from 'styles/field.module.css'
@@ -19,7 +19,7 @@ export const TextareaMention = () => {
     collection,
     value: [],
     allowCustomValue: true,
-    inputBehavior: 'autohighlight',
+    autoHighlight: true,
     selectionBehavior: 'preserve',
     openOnKeyPress: false,
     openOnChange: () => !!textareaRef.current && getMention(textareaRef.current) !== null,

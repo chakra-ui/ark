@@ -20,9 +20,12 @@
     createSplitProps<Optional<UseQrCodeProps, 'id'>>()(props, [
       'defaultValue',
       'encoding',
+      'excavate',
+      'finderMode',
       'id',
       'ids',
       'onValueChange',
+      'shape',
       'value',
       'pixelSize',
     ]),

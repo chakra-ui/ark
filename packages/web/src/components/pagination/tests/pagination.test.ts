@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import { PaginationModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Controlled } from '../examples/controlled.js'
@@ -34,75 +35,88 @@ const start = (example: (root: HTMLElement) => void, attributes: Record<string, 
   })
 
 test('the first page starts current with the previous trigger disabled', async () => {
-  mount(Basic)
+  const model = new PaginationModel({ element: mount(Basic) })
 
-  await waitFor(() => expect(page(1)).toHaveAttribute('aria-current', 'page'))
+  await model.seeItemIsCurrent(1)
   expect(pagination()).toHaveAttribute('aria-label', 'pagination')
-  expect(page(2)).not.toHaveAttribute('aria-current')
+  await model.dontSeeItemIsCurrent(2)
   expect(page(1)).toHaveTextContent('1')
-  expect(trigger('previous')).toBeDisabled()
-  expect(trigger('next')).toBeEnabled()
+  await model.seeTriggerIsDisabled('previous')
+  await model.dontSeeTriggerIsDisabled('next')
   expect(screen.getByRole('button', { name: 'last page, page 500' })).toHaveTextContent('500')
   expect(visible()).toEqual(['1', '2', '3', '4', '5', '6', '7', '…', '500'])
 })
 
 test('clicking a page makes it current, reports it through pagechange and keeps focus', async () => {
-  mount(Basic)
+  const model = new PaginationModel({ element: mount(Basic) })
   const changed = vi.fn()
   pagination().addEventListener('pagechange', (event) => changed((event as CustomEvent).detail.page))
-  await waitFor(() => expect(page(1)).toHaveAttribute('aria-current', 'page'))
+  await model.seeItemIsCurrent(1)
 
-  await user.click(page(5))
+  await model.clickItem(5)
 
-  await waitFor(() => expect(page(5)).toHaveAttribute('aria-current', 'page'))
-  expect(changed).toHaveBeenLastCalledWith(5)
-  expect(page(1)).not.toHaveAttribute('aria-current')
-  expect(page(5)).toHaveFocus()
+  await model.seeItemIsCurrent(5)
+  await waitFor(() => expect(changed).toHaveBeenLastCalledWith(5))
+  await model.dontSeeItemIsCurrent(1)
+  await model.seeItemIsFocused(5)
   expect(pagination()).toHaveProperty('page', 5)
-  expect(trigger('previous')).toBeEnabled()
+  await model.dontSeeTriggerIsDisabled('previous')
 })
 
 test('the next and previous triggers step through the pages', async () => {
-  mount(Basic)
-  await waitFor(() => expect(page(1)).toHaveAttribute('aria-current', 'page'))
+  const model = new PaginationModel({ element: mount(Basic) })
+  await model.seeItemIsCurrent(1)
 
-  await user.click(trigger('next'))
-  await waitFor(() => expect(page(2)).toHaveAttribute('aria-current', 'page'))
+  await model.clickTrigger('next')
+  await model.seeItemIsCurrent(2)
 
-  await user.click(trigger('next'))
-  await waitFor(() => expect(page(3)).toHaveAttribute('aria-current', 'page'))
+  await model.clickTrigger('next')
+  await model.seeItemIsCurrent(3)
 
-  await user.click(trigger('previous'))
-  await waitFor(() => expect(page(2)).toHaveAttribute('aria-current', 'page'))
+  await model.clickTrigger('previous')
+  await model.seeItemIsCurrent(2)
   expect(current()).toBe(page(2))
 })
 
-test('a middle page shows an ellipsis on both sides of its siblings', async () => {
-  start(Basic, { 'default-page': '250' })
+test('Enter on the next and previous triggers steps through the pages and keeps focus', async () => {
+  const model = new PaginationModel({ element: mount(Basic), interactionType: 'keyboard' })
+  await model.seeItemIsCurrent(1)
 
-  await waitFor(() => expect(page(250)).toHaveAttribute('aria-current', 'page'))
+  await model.clickTrigger('next')
+  await model.seeItemIsCurrent(2)
+  await model.seeTriggerIsFocused('next')
+
+  await model.clickTrigger('previous')
+  await model.seeItemIsCurrent(1)
+  await model.seeTriggerIsFocused('previous')
+})
+
+test('a middle page shows an ellipsis on both sides of its siblings', async () => {
+  const model = new PaginationModel({ element: start(Basic, { 'default-page': '250' }) })
+
+  await model.seeItemIsCurrent(250)
   expect(visible()).toEqual(['1', '…', '248', '249', '250', '251', '252', '…', '500'])
   expect(document.querySelectorAll('ark-pagination-ellipsis[data-rendered]')).toHaveLength(2)
 })
 
 test('the first and last triggers jump to the edges and disable at them', async () => {
-  mount(WithEdges)
-  await waitFor(() => expect(page(1)).toHaveAttribute('aria-current', 'page'))
-  expect(trigger('first')).toBeDisabled()
+  const model = new PaginationModel({ element: mount(WithEdges) })
+  await model.seeItemIsCurrent(1)
+  await model.seeTriggerIsDisabled('first')
   expect(trigger('first')).toHaveAttribute('aria-label', 'first page')
 
-  await user.click(trigger('last'))
+  await model.clickTrigger('last')
 
-  await waitFor(() => expect(page(250)).toHaveAttribute('aria-current', 'page'))
-  expect(trigger('last')).toBeDisabled()
-  expect(trigger('next')).toBeDisabled()
-  expect(trigger('first')).toBeEnabled()
-  expect(trigger('previous')).toBeEnabled()
+  await model.seeItemIsCurrent(250)
+  await model.seeTriggerIsDisabled('last')
+  await model.seeTriggerIsDisabled('next')
+  await model.dontSeeTriggerIsDisabled('first')
+  await model.dontSeeTriggerIsDisabled('previous')
 
-  await user.click(trigger('first'))
+  await model.clickTrigger('first')
 
-  await waitFor(() => expect(page(1)).toHaveAttribute('aria-current', 'page'))
-  expect(trigger('first')).toBeDisabled()
+  await model.seeItemIsCurrent(1)
+  await model.seeTriggerIsDisabled('first')
 })
 
 test('a page-size attribute set after mount recomputes the total pages', async () => {
@@ -129,50 +143,51 @@ test('changing the page size through the api reports pagesizechange', async () =
 })
 
 test('a controlled pagination reports clicks and follows its page attribute', async () => {
-  mount(Controlled)
+  const model = new PaginationModel({ element: mount(Controlled) })
   const changed = vi.fn()
   pagination().addEventListener('pagechange', (event) => changed((event as CustomEvent).detail.page))
-  await waitFor(() => expect(page(1)).toHaveAttribute('aria-current', 'page'))
+  await model.seeItemIsCurrent(1)
 
-  await user.click(trigger('next'))
+  await model.clickTrigger('next')
 
-  await waitFor(() => expect(page(2)).toHaveAttribute('aria-current', 'page'))
-  expect(changed).toHaveBeenCalledWith(2)
+  await model.seeItemIsCurrent(2)
+  await waitFor(() => expect(changed).toHaveBeenCalledWith(2))
 
   pagination().setAttribute('page', '7')
 
-  await waitFor(() => expect(page(7)).toHaveAttribute('aria-current', 'page'))
+  await model.seeItemIsCurrent(7)
   expect(current()).toBe(page(7))
-  expect(trigger('previous')).toBeEnabled()
+  await model.dontSeeTriggerIsDisabled('previous')
 })
 
 test('the link type renders anchors with page urls and disables the edge trigger', async () => {
-  mount(Link)
+  const model = new PaginationModel({ element: mount(Link) })
   const item = (value: number) => screen.getByRole('link', { name: new RegExp(`(^|, )page ${value}$`) })
-  await waitFor(() => expect(item(1)).toHaveAttribute('aria-current', 'page'))
+  await model.seeItemIsCurrent(1)
 
-  expect(item(2)).toHaveAttribute('href', '/page=2')
+  await model.seeItemHref(2, '/page=2')
   expect(item(2).localName).toBe('a')
-  expect(trigger('next')).toHaveAttribute('href', '/page=2')
-  expect(trigger('previous')).toHaveAttribute('aria-disabled', 'true')
-  expect(trigger('previous')).not.toHaveAttribute('href')
+  await model.seeTriggerHref('next', '/page=2')
+  await model.seeTriggerIsDisabled('previous')
+  await model.dontSeeTriggerHref('previous')
   expect(trigger('previous')).toHaveAttribute('role', 'link')
 })
 
 test('translations relabel the triggers and items', async () => {
-  mount(Customized)
+  const model = new PaginationModel({ element: mount(Customized) })
 
-  await waitFor(() => expect(screen.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page'))
+  await model.seeItemIsCurrent(1)
+  expect(screen.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page')
   expect(trigger('next')).toHaveAccessibleName('Next')
   expect(trigger('previous')).toHaveAccessibleName('Prev')
 })
 
 test('the api slices the data for the current page', async () => {
-  mount(DataSlicing)
+  const model = new PaginationModel({ element: mount(DataSlicing) })
   await waitFor(() => expect(screen.getByText('Emma Wilson')).toBeInTheDocument())
   expect(screen.queryByText('Ethan Garcia')).not.toBeInTheDocument()
 
-  await user.click(page(2))
+  await model.clickItem(2)
 
   await waitFor(() => expect(screen.getByText('Ethan Garcia')).toBeInTheDocument())
   expect(screen.queryByText('Emma Wilson')).not.toBeInTheDocument()

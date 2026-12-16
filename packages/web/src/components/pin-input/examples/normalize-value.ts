@@ -6,7 +6,7 @@ const input = () => /* html */ `<ark-pin-input-input><input class="${styles.Inpu
 
 export function mount(root: HTMLElement) {
   root.innerHTML = /* html */ `
-  <ark-pin-input type="alphanumeric" class="${styles.Root}" >
+  <ark-pin-input validation-type="alphanumeric" class="${styles.Root}" >
     <ark-pin-input-label class="${styles.Label}">Label</ark-pin-input-label>
     <ark-pin-input-control class="${styles.Control}">
       ${Array.from({ length: 3 }, () => input()).join('')}

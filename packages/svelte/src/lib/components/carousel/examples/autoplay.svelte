@@ -16,13 +16,13 @@
 </script>
 
 <Carousel.Root class={styles.Root} count={images.length} autoPlay loop>
-  <Carousel.ItemGroup class={styles.ItemGroup}>
+  <Carousel.Viewport class={styles.Viewport}>
     {#each images as image, index}
       <Carousel.Item class={styles.Item} {index}>
         <img src={image.src} alt={image.alt} width="500" height="300" />
       </Carousel.Item>
     {/each}
-  </Carousel.ItemGroup>
+  </Carousel.Viewport>
   <Carousel.Control class={styles.Control} data-justify="center">
     <Carousel.PrevTrigger class={styles.Trigger}>
       <ArrowLeftIcon />

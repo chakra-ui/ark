@@ -17,7 +17,7 @@ const timer = useTimer({ countdown: true, startMs: 5 * 60 * 1000 })
       <NumberFlow.Root
         :model-value="timer.time.minutes"
         :format-options="formatOptions"
-        :trend="-1"
+        spin-mode="decreasing"
         :class="styles.Root"
       >
         <NumberFlow.Segments />
@@ -26,7 +26,7 @@ const timer = useTimer({ countdown: true, startMs: 5 * 60 * 1000 })
       <NumberFlow.Root
         :model-value="timer.time.seconds"
         :format-options="formatOptions"
-        :trend="-1"
+        spin-mode="decreasing"
         :class="styles.Root"
       >
         <NumberFlow.Segments />

@@ -1,10 +1,5 @@
 export type { ValueChangeDetails as RadioGroupValueChangeDetails } from '@zag-js/radio-group'
 export { default as RadioGroupContext, type RadioGroupContextProps } from './radio-group-context.svelte'
-export {
-  default as RadioGroupIndicator,
-  type RadioGroupIndicatorBaseProps,
-  type RadioGroupIndicatorProps,
-} from './radio-group-indicator.svelte'
 export { default as RadioGroupItemContext, type RadioGroupItemContextProps } from './radio-group-item-context.svelte'
 export {
   default as RadioGroupItemControl,

@@ -47,7 +47,7 @@ export function mount(root: HTMLElement) {
         <button type="button" class="${button.Root}" data-action="expand">Expand all</button>
       </div>
       <ark-tree-view-tree as-child manual>
-        <ark-list-virtualizer class="${styles.Tree}" style="height: 400px" estimated-size="${ROW_HEIGHT}" overscan="10">
+        <ark-list-virtualizer class="${styles.Tree}" style="height: 400px" item-size="${ROW_HEIGHT}" overscan="10">
           <ark-list-virtualizer-content>
             <template>
               <ark-list-virtualizer-item as-child>

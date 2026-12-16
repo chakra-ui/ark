@@ -3,7 +3,7 @@ import { StarIcon } from 'lucide-react'
 import styles from 'styles/rating-group.module.css'
 
 export const HalfStar = () => (
-  <RatingGroup.Root className={styles.Root} defaultValue={2.5} allowHalf>
+  <RatingGroup.Root className={styles.Root} defaultValue={2.5} step={0.5}>
     <RatingGroup.Label className={styles.Label}>Label</RatingGroup.Label>
     <RatingGroup.Control className={styles.Control}>
       <RatingGroup.Context>
@@ -11,12 +11,8 @@ export const HalfStar = () => (
           items.map((item) => (
             <RatingGroup.Item className={styles.Item} key={item} index={item}>
               <RatingGroup.ItemContext>
-                {({ half, highlighted }) => (
-                  <span
-                    className={styles.ItemIndicator}
-                    data-half={half ? '' : undefined}
-                    data-highlighted={highlighted ? '' : undefined}
-                  >
+                {({ highlighted }) => (
+                  <span className={styles.ItemIndicator} data-highlighted={highlighted ? '' : undefined}>
                     <StarIcon data-bg="" />
                     <StarIcon data-fg="" fill="currentColor" />
                   </span>

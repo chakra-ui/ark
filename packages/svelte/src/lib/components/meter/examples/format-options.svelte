@@ -5,7 +5,7 @@
 
 <Meter.Root
   class={styles.Root}
-  defaultValue={1240}
+  value={1240}
   max={2000}
   formatOptions={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
 >

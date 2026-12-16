@@ -20,6 +20,7 @@ export const PinInputRoot = (props: PinInputRootProps) => {
     'form',
     'id',
     'ids',
+    'inputMode',
     'invalid',
     'mask',
     'name',
@@ -28,12 +29,11 @@ export const PinInputRoot = (props: PinInputRootProps) => {
     'onValueInvalid',
     'otp',
     'pattern',
-    'placeholder',
     'readOnly',
     'required',
     'normalizeValue',
     'translations',
-    'type',
+    'validationType',
     'value',
   ])
   const pinInput = usePinInput(usePinInputProps)

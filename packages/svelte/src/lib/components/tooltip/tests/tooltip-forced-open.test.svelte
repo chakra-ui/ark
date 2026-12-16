@@ -6,7 +6,7 @@
 </script>
 
 <output data-testid="requested">{String(requested)}</output>
-<Tooltip.Root bind:open={() => requested || forced, (value) => (requested = value)} openDelay={0}>
+<Tooltip.Root bind:open={() => requested || forced, (value) => (requested = value)} openDelay={0} interactive={false}>
   <Tooltip.Trigger>Hover me</Tooltip.Trigger>
   <Tooltip.Positioner>
     <Tooltip.Content>Tooltip text</Tooltip.Content>

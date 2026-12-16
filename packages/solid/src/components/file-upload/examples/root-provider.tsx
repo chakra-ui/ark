@@ -2,7 +2,7 @@ import { FileUpload, useFileUpload } from '@ark-ui/solid/file-upload'
 import { For } from 'solid-js'
 
 export const RootProvider = () => {
-  const fileUpload = useFileUpload({ maxFiles: 5 })
+  const fileUpload = useFileUpload({ multiple: true, maxFiles: 5 })
 
   return (
     <>
@@ -24,7 +24,7 @@ export const RootProvider = () => {
                     <FileUpload.ItemPreview type=".*">Any Icon</FileUpload.ItemPreview>
                     <FileUpload.ItemName />
                     <FileUpload.ItemSizeText />
-                    <FileUpload.ItemDeleteTrigger>X</FileUpload.ItemDeleteTrigger>
+                    <FileUpload.ItemRemoveTrigger>X</FileUpload.ItemRemoveTrigger>
                   </FileUpload.Item>
                 )}
               </For>

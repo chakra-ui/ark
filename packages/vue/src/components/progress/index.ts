@@ -1,7 +1,4 @@
-export type {
-  ValueChangeDetails as ProgressValueChangeDetails,
-  ValueTranslationDetails as ProgressValueTranslationDetails,
-} from '@zag-js/progress'
+export type { ValueTranslationDetails as ProgressValueTranslationDetails } from '@zag-js/progress'
 export {
   default as ProgressCircleRange,
   type ProgressCircleRangeBaseProps,
@@ -25,12 +22,7 @@ export {
   type ProgressRootProviderBaseProps,
   type ProgressRootProviderProps,
 } from './progress-root-provider.vue'
-export {
-  default as ProgressRoot,
-  type ProgressRootBaseProps,
-  type ProgressRootProps,
-  type ProgressRootEmits,
-} from './progress-root.vue'
+export { default as ProgressRoot, type ProgressRootBaseProps, type ProgressRootProps } from './progress-root.vue'
 export { default as ProgressTrack, type ProgressTrackBaseProps, type ProgressTrackProps } from './progress-track.vue'
 export {
   default as ProgressValueText,

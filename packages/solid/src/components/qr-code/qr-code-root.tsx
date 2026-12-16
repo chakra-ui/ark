@@ -11,10 +11,13 @@ export const QrCodeRoot = (props: QrCodeRootProps) => {
   const [useQrCodeProps, restProps] = createSplitProps<UseQrCodeProps>()(props, [
     'defaultValue',
     'encoding',
+    'excavate',
+    'finderMode',
     'id',
     'ids',
     'onValueChange',
     'pixelSize',
+    'shape',
     'value',
   ])
 

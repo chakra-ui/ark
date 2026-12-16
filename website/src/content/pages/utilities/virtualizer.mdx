@@ -23,7 +23,7 @@ import { ListVirtualizer, useListVirtualizer } from '@ark-ui/react/virtualizer'
 
 const virtualizer = useListVirtualizer({
   count: items.length,
-  estimatedSize: () => 48,
+  itemSize: 48,
 })
 
 <ListVirtualizer.Root value={virtualizer}>
@@ -38,8 +38,8 @@ const virtualizer = useListVirtualizer({
 ```
 
 `Root` is the scroll container. Give it a fixed height (or width when horizontal). `Content` is a spacer sized to the
-whole list. `Item` is positioned with a `transform`, so give items a height that matches `estimatedSize`, or measure
-them as shown below.
+whole list. `Item` is positioned with a `transform`. Set `itemSize` when every item has the same size, or
+`estimatedItemSize` to have each rendered item measured, as shown below.
 
 The virtualizer re-measures when the container resizes, so it works inside tabs, dialogs and collapsed panels. Set
 `observeScrollElementSize: false` to opt out.
@@ -50,8 +50,8 @@ The virtualizer re-measures when the container resizes, so it works inside tabs,
 
 ### Dynamic Size
 
-For items of different heights, set `measure` on `Item`. Each item is measured after render, so `estimatedSize` only
-needs to be a rough guess.
+For items of different heights, set `estimatedItemSize` instead of `itemSize`. Rendered items are measured
+automatically, so `estimatedItemSize` only needs to be a rough guess.
 
 <Example id="dynamic-size" />
 
@@ -70,7 +70,7 @@ Set `orientation="horizontal"` to virtualize along the x-axis.
 ### Grid
 
 Map `getVirtualRows()` to `Row` and each row's `columns` to `Cell`. `Cell` reads its row from context, so it only needs
-the `column`. Rows accept `measure`.
+the `column`. Rows are measured automatically, so `estimatedRowSize` only needs to be a rough guess.
 
 <Example id="grid" />
 
@@ -123,11 +123,11 @@ See the virtualized examples for [Select](/docs/components/select#virtualized),
 
 ### Web Components
 
-The flavors are `<ark-list-virtualizer>`, `<ark-grid-virtualizer>` and `<ark-window-virtualizer>`. Options like `count`
-and `estimated-size` are attributes. Items are stamped from a `<template>` and filled by `renderItem`:
+The flavors are `<ark-list-virtualizer>`, `<ark-grid-virtualizer>` and `<ark-window-virtualizer>`. Options like `count`,
+`item-size` and `estimated-item-size` are attributes. Items are stamped from a `<template>` and filled by `renderItem`:
 
 ```html
-<ark-list-virtualizer count="10000" estimated-size="48">
+<ark-list-virtualizer count="10000" item-size="48">
   <ark-list-virtualizer-content>
     <template><ark-list-virtualizer-item></ark-list-virtualizer-item></template>
   </ark-list-virtualizer-content>

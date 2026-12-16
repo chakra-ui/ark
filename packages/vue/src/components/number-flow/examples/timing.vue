@@ -11,9 +11,8 @@ const value = ref(31_415)
   <div :class="styles.Card">
     <span :class="styles.Label">Downloads</span>
     <NumberFlow.Root
-      v-model="value"
-      stagger="60ms"
-      :spin-timing="{ duration: '1400ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }"
+      :value="value"
+      :spin-timing="{ duration: '1400ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)', stagger: '60ms' }"
       :transform-timing="{ duration: '700ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }"
       :class="[styles.Root, styles.Display]"
     >

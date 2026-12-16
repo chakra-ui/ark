@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import { MenuModel } from '@zag-js/testing/vitest'
 
 import { createListCollection } from '@ark-ui/web/menu'
 
@@ -13,13 +14,10 @@ const user = userEvent.setup()
 const texts = (elements: Iterable<Element>) => Array.from(elements, (element) => element.textContent?.trim())
 
 test('async filtering loads matching people and assigns the chosen one', async () => {
-  mount(AsyncFiltering)
-  const trigger = await waitFor(() => {
-    const trigger = screen.getByRole('button', { name: 'Assign' })
-    expect(trigger).toHaveAttribute('aria-haspopup')
-    return trigger
-  })
-  await user.click(trigger)
+  const menu = new MenuModel({ element: mount(AsyncFiltering) })
+  await menu.clickTrigger()
+  await menu.seeContent()
+  const trigger = screen.getByRole('button', { name: 'Assign' })
   const input = await screen.findByRole('searchbox', { name: 'Search people' })
 
   await user.type(input, 'ken')
@@ -28,7 +26,7 @@ test('async filtering loads matching people and assigns the chosen one', async (
   await waitFor(() => expect(screen.queryByText('Searching...')).not.toBeInTheDocument())
   await waitFor(() => expect(texts(screen.getAllByRole('menuitemradio'))).toEqual(['Ken Thompson']))
 
-  await user.click(screen.getByRole('menuitemradio', { name: 'Ken Thompson' }))
+  await menu.clickItem('Ken Thompson')
 
   await waitFor(() => expect(trigger).toHaveTextContent('Ken Thompson'))
 })
@@ -57,8 +55,9 @@ test('the menu input does not hide items on its own', async () => {
 })
 
 test('filtering with createFilter narrows the items and shows the empty state', async () => {
-  mount(Filtering)
-  await user.click(await screen.findByRole('button', { name: 'Actions' }))
+  const menu = new MenuModel({ element: mount(Filtering) })
+  await menu.clickTrigger()
+  await menu.seeContent()
   const input = await screen.findByRole('searchbox', { name: 'Filter actions' })
 
   await user.type(input, 'FILE')
@@ -101,11 +100,11 @@ async function openCollectionMenu() {
 }
 
 test('a collection renders plain, checkbox and radio items from their type', async () => {
-  await openCollectionMenu()
+  const menu = new MenuModel({ element: await openCollectionMenu() })
 
-  expect(screen.getByRole('menuitemcheckbox', { name: 'Show grid' })).toBeChecked()
-  expect(screen.getByRole('menuitemradio', { name: 'Date' })).toBeChecked()
-  expect(screen.getByRole('menuitemradio', { name: 'Name' })).not.toBeChecked()
+  await menu.seeItemIsChecked('Show grid')
+  await menu.seeItemIsChecked('Date')
+  await menu.dontSeeItemIsChecked('Name')
   expect(document.querySelector('ark-menu-radio-item-group')).toHaveAttribute('value', 'date')
 })
 
@@ -123,47 +122,60 @@ test('assigning a new collection reuses the nodes of items that stay', async () 
 })
 
 test('checked options keep their state while the list is filtered', async () => {
-  mount(Filtering)
-  await user.click(await screen.findByRole('button', { name: 'Actions' }))
+  const menu = new MenuModel({ element: mount(Filtering) })
+  await menu.clickTrigger()
+  await menu.seeContent()
   const input = await screen.findByRole('searchbox', { name: 'Filter actions' })
 
-  await user.click(await screen.findByRole('menuitemcheckbox', { name: 'Show sidebar' }))
+  await menu.clickItem('Show sidebar')
   await user.type(input, 'show')
 
-  await waitFor(() => expect(screen.getByRole('menuitemcheckbox', { name: 'Show sidebar' })).toBeChecked())
-  expect(screen.getByRole('menuitemcheckbox', { name: 'Show details' })).toBeChecked()
+  await menu.seeItemIsChecked('Show sidebar')
+  await menu.seeItemIsChecked('Show details')
 })
 
-const highlighted = () => document.querySelector('[data-highlighted]')?.textContent?.trim()
-
 test('a collection navigates its items in the order they render', async () => {
-  mount(Collection)
-  await user.click(await screen.findByRole('button', { name: 'File' }))
-  await screen.findByRole('menuitem', { name: 'New file' })
+  const menu = new MenuModel({ element: mount(Collection) })
+  await menu.clickTrigger()
+  await menu.seeItem('New file')
   const rendered = texts(document.querySelectorAll('[role^="menuitem"]'))
 
-  const visited: (string | undefined)[] = []
+  const visited: (string | null)[] = []
   for (const _ of rendered) {
-    await user.keyboard('{ArrowDown}')
-    visited.push(highlighted())
+    await menu.pressKey('ArrowDown')
+    visited.push(await menu.grabHighlightedItem())
   }
 
   expect(visited).toEqual(rendered)
 })
 
 test('a collection updates checkbox and radio state from its data', async () => {
-  mount(Collection)
-  await user.click(await screen.findByRole('button', { name: 'File' }))
-  await screen.findByRole('menuitem', { name: 'New file' })
+  const menu = new MenuModel({ element: mount(Collection) })
+  await menu.clickTrigger()
+  await menu.seeItem('New file')
 
-  expect(screen.getByRole('menuitemcheckbox', { name: 'Show toolbar' })).toBeChecked()
-  expect(screen.getByRole('menuitemradio', { name: 'Date modified' })).toBeChecked()
+  await menu.seeItemIsChecked('Show toolbar')
+  await menu.seeItemIsChecked('Date modified')
 
-  await user.click(screen.getByRole('menuitemcheckbox', { name: 'Show status bar' }))
-  await waitFor(() => expect(screen.getByRole('menuitemcheckbox', { name: 'Show status bar' })).toBeChecked())
+  await menu.clickItem('Show status bar')
+  await menu.seeItemIsChecked('Show status bar')
 
-  await user.click(screen.getByRole('menuitemradio', { name: 'Name' }))
-  await user.click(screen.getByRole('button', { name: 'File' }))
-  await waitFor(() => expect(screen.getByRole('menuitemradio', { name: 'Name' })).toBeChecked())
-  expect(screen.getByRole('menuitemradio', { name: 'Date modified' })).not.toBeChecked()
+  await menu.clickItem('Name')
+  await menu.clickTrigger()
+  await menu.seeItemIsChecked('Name')
+  await menu.dontSeeItemIsChecked('Date modified')
+})
+
+test('Escape closes the menu and focus returns to the trigger', async () => {
+  const menu = new MenuModel({ element: mount(Collection), interactionType: 'keyboard' })
+  await menu.clickTrigger()
+  await menu.seeContent()
+  await menu.seeItemIsHighlighted('New file')
+
+  await menu.pressKey('ArrowDown')
+  await menu.seeItemIsHighlighted('Open file')
+
+  await menu.pressKey('Escape')
+  await menu.dontSeeContent()
+  await menu.seeTriggerIsFocused()
 })

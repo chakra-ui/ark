@@ -1,6 +1,6 @@
 import type { PropTypes } from '@zag-js/solid'
 import type * as treeView from '@zag-js/tree-view'
-import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/json-tree-utils'
+import { type JsonNode, getRootNode, nodeToString, nodeToValue } from '@zag-js/utils/json-tree'
 import { type Accessor, createMemo } from 'solid-js'
 import { splitProps } from '../../utils/split-props.ts'
 import { untrack } from '@solidjs/web'

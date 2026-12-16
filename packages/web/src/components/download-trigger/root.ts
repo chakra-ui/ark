@@ -1,4 +1,4 @@
-import { downloadFile } from '@zag-js/file-utils'
+import { downloadFile } from '@zag-js/utils/file'
 
 export type DownloadableData = string | Blob | File
 

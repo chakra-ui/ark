@@ -10,6 +10,7 @@ export interface PopoverRootEmits extends RootEmits {}
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { PopupParentProvider } from '../../utils/popup-parent.ts'
 import { RenderStrategyPropsProvider } from '../../utils/use-render-strategy.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 import { PresenceProvider, usePresence } from '../presence/index.ts'
@@ -17,18 +18,18 @@ import { usePopover } from './use-popover.ts'
 import { PopoverProvider } from './use-popover-context.ts'
 
 const props = withDefaults(defineProps<PopoverRootProps>(), {
-  autoFocus: undefined,
-  closeOnEscape: undefined,
-  closeOnInteractOutside: undefined,
   defaultOpen: undefined,
+  dismissable: undefined,
+  finalFocusEl: undefined,
+  initialFocusEl: undefined,
   modal: undefined,
   open: undefined,
-  restoreFocus: undefined,
-} satisfies BooleanDefaults<RootProps>)
+} satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'initialFocusEl' | 'finalFocusEl'>)
 
 const emits = defineEmits<PopoverRootEmits>()
 
 const popover = usePopover(props, emits)
+PopupParentProvider(popover.value.id)
 
 const presence = usePresence(
   computed(() => ({

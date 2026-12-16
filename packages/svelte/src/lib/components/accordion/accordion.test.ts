@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/svelte'
+import { AccordionModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { describe, expect, it } from 'vitest'
 import ComponentUnderTest from './examples/basic.svelte'
@@ -16,15 +17,27 @@ describe('Accordion', () => {
     expect(screen.getByText('How to get started?')).toBeInTheDocument()
   })
 
-  it('should show default expanded item', () => {
-    render(ComponentUnderTest)
+  it('should show default expanded item', async () => {
+    const { container } = render(ComponentUnderTest)
+    const accordion = new AccordionModel({ element: container })
 
     // Ark UI is open by default
-    const arkContent = screen.getByText('A headless component library for building accessible web apps.')
-    expect(arkContent).toBeVisible()
+    await accordion.seeContent('What is Ark UI?')
+    expect(screen.getByText('A headless component library for building accessible web apps.')).toBeVisible()
 
     // Getting started should be closed
-    const gettingStartedContent = screen.getByText('Install the package and import the components you need.')
-    expect(gettingStartedContent).not.toBeVisible()
+    await accordion.dontSeeContent('How to get started?')
+    expect(screen.getByText('Install the package and import the components you need.')).not.toBeVisible()
+  })
+
+  it('should open an item with the keyboard and close the open one', async () => {
+    const { container } = render(ComponentUnderTest)
+    const accordion = new AccordionModel({ element: container, interactionType: 'keyboard' })
+
+    await accordion.clickTrigger('How to get started?')
+
+    await accordion.seeContent('How to get started?')
+    await accordion.seeTriggerIsFocused('How to get started?')
+    await accordion.dontSeeContent('What is Ark UI?')
   })
 })

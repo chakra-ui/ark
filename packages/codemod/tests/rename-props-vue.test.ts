@@ -6,6 +6,9 @@ const tabs = renameRun('tabs-virtual-focus', 'vue')
 const popover = renameRun('popover-portalled', 'vue')
 const tagsInput = renameRun('tags-input-editable', 'vue')
 const pinInput = renameRun('pin-input-count', 'vue')
+const datePicker = renameRun('date-picker-unavailable', 'vue')
+const itemRemoveTrigger = renameRun('item-remove-trigger', 'vue')
+const carouselViewport = renameRun('carousel-viewport', 'vue')
 
 const wrap = (component: string, markup: string) =>
   `<script setup>import { ${component} } from '@ark-ui/vue/${component.toLowerCase()}'</script>\n<template>\n  ${markup}\n</template>`
@@ -16,10 +19,10 @@ describe('vue carousel-props', () => {
       wrap('Carousel', `<Carousel.Root slide-count="5" autoplay :padding="p">x</Carousel.Root>`),
       'a.vue',
     )
-    expect(result.count).toBe(3)
+    expect(result.count).toBe(2)
     expect(result.code).toContain('count="5"')
     expect(result.code).toContain('auto-play')
-    expect(result.code).toContain(':item-spacing="p"')
+    expect(result.code).toContain(':padding="p"')
     expect(result.code).not.toContain('slide-count')
   })
 
@@ -113,5 +116,100 @@ describe('vue field-indicator closing tags', () => {
     )
     expect(result.code).toContain('</Field.Indicator >')
     expect(result.code).not.toContain('RequiredIndicator')
+  })
+})
+
+describe('vue zag next.5 renames', () => {
+  it('renames bound kebab-case DatePicker props', () => {
+    const result = datePicker(
+      wrap(
+        'DatePicker',
+        `<DatePicker.Root :is-date-unavailable="isWeekend" outside-day-selectable>x</DatePicker.Root>`,
+      ),
+      'a.vue',
+    )
+    expect(result.count).toBe(2)
+    expect(result.code).toContain(':unavailable="isWeekend"')
+    expect(result.code).toContain('allow-outside-day-selection')
+    expect(result.code).not.toContain('is-date-unavailable')
+  })
+
+  it('renames ItemDeleteTrigger opening and closing tags', () => {
+    const result = itemRemoveTrigger(
+      wrap('TagsInput', `<TagsInput.ItemDeleteTrigger>\n    x\n  </TagsInput.ItemDeleteTrigger>`),
+      'a.vue',
+    )
+    expect(result.code).toContain('<TagsInput.ItemRemoveTrigger>')
+    expect(result.code).toContain('</TagsInput.ItemRemoveTrigger>')
+    expect(result.code).not.toContain('ItemDeleteTrigger')
+  })
+})
+
+describe('vue carousel-viewport', () => {
+  it('renames ItemGroup opening and closing tags', () => {
+    const result = carouselViewport(wrap('Carousel', `<Carousel.ItemGroup>\n    x\n  </Carousel.ItemGroup>`), 'a.vue')
+    expect(result.code).toContain('<Carousel.Viewport>')
+    expect(result.code).toContain('</Carousel.Viewport>')
+    expect(result.code).not.toContain('ItemGroup')
+  })
+})
+
+describe('vue replaces', () => {
+  it('maps a bound restoreFocus to final-focus-el', () => {
+    const result = renameRun('final-focus', 'vue')(wrap('Dialog', `<Dialog.Root :restore-focus="false" />`), 'a.vue')
+    expect(result.code).toContain('<Dialog.Root :final-focus-el="false" />')
+  })
+  it('maps a static activation-mode', () => {
+    const result = renameRun('editable-activation-mode', 'vue')(
+      wrap('Editable', `<Editable.Root activation-mode="none" />`),
+      'a.vue',
+    )
+    expect(result.code).toContain('activation-mode="manual"')
+  })
+  it('maps allow-half to a bound step', () => {
+    const result = renameRun('rating-group-step', 'vue')(
+      `<script setup>import { RatingGroup } from '@ark-ui/vue/rating-group'</script>\n<template><RatingGroup.Root allow-half /></template>`,
+      'a.vue',
+    )
+    expect(result.code).toContain('<RatingGroup.Root :step="0.5" />')
+  })
+})
+
+describe('vue manual-props', () => {
+  it('reports removed props and event listeners', () => {
+    const result = renameRun('manual-props', 'vue')(
+      wrap('Dialog', `<Dialog.Root :trap-focus="false" @escape-key-down="onEscape" />`),
+      'a.vue',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped).toEqual([
+      expect.stringContaining('onEscapeKeyDown is replaced by dismissable'),
+      expect.stringContaining('trapFocus is replaced by modal'),
+    ])
+  })
+})
+
+describe('vue edge cases', () => {
+  it('reports a static restore-focus="false", which is a truthy string', () => {
+    const result = renameRun('final-focus', 'vue')(wrap('Dialog', `<Dialog.Root restore-focus="false" />`), 'a.vue')
+    expect(result.code).toBeNull()
+    expect(result.skipped).toHaveLength(1)
+  })
+  it('removes a prop on its own line without leaving blank space', () => {
+    const result = renameRun('final-focus', 'vue')(
+      wrap('Dialog', `<Dialog.Root\n    restore-focus\n    open\n  />`),
+      'a.vue',
+    )
+    expect(result.code).toContain('<Dialog.Root\n    open\n  />')
+  })
+  it('reports v-model bindings and camelCase listeners', () => {
+    const result = renameRun('manual-props', 'vue')(
+      `<script setup>import { Editable } from '@ark-ui/vue/editable'\nimport { Dialog } from '@ark-ui/vue/dialog'</script>\n<template><Editable.Root v-model:edit="editing" /><Dialog.Root @escapeKeyDown="x" /></template>`,
+      'a.vue',
+    )
+    expect(result.skipped).toEqual([
+      expect.stringContaining('edit is replaced by editingValue'),
+      expect.stringContaining('onEscapeKeyDown is replaced by dismissable'),
+    ])
   })
 })

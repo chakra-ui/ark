@@ -25,5 +25,5 @@ export function mount(root: HTMLElement) {
     </ark-image-cropper>
   </div>`
 
-  root.querySelector('ark-image-cropper')!.initialCrop = { x: 50, y: 30, width: 200, height: 120 }
+  root.querySelector('ark-image-cropper')!.defaultCrop = { x: 50, y: 30, width: 200, height: 120 }
 }

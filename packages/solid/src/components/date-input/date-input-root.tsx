@@ -31,6 +31,7 @@ export const DateInputRoot = (props: DateInputRootProps) => {
     'timeZone',
     'hideTimeZone',
     'translations',
+    'unavailable',
     'value',
     'defaultValue',
     'hourCycle',
@@ -42,7 +43,6 @@ export const DateInputRoot = (props: DateInputRootProps) => {
     'defaultPlaceholderValue',
     'format',
     'createCalendar',
-    'isDateUnavailable',
   ])
   const api = useDateInput(useDateInputProps)
   const mergedProps = mergeProps(() => api().getRootProps(), localProps)
