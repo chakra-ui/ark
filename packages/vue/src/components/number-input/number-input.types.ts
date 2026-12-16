@@ -135,6 +135,10 @@ export type RootEmits = {
    */
   valueChange: [details: numberInput.ValueChangeDetails]
   /**
+   * Function invoked when the value is committed, on blur or when Enter is pressed
+   */
+  valueCommit: [details: numberInput.ValueChangeDetails]
+  /**
    * Function invoked when the value overflows or underflows the min/max range
    */
   valueInvalid: [details: numberInput.ValueInvalidDetails]

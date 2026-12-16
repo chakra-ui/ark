@@ -62,6 +62,24 @@ describe('NumberInput', () => {
   })
 })
 
+describe('NumberInput / valueCommit', () => {
+  it('should emit valueCommit on blur but not on each keystroke', async () => {
+    const onValueChange = vi.fn()
+    const onValueCommit = vi.fn()
+    render(ComponentUnderTest, { props: { onValueChange, onValueCommit } })
+    const input = screen.getByRole('spinbutton')
+    await user.type(input, '12')
+
+    expect(onValueChange).toHaveBeenCalledTimes(2)
+    expect(onValueCommit).not.toHaveBeenCalled()
+
+    await user.tab()
+
+    await waitFor(() => expect(onValueCommit).toHaveBeenCalledTimes(1))
+    expect(onValueCommit).toHaveBeenCalledWith(expect.objectContaining({ value: '12' }))
+  })
+})
+
 describe('NumberInput / Field', () => {
   it('should set input as required', async () => {
     render(NumberInputWithField, { props: { required: true } })
