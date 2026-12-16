@@ -6,7 +6,8 @@ import { useMemo } from 'react'
 export interface UseHighlightProps extends HighlightWordProps {}
 
 export const useHighlight = (props: UseHighlightProps): HighlightChunk[] => {
-  return useMemo(() => highlightWord(props), [props])
+  const key = JSON.stringify(props)
+  return useMemo(() => highlightWord(JSON.parse(key)), [key])
 }
 
 export type { HighlightChunk }

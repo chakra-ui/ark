@@ -11,8 +11,7 @@ export interface UseCollatorProps extends Intl.CollatorOptions {
 export function useCollator(props: UseCollatorProps = {}): Intl.Collator {
   const env = useLocaleContext()
   const locale = props.locale ?? env.locale
-  return useMemo(() => {
-    const { locale: _, ...options } = props
-    return createCollator(locale, options)
-  }, [locale, props])
+  const { locale: _, ...options } = props
+  const key = JSON.stringify(options)
+  return useMemo(() => createCollator(locale, JSON.parse(key)), [locale, key])
 }

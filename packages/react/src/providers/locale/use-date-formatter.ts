@@ -11,8 +11,7 @@ export interface UseDateFormatterProps extends Intl.DateTimeFormatOptions {
 export function useDateFormatter(props: UseDateFormatterProps = {}): DateFormatter {
   const env = useLocaleContext()
   const locale = props.locale ?? env.locale
-  return useMemo(() => {
-    const { locale: _, ...options } = props
-    return new DateFormatter(locale, options)
-  }, [locale, props])
+  const { locale: _, ...options } = props
+  const key = JSON.stringify(options)
+  return useMemo(() => new DateFormatter(locale, JSON.parse(key)), [locale, key])
 }
