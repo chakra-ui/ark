@@ -1,5 +1,13 @@
 # @ark-ui/vue
 
+## [5.40.4] - 2026-12-17
+
+### Fixed
+
+- **DateInput**: Add the missing `isDateUnavailable` and `createCalendar` props to `DateInput.Root`.
+- Emit `valueCommit` from `NumberInput.Root` when the value is committed on blur or Enter, matching the React, Solid and
+  Svelte adapters.
+
 ## [5.40.3] - 2026-12-10
 
 ### Fixed
