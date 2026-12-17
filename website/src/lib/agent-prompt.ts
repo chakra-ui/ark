@@ -30,6 +30,11 @@ export const starters: Record<Framework, Starter[]> = {
 
 const skillSource = 'https://github.com/chakra-ui/ark/tree/v6/skills/ark-ui'
 
+const webNote = (framework: Framework) =>
+  framework === 'web'
+    ? ' Importing @ark-ui/web/<component> registers its custom elements, so import components from a client entry point.'
+    : ''
+
 export const getStarter = (framework: Framework, id?: string) =>
   starters[framework].find((starter) => starter.id === id) ?? starters[framework][0]
 
@@ -38,7 +43,7 @@ export function getAgentPrompt(framework: Framework, starterId?: string) {
   return `Add Ark UI to this ${frameworkLabels[framework]} app built with ${starter.label}.
 If the folder is empty, scaffold the app first: ${starter.create}
 
-1. Install @ark-ui/${framework}@next with the package manager the project already uses.
+1. Install @ark-ui/${framework}@next with the package manager the project already uses.${webNote(framework)}
 2. Install the Ark UI skill: npx skills@latest add ${skillSource}
 3. Add this to AGENTS.md, creating the file if it's missing:
    "UI components use Ark UI. Before building one, read ${getPublicUrl(`/llms-${framework}.txt`)}. Ark UI is headless: style each part through its data-{scope}-{part} attribute."

@@ -74,7 +74,13 @@ const AgentSetupDialog = (props: { framework: Framework }) => {
   const prompt = getAgentPrompt(framework, starter.id)
 
   return (
-    <Dialog.Root onOpenChange={(details) => details.open && setFramework(props.framework)}>
+    <Dialog.Root
+      onOpenChange={(details) => {
+        if (!details.open) return
+        setFramework(props.framework)
+        setStarterId(undefined)
+      }}
+    >
       <Dialog.Trigger asChild>
         <Button>Set up with your agent</Button>
       </Dialog.Trigger>
