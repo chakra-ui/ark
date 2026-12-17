@@ -15,13 +15,13 @@ import {
 } from '@icons-pack/react-simple-icons'
 import { CheckIcon, CopyIcon, XIcon } from 'lucide-react'
 import { usePathname } from 'next/navigation'
-import { type ComponentType, useEffect, useState } from 'react'
+import { type ComponentType, useState } from 'react'
 import { Box, Flex, HStack, Stack } from 'styled-system/jsx'
 import { Button } from '~/components/ui/button'
 import { Dialog } from '~/components/ui/dialog'
 import { IconButton } from '~/components/ui/icon-button'
 import { RadioButtonGroup } from '~/components/ui/radio-button-group'
-import { getAgentPrompt, getStarter, starters } from '~/lib/agent-prompt'
+import { getAgentPrompt, getStarter, getUpgradePrompt, starters } from '~/lib/agent-prompt'
 import { type Framework, frameworkFromPathname, frameworkLabels, frameworks } from '~/lib/frameworks'
 
 const starterIcons: Record<string, ComponentType<{ size?: number }>> = {
@@ -33,14 +33,24 @@ const starterIcons: Record<string, ComponentType<{ size?: number }>> = {
   sveltekit: SiSvelte,
 }
 
+const CopyLabel = (props: { copied: boolean; label: string }) => (
+  <Box as="span" display="grid">
+    <Box as="span" gridArea="1 / 1" visibility={props.copied ? 'hidden' : 'visible'}>
+      {props.label}
+    </Box>
+    <Box as="span" gridArea="1 / 1" visibility={props.copied ? 'visible' : 'hidden'} aria-live="polite">
+      {props.copied ? 'Copied' : ''}
+    </Box>
+  </Box>
+)
+
 const useCopied = () => {
   const [copied, setCopied] = useState(false)
-  useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 2000)
-    return () => clearTimeout(timer)
-  }, [copied])
-  const copy = (text: string) => navigator.clipboard.writeText(text).then(() => setCopied(true))
+  const copy = (text: string) =>
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
   return { copied, copy }
 }
 
@@ -57,9 +67,7 @@ export const AgentSetup = () => {
           <SiCursor size={16} />
           <SiGithubcopilot size={16} />
         </HStack>
-        <Box as="span" aria-live="polite">
-          {copied ? 'Copied' : 'Copy setup prompt for your agent'}
-        </Box>
+        <CopyLabel copied={copied} label="Copy setup prompt" />
       </Button>
     </HStack>
   )
@@ -173,7 +181,7 @@ const AgentSetupDialog = (props: { framework: Framework }) => {
               <HStack justify="flex-end">
                 <Button onClick={() => copy(prompt)}>
                   {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-                  <span aria-live="polite">{copied ? 'Copied' : 'Copy prompt'}</span>
+                  <CopyLabel copied={copied} label="Copy prompt" />
                 </Button>
               </HStack>
             </Stack>
@@ -186,5 +194,35 @@ const AgentSetupDialog = (props: { framework: Framework }) => {
         </Dialog.Positioner>
       </Portal>
     </Dialog.Root>
+  )
+}
+
+export const UpgradePrompt = () => {
+  const framework = frameworkFromPathname(usePathname())
+  const { copied, copy } = useCopied()
+  if (framework === 'web') return null
+  const prompt = getUpgradePrompt(framework)
+
+  return (
+    <Stack gap="3" className="not-prose">
+      <Box>
+        <Button variant="outline" onClick={() => copy(prompt)}>
+          {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+          <CopyLabel copied={copied} label="Copy upgrade prompt" />
+        </Button>
+      </Box>
+      <Box
+        as="pre"
+        m="0"
+        p="3"
+        borderRadius="l2"
+        color="gray.dark.12"
+        textStyle="xs"
+        whiteSpace="pre-wrap"
+        fontFamily="mono"
+      >
+        {prompt}
+      </Box>
+    </Stack>
   )
 }

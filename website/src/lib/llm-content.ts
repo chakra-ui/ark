@@ -1,7 +1,7 @@
 import { type AccessibilityDocKey, type DataAttrDocKey, getAccessibilityDoc, getDataAttrDoc } from '@zag-js/docs'
 import { frameworkExample } from '~/components/example'
 import { cmdMap } from '~/components/install-cmd'
-import { getAgentPrompt } from '~/lib/agent-prompt'
+import { getAgentPrompt, getUpgradePrompt } from '~/lib/agent-prompt'
 import { type Framework, frameworkLabels } from '~/lib/frameworks'
 import { getChangelogContent, isChangelogSlug } from './changelog'
 import { replaceContextType } from './mdx-transform'
@@ -38,6 +38,9 @@ const replaceQuickstart = () =>
 
 const replaceAgentSetup = (framework: string) =>
   ['Setup prompt for a coding agent:', '', '```md', getAgentPrompt(framework as Framework), '```'].join('\n')
+
+const replaceUpgradePrompt = (framework: string) =>
+  framework === 'web' ? '' : ['```md', getUpgradePrompt(framework as Exclude<Framework, 'web'>), '```'].join('\n')
 
 const replaceInstallCmd = (framework: string) =>
   [
@@ -185,6 +188,7 @@ export const cleanupPageContent = async (page: PageMeta, framework: Framework) =
     return src ? `![${alt}](${src})` : ''
   })
   res = res.replace(/<AgentSetup\s*\/>/g, replaceAgentSetup(framework))
+  res = res.replace(/<UpgradePrompt\s*\/>/g, replaceUpgradePrompt(framework))
   res = res.replace(/<Quickstart\s*\/>/g, replaceQuickstart())
   res = res.replace(/<InstallCmd\s*\/>/g, replaceInstallCmd(framework))
   res = res.replace(/<KeyBindingsTable\s+id="([^"]*)"\s*\/>/g, (_, id) => replaceKeyboardTable(id))

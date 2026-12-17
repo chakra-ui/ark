@@ -51,3 +51,24 @@ If the folder is empty, scaffold the app first: ${starter.create}
 
 Then ask me which component to build first.`
 }
+
+const sourceGlobs: Record<Exclude<Framework, 'web'>, string> = {
+  react: 'src/**/*.{ts,tsx}',
+  solid: 'src/**/*.{ts,tsx}',
+  vue: 'src/**/*.vue',
+  svelte: 'src/**/*.svelte',
+}
+
+export function getUpgradePrompt(framework: Exclude<Framework, 'web'>) {
+  const solid = framework === 'solid' ? ' Ark v6 needs Solid 2, so upgrade solid-js and @solidjs/web to 2.x too.' : ''
+  return `Upgrade this ${frameworkLabels[framework]} project from Ark UI v5 to v6.
+Read the upgrade guide first: ${getPublicUrl(`/docs/${framework}/overview/upgrade-guide.md`)}
+
+1. Update every @ark-ui/* package to @next with the project's package manager.${solid}
+2. Commit, then run the codemods. List them with npx @ark-ui/codemod@next list, and run each ${framework}/* transform on "${sourceGlobs[framework]}" and css/data-attributes on the stylesheets. Run ${framework}/manual-props last: it changes nothing and lists the props to rewrite by hand.
+3. Run the type checker and fix each error using the guide.
+4. Check the codemod reports and the guide's component sections for changes that don't cause type errors.
+5. Run the build and tests.
+
+Summarize what you changed and anything you weren't sure about.`
+}

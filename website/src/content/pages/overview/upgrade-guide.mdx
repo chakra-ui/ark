@@ -65,43 +65,10 @@ Everything else in this guide is a manual change.
 
 ## Migrate with an AI agent
 
-Paste this prompt into an agent (Claude Code, Cursor, Copilot) pointed at your codebase.
+Copy this prompt into an agent (Claude Code, Cursor, Codex) pointed at your codebase. It has the agent read this guide,
+update the packages, run the codemods, then fix what's left.
 
-```text
-Migrate this codebase from Ark UI v5 to v6. Detect the framework (React, Solid,
-Svelte or Vue) and change only Ark UI usage. Run the typecheck after each step.
-Report anything ambiguous instead of guessing.
-
-1. Run the codemods and review their reports:
-   npx @ark-ui/codemod list
-   npx @ark-ui/codemod css/data-attributes "src/**/*.{css,ts,tsx,vue,svelte}"
-   Add --cross-file if parts come through barrels, re-exports or wrappers.
-
-2. Leave `asChild` as is; it is still supported. Where a part needs its
-   state, use `render`, which receives (props, state). React and Vue: spread
-   or v-bind `props`, an object. Solid/Svelte: `props` is a merge function, so
-   spread `props()` and call `props({ onClick })` to merge handlers. Solid's
-   `state` is an accessor.
-
-3. Toaster: remove `render`/`asChild` and `ToasterState`. Style it with CSS.
-
-4. Parts that now render `span` or `h2` (see the guide): add `display` where
-   styles assumed a block. React refs become HTMLSpanElement.
-
-5. Overlays: move `z-index` from content to the positioner, using
-   `calc(<base> + var(--layer-index))`.
-
-6. Apply the component changes in the guide: Accordion, Combobox/Listbox/
-   Select (`List` part, `Empty` placement), Field, Menu, NumberInput,
-   PinInput, Popover, Slider, Steps, TagsInput, Toc, Tour, and the
-   "previous" renames.
-
-7. Solid: upgrade to Solid 2. Solid/Svelte/Vue: `useCollator`/`useFilter`
-   return values, not accessors. Svelte: pass `id` to `useX` hooks and update
-   renamed exports. Vue: update AngleSlider type names and NumberInput v-model.
-
-Full guide: https://ark-ui.com/docs/overview/upgrade-guide
-```
+<UpgradePrompt />
 
 ## Composition
 

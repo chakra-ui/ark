@@ -13,7 +13,7 @@ import { Example, ExampleCode } from './components/example'
 import { Faq } from './components/faq'
 import { InstallCmd } from './components/install-cmd'
 import { KeyBindingsTable } from './components/key-bindings-table'
-import { AgentSetup } from './components/agent-setup'
+import { AgentSetup, UpgradePrompt } from './components/agent-setup'
 import { Quickstart } from './components/quickstart'
 import { ThemeImage } from './components/theme-image'
 
@@ -441,6 +441,7 @@ export const sharedComponents = {
   KeyBindingsTable,
   pre: Pre,
   AgentSetup,
+  UpgradePrompt,
   Quickstart,
   Step,
   Steps,
