@@ -2,6 +2,16 @@ import type * as dateInput from '@zag-js/date-input'
 
 export interface RootProps {
   /**
+   * A function that creates a Calendar object for a given calendar identifier.
+   * Enables non-Gregorian calendar support (Persian, Buddhist, Islamic, etc.)
+   * without bundling all calendars by default.
+   *
+   * @example
+   * import { createCalendar } from "@internationalized/date"
+   * { locale: "fa-IR", createCalendar }
+   */
+  createCalendar?: (identifier: dateInput.CalendarIdentifier) => dateInput.Calendar
+  /**
    * The initial selected date(s) when rendered.
    * Use when you don't need to control the selected date(s).
    */
@@ -35,6 +45,10 @@ export interface RootProps {
    * Whether the date input is invalid.
    */
   invalid?: boolean
+  /**
+   * Returns whether a date is unavailable. When a committed date matches, the date input is marked invalid.
+   */
+  isDateUnavailable?: (date: dateInput.DateValue, locale: string) => boolean
   /**
    * The locale (BCP 47 language tag) to use when formatting the date.
    * @default "en-US"

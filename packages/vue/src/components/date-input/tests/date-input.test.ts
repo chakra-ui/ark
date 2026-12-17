@@ -117,4 +117,27 @@ describe('Date Input', () => {
     expect(hiddenInputs[0]).toHaveValue('6/15/2024')
     expect(hiddenInputs[1]).toHaveValue('6/20/2024')
   })
+
+  it('should mark the date input invalid when isDateUnavailable matches the value', () => {
+    const isDateUnavailable = vi.fn(() => true)
+    const { container } = render(ComponentUnderTest, {
+      props: { defaultValue: [parseDate('2024-01-15')], isDateUnavailable },
+    })
+
+    expect(isDateUnavailable).toHaveBeenCalled()
+    expect(container.querySelector('[data-part="root"]')).toHaveAttribute('data-invalid')
+    screen.getAllByRole('spinbutton').forEach((segment) => {
+      expect(segment).toHaveAttribute('aria-invalid', 'true')
+    })
+    expect(container.querySelector('[is-date-unavailable], [isdateunavailable]')).not.toBeInTheDocument()
+  })
+
+  it('should not mark the date input invalid when isDateUnavailable does not match', () => {
+    render(ComponentUnderTest, {
+      props: { defaultValue: [parseDate('2024-01-15')], isDateUnavailable: () => false },
+    })
+    screen.getAllByRole('spinbutton').forEach((segment) => {
+      expect(segment).not.toHaveAttribute('aria-invalid')
+    })
+  })
 })
