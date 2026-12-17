@@ -52,6 +52,10 @@ export const useNumberInput = (
         emit?.('focusChange', details)
         localeProps.onFocusChange?.(details)
       },
+      onValueCommit: (details) => {
+        emit?.('valueCommit', details)
+        localeProps.onValueCommit?.(details)
+      },
       onValueInvalid: (details) => {
         emit?.('valueInvalid', details)
         localeProps.onValueInvalid?.(details)
