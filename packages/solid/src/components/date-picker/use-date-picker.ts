@@ -5,6 +5,7 @@ import { useEnvironmentContext, useLocaleContext } from '../../providers/index.t
 import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { MaybeAccessor, Optional } from '../../types.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
+import { useFieldContext } from '../field/index.tsx'
 
 export interface UseDatePickerProps extends Optional<
   Omit<datePicker.Props, 'dir' | 'field' | 'getRootNode' | 'parentId'>,
@@ -17,12 +18,14 @@ export const useDatePicker = (props?: MaybeAccessor<UseDatePickerProps>): UseDat
   const parentId = usePopupParentContext()
   const locale = useLocaleContext()
   const environment = useEnvironmentContext()
+  const field = useFieldContext()
 
   const machineProps = createMemo<datePicker.Props>(() => ({
     parentId,
     dir: locale().dir,
     locale: locale().locale,
     getRootNode: environment().getRootNode,
+    field: field?.(),
     ...runIfFn(props),
     id: runIfFn(props)?.id ?? id,
   }))
