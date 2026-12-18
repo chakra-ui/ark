@@ -20,6 +20,8 @@ export {
 } from './toast-close-trigger.tsx'
 export { ToastContext, type ToastContextProps } from './toast-context.tsx'
 export { ToastDescription, type ToastDescriptionBaseProps, type ToastDescriptionProps } from './toast-description.tsx'
+export { ToastGhostAfter, type ToastGhostAfterBaseProps, type ToastGhostAfterProps } from './toast-ghost-after.tsx'
+export { ToastGhostBefore, type ToastGhostBeforeBaseProps, type ToastGhostBeforeProps } from './toast-ghost-before.tsx'
 export { ToastRoot, type ToastRootBaseProps, type ToastRootProps, type ToastRootState } from './toast-root.tsx'
 export { ToastTitle, type ToastTitleBaseProps, type ToastTitleProps } from './toast-title.tsx'
 export { toastAnatomy } from './toast.anatomy.ts'

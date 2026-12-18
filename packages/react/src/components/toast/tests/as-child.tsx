@@ -21,7 +21,9 @@ export const ComponentUnderTest = () => (
       {(toast) => (
         <Toast.Root key={toast.id} asChild>
           <section data-testid="custom-root">
+            <Toast.GhostBefore />
             <Toast.Title>{toast.title}</Toast.Title>
+            <Toast.GhostAfter />
           </section>
         </Toast.Root>
       )}

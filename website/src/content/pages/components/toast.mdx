@@ -131,6 +131,23 @@ export const EffectToast = () => {
 
 This defers the toast until the current execution context finishes.
 
+### Custom Root Element
+
+`Toast.Root` renders two invisible ghost elements that keep the pointer inside the toast group while it moves between
+stacked toasts. When you render the root as your own element with `render` or `asChild`, place them yourself with
+`Toast.GhostBefore` and `Toast.GhostAfter`, as the first and last children:
+
+```tsx
+<Toast.Root render={<article />}>
+  <Toast.GhostBefore />
+  <Toast.Title />
+  <Toast.Description />
+  <Toast.GhostAfter />
+</Toast.Root>
+```
+
+Without them, hovering the gap between stacked toasts collapses the stack.
+
 ### Styling
 
 Toasts need some minimal styling to work correctly.

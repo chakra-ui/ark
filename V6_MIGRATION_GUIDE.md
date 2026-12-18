@@ -123,7 +123,9 @@ only Ark UI usage. After each step, run the project's typecheck/build.
 
 3. Toaster is no longer polymorphic: remove any `render`/`asChild` on it and
    drop `ToasterState`. Style the group with CSS (`data-placement`, `data-side`,
-   `data-align`) or wrap your own element around it.
+   `data-align`) or wrap your own element around it. Toast.Root rendered with
+   `render`/`asChild` no longer adds its hover ghosts: place
+   `<Toast.GhostBefore />` and `<Toast.GhostAfter />` as its first and last children.
 
 4. Combobox.Empty / Listbox.Empty move OUT of List to become a sibling of List.
    Put the styled message in a child element. For loading/error states, use the
@@ -208,6 +210,22 @@ when you need the part's state. Pairing the two on one part throws in dev.
 `Toaster` no longer accepts `render` or `asChild`, and `ToasterState` is gone. Its children belong to the machine, so
 handing them over dropped toasts. Style the group with CSS — it carries `data-placement`, `data-side`, and `data-align`
 — or wrap your own element around `Toaster`.
+
+---
+
+## `Toast.Root` with `render` or `asChild` needs explicit ghosts
+
+`Toast.Root` still renders its hover ghost elements by default. When you render it as your own element with `render` or
+`asChild`, it no longer adds them, so place `Toast.GhostBefore` and `Toast.GhostAfter` as the first and last children.
+Without them, hovering the gap between stacked toasts collapses the stack.
+
+```diff
+  <Toast.Root render={<article />}>
++   <Toast.GhostBefore />
+    <Toast.Title />
++   <Toast.GhostAfter />
+  </Toast.Root>
+```
 
 ---
 

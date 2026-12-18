@@ -25,6 +25,16 @@ export {
   type ToastDescriptionProps as DescriptionProps,
 } from './toast-description.tsx'
 export {
+  ToastGhostAfter as GhostAfter,
+  type ToastGhostAfterBaseProps as GhostAfterBaseProps,
+  type ToastGhostAfterProps as GhostAfterProps,
+} from './toast-ghost-after.tsx'
+export {
+  ToastGhostBefore as GhostBefore,
+  type ToastGhostBeforeBaseProps as GhostBeforeBaseProps,
+  type ToastGhostBeforeProps as GhostBeforeProps,
+} from './toast-ghost-before.tsx'
+export {
   ToastRoot as Root,
   type ToastRootBaseProps as RootBaseProps,
   type ToastRootProps as RootProps,

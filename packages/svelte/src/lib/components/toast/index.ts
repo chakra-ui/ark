@@ -25,6 +25,16 @@ export {
   type ToastDescriptionProps,
 } from './toast-description.svelte'
 export {
+  default as ToastGhostAfter,
+  type ToastGhostAfterBaseProps,
+  type ToastGhostAfterProps,
+} from './toast-ghost-after.svelte'
+export {
+  default as ToastGhostBefore,
+  type ToastGhostBeforeBaseProps,
+  type ToastGhostBeforeProps,
+} from './toast-ghost-before.svelte'
+export {
   default as ToastRoot,
   type ToastRootBaseProps,
   type ToastRootProps,

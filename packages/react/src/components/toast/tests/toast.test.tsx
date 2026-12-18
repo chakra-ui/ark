@@ -3,6 +3,7 @@ import user from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest as AsChildComponentUnderTest } from './as-child.tsx'
 import { ComponentUnderTest } from './basic.tsx'
+import { ComponentUnderTest as RenderComponentUnderTest } from './render.tsx'
 
 describe('Toast', () => {
   it('should have no a11y violations', async () => {
@@ -51,8 +52,23 @@ describe('Toast', () => {
     expect(screen.getByRole('region')).not.toHaveAttribute('getrootnode')
   })
 
-  it('should render the asChild element as the root, keeping the ghosts inside it', async () => {
-    render(<AsChildComponentUnderTest />)
+  it('should render the ghosts inside the root by default', async () => {
+    render(<ComponentUnderTest />)
+
+    await user.click(screen.getByText('Create Toast'))
+
+    await waitFor(() => expect(document.querySelector('[data-toast-root]')).toBeInTheDocument())
+    const root = document.querySelector('[data-toast-root]')
+    expect(root?.querySelectorAll('[data-ghost]')).toHaveLength(2)
+    expect(root?.firstElementChild).toHaveAttribute('data-ghost', 'before')
+    expect(root?.lastElementChild).toHaveAttribute('data-ghost', 'after')
+  })
+
+  it.each([
+    ['asChild', AsChildComponentUnderTest],
+    ['render', RenderComponentUnderTest],
+  ])('should render the %s element as the root, with only the ghosts placed in it', async (_, Component) => {
+    render(<Component />)
 
     await user.click(screen.getByText('Create Toast'))
 
@@ -61,6 +77,7 @@ describe('Toast', () => {
     expect(root).toHaveAttribute('data-toast-root')
     expect(root).not.toHaveAttribute('aschild')
     expect(document.querySelectorAll('[data-toast-root]')).toHaveLength(1)
+    expect(document.querySelectorAll('[data-ghost]')).toHaveLength(2)
     expect(root.firstElementChild).toHaveAttribute('data-ghost', 'before')
     expect(root.lastElementChild).toHaveAttribute('data-ghost', 'after')
   })

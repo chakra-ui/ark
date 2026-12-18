@@ -25,6 +25,16 @@ export {
   type ToastDescriptionProps,
 } from './toast-description.vue'
 export {
+  default as ToastGhostAfter,
+  type ToastGhostAfterBaseProps,
+  type ToastGhostAfterProps,
+} from './toast-ghost-after.vue'
+export {
+  default as ToastGhostBefore,
+  type ToastGhostBeforeBaseProps,
+  type ToastGhostBeforeProps,
+} from './toast-ghost-before.vue'
+export {
   default as ToastRoot,
   type ToastRootBaseProps,
   type ToastRootProps,

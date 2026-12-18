@@ -16,6 +16,8 @@ export interface ToastRootProps
 
 <script setup lang="ts">
 import { ark } from '../factory.ts'
+import ToastGhostAfter from './toast-ghost-after.vue'
+import ToastGhostBefore from './toast-ghost-before.vue'
 import { useToastContext } from './use-toast-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
@@ -29,12 +31,17 @@ useForwardExpose()
 </script>
 
 <template>
-  <ark.div v-if="asChild" v-bind="toast.getRootProps()" :state="toast.getRootState()" as-child>
-    <slot />
-  </ark.div>
-  <ark.div v-else v-bind="toast.getRootProps()" :state="toast.getRootState()">
-    <div v-bind="toast.getGhostBeforeProps()" />
-    <slot />
-    <div v-bind="toast.getGhostAfterProps()" />
+  <ark.div v-bind="toast.getRootProps()" :state="toast.getRootState()" :as-child="asChild">
+    <template v-if="$slots.render" #render="scope">
+      <slot name="render" v-bind="scope" />
+    </template>
+    <template v-else-if="asChild" #default>
+      <slot />
+    </template>
+    <template v-else #default>
+      <ToastGhostBefore />
+      <slot />
+      <ToastGhostAfter />
+    </template>
   </ark.div>
 </template>

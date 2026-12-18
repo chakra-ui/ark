@@ -125,6 +125,19 @@ Codemod (optional): `<framework>/as-child-to-render`.
 `Toaster` drops `render`, `asChild` and `ToasterState`. Its children belong to the machine, and handing them over
 dropped toasts. Style the group with `data-placement`, `data-side` and `data-align`, or wrap your own element around it.
 
+### `Toast.Root` with `render` or `asChild` needs explicit ghosts
+
+`Toast.Root` still renders its hover ghost elements by default. When you render it as your own element with `render` or
+`asChild`, it no longer adds them, so place `Toast.GhostBefore` and `Toast.GhostAfter` as the first and last children:
+
+```diff
+  <Toast.Root render={<article />}>
++   <Toast.GhostBefore />
+    <Toast.Title />
++   <Toast.GhostAfter />
+  </Toast.Root>
+```
+
 ## Styling and markup
 
 ### Data attributes are merged
