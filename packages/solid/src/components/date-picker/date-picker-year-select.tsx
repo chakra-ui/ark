@@ -13,7 +13,11 @@ export const DatePickerYearSelect = (props: DatePickerYearSelectProps) => {
   return (
     <ark.select {...mergedProps}>
       <For each={datePicker().getYears()} keyed={false}>
-        {(year) => <ark.option value={year().value}>{year().label}</ark.option>}
+        {(year) => (
+          <ark.option value={year().value} disabled={year().disabled}>
+            {year().label}
+          </ark.option>
+        )}
       </For>
     </ark.select>
   )

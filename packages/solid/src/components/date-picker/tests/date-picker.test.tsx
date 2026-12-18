@@ -1,10 +1,31 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
+import { parseDate } from '@ark-ui/solid/date-picker'
 import { ComponentUnderTest } from './basic.tsx'
 import { MonthPicker } from '../examples/month-picker.tsx'
 import { YearPicker } from '../examples/year-picker.tsx'
 
 describe('Date Picker', () => {
+  it('should disable month and year options outside min and max', async () => {
+    render(() => (
+      <ComponentUnderTest
+        min={parseDate('2024-03-01')}
+        max={parseDate('2025-10-31')}
+        defaultFocusedValue={parseDate('2024-06-15')}
+      />
+    ))
+
+    const months = [...document.querySelectorAll<HTMLOptionElement>('[data-date-picker-month-select] option')]
+    expect(months.filter((option) => option.disabled).map((option) => option.value)).toEqual(['1', '2'])
+
+    const years = [...document.querySelectorAll<HTMLOptionElement>('[data-date-picker-year-select] option')]
+    expect(years.length).toBeGreaterThan(0)
+    for (const option of years) {
+      const year = Number(option.value)
+      expect(option.disabled).toBe(year < 2024 || year > 2025)
+    }
+  })
+
   it('should be able to lazy mount', async () => {
     render(() => <ComponentUnderTest lazyMount />)
 

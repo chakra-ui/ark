@@ -29,7 +29,12 @@ useForwardExpose()
       <slot name="render" v-bind="scope" />
     </template>
     <template v-else #default>
-      <option v-for="month in datePicker.getMonths()" :key="month.value" :value="month.value">
+      <option
+        v-for="month in datePicker.getMonths()"
+        :key="month.value"
+        :value="month.value"
+        :disabled="month.disabled"
+      >
         {{ month.label }}
       </option>
     </template>

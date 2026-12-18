@@ -18,7 +18,7 @@
 
 <Ark as="select" bind:ref {...mergedProps}>
   {#each datePicker().getMonths() as month, i}
-    <option value={month.value}>
+    <option value={month.value} disabled={month.disabled}>
       {month.label}
     </option>
   {/each}

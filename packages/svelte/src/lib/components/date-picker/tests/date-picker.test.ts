@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import Inline from '../examples/inline.svelte'
 import MonthPicker from '../examples/month-picker.svelte'
 import YearPicker from '../examples/year-picker.svelte'
+import MonthYearSelect from './month-year-select.test.svelte'
 
 const dayCells = () => [...document.querySelectorAll<HTMLTableCellElement>('td')]
 
@@ -53,6 +54,22 @@ describe('Date Picker / table cells', () => {
       expect(trigger).toHaveAttribute('data-view', 'year')
       expect(trigger.getAttribute('data-value')).toMatch(/^\d{4}$/)
       expect(trigger).toHaveAttribute('aria-label', trigger.getAttribute('data-value'))
+    }
+  })
+})
+
+describe('Date Picker / month and year select', () => {
+  it('should disable month and year options outside min and max', () => {
+    render(MonthYearSelect)
+
+    const months = [...document.querySelectorAll<HTMLOptionElement>('[data-date-picker-month-select] option')]
+    expect(months.filter((option) => option.disabled).map((option) => option.value)).toEqual(['1', '2'])
+
+    const years = [...document.querySelectorAll<HTMLOptionElement>('[data-date-picker-year-select] option')]
+    expect(years.length).toBeGreaterThan(0)
+    for (const option of years) {
+      const year = Number(option.value)
+      expect(option.disabled).toBe(year < 2024 || year > 2025)
     }
   })
 })

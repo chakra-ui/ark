@@ -15,7 +15,7 @@ export const DatePickerYearSelect = forwardRef<HTMLSelectElement, DatePickerYear
   return (
     <ark.select {...mergedProps} ref={ref}>
       {datePicker.getYears().map((year, i) => (
-        <option key={i} value={year.value}>
+        <option key={i} value={year.value} disabled={year.disabled}>
           {year.label}
         </option>
       ))}

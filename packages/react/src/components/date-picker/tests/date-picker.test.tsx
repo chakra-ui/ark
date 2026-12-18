@@ -1,11 +1,34 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import user from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
+import { parseDate } from '@ark-ui/react/date-picker'
 import { ComponentUnderTest } from './basic.tsx'
 import { MonthPicker } from '../examples/month-picker.tsx'
 import { YearPicker } from '../examples/year-picker.tsx'
 
 describe('Date Picker', () => {
+  it('should disable month and year options outside min and max', async () => {
+    await act(async () =>
+      render(
+        <ComponentUnderTest
+          min={parseDate('2024-03-01')}
+          max={parseDate('2025-10-31')}
+          defaultFocusedValue={parseDate('2024-06-15')}
+        />,
+      ),
+    )
+
+    const months = [...document.querySelectorAll<HTMLOptionElement>('[data-date-picker-month-select] option')]
+    expect(months.filter((option) => option.disabled).map((option) => option.value)).toEqual(['1', '2'])
+
+    const years = [...document.querySelectorAll<HTMLOptionElement>('[data-date-picker-year-select] option')]
+    expect(years.length).toBeGreaterThan(0)
+    for (const option of years) {
+      const year = Number(option.value)
+      expect(option.disabled).toBe(year < 2024 || year > 2025)
+    }
+  })
+
   it('should have no a11y violations', async () => {
     const { container } = await act(async () => render(<ComponentUnderTest />))
     const results = await axe(container)

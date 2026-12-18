@@ -18,7 +18,7 @@
 
 <Ark as="select" bind:ref {...mergedProps}>
   {#each datePicker().getYears() as year, i}
-    <option value={year.value}>
+    <option value={year.value} disabled={year.disabled}>
       {year.label}
     </option>
   {/each}

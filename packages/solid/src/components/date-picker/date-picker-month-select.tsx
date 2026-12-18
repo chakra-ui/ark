@@ -13,7 +13,11 @@ export const DatePickerMonthSelect = (props: DatePickerMonthSelectProps) => {
   return (
     <ark.select {...mergedProps}>
       <For each={datePicker().getMonths()} keyed={false}>
-        {(month) => <ark.option value={month().value}>{month().label}</ark.option>}
+        {(month) => (
+          <ark.option value={month().value} disabled={month().disabled}>
+            {month().label}
+          </ark.option>
+        )}
       </For>
     </ark.select>
   )
