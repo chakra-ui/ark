@@ -401,6 +401,16 @@ Codemods: `<framework>/field-indicator` and `css/data-attributes`.
 - `Field.ErrorText` stays mounted with `hidden` while the field is valid. Style it with `[hidden]`.
 - `Field.Root` no longer sets `role="group"`.
 
+### FloatingPanel
+
+The `floating-panel-placement` and `floating-panel-default-position` codemods rename the props. Rename the types by
+hand:
+
+| v5                      | v6                                      |
+| ----------------------- | --------------------------------------- |
+| `ResizeTriggerAxis`     | `HandlePlacement`                       |
+| `AnchorPositionDetails` | removed, along with `getAnchorPosition` |
+
 ### Menu
 
 `composite` is replaced by `popupType`.
@@ -429,6 +439,11 @@ The value is a `number`, with `null` for an empty input. The input is a text fie
 | `valueAsNumber`                      | `value`           |
 | `allowOverflow` / `clampValueOnBlur` | `allowOutOfRange` |
 | Vue `v-model`: `string`              | `number \| null`  |
+
+### Pagination
+
+With `type="link"`, `Pagination.Item` and the triggers render `a` elements. They used to render buttons with an `href`,
+which didn't navigate. Update any styles or tests that expect a `button`.
 
 ### PinInput
 
@@ -601,6 +616,49 @@ The `"prev"` action is now `"previous"`.
 - `aria-label` is removed. Set `aria-label` on `Tooltip.Content` instead.
 - `interactive` defaults to `true`, so the tooltip stays open while the pointer moves onto it. Pass
   `interactive={false}` to close it as soon as the pointer leaves the trigger.
+
+### TreeView
+
+`Branch` and `Item` are replaced by `Node`, `NodeGroup` and `Cell`. A branch is a `NodeGroup` holding a `Node` and its
+`NodeGroupContent`. A leaf is a `Node`. Either way, the row's content sits in a `Cell`.
+
+| v5                       | v6                                                       |
+| ------------------------ | -------------------------------------------------------- |
+| `Branch`                 | `NodeGroup`                                              |
+| `BranchControl`, `Item`  | `Node` wrapping `Cell`                                   |
+| `BranchContent`          | `NodeGroupContent`                                       |
+| `BranchText`, `ItemText` | `NodeText`                                               |
+| `BranchTrigger`          | `NodeExpandTrigger`                                      |
+| `BranchIndentGuide`      | `IndentGuide`                                            |
+| `BranchIndicator`        | `NodeIndicator type="expanded"`                          |
+| `ItemIndicator`          | `NodeIndicator type="selected"`                          |
+| `NodeCheckboxIndicator`  | `NodeIndicator type="checked"` or `type="indeterminate"` |
+
+**Before**
+
+```tsx
+<TreeView.Branch>
+  <TreeView.BranchControl>
+    <TreeView.BranchIndicator />
+    <TreeView.BranchText>{node.name}</TreeView.BranchText>
+  </TreeView.BranchControl>
+  <TreeView.BranchContent>{children}</TreeView.BranchContent>
+</TreeView.Branch>
+```
+
+**After**
+
+```tsx
+<TreeView.NodeGroup>
+  <TreeView.Node>
+    <TreeView.Cell>
+      <TreeView.NodeIndicator type="expanded" />
+      <TreeView.NodeText>{node.name}</TreeView.NodeText>
+    </TreeView.Cell>
+  </TreeView.Node>
+  <TreeView.NodeGroupContent>{children}</TreeView.NodeGroupContent>
+</TreeView.NodeGroup>
+```
 
 ### "Previous" is spelled out
 
