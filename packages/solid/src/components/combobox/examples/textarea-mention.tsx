@@ -1,5 +1,6 @@
 import { Combobox, useCombobox, useListCollection } from '@ark-ui/solid/combobox'
 import { useFilter } from '@ark-ui/solid/locale'
+import { useAnimationFrame } from '@ark-ui/solid/timers'
 import { Portal } from '@solidjs/web'
 import { getCaretPosition } from '@zag-js/dom-query/caret'
 import { For } from 'solid-js'
@@ -8,6 +9,7 @@ import field from 'styles/field.module.css'
 
 export const TextareaMention = () => {
   let textareaRef: HTMLTextAreaElement | undefined
+  const frame = useAnimationFrame()
   const { contains } = useFilter({ sensitivity: 'base' })
 
   const { collection, filter } = useListCollection({
@@ -31,7 +33,7 @@ export const TextareaMention = () => {
       const textarea = textareaRef
       const mention = textarea && getMention(textarea)
       if (!textarea || !mention) return
-      requestAnimationFrame(() => {
+      frame.request(() => {
         textarea.setRangeText(`@${itemValue} `, mention.start, textarea.selectionStart, 'end')
         textarea.dispatchEvent(new Event('input', { bubbles: true }))
       })

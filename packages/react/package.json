@@ -72,7 +72,8 @@
     "./factory": "./src/components/factory.ts",
     "./hotkeys": "./src/providers/hotkeys/index.ts",
     "./interaction": "./src/providers/interaction/index.ts",
-    "./locale": "./src/providers/locale/index.ts"
+    "./locale": "./src/providers/locale/index.ts",
+    "./timers": "./src/providers/timers/index.ts"
   },
   "scripts": {
     "build": "vite build",

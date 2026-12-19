@@ -71,7 +71,8 @@
     "./factory": "./src/components/factory.tsx",
     "./hotkeys": "./src/providers/hotkeys/index.tsx",
     "./interaction": "./src/providers/interaction/index.tsx",
-    "./locale": "./src/providers/locale/index.tsx"
+    "./locale": "./src/providers/locale/index.tsx",
+    "./timers": "./src/providers/timers/index.tsx"
   },
   "scripts": {
     "build": "NODE_OPTIONS=\"--max-old-space-size=16384 --max-semi-space-size=512\" tsup && tsc -p tsconfig.build.json",

@@ -1,6 +1,7 @@
 import { Field } from '@ark-ui/solid/field'
 import { Fieldset } from '@ark-ui/solid/fieldset'
 import { Select, createListCollection } from '@ark-ui/solid/select'
+import { useTimeout } from '@ark-ui/solid/timers'
 import { ChevronsUpDownIcon } from 'lucide-solid'
 import { For, createSignal } from 'solid-js'
 import { Portal } from '@solidjs/web'
@@ -19,11 +20,9 @@ export const PhoneInput = () => {
   })
 
   const [inputRef, setInputRef] = createSignal<HTMLInputElement | null>(null)
-
+  const timeout = useTimeout()
   const focusInput = () => {
-    setTimeout(() => {
-      inputRef()?.focus()
-    })
+    timeout.start(0, () => inputRef()?.focus())
   }
 
   return (

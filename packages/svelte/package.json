@@ -105,6 +105,11 @@
       "svelte": "./src/lib/providers/locale/index.ts",
       "default": "./src/lib/providers/locale/index.ts"
     },
+    "./timers": {
+      "types": "./src/lib/providers/timers/index.ts",
+      "svelte": "./src/lib/providers/timers/index.ts",
+      "default": "./src/lib/providers/timers/index.ts"
+    },
     "./utils": {
       "types": "./src/lib/utils/index.ts",
       "svelte": "./src/lib/utils/index.ts",
@@ -135,6 +140,9 @@
       "exports.\\./locale.svelte": "./dist/providers/locale/index.js",
       "exports.\\./locale.types": "./dist/providers/locale/index.d.ts",
       "exports.\\./locale.default": "./dist/providers/locale/index.js",
+      "exports.\\./timers.svelte": "./dist/providers/timers/index.js",
+      "exports.\\./timers.types": "./dist/providers/timers/index.d.ts",
+      "exports.\\./timers.default": "./dist/providers/timers/index.js",
       "exports.\\./environment.svelte": "./dist/providers/environment/index.js",
       "exports.\\./environment.types": "./dist/providers/environment/index.d.ts",
       "exports.\\./environment.default": "./dist/providers/environment/index.js",

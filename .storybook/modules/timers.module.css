@@ -1,0 +1,18 @@
+.List {
+  width: 16rem;
+  height: 10rem;
+  margin: 0;
+  padding: 0.25rem 1rem;
+  overflow-y: auto;
+  list-style: none;
+  color: var(--demo-neutral-fg);
+  border-radius: 0.5rem;
+  outline: 1px solid var(--demo-border);
+  outline-offset: -1px;
+}
+
+.Item {
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--demo-border);
+}

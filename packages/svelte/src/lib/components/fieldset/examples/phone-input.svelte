@@ -3,6 +3,7 @@
   import { Fieldset } from '@ark-ui/svelte/fieldset'
   import { Portal } from '@ark-ui/svelte/portal'
   import { Select, createListCollection } from '@ark-ui/svelte/select'
+  import { useTimeout } from '@ark-ui/svelte/timers'
   import { ChevronsUpDownIcon } from 'lucide-svelte'
   import field from 'styles/field.module.css'
   import styles from 'styles/fieldset.module.css'
@@ -19,10 +20,10 @@
 
   let input: HTMLInputElement | null = null
 
+  const timeout = useTimeout()
+
   const focusInput = () => {
-    setTimeout(() => {
-      input?.focus()
-    })
+    timeout.start(0, () => input?.focus())
   }
 </script>
 

@@ -54,6 +54,16 @@
           "default": "./dist/providers/locale/index.cjs"
         }
       },
+      "./timers": {
+        "import": {
+          "types": "./dist/providers/timers/index.d.ts",
+          "default": "./dist/providers/timers/index.js"
+        },
+        "require": {
+          "types": "./dist/providers/timers/index.d.cts",
+          "default": "./dist/providers/timers/index.cjs"
+        }
+      },
       "./hotkeys": {
         "import": {
           "types": "./dist/providers/hotkeys/index.d.ts",

@@ -1,6 +1,7 @@
 import { Combobox, useCombobox, useListCollection } from '@ark-ui/react/combobox'
 import { useFilter } from '@ark-ui/react/locale'
 import { Portal } from '@ark-ui/react/portal'
+import { useAnimationFrame } from '@ark-ui/react/timers'
 import { getCaretPosition } from '@zag-js/dom-query/caret'
 import { useRef } from 'react'
 import styles from 'styles/combobox.module.css'
@@ -8,6 +9,7 @@ import field from 'styles/field.module.css'
 
 export const TextareaMention = () => {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const frame = useAnimationFrame()
   const { contains } = useFilter({ sensitivity: 'base' })
 
   const { collection, filter } = useListCollection({
@@ -31,7 +33,7 @@ export const TextareaMention = () => {
       const textarea = textareaRef.current
       const mention = textarea && getMention(textarea)
       if (!textarea || !mention) return
-      requestAnimationFrame(() => {
+      frame.request(() => {
         textarea.setRangeText(`@${itemValue} `, mention.start, textarea.selectionStart, 'end')
         textarea.dispatchEvent(new Event('input', { bubbles: true }))
       })

@@ -2,6 +2,7 @@
   import { Combobox, useCombobox, useListCollection } from '@ark-ui/svelte/combobox'
   import { useFilter } from '@ark-ui/svelte/locale'
   import { Portal } from '@ark-ui/svelte/portal'
+  import { useAnimationFrame } from '@ark-ui/svelte/timers'
   import { getCaretPosition } from '@zag-js/dom-query/caret'
   import styles from 'styles/combobox.module.css'
   import field from 'styles/field.module.css'
@@ -32,6 +33,7 @@
   }
 
   let textareaRef = $state<HTMLTextAreaElement | null>(null)
+  const frame = useAnimationFrame()
   const { contains } = useFilter({ sensitivity: 'base' })
 
   const { collection, filter } = useListCollection({
@@ -57,7 +59,7 @@
       const textarea = textareaRef
       const mention = textarea && getMention(textarea)
       if (!textarea || !mention) return
-      requestAnimationFrame(() => {
+      frame.request(() => {
         textarea.setRangeText(`@${itemValue} `, mention.start, textarea.selectionStart, 'end')
         textarea.dispatchEvent(new Event('input', { bubbles: true }))
       })

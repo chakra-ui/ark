@@ -2,6 +2,7 @@
 import { Field } from '@ark-ui/vue/field'
 import { Fieldset } from '@ark-ui/vue/fieldset'
 import { Select, createListCollection } from '@ark-ui/vue/select'
+import { useTimeout } from '@ark-ui/vue/timers'
 import { ChevronsUpDownIcon } from 'lucide-vue-next'
 import { ref } from 'vue'
 import field from 'styles/field.module.css'
@@ -19,8 +20,10 @@ const extensions = createListCollection({
 
 const inputRef = ref<{ $el: HTMLInputElement | null } | null>(null)
 
+const timeout = useTimeout()
+
 const focusInput = () => {
-  setTimeout(() => {
+  timeout.start(0, () => {
     inputRef.value?.$el?.focus()
   })
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Combobox, useCombobox, useListCollection } from '@ark-ui/vue/combobox'
 import { useFilter } from '@ark-ui/vue/locale'
+import { useAnimationFrame } from '@ark-ui/vue/timers'
 import { getCaretPosition } from '@zag-js/dom-query/caret'
 import { ref } from 'vue'
 import styles from 'styles/combobox.module.css'
@@ -32,6 +33,7 @@ const getCaretRect = (textarea: HTMLTextAreaElement, position: number) => {
 }
 
 const textareaRef = ref<HTMLTextAreaElement | null>(null)
+const frame = useAnimationFrame()
 const { contains } = useFilter({ sensitivity: 'base' })
 
 const { collection, filter } = useListCollection({
@@ -55,7 +57,7 @@ const combobox = useCombobox(() => ({
     const textarea = textareaRef.value
     const mention = textarea && getMention(textarea)
     if (!textarea || !mention) return
-    requestAnimationFrame(() => {
+    frame.request(() => {
       textarea.setRangeText(`@${itemValue} `, mention.start, textarea.selectionStart, 'end')
       textarea.dispatchEvent(new Event('input', { bubbles: true }))
     })

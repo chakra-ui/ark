@@ -2,6 +2,7 @@ import { Field } from '@ark-ui/react/field'
 import { Fieldset } from '@ark-ui/react/fieldset'
 import { Portal } from '@ark-ui/react/portal'
 import { Select, createListCollection } from '@ark-ui/react/select'
+import { useTimeout } from '@ark-ui/react/timers'
 import { ChevronsUpDownIcon } from 'lucide-react'
 import { useRef } from 'react'
 import field from 'styles/field.module.css'
@@ -19,10 +20,9 @@ export const PhoneInput = () => {
   })
 
   const inputRef = useRef<HTMLInputElement | null>(null)
+  const timeout = useTimeout()
   const focusInput = () => {
-    setTimeout(() => {
-      inputRef.current?.focus()
-    })
+    timeout.start(0, () => inputRef.current?.focus())
   }
 
   return (

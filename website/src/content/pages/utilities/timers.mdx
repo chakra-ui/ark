@@ -1,0 +1,42 @@
+---
+id: timers
+title: Timers
+description: Run a callback after a delay or on the next frame, cancelled when the component unmounts.
+---
+
+`useTimeout` and `useAnimationFrame` wrap `setTimeout` and `requestAnimationFrame`. Each keeps one pending call:
+starting again replaces it, and unmounting the component cancels it, so a callback never runs after its component is
+gone.
+
+## Examples
+
+### Timeout
+
+Call `start` with a delay and a callback. Clicking again restarts the delay.
+
+<Example id="timeout" component="timers" />
+
+### Animation Frame
+
+Call `request` to run code after the next render, such as scrolling to an item you just added. If the callback returns a
+function, it runs on `cancel` or before the next request.
+
+<Example id="animation-frame" component="timers" />
+
+## API Reference
+
+### useTimeout
+
+| Property   | Type                                    | Description                                                        |
+| ---------- | --------------------------------------- | ------------------------------------------------------------------ |
+| `start`    | `(delay: number, fn: () => void): void` | Calls `fn` after `delay` milliseconds, replacing any pending call. |
+| `cancel`   | `(): void`                              | Cancels the pending call.                                          |
+| `isActive` | `(): boolean`                           | Whether a call is pending.                                         |
+
+### useAnimationFrame
+
+| Property   | Type                                     | Description                                               |
+| ---------- | ---------------------------------------- | --------------------------------------------------------- |
+| `request`  | `(fn: () => void \| (() => void)): void` | Calls `fn` on the next frame, replacing any pending call. |
+| `cancel`   | `(): void`                               | Cancels the pending call and runs its cleanup.            |
+| `isActive` | `(): boolean`                            | Whether a call is pending.                                |

@@ -29,6 +29,11 @@
         "solid": "./dist/providers/locale/index.jsx",
         "default": "./dist/providers/locale/index.js"
       },
+      "./timers": {
+        "types": "./dist/providers/timers/index.d.ts",
+        "solid": "./dist/providers/timers/index.jsx",
+        "default": "./dist/providers/timers/index.js"
+      },
       "./hotkeys": {
         "types": "./dist/providers/hotkeys/index.d.ts",
         "solid": "./dist/providers/hotkeys/index.jsx",
