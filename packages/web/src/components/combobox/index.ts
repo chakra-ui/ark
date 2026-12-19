@@ -21,6 +21,9 @@ import type {
   ComboboxItem,
   ComboboxItemText,
   ComboboxItemIndicator,
+  ComboboxChipGroup,
+  ComboboxChip,
+  ComboboxChipRemoveTrigger,
 } from './parts.js'
 
 type PropTypes = Api extends Api<infer P> ? P : never
@@ -29,6 +32,7 @@ export type {
   Api as ComboboxApi,
   DismissDetails as ComboboxDismissDetails,
   Dismissable as ComboboxDismissable,
+  ChipState as ComboboxChipState,
   OpenChangeReason as ComboboxOpenChangeReason,
 } from '@zag-js/combobox'
 export {
@@ -75,6 +79,9 @@ declare global {
     'ark-combobox-item': InstanceType<typeof ComboboxItem>
     'ark-combobox-item-text': InstanceType<typeof ComboboxItemText>
     'ark-combobox-item-indicator': InstanceType<typeof ComboboxItemIndicator>
+    'ark-combobox-chip-group': InstanceType<typeof ComboboxChipGroup>
+    'ark-combobox-chip': InstanceType<typeof ComboboxChip>
+    'ark-combobox-chip-remove-trigger': InstanceType<typeof ComboboxChipRemoveTrigger>
   }
 }
 

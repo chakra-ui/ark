@@ -18,6 +18,11 @@ description: A single input field that combines the functionality of a select an
     <Combobox.HiddenInput />
     <Combobox.Trigger />
     <Combobox.ClearTrigger />
+    <Combobox.ChipGroup>
+      <Combobox.Chip>
+        <Combobox.ChipRemoveTrigger />
+      </Combobox.Chip>
+    </Combobox.ChipGroup>
   </Combobox.Control>
   <Combobox.Positioner>
     <Combobox.Content>
@@ -110,11 +115,27 @@ Set `multiple` to allow several selections. You can show selected items as tags 
 
 <Example id="multiple" />
 
+### Chips
+
+Render each selected item as a `Combobox.Chip` inside `Combobox.ChipGroup`, next to the input. `Combobox.ChipRemoveTrigger`
+removes it. In an empty input, Backspace moves to the last chip and Backspace again removes it, and the arrow keys move
+between chips. The chip group is a toolbar named by the combobox label. To cap how many chips show, render the first few
+and a count of the rest.
+
+<Example id="multiple-chips" />
+
 ### Async Search
 
 Use the `useAsyncList` hook to load options as the user types, for example from an API.
 
 <Example id="async-search" />
+
+### Async Multiple
+
+Combine async search with `multiple`. Selected items keep their labels after they drop out of the results, so the chips
+stay correct as the user searches again.
+
+<Example id="async-multiple" />
 
 ### Textarea Mention
 

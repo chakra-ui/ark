@@ -8,6 +8,7 @@ import DynamicExample from './examples/dynamic.vue'
 import GroupingExample from './examples/grouping.vue'
 import LinksExample from './examples/links.vue'
 import MultipleExample from './examples/multiple.vue'
+import MultipleChipsExample from './examples/multiple-chips.vue'
 import ContextExample from './examples/context.vue'
 import RehydrateValueExample from './examples/rehydrate-value.vue'
 import RootProviderExample from './examples/root-provider.vue'
@@ -18,6 +19,7 @@ import HighlightMatchingTextExample from './examples/highlight-matching-text.vue
 import AutoHighlightExample from './examples/auto-highlight.vue'
 import LimitResultsExample from './examples/limit-results.vue'
 import VirtualizedExample from './examples/virtualized.vue'
+import AsyncMultipleExample from './examples/async-multiple.vue'
 import AsyncSearchExample from './examples/async-search.vue'
 
 const meta: Meta = {
@@ -110,6 +112,13 @@ export const Multiple = {
   }),
 }
 
+export const MultipleChips = {
+  render: () => ({
+    components: { Component: MultipleChipsExample },
+    template: '<Component />',
+  }),
+}
+
 export const HighlightMatchingText = {
   render: () => ({
     components: { Component: HighlightMatchingTextExample },
@@ -141,6 +150,13 @@ export const LimitResults = {
 export const Virtualized = {
   render: () => ({
     components: { Component: VirtualizedExample },
+    template: '<Component />',
+  }),
+}
+
+export const AsyncMultiple = {
+  render: () => ({
+    components: { Component: AsyncMultipleExample },
     template: '<Component />',
   }),
 }

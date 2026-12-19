@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import user from '@testing-library/user-event'
 import { ComboboxModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
-import { ComboboxWithField, ComponentUnderTest } from './basic.tsx'
+import { ChipsUnderTest, ComboboxWithField, ComponentUnderTest } from './basic.tsx'
 
 describe('Combobox', () => {
   it('should have no a11y violations', async () => {
@@ -161,5 +161,31 @@ describe('Combobox / Field', () => {
     render(<ComboboxWithField />)
     await screen.findByRole('combobox', { name: /label/i })
     expect(screen.getByText('Error Info')).not.toBeVisible()
+  })
+
+  it('should remove a chip with its remove trigger', async () => {
+    render(<ChipsUnderTest />)
+    expect(screen.getByRole('toolbar', { name: 'Frameworks' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Remove React' }))
+
+    await waitFor(() =>
+      expect(screen.queryByText('React', { selector: '[data-combobox-chip]' })).not.toBeInTheDocument(),
+    )
+    expect(screen.getByText('Solid', { selector: '[data-combobox-chip]' })).toBeInTheDocument()
+  })
+
+  it('should focus then remove the last chip with Backspace', async () => {
+    render(<ChipsUnderTest />)
+    const input = screen.getByRole('combobox', { name: 'Frameworks' })
+
+    await user.click(input)
+    await user.keyboard('{Backspace}')
+    await waitFor(() => expect(screen.getByText('Solid', { selector: '[data-combobox-chip]' })).toHaveFocus())
+
+    await user.keyboard('{Backspace}')
+    await waitFor(() =>
+      expect(screen.queryByText('Solid', { selector: '[data-combobox-chip]' })).not.toBeInTheDocument(),
+    )
   })
 })

@@ -16,6 +16,22 @@ export {
   type UseListCollectionProps,
 } from '../collection/index.ts'
 export {
+  ComboboxChip,
+  type ComboboxChipBaseProps,
+  type ComboboxChipProps,
+  type ComboboxChipState,
+} from './combobox-chip.tsx'
+export {
+  ComboboxChipGroup,
+  type ComboboxChipGroupBaseProps,
+  type ComboboxChipGroupProps,
+} from './combobox-chip-group.tsx'
+export {
+  ComboboxChipRemoveTrigger,
+  type ComboboxChipRemoveTriggerBaseProps,
+  type ComboboxChipRemoveTriggerProps,
+} from './combobox-chip-remove-trigger.tsx'
+export {
   ComboboxClearTrigger,
   type ComboboxClearTriggerBaseProps,
   type ComboboxClearTriggerProps,

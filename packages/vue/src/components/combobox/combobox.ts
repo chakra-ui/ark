@@ -9,6 +9,22 @@ export type {
   ValueChangeDetails,
 } from '@zag-js/combobox'
 export {
+  default as Chip,
+  type ComboboxChipProps as ChipProps,
+  type ComboboxChipBaseProps as ChipBaseProps,
+  type ComboboxChipState as ChipState,
+} from './combobox-chip.vue'
+export {
+  default as ChipGroup,
+  type ComboboxChipGroupProps as ChipGroupProps,
+  type ComboboxChipGroupBaseProps as ChipGroupBaseProps,
+} from './combobox-chip-group.vue'
+export {
+  default as ChipRemoveTrigger,
+  type ComboboxChipRemoveTriggerProps as ChipRemoveTriggerProps,
+  type ComboboxChipRemoveTriggerBaseProps as ChipRemoveTriggerBaseProps,
+} from './combobox-chip-remove-trigger.vue'
+export {
   default as ClearTrigger,
   type ComboboxClearTriggerProps as ClearTriggerProps,
   type ComboboxClearTriggerBaseProps as ClearTriggerBaseProps,

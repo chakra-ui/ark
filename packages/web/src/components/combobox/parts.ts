@@ -1,9 +1,9 @@
 import type * as combobox from '@zag-js/combobox'
 
 import { positionOf } from '../../utils/collection.js'
-import { definePart, wrapped, wrappedButton } from '../../utils/define.js'
+import { definePart, rootOf, wrapped, wrappedButton } from '../../utils/define.js'
 import { definePresencePart } from '../../utils/presence.js'
-import { hasGroup, isFilteredOut, itemOf, root } from './shared.js'
+import { collection, hasGroup, isFilteredOut, itemOf, root } from './shared.js'
 import { describedBy } from '../../utils/field.js'
 
 const itemStateOf = (api: combobox.Api, el: HTMLElement) => {
@@ -170,4 +170,43 @@ export const ComboboxItemIndicator = definePart<combobox.Api, combobox.ItemState
     return item ? api.getItemIndicatorProps({ item }) : {}
   },
   state: (api, el) => itemStateOf(api, el),
+})
+
+const chipItemOf = (api: combobox.Api, el: HTMLElement): combobox.CollectionItem | undefined => {
+  const value = el.closest<HTMLElement>('ark-combobox-chip')?.getAttribute('value')
+  if (value == null) return undefined
+  const selected = api.selectedItems.find((item) => api.collection.getItemValue(item) === value)
+  if (selected) return selected
+  const rootEl = rootOf<HTMLElement>(el, root)
+  return (rootEl && collection.get(rootEl)?.find(value)) ?? undefined
+}
+
+export const ComboboxChipGroup = definePart<combobox.Api>({
+  tag: 'ark-combobox-chip-group',
+  root,
+  props: (api) => api.getChipGroupProps(),
+})
+
+export const ComboboxChip = definePart<combobox.Api, combobox.ChipState | undefined>({
+  tag: 'ark-combobox-chip',
+  root,
+  attributes: ['value'],
+  props: (api, el) => {
+    const item = chipItemOf(api, el)
+    return item ? api.getChipProps({ item }) : {}
+  },
+  state: (api, el) => {
+    const item = chipItemOf(api, el)
+    return item ? api.getChipState({ item }) : undefined
+  },
+})
+
+export const ComboboxChipRemoveTrigger = definePart<combobox.Api>({
+  tag: 'ark-combobox-chip-remove-trigger',
+  root,
+  target: wrappedButton,
+  props: (api, el) => {
+    const item = chipItemOf(api, el)
+    return item ? api.getChipRemoveTriggerProps({ item }) : {}
+  },
 })

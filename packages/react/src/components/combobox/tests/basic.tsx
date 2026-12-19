@@ -81,3 +81,39 @@ export const ComboboxWithField = (props: Field.RootProps) => {
     </Field.Root>
   )
 }
+
+export const ChipsUnderTest = () => {
+  const collection = createListCollection({ items: ['React', 'Solid', 'Vue'] })
+
+  return (
+    <Combobox.Root collection={collection} multiple defaultValue={['React', 'Solid']}>
+      <Combobox.Label>Frameworks</Combobox.Label>
+      <Combobox.Control>
+        <Combobox.ChipGroup>
+          <Combobox.Context>
+            {(combobox) =>
+              (combobox.selectedItems as string[]).map((item) => (
+                <Combobox.Chip key={item} item={item}>
+                  {item}
+                  <Combobox.ChipRemoveTrigger>x</Combobox.ChipRemoveTrigger>
+                </Combobox.Chip>
+              ))
+            }
+          </Combobox.Context>
+        </Combobox.ChipGroup>
+        <Combobox.Input />
+      </Combobox.Control>
+      <Combobox.Positioner>
+        <Combobox.Content>
+          <Combobox.List>
+            {collection.items.map((item) => (
+              <Combobox.Item key={item} item={item}>
+                <Combobox.ItemText>{item}</Combobox.ItemText>
+              </Combobox.Item>
+            ))}
+          </Combobox.List>
+        </Combobox.Content>
+      </Combobox.Positioner>
+    </Combobox.Root>
+  )
+}

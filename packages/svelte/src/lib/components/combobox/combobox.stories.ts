@@ -16,7 +16,9 @@ import HighlightMatchingTextExample from './examples/highlight-matching-text.sve
 import AutoHighlightExample from './examples/auto-highlight.svelte'
 import LimitResultsExample from './examples/limit-results.svelte'
 import VirtualizedExample from './examples/virtualized.svelte'
+import AsyncMultipleExample from './examples/async-multiple.svelte'
 import AsyncSearchExample from './examples/async-search.svelte'
+import MultipleChipsExample from './examples/multiple-chips.svelte'
 import SelectWithSearchExample from './examples/select-with-search.svelte'
 
 const meta: Meta = {
@@ -91,6 +93,12 @@ export const Multiple = {
   }),
 }
 
+export const MultipleChips = {
+  render: () => ({
+    Component: MultipleChipsExample,
+  }),
+}
+
 export const HighlightMatchingText = {
   render: () => ({
     Component: HighlightMatchingTextExample,
@@ -118,6 +126,12 @@ export const LimitResults = {
 export const Virtualized = {
   render: () => ({
     Component: VirtualizedExample,
+  }),
+}
+
+export const AsyncMultiple = {
+  render: () => ({
+    Component: AsyncMultipleExample,
   }),
 }
 

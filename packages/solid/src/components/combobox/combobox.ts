@@ -10,6 +10,22 @@ export type {
 } from '@zag-js/combobox'
 export type { CollectionItem } from '../collection/index.tsx'
 export {
+  ComboboxChip as Chip,
+  type ComboboxChipBaseProps as ChipBaseProps,
+  type ComboboxChipProps as ChipProps,
+  type ComboboxChipState as ChipState,
+} from './combobox-chip.tsx'
+export {
+  ComboboxChipGroup as ChipGroup,
+  type ComboboxChipGroupBaseProps as ChipGroupBaseProps,
+  type ComboboxChipGroupProps as ChipGroupProps,
+} from './combobox-chip-group.tsx'
+export {
+  ComboboxChipRemoveTrigger as ChipRemoveTrigger,
+  type ComboboxChipRemoveTriggerBaseProps as ChipRemoveTriggerBaseProps,
+  type ComboboxChipRemoveTriggerProps as ChipRemoveTriggerProps,
+} from './combobox-chip-remove-trigger.tsx'
+export {
   ComboboxClearTrigger as ClearTrigger,
   type ComboboxClearTriggerBaseProps as ClearTriggerBaseProps,
   type ComboboxClearTriggerProps as ClearTriggerProps,

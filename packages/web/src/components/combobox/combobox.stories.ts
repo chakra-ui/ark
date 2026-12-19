@@ -1,5 +1,6 @@
 import { renderExample } from '../../../.storybook/render-example.js'
 import type { Meta, StoryObj } from '@storybook/html-vite'
+import { mount as AsyncMultipleExample } from './examples/async-multiple.js'
 import { mount as AsyncSearchExample } from './examples/async-search.js'
 import { mount as AutoHighlightExample } from './examples/auto-highlight.js'
 import { mount as BasicExample } from './examples/basic.js'
@@ -12,6 +13,7 @@ import { mount as HighlightMatchingTextExample } from './examples/highlight-matc
 import { mount as LimitResultsExample } from './examples/limit-results.js'
 import { mount as LinksExample } from './examples/links.js'
 import { mount as MultipleExample } from './examples/multiple.js'
+import { mount as MultipleChipsExample } from './examples/multiple-chips.js'
 import { mount as RehydrateValueExample } from './examples/rehydrate-value.js'
 import { mount as SelectWithSearchExample } from './examples/select-with-search.js'
 import { mount as TextareaMentionExample } from './examples/textarea-mention.js'
@@ -46,9 +48,13 @@ export const Links: StoryObj = { name: 'Links', render: renderExample(LinksExamp
 
 export const Multiple: StoryObj = { name: 'Multiple', render: renderExample(MultipleExample) }
 
+export const MultipleChips: StoryObj = { name: 'Multiple Chips', render: renderExample(MultipleChipsExample) }
+
 export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }
 
 export const AsyncSearch: StoryObj = { name: 'Async Search', render: renderExample(AsyncSearchExample) }
+
+export const AsyncMultiple: StoryObj = { name: 'Async Multiple', render: renderExample(AsyncMultipleExample) }
 
 export const Virtualized: StoryObj = { name: 'Virtualized', render: renderExample(VirtualizedExample) }
 

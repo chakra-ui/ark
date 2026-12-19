@@ -16,6 +16,22 @@ export {
   type UseListCollectionProps,
 } from '../collection/index.ts'
 export {
+  default as ComboboxChip,
+  type ComboboxChipBaseProps,
+  type ComboboxChipProps,
+  type ComboboxChipState,
+} from './combobox-chip.svelte'
+export {
+  default as ComboboxChipGroup,
+  type ComboboxChipGroupBaseProps,
+  type ComboboxChipGroupProps,
+} from './combobox-chip-group.svelte'
+export {
+  default as ComboboxChipRemoveTrigger,
+  type ComboboxChipRemoveTriggerBaseProps,
+  type ComboboxChipRemoveTriggerProps,
+} from './combobox-chip-remove-trigger.svelte'
+export {
   default as ComboboxClearTrigger,
   type ComboboxClearTriggerProps,
   type ComboboxClearTriggerBaseProps,
