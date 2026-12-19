@@ -34,6 +34,13 @@ Use `open` and `onOpenChange` to control the open state.
 
 <Example id="controlled" />
 
+### With Form
+
+Put a `form` inside `Dialog.Content` and close the dialog from its submit handler once the values are valid. If they
+aren't, mark the field invalid and leave the dialog open.
+
+<Example id="with-form" />
+
 ### Root Provider
 
 Use `RootProvider` with the `useDialog` hook to access the state and methods from outside the component.
@@ -48,6 +55,14 @@ Use `role="alertdialog"` for critical confirmations or destructive actions. Unli
 - **Explicit dismissal**: an outside click doesn't close it; only a button or <kbd>Escape</kbd> does
 
 <Example id="alert-dialog" />
+
+### Async Action
+
+When a confirm button starts a request, keep the dialog open until it finishes. Set `dismissable` to `false` (or ignore
+close requests in `onOpenChange`) while the request is pending, disable the buttons, and show any error inside the
+dialog so the user can retry.
+
+<Example id="async-action" />
 
 ### Lazy Mount
 

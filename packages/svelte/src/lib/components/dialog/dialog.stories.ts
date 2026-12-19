@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/svelte'
 
 import AlertDialogExample from './examples/alert-dialog.svelte'
+import AsyncActionExample from './examples/async-action.svelte'
 import BasicExample from './examples/basic.svelte'
 import ConfirmationExample from './examples/confirmation.svelte'
 import ContextExample from './examples/context.svelte'
@@ -15,6 +16,7 @@ import NonModalExample from './examples/non-modal.svelte'
 import OpenFromMenuExample from './examples/open-from-menu.svelte'
 import OutsideScrollExample from './examples/outside-scroll.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
+import WithFormExample from './examples/with-form.svelte'
 import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.svelte'
 
 const meta: Meta = {
@@ -26,6 +28,12 @@ export default meta
 export const AlertDialog = {
   render: () => ({
     Component: AlertDialogExample,
+  }),
+}
+
+export const AsyncAction = {
+  render: () => ({
+    Component: AsyncActionExample,
   }),
 }
 
@@ -110,6 +118,12 @@ export const OutsideScroll = {
 export const RootProvider = {
   render: () => ({
     Component: RootProviderExample,
+  }),
+}
+
+export const WithForm = {
+  render: () => ({
+    Component: WithFormExample,
   }),
 }
 

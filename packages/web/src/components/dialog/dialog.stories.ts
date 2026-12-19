@@ -1,6 +1,7 @@
 import { renderExample } from '../../../.storybook/render-example.js'
 import type { Meta, StoryObj } from '@storybook/html-vite'
 import { mount as AlertDialogExample } from './examples/alert-dialog.js'
+import { mount as AsyncActionExample } from './examples/async-action.js'
 import { mount as BasicExample } from './examples/basic.js'
 import { mount as ConfirmationExample } from './examples/confirmation.js'
 import { mount as ControlledExample } from './examples/controlled.js'
@@ -16,11 +17,14 @@ import { mount as OutsideScrollExample } from './examples/outside-scroll.js'
 import { mount as PortalExample } from './examples/portal.js'
 import { mount as RapidStateChangeExample } from './examples/rapid-state-change.js'
 import { mount as ControlledMultipleTriggersExample } from './examples/controlled-multiple-triggers.js'
+import { mount as WithFormExample } from './examples/with-form.js'
 
 const meta: Meta = { title: 'Components / Dialog' }
 export default meta
 
 export const AlertDialog: StoryObj = { name: 'Alert Dialog', render: renderExample(AlertDialogExample) }
+
+export const AsyncAction: StoryObj = { name: 'Async Action', render: renderExample(AsyncActionExample) }
 
 export const Basic: StoryObj = { name: 'Basic', render: renderExample(BasicExample) }
 
@@ -54,3 +58,5 @@ export const ControlledMultipleTriggers: StoryObj = {
   name: 'Controlled Multiple Triggers',
   render: renderExample(ControlledMultipleTriggersExample),
 }
+
+export const WithForm: StoryObj = { name: 'With Form', render: renderExample(WithFormExample) }

@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/vue3-vite'
 
 import AlertDialogExample from './examples/alert-dialog.vue'
+import AsyncActionExample from './examples/async-action.vue'
 import BasicExample from './examples/basic.vue'
 import ConfirmationExample from './examples/confirmation.vue'
 import ContextExample from './examples/context.vue'
@@ -15,6 +16,7 @@ import NonModalExample from './examples/non-modal.vue'
 import OpenFromMenuExample from './examples/open-from-menu.vue'
 import OutsideScrollExample from './examples/outside-scroll.vue'
 import RootProviderExample from './examples/root-provider.vue'
+import WithFormExample from './examples/with-form.vue'
 import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.vue'
 
 const meta: Meta = {
@@ -26,6 +28,13 @@ export default meta
 export const AlertDialog = {
   render: () => ({
     components: { Component: AlertDialogExample },
+    template: '<Component />',
+  }),
+}
+
+export const AsyncAction = {
+  render: () => ({
+    components: { Component: AsyncActionExample },
     template: '<Component />',
   }),
 }
@@ -124,6 +133,13 @@ export const OutsideScroll = {
 export const RootProvider = {
   render: () => ({
     components: { Component: RootProviderExample },
+    template: '<Component />',
+  }),
+}
+
+export const WithForm = {
+  render: () => ({
+    components: { Component: WithFormExample },
     template: '<Component />',
   }),
 }

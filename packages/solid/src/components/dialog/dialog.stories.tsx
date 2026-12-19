@@ -7,6 +7,7 @@ const meta: Meta = {
 export default meta
 
 export { AlertDialog } from './examples/alert-dialog.tsx'
+export { AsyncAction } from './examples/async-action.tsx'
 export { Basic } from './examples/basic.tsx'
 export { Confirmation } from './examples/confirmation.tsx'
 export { Context } from './examples/context.tsx'
@@ -21,4 +22,5 @@ export { NonModal } from './examples/non-modal.tsx'
 export { OpenFromMenu } from './examples/open-from-menu.tsx'
 export { OutsideScroll } from './examples/outside-scroll.tsx'
 export { RootProvider } from './examples/root-provider.tsx'
+export { WithForm } from './examples/with-form.tsx'
 export { ControlledMultipleTriggers } from './examples/controlled-multiple-triggers.tsx'
