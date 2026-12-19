@@ -38,13 +38,14 @@
   </label>
   <Dialog.Root
     role="alertdialog"
-    {open}
-    dismissable={!pending}
-    onOpenChange={(details) => {
-      if (pending) return
-      open = details.open
-      error = null
-    }}
+    bind:open={
+      () => open,
+      (value) => {
+        if (pending) return
+        open = value
+        error = null
+      }
+    }
   >
     <Dialog.Trigger class={button.Root} disabled={revoked}>Revoke API key</Dialog.Trigger>
     <Portal>

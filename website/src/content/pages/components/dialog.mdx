@@ -58,11 +58,17 @@ Use `role="alertdialog"` for critical confirmations or destructive actions. Unli
 
 ### Async Action
 
-When a confirm button starts a request, keep the dialog open until it finishes. Set `dismissable` to `false` (or ignore
-close requests in `onOpenChange`) while the request is pending, disable the buttons, and show any error inside the
-dialog so the user can retry.
+When a confirm button starts a request, keep the dialog open until it finishes. Reject close requests while the request
+is pending, disable the buttons, and show any error inside the dialog so the user can retry.
 
 <Example id="async-action" />
+
+<FrameworkOnly framework="svelte">
+
+> **Svelte**: `open={open}` lets the dialog's own update win, so a check in `onOpenChange` can't keep it open. Use a
+> [function binding](/docs/guides/component-state) so your setter can reject the close.
+
+</FrameworkOnly>
 
 ### Lazy Mount
 
@@ -161,7 +167,7 @@ To close on <kbd>Escape</kbd> but not on an outside click or focus, pass `isDism
 ```tsx
 import { Dialog, isDismissedFromInside } from '@ark-ui/react/dialog'
 
-<Dialog.Root dismissable={isDismissedFromInside}>{/* ... */}</Dialog.Root>
+;<Dialog.Root dismissable={isDismissedFromInside}>{/* ... */}</Dialog.Root>
 ```
 
 ### Conditional Rendering
