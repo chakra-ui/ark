@@ -114,7 +114,7 @@ test('color picker fills the format select and switches format', async () => {
   const picker = document.querySelector('ark-color-picker')!
   await picker.ready
   const select = document.querySelector('select')!
-  expect([...select.options].map((option) => option.value)).toEqual(['rgba', 'hsla', 'hsba'])
+  expect([...select.options].map((option) => option.value)).toEqual(['rgba', 'hsla', 'hsba', 'oklab', 'oklch'])
   await user.selectOptions(select, 'hsla')
   await waitFor(() => expect(picker.format).toBe('hsla'))
 })

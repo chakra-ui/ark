@@ -14,6 +14,7 @@ import SwatchesExample from './examples/swatches.vue'
 import ValueSwatchExample from './examples/value-swatch.vue'
 import WithFieldExample from './examples/with-field.vue'
 import FormUsageExample from './examples/form-usage.vue'
+import OklchExample from './examples/oklch.vue'
 
 const meta: Meta = {
   title: 'Components / ColorPicker',
@@ -115,6 +116,13 @@ export const WithField = {
 export const FormUsage = {
   render: () => ({
     components: { Component: FormUsageExample },
+    template: '<Component />',
+  }),
+}
+
+export const Oklch = {
+  render: () => ({
+    components: { Component: OklchExample },
     template: '<Component />',
   }),
 }

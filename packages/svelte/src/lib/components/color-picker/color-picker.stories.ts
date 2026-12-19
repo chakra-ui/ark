@@ -13,6 +13,7 @@ import SwatchesExample from './examples/swatches.svelte'
 import ValueSwatchExample from './examples/value-swatch.svelte'
 import WithFieldExample from './examples/with-field.svelte'
 import FormUsageExample from './examples/form-usage.svelte'
+import OklchExample from './examples/oklch.svelte'
 
 const meta: Meta = {
   title: 'Components/ColorPicker',
@@ -101,5 +102,11 @@ export const WithField = {
 export const FormUsage = {
   render: () => ({
     Component: FormUsageExample,
+  }),
+}
+
+export const Oklch = {
+  render: () => ({
+    Component: OklchExample,
   }),
 }

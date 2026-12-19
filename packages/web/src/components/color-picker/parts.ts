@@ -215,7 +215,7 @@ export const ColorPickerFormatSelect = definePart<Api>({
   render: (api, el) => {
     const select = el.querySelector<HTMLSelectElement>(':scope > select')
     if (!select || select.options.length > 0) return
-    for (const format of ['rgba', 'hsla', 'hsba']) {
+    for (const format of ['rgba', 'hsla', 'hsba', 'oklab', 'oklch']) {
       const option = document.createElement('option')
       option.value = format
       option.textContent = format

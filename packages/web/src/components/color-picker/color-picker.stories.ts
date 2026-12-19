@@ -13,6 +13,7 @@ import { mount as SwatchOnlyExample } from './examples/swatch-only.js'
 import { mount as SwatchesExample } from './examples/swatches.js'
 import { mount as ValueSwatchExample } from './examples/value-swatch.js'
 import { mount as WithFieldExample } from './examples/with-field.js'
+import { mount as OklchExample } from './examples/oklch.js'
 
 const meta: Meta = { title: 'Components / Color Picker' }
 export default meta
@@ -42,3 +43,5 @@ export const Swatches: StoryObj = { name: 'Swatches', render: renderExample(Swat
 export const ValueSwatch: StoryObj = { name: 'Value Swatch', render: renderExample(ValueSwatchExample) }
 
 export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }
+
+export const Oklch: StoryObj = { name: 'Oklch', render: renderExample(OklchExample) }

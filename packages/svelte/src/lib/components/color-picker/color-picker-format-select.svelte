@@ -12,12 +12,18 @@
 
   let { ref = $bindable(null), ...props }: ColorPickerFormatSelectProps = $props()
 
+  const formats = ['rgba', 'hsla', 'hsba', 'oklab', 'oklch']
+
   const colorPicker = useColorPickerContext()
   const mergedProps = $derived(mergeProps(colorPicker().getFormatSelectProps(), props))
 </script>
 
 <Ark as="select" bind:ref {...mergedProps} value={colorPicker().format}>
-  {#each ['rgba', 'hsla', 'hsba'] as format}
-    <option value={format}>{format}</option>
-  {/each}
+  {#if props.children}
+    {@render props.children()}
+  {:else}
+    {#each formats as format}
+      <option value={format}>{format}</option>
+    {/each}
+  {/if}
 </Ark>

@@ -20,13 +20,17 @@ import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 defineProps<ColorPickerFormatSelectProps>()
 const colorPicker = useColorPickerContext()
 
+const formats = ['rgba', 'hsla', 'hsba', 'oklab', 'oklch']
+
 useForwardExpose()
 </script>
 
 <template>
   <ark.select v-bind="colorPicker.getFormatSelectProps()">
-    <ark.option v-for="format in ['rgba', 'hsla', 'hsba']" :key="format" :value="format">
-      {{ format }}
-    </ark.option>
+    <slot>
+      <ark.option v-for="format in formats" :key="format" :value="format">
+        {{ format }}
+      </ark.option>
+    </slot>
   </ark.select>
 </template>
