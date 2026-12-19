@@ -616,6 +616,13 @@ interface TeleportProps {
 
 ## Testing Guidelines
 
+### Part Selectors
+
+Ark renders parts with one combined attribute, `data-{scope}-{part}`, not Zag's separate `data-scope` and `data-part`.
+Query `[data-scroll-area-viewport]`, `[data-slider-thumb]` or `[data-tooltip-content]`;
+`[data-scope=scroll-area][data-part=viewport]` matches nothing. This holds for vitest, Playwright and browser scripts
+alike. When unsure, render the part and read its attributes before writing the selector.
+
 ### Accessibility Testing
 
 **vitest-axe Integration:**
