@@ -38,3 +38,9 @@ export {
   type TooltipTriggerBaseProps as TriggerBaseProps,
   type TooltipTriggerState as TriggerState,
 } from './tooltip-trigger.vue'
+export {
+  default as Viewport,
+  type TooltipViewportBaseProps as ViewportBaseProps,
+  type TooltipViewportProps as ViewportProps,
+  type TooltipViewportState as ViewportState,
+} from './tooltip-viewport.vue'

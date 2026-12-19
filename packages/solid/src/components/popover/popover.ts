@@ -70,3 +70,9 @@ export {
   type PopoverTriggerProps as TriggerProps,
   type PopoverTriggerState as TriggerState,
 } from './popover-trigger.tsx'
+export {
+  PopoverViewport as Viewport,
+  type PopoverViewportBaseProps as ViewportBaseProps,
+  type PopoverViewportProps as ViewportProps,
+  type PopoverViewportState as ViewportState,
+} from './popover-viewport.tsx'

@@ -18,6 +18,8 @@ import { mount as TextSelectionExample } from './examples/text-selection.js'
 import { mount as WithDialogExample } from './examples/with-dialog.js'
 import { mount as RenderExample } from './examples/render.js'
 import { mount as AsChildExample } from './examples/as-child.js'
+import { mount as AnimatedTriggersExample } from './examples/animated-triggers.js'
+import { mount as ControlledMultipleTriggersExample } from './examples/controlled-multiple-triggers.js'
 
 const meta: Meta = { title: 'Components / Popover' }
 export default meta
@@ -60,3 +62,10 @@ export const TextSelection: StoryObj = { name: 'Text Selection', render: renderE
 export const Render: StoryObj = { name: 'Render', render: renderExample(RenderExample) }
 
 export const AsChild: StoryObj = { name: 'As Child', render: renderExample(AsChildExample) }
+
+export const AnimatedTriggers: StoryObj = { name: 'Animated Triggers', render: renderExample(AnimatedTriggersExample) }
+
+export const ControlledMultipleTriggers: StoryObj = {
+  name: 'Controlled Multiple Triggers',
+  render: renderExample(ControlledMultipleTriggersExample),
+}

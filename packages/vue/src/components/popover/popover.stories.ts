@@ -16,6 +16,8 @@ import RootProviderExample from './examples/root-provider.vue'
 import SameWidthExample from './examples/same-width.vue'
 import TextSelectionExample from './examples/text-selection.vue'
 import WithDialogExample from './examples/with-dialog.vue'
+import AnimatedTriggersExample from './examples/animated-triggers.vue'
+import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.vue'
 
 const meta: Meta = {
   title: 'Components / Popover',
@@ -131,6 +133,20 @@ export const WithDialog = {
 export const TextSelection = {
   render: () => ({
     components: { Component: TextSelectionExample },
+    template: '<Component />',
+  }),
+}
+
+export const AnimatedTriggers = {
+  render: () => ({
+    components: { Component: AnimatedTriggersExample },
+    template: '<Component />',
+  }),
+}
+
+export const ControlledMultipleTriggers = {
+  render: () => ({
+    components: { Component: ControlledMultipleTriggersExample },
     template: '<Component />',
   }),
 }

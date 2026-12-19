@@ -20,6 +20,9 @@ import NestedExample from './examples/nested.vue'
 import RadioItemsExample from './examples/radio-items.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import SelectEventExample from './examples/select-event.vue'
+import AnimatedTriggersExample from './examples/animated-triggers.vue'
+import ContextMultipleTriggersExample from './examples/context-multiple-triggers.vue'
+import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.vue'
 
 const meta: Meta = {
   title: 'Components / Menu',
@@ -163,6 +166,27 @@ export const SelectEvent = {
 export const AsyncFiltering = {
   render: () => ({
     components: { Component: AsyncFilteringExample },
+    template: '<Component />',
+  }),
+}
+
+export const AnimatedTriggers = {
+  render: () => ({
+    components: { Component: AnimatedTriggersExample },
+    template: '<Component />',
+  }),
+}
+
+export const ContextMultipleTriggers = {
+  render: () => ({
+    components: { Component: ContextMultipleTriggersExample },
+    template: '<Component />',
+  }),
+}
+
+export const ControlledMultipleTriggers = {
+  render: () => ({
+    components: { Component: ControlledMultipleTriggersExample },
     template: '<Component />',
   }),
 }

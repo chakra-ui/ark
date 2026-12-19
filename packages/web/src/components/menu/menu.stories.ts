@@ -18,6 +18,9 @@ import { mount as MultipleTriggersExample } from './examples/multiple-triggers.j
 import { mount as NestedExample } from './examples/nested.js'
 import { mount as RadioItemsExample } from './examples/radio-items.js'
 import { mount as SelectEventExample } from './examples/select-event.js'
+import { mount as AnimatedTriggersExample } from './examples/animated-triggers.js'
+import { mount as ControlledMultipleTriggersExample } from './examples/controlled-multiple-triggers.js'
+import { mount as ContextMultipleTriggersExample } from './examples/context-multiple-triggers.js'
 
 const meta: Meta = { title: 'Components / Menu' }
 export default meta
@@ -57,3 +60,15 @@ export const RadioItems: StoryObj = { name: 'Radio Items', render: renderExample
 export const SelectEvent: StoryObj = { name: 'Select Event', render: renderExample(SelectEventExample) }
 
 export const AsyncFiltering: StoryObj = { name: 'Async Filtering', render: renderExample(AsyncFilteringExample) }
+
+export const AnimatedTriggers: StoryObj = { name: 'Animated Triggers', render: renderExample(AnimatedTriggersExample) }
+
+export const ControlledMultipleTriggers: StoryObj = {
+  name: 'Controlled Multiple Triggers',
+  render: renderExample(ControlledMultipleTriggersExample),
+}
+
+export const ContextMultipleTriggers: StoryObj = {
+  name: 'Context Multiple Triggers',
+  render: renderExample(ContextMultipleTriggersExample),
+}

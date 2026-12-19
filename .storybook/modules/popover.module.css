@@ -157,3 +157,97 @@
     transform: scale(0.96);
   }
 }
+
+.AnimatedPositioner {
+  --easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 350ms;
+  z-index: calc(var(--demo-popover-z-index) + var(--layer-index, 0));
+
+  &[data-transitioning] {
+    transition: transform var(--duration) var(--easing);
+  }
+}
+
+.Viewport {
+  position: relative;
+  overflow: clip;
+  background: var(--demo-bg-popover);
+  border: 1px solid var(--demo-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform-origin: var(--transform-origin);
+
+  &[data-state='open'] {
+    animation: scale-fade-in 0.15s ease-out;
+  }
+
+  &[data-state='closed'] {
+    animation: scale-fade-out 0.1s ease-in;
+  }
+
+  &[data-instant] {
+    animation-duration: 0ms;
+  }
+
+  &[data-transitioning] {
+    transition:
+      width var(--duration) var(--easing),
+      height var(--duration) var(--easing);
+  }
+}
+
+.ViewportContent {
+  --slide: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  padding: 20px;
+  outline: none;
+
+  &[data-activation-direction~='left'] {
+    --slide: -50%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --slide: 0%;
+  }
+
+  [data-transitioning] > &[data-state='open'] {
+    animation:
+      slide-in var(--duration) var(--easing),
+      fade-in calc(var(--duration) / 2) var(--easing);
+  }
+
+  [data-transitioning] > &[data-state='closed'] {
+    animation:
+      slide-out var(--duration) var(--easing) forwards,
+      fade-out calc(var(--duration) / 2) var(--easing) forwards;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(var(--slide));
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateX(calc(var(--slide) * -1));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}

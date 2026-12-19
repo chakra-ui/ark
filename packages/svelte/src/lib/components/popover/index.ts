@@ -54,6 +54,12 @@ export {
   type PopoverTriggerProps,
   type PopoverTriggerState,
 } from './popover-trigger.svelte'
+export {
+  default as PopoverViewport,
+  type PopoverViewportBaseProps,
+  type PopoverViewportProps,
+  type PopoverViewportState,
+} from './popover-viewport.svelte'
 export { popoverAnatomy } from './popover.anatomy.ts'
 export { usePopoverContext } from './use-popover-context.ts'
 export type { UsePopoverContext } from './use-popover-context.ts'

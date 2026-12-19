@@ -45,3 +45,9 @@ export {
   type HoverCardTriggerBaseProps as TriggerBaseProps,
   type HoverCardTriggerState as TriggerState,
 } from './hover-card-trigger.vue'
+export {
+  default as Viewport,
+  type HoverCardViewportBaseProps as ViewportBaseProps,
+  type HoverCardViewportProps as ViewportProps,
+  type HoverCardViewportState as ViewportState,
+} from './hover-card-viewport.vue'

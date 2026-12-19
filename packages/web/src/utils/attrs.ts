@@ -27,3 +27,10 @@ export function positioning(el: Element) {
 }
 
 export const positioningAttributes = ['placement', 'gutter', 'same-width']
+
+export const triggerValueAttributes = ['trigger-value', 'default-trigger-value']
+
+export const triggerValueProps = (el: Element) => ({
+  triggerValue: el.hasAttribute('trigger-value') ? str(el, 'trigger-value') || null : undefined,
+  defaultTriggerValue: str(el, 'default-trigger-value'),
+})

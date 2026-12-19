@@ -1,5 +1,5 @@
 import * as tooltip from '@zag-js/tooltip'
-import { controlled, num, positioningAttributes } from '../../utils/attrs.js'
+import { controlled, num, positioningAttributes, triggerValueAttributes, triggerValueProps } from '../../utils/attrs.js'
 import { definePresenceRoot } from '../../utils/presence.js'
 import { positioningOf, root } from './shared.js'
 
@@ -12,6 +12,7 @@ definePresenceRoot<tooltip.Api>({
   present: (api) => api.open,
   attributes: [
     'open',
+    ...triggerValueAttributes,
     'default-open',
     'open-delay',
     'close-delay',
@@ -30,6 +31,7 @@ definePresenceRoot<tooltip.Api>({
   },
   props: (el) => ({
     open: controlled(el, 'open'),
+    ...triggerValueProps(el),
     defaultOpen: el.hasAttribute('default-open'),
     openDelay: num(el, 'open-delay'),
     closeDelay: num(el, 'close-delay'),

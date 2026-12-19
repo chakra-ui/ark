@@ -1,12 +1,10 @@
 <script lang="ts">
-import type { ContentState } from '@zag-js/hover-card'
-import { mergeProps } from '@zag-js/vue'
-import { type HTMLAttributes, computed } from 'vue'
+import type { ContentProps, ContentState } from '@zag-js/hover-card'
+import type { HTMLAttributes } from 'vue'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
-import { usePresenceContext } from '../presence/index.ts'
 
 export interface HoverCardContentState extends ContentState {}
-export interface HoverCardContentBaseProps extends PolymorphicProps {}
+export interface HoverCardContentBaseProps extends ContentProps, PolymorphicProps {}
 export interface HoverCardContentProps
   extends
     HoverCardContentBaseProps,
@@ -17,24 +15,47 @@ export interface HoverCardContentProps
 </script>
 
 <script setup lang="ts">
-import { ark } from '../factory.ts'
-import { useHoverCardContext } from './use-hover-card-context.ts'
+import { mergeProps } from '@zag-js/vue'
+import { computed } from 'vue'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
+import { useRenderStrategyProps } from '../../utils/use-render-strategy.ts'
+import { ark } from '../factory.ts'
+import { usePresence, usePresenceContext } from '../presence/index.ts'
+import { useHoverCardContext } from './use-hover-card-context.ts'
 
-defineProps<HoverCardContentProps>()
+const props = defineProps<HoverCardContentProps>()
 
 defineSlots<PolymorphicSlots<HoverCardContentState>>()
 
 const hoverCard = useHoverCardContext()
-const presence = usePresenceContext()
+const rootPresence = usePresenceContext()
+const renderStrategyProps = useRenderStrategyProps(computed(() => ({})))
 
-const mergedProps = computed(() => mergeProps(hoverCard.value.getContentProps(), presence.value.presenceProps))
+const contentProps = computed<ContentProps>(() => ({ value: props.value }))
 
+const valuePresence = usePresence(
+  computed(() => ({
+    present: props.value !== undefined && hoverCard.value.getContentState(contentProps.value).open,
+    lazyMount: renderStrategyProps.value.lazyMount,
+    unmountOnExit: renderStrategyProps.value.unmountOnExit,
+  })),
+)
+
+const presence = computed(() => (props.value === undefined ? rootPresence.value : valuePresence.value))
+
+const mergedProps = computed(() =>
+  mergeProps(hoverCard.value.getContentProps(contentProps.value), presence.value.presenceProps),
+)
 useForwardExpose()
 </script>
 
 <template>
-  <ark.div v-if="!presence.unmounted" v-bind="mergedProps" :as-child="asChild" :state="hoverCard.getContentState()">
+  <ark.div
+    v-if="!presence.unmounted"
+    v-bind="mergedProps"
+    :as-child="asChild"
+    :state="hoverCard.getContentState(contentProps)"
+  >
     <template v-if="$slots.render" #render="scope">
       <slot name="render" v-bind="scope" />
     </template>

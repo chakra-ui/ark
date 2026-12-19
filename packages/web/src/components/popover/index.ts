@@ -15,6 +15,7 @@ import type {
   PopoverPositioner,
   PopoverTitle,
   PopoverTrigger,
+  PopoverViewport,
 } from './parts.js'
 
 export type {
@@ -50,6 +51,7 @@ declare global {
     'ark-popover-anchor': InstanceType<typeof PopoverAnchor>
     'ark-popover-indicator': InstanceType<typeof PopoverIndicator>
     'ark-popover-content': InstanceType<typeof PopoverContent>
+    'ark-popover-viewport': InstanceType<typeof PopoverViewport>
     'ark-popover-arrow': InstanceType<typeof PopoverArrow>
     'ark-popover-arrow-tip': InstanceType<typeof PopoverArrowTip>
     'ark-popover-title': InstanceType<typeof PopoverTitle>

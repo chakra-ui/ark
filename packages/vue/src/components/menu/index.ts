@@ -82,6 +82,12 @@ export {
   type MenuTriggerProps,
   type MenuTriggerState,
 } from './menu-trigger.vue'
+export {
+  default as MenuViewport,
+  type MenuViewportBaseProps,
+  type MenuViewportProps,
+  type MenuViewportState,
+} from './menu-viewport.vue'
 export { menuAnatomy } from './menu.anatomy.ts'
 export { useMenu, type UseMenuProps, type UseMenuReturn } from './use-menu.ts'
 export { useMenuContext, type UseMenuContext } from './use-menu-context.ts'

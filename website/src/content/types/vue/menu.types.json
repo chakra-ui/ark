@@ -46,6 +46,11 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      },
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The trigger value this content belongs to. Use one content per trigger inside the viewport."
       }
     }
   },
@@ -149,6 +154,11 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      },
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The trigger value of the content this list sits in. Match the content's `value` inside the viewport."
       }
     }
   },
@@ -442,6 +452,15 @@
         "type": "string",
         "isRequired": false,
         "description": "The value that identifies this specific trigger"
+      }
+    }
+  },
+  "Viewport": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
       }
     }
   }

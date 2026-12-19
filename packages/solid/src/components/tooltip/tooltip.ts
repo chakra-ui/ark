@@ -37,3 +37,9 @@ export {
   type TooltipTriggerProps as TriggerProps,
   type TooltipTriggerState as TriggerState,
 } from './tooltip-trigger.tsx'
+export {
+  TooltipViewport as Viewport,
+  type TooltipViewportBaseProps as ViewportBaseProps,
+  type TooltipViewportProps as ViewportProps,
+  type TooltipViewportState as ViewportState,
+} from './tooltip-viewport.tsx'

@@ -121,3 +121,9 @@ export {
   type MenuTriggerItemProps as TriggerItemProps,
 } from './menu-trigger-item.tsx'
 export type { ValueChangeDetails } from './use-menu-item-group-context.ts'
+export {
+  MenuViewport as Viewport,
+  type MenuViewportBaseProps as ViewportBaseProps,
+  type MenuViewportProps as ViewportProps,
+  type MenuViewportState as ViewportState,
+} from './menu-viewport.tsx'

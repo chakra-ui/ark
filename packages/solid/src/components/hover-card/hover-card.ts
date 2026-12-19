@@ -44,3 +44,9 @@ export {
   type HoverCardTriggerProps as TriggerProps,
   type HoverCardTriggerState as TriggerState,
 } from './hover-card-trigger.tsx'
+export {
+  HoverCardViewport as Viewport,
+  type HoverCardViewportBaseProps as ViewportBaseProps,
+  type HoverCardViewportProps as ViewportProps,
+  type HoverCardViewportState as ViewportState,
+} from './hover-card-viewport.tsx'

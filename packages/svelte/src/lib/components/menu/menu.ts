@@ -120,3 +120,9 @@ export {
   type MenuTriggerProps as TriggerProps,
   type MenuTriggerState as TriggerState,
 } from './menu-trigger.svelte'
+export {
+  default as Viewport,
+  type MenuViewportBaseProps as ViewportBaseProps,
+  type MenuViewportProps as ViewportProps,
+  type MenuViewportState as ViewportState,
+} from './menu-viewport.svelte'

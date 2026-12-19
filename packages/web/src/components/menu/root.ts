@@ -1,6 +1,13 @@
 import * as menu from '@zag-js/menu'
 
-import { controlled, positioning, positioningAttributes, str } from '../../utils/attrs.js'
+import {
+  controlled,
+  positioning,
+  positioningAttributes,
+  str,
+  triggerValueAttributes,
+  triggerValueProps,
+} from '../../utils/attrs.js'
 import { definePresenceRoot } from '../../utils/presence.js'
 import { collection, link, menubarOf, root, submenus } from './shared.js'
 
@@ -27,6 +34,7 @@ definePresenceRoot<menu.Api>({
   present: (api) => api.open,
   attributes: [
     'open',
+    ...triggerValueAttributes,
     'default-open',
     'loop-focus',
     'close-on-select',
@@ -44,6 +52,7 @@ definePresenceRoot<menu.Api>({
   },
   props: (el) => ({
     open: controlled(el, 'open'),
+    ...triggerValueProps(el),
     popupType: str<menu.Props['popupType'] & string>(el, 'popup-type'),
     defaultOpen: el.hasAttribute('default-open'),
     loopFocus: el.hasAttribute('loop-focus'),

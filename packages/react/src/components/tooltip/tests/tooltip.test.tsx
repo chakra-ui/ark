@@ -3,6 +3,7 @@ import user from '@testing-library/user-event'
 import { TooltipModel } from '@zag-js/testing/vitest'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest } from './basic.tsx'
+import { AnimatedTriggers } from '../examples/animated-triggers.tsx'
 
 describe('Tooltip', () => {
   it('should have no a11y violations', async () => {
@@ -112,5 +113,18 @@ describe('Tooltip', () => {
 
     await tooltip.pressKey('Escape')
     await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument())
+  })
+
+  it('should show the content of the active trigger inside the viewport', async () => {
+    render(<AnimatedTriggers />)
+
+    await user.tab()
+    await waitFor(() => expect(screen.getByText('Bold')).toBeVisible())
+    expect(screen.getByText('Bold').parentElement).toHaveAttribute('data-tooltip-viewport')
+    expect(screen.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-describedby')
+
+    await user.tab()
+    await waitFor(() => expect(screen.getByText('Italic text')).toBeVisible())
+    await waitFor(() => expect(screen.getByText('Bold')).not.toBeVisible())
   })
 })

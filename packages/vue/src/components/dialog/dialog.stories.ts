@@ -15,6 +15,7 @@ import NonModalExample from './examples/non-modal.vue'
 import OpenFromMenuExample from './examples/open-from-menu.vue'
 import OutsideScrollExample from './examples/outside-scroll.vue'
 import RootProviderExample from './examples/root-provider.vue'
+import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.vue'
 
 const meta: Meta = {
   title: 'Components / Dialog',
@@ -123,6 +124,13 @@ export const OutsideScroll = {
 export const RootProvider = {
   render: () => ({
     components: { Component: RootProviderExample },
+    template: '<Component />',
+  }),
+}
+
+export const ControlledMultipleTriggers = {
+  render: () => ({
+    components: { Component: ControlledMultipleTriggersExample },
     template: '<Component />',
   }),
 }

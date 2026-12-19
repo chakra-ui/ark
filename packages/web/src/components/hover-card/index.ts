@@ -9,6 +9,7 @@ import type {
   HoverCardContent,
   HoverCardPositioner,
   HoverCardTrigger,
+  HoverCardViewport,
 } from './parts.js'
 
 export type {
@@ -26,6 +27,7 @@ declare global {
     'ark-hover-card-trigger': InstanceType<typeof HoverCardTrigger>
     'ark-hover-card-positioner': InstanceType<typeof HoverCardPositioner>
     'ark-hover-card-content': InstanceType<typeof HoverCardContent>
+    'ark-hover-card-viewport': InstanceType<typeof HoverCardViewport>
     'ark-hover-card-arrow': InstanceType<typeof HoverCardArrow>
     'ark-hover-card-arrow-tip': InstanceType<typeof HoverCardArrowTip>
   }

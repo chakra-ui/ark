@@ -6,6 +6,7 @@ import DelayExample from './examples/delay.svelte'
 import MultipleTriggersExample from './examples/multiple-triggers.svelte'
 import PositioningExample from './examples/positioning.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
+import AnimatedTriggersExample from './examples/animated-triggers.svelte'
 
 const meta = {
   title: 'Components / Hover Card',
@@ -52,5 +53,11 @@ export const Context = {
 export const RootProvider = {
   render: () => ({
     Component: RootProviderExample,
+  }),
+}
+
+export const AnimatedTriggers = {
+  render: () => ({
+    Component: AnimatedTriggersExample,
   }),
 }

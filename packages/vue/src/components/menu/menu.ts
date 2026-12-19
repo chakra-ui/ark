@@ -124,3 +124,9 @@ export {
   type MenuTriggerState as TriggerState,
 } from './menu-trigger.vue'
 export type { ValueChangeDetails } from './use-menu-item-group-context.ts'
+export {
+  default as Viewport,
+  type MenuViewportBaseProps as ViewportBaseProps,
+  type MenuViewportProps as ViewportProps,
+  type MenuViewportState as ViewportState,
+} from './menu-viewport.vue'

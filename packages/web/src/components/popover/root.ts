@@ -1,5 +1,5 @@
 import * as popover from '@zag-js/popover'
-import { controlled, positioningAttributes } from '../../utils/attrs.js'
+import { controlled, positioningAttributes, triggerValueAttributes, triggerValueProps } from '../../utils/attrs.js'
 import { definePresenceRoot } from '../../utils/presence.js'
 import { focusEl, positioningOf, root } from './shared.js'
 
@@ -21,6 +21,7 @@ definePresenceRoot<popover.Api>({
   present: (api) => api.open,
   attributes: [
     'open',
+    ...triggerValueAttributes,
     'default-open',
     'modal',
     'dismissable',
@@ -38,6 +39,7 @@ definePresenceRoot<popover.Api>({
   },
   props: (el) => ({
     open: controlled(el, 'open'),
+    ...triggerValueProps(el),
     defaultOpen: el.hasAttribute('default-open'),
     modal: el.getAttribute('modal') === 'trap-focus' ? 'trap-focus' : el.hasAttribute('modal'),
     dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,

@@ -15,6 +15,7 @@ import NonModalExample from './examples/non-modal.svelte'
 import OpenFromMenuExample from './examples/open-from-menu.svelte'
 import OutsideScrollExample from './examples/outside-scroll.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
+import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.svelte'
 
 const meta: Meta = {
   title: 'Components / Dialog',
@@ -109,5 +110,11 @@ export const OutsideScroll = {
 export const RootProvider = {
   render: () => ({
     Component: RootProviderExample,
+  }),
+}
+
+export const ControlledMultipleTriggers = {
+  render: () => ({
+    Component: ControlledMultipleTriggersExample,
   }),
 }

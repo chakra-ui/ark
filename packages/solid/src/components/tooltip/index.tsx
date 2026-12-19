@@ -29,6 +29,12 @@ export {
   type TooltipTriggerProps,
   type TooltipTriggerState,
 } from './tooltip-trigger.tsx'
+export {
+  TooltipViewport,
+  type TooltipViewportBaseProps,
+  type TooltipViewportProps,
+  type TooltipViewportState,
+} from './tooltip-viewport.tsx'
 export { tooltipAnatomy } from './tooltip.anatomy.ts'
 export { useTooltip, type UseTooltipProps, type UseTooltipReturn } from './use-tooltip.ts'
 export { useTooltipContext, type UseTooltipContext } from './use-tooltip-context.ts'

@@ -44,6 +44,12 @@ export {
   type HoverCardTriggerProps,
   type HoverCardTriggerState,
 } from './hover-card-trigger.svelte'
+export {
+  default as HoverCardViewport,
+  type HoverCardViewportBaseProps,
+  type HoverCardViewportProps,
+  type HoverCardViewportState,
+} from './hover-card-viewport.svelte'
 export { hoverCardAnatomy } from './hover-card.anatomy.ts'
 export { useHoverCard, type UseHoverCardProps, type UseHoverCardReturn } from './use-hover-card.svelte.ts'
 export { useHoverCardContext, type UseHoverCardContext } from './use-hover-card-context.ts'

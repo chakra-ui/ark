@@ -1,12 +1,10 @@
 <script lang="ts">
-import type { ContentState } from '@zag-js/menu'
-import { mergeProps } from '@zag-js/vue'
-import { type HTMLAttributes, computed } from 'vue'
+import type { ContentProps, ContentState } from '@zag-js/menu'
+import type { HTMLAttributes } from 'vue'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
-import { usePresenceContext } from '../presence/index.ts'
 
 export interface MenuContentState extends ContentState {}
-export interface MenuContentBaseProps extends PolymorphicProps {}
+export interface MenuContentBaseProps extends ContentProps, PolymorphicProps {}
 export interface MenuContentProps
   extends
     MenuContentBaseProps,
@@ -17,24 +15,51 @@ export interface MenuContentProps
 </script>
 
 <script setup lang="ts">
-import { ark } from '../factory.ts'
-import { useMenuContext } from './use-menu-context.ts'
+import { mergeProps } from '@zag-js/vue'
+import { computed } from 'vue'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
+import { useRenderStrategyProps } from '../../utils/use-render-strategy.ts'
+import { ark } from '../factory.ts'
+import { usePresence, usePresenceContext } from '../presence/index.ts'
+import { MenuContentValueProvider } from './use-menu-content-value-context.ts'
+import { useMenuContext } from './use-menu-context.ts'
 
-defineProps<MenuContentProps>()
+const props = defineProps<MenuContentProps>()
 
 defineSlots<PolymorphicSlots<MenuContentState>>()
 
 const menu = useMenuContext()
-const presence = usePresenceContext()
+const rootPresence = usePresenceContext()
+const renderStrategyProps = useRenderStrategyProps(computed(() => ({})))
 
-const mergedProps = computed(() => mergeProps(menu.value.getContentProps(), presence.value.presenceProps))
+const contentProps = computed<ContentProps>(() => ({ value: props.value }))
+
+const valuePresence = usePresence(
+  computed(() => ({
+    present: props.value !== undefined && menu.value.getContentState(contentProps.value).open,
+    lazyMount: renderStrategyProps.value.lazyMount,
+    unmountOnExit: renderStrategyProps.value.unmountOnExit,
+  })),
+)
+
+const presence = computed(() => (props.value === undefined ? rootPresence.value : valuePresence.value))
+
+const mergedProps = computed(() =>
+  mergeProps(menu.value.getContentProps(contentProps.value), presence.value.presenceProps),
+)
+
+MenuContentValueProvider(computed(() => props.value))
 
 useForwardExpose()
 </script>
 
 <template>
-  <ark.div v-if="!presence.unmounted" v-bind="mergedProps" :as-child="asChild" :state="menu.getContentState()">
+  <ark.div
+    v-if="!presence.unmounted"
+    v-bind="mergedProps"
+    :as-child="asChild"
+    :state="menu.getContentState(contentProps)"
+  >
     <template v-if="$slots.render" #render="scope">
       <slot name="render" v-bind="scope" />
     </template>

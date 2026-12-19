@@ -26,6 +26,7 @@ import type {
   MenuSeparator,
   MenuTrigger,
   MenuTriggerItem,
+  MenuViewport,
 } from './parts.js'
 
 export type {
@@ -70,6 +71,7 @@ declare global {
     'ark-menu-context-trigger': InstanceType<typeof MenuContextTrigger>
     'ark-menu-indicator': InstanceType<typeof MenuIndicator>
     'ark-menu-content': InstanceType<typeof MenuContent>
+    'ark-menu-viewport': InstanceType<typeof MenuViewport>
     'ark-menu-arrow': InstanceType<typeof MenuArrow>
     'ark-menu-arrow-tip': InstanceType<typeof MenuArrowTip>
     'ark-menu-separator': InstanceType<typeof MenuSeparator>

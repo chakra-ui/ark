@@ -14,6 +14,8 @@ import { mount as WithMenuItemExample } from './examples/with-menu-item.js'
 import { mount as WithMenuTriggerExample } from './examples/with-menu-trigger.js'
 import { mount as WithPopoverExample } from './examples/with-popover.js'
 import { mount as WithinFixedExample } from './examples/within-fixed.js'
+import { mount as AnimatedTriggersExample } from './examples/animated-triggers.js'
+import { mount as ControlledMultipleTriggersExample } from './examples/controlled-multiple-triggers.js'
 
 const meta: Meta = { title: 'Components / Tooltip' }
 export default meta
@@ -45,3 +47,10 @@ export const WithPopover: StoryObj = { name: 'With Popover', render: renderExamp
 export const WithinFixed: StoryObj = { name: 'Within Fixed', render: renderExample(WithinFixedExample) }
 
 export const FollowCursor: StoryObj = { name: 'Follow Cursor', render: renderExample(FollowCursorExample) }
+
+export const AnimatedTriggers: StoryObj = { name: 'Animated Triggers', render: renderExample(AnimatedTriggersExample) }
+
+export const ControlledMultipleTriggers: StoryObj = {
+  name: 'Controlled Multiple Triggers',
+  render: renderExample(ControlledMultipleTriggersExample),
+}

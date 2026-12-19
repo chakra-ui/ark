@@ -21,11 +21,23 @@ export const HoverCardPositioner = definePresencePart<hoverCard.Api, hoverCard.P
   state: (api) => api.getPositionerState(),
 })
 
+export const HoverCardViewport = definePresencePart<hoverCard.Api, hoverCard.ViewportState>({
+  tag: 'ark-hover-card-viewport',
+  root,
+  props: (api) => api.getViewportProps(),
+  state: (api) => api.getViewportState(),
+})
+
+const contentValue = (el: HTMLElement) => ({ value: str(el, 'value') })
+
 export const HoverCardContent = definePresencePart<hoverCard.Api, hoverCard.ContentState>({
   tag: 'ark-hover-card-content',
   root,
-  props: (api) => api.getContentProps(),
-  state: (api) => api.getContentState(),
+  attributes: ['value'],
+  ownPresence: (el) => el.hasAttribute('value'),
+  present: (api, el) => api.getContentState(contentValue(el)).open,
+  props: (api, el) => api.getContentProps(contentValue(el)),
+  state: (api, el) => api.getContentState(contentValue(el)),
 })
 
 export const HoverCardArrow = definePart<hoverCard.Api>({

@@ -14,6 +14,8 @@ import WithMenuItemExample from './examples/with-menu-item.svelte'
 import WithMenuTriggerExample from './examples/with-menu-trigger.svelte'
 import WithPopoverExample from './examples/with-popover.svelte'
 import WithinFixedExample from './examples/within-fixed.svelte'
+import AnimatedTriggersExample from './examples/animated-triggers.svelte'
+import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.svelte'
 
 const meta: Meta = {
   title: 'Components/Tooltip',
@@ -108,5 +110,17 @@ export const WithinFixed = {
 export const FollowCursor = {
   render: () => ({
     Component: FollowCursorExample,
+  }),
+}
+
+export const AnimatedTriggers = {
+  render: () => ({
+    Component: AnimatedTriggersExample,
+  }),
+}
+
+export const ControlledMultipleTriggers = {
+  render: () => ({
+    Component: ControlledMultipleTriggersExample,
   }),
 }

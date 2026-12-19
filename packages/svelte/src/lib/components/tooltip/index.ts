@@ -33,6 +33,12 @@ export {
   type TooltipTriggerProps,
   type TooltipTriggerState,
 } from './tooltip-trigger.svelte'
+export {
+  default as TooltipViewport,
+  type TooltipViewportBaseProps,
+  type TooltipViewportProps,
+  type TooltipViewportState,
+} from './tooltip-viewport.svelte'
 export { tooltipAnatomy } from './tooltip.anatomy.ts'
 export { useTooltipContext, type UseTooltipContext } from './use-tooltip-context.ts'
 export { useTooltip, type UseTooltipProps, type UseTooltipReturn } from './use-tooltip.svelte.ts'

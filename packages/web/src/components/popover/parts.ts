@@ -33,11 +33,23 @@ export const PopoverPositioner = definePresencePart<popover.Api, popover.Positio
   state: (api) => api.getPositionerState(),
 })
 
+export const PopoverViewport = definePresencePart<popover.Api, popover.ViewportState>({
+  tag: 'ark-popover-viewport',
+  root,
+  props: (api) => api.getViewportProps(),
+  state: (api) => api.getViewportState(),
+})
+
+const contentValue = (el: HTMLElement) => ({ value: str(el, 'value') })
+
 export const PopoverContent = definePresencePart<popover.Api, popover.ContentState>({
   tag: 'ark-popover-content',
   root,
-  props: (api) => api.getContentProps(),
-  state: (api) => api.getContentState(),
+  attributes: ['value'],
+  ownPresence: (el) => el.hasAttribute('value'),
+  present: (api, el) => api.getContentState(contentValue(el)).open,
+  props: (api, el) => api.getContentProps(contentValue(el)),
+  state: (api, el) => api.getContentState(contentValue(el)),
 })
 
 export const PopoverArrow = definePart<popover.Api>({

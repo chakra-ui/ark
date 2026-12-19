@@ -13,6 +13,8 @@ import RootProviderExample from './examples/root-provider.svelte'
 import SameWidthExample from './examples/same-width.svelte'
 import TextSelectionExample from './examples/text-selection.svelte'
 import WithDialogExample from './examples/with-dialog.svelte'
+import AnimatedTriggersExample from './examples/animated-triggers.svelte'
+import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.svelte'
 
 const meta: Meta = {
   title: 'Components/Popover',
@@ -101,5 +103,17 @@ export const WithDialog = {
 export const TextSelection = {
   render: () => ({
     Component: TextSelectionExample,
+  }),
+}
+
+export const AnimatedTriggers = {
+  render: () => ({
+    Component: AnimatedTriggersExample,
+  }),
+}
+
+export const ControlledMultipleTriggers = {
+  render: () => ({
+    Component: ControlledMultipleTriggersExample,
   }),
 }

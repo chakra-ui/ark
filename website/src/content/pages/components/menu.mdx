@@ -112,6 +112,35 @@ Pass a `value` to each `Menu.Trigger` to share one menu. It repositions to the a
 
 <Example id="multiple-triggers" />
 
+### Animated Triggers
+
+Wrap one `Menu.Content` per trigger in `Menu.Viewport` and give each content the matching `value`. When the active
+trigger changes, the viewport resizes to the new content while the old one animates out.
+
+`Menu.List` inside each content picks up that content's `value`, so keyboard navigation stays within the active menu.
+
+Style the switch with these attributes:
+
+- `data-transitioning` on the viewport while contents are switching.
+- `data-activation-direction` on the viewport and contents (`left`, `right`, `up`, `down`) to slide in the direction of
+  the new trigger.
+- `--viewport-width` and `--viewport-height` on the positioner, set to the size of the active content.
+
+<Example id="animated-triggers" />
+
+### Controlled Multiple Triggers
+
+Control `open` and `triggerValue` together to open the menu for a specific trigger from your own code.
+
+<Example id="controlled-multiple-triggers" />
+
+### Context Menu with Multiple Triggers
+
+Give each `Menu.ContextTrigger` a `value` to share one context menu across several targets. Use `onTriggerValueChange`
+to read which target was right-clicked.
+
+<Example id="context-multiple-triggers" />
+
 ### Async Filtering
 
 Use `Menu.Input` with `useAsyncList` to load matching items as the user types.

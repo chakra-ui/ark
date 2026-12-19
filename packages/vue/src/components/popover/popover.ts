@@ -71,3 +71,9 @@ export {
   type PopoverTriggerBaseProps as TriggerBaseProps,
   type PopoverTriggerState as TriggerState,
 } from './popover-trigger.vue'
+export {
+  default as Viewport,
+  type PopoverViewportBaseProps as ViewportBaseProps,
+  type PopoverViewportProps as ViewportProps,
+  type PopoverViewportState as ViewportState,
+} from './popover-viewport.vue'

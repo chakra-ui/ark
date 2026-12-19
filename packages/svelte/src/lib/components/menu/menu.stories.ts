@@ -20,6 +20,9 @@ import NestedExample from './examples/nested.svelte'
 import RadioItemsExample from './examples/radio-items.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import SelectEventExample from './examples/select-event.svelte'
+import AnimatedTriggersExample from './examples/animated-triggers.svelte'
+import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.svelte'
+import ContextMultipleTriggersExample from './examples/context-multiple-triggers.svelte'
 
 const meta: Meta = {
   title: 'Components / Menu',
@@ -144,5 +147,23 @@ export const SelectEvent = {
 export const AsyncFiltering = {
   render: () => ({
     Component: AsyncFilteringExample,
+  }),
+}
+
+export const AnimatedTriggers = {
+  render: () => ({
+    Component: AnimatedTriggersExample,
+  }),
+}
+
+export const ControlledMultipleTriggers = {
+  render: () => ({
+    Component: ControlledMultipleTriggersExample,
+  }),
+}
+
+export const ContextMultipleTriggers = {
+  render: () => ({
+    Component: ContextMultipleTriggersExample,
   }),
 }

@@ -1,6 +1,7 @@
 import user from '@testing-library/user-event'
 import { render, screen, waitFor } from '@testing-library/vue'
 import { TooltipModel } from '@zag-js/testing/vitest'
+import AnimatedTriggers from '../examples/animated-triggers.vue'
 import ComponentUnderTest from './tooltip.test.vue'
 
 describe('Tooltip', () => {
@@ -127,5 +128,18 @@ describe('Tooltip', () => {
 
     await user.unhover(screen.getByText('hover me'))
     await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument())
+  })
+
+  it('should show the content of the active trigger inside the viewport', async () => {
+    render(AnimatedTriggers)
+
+    await user.tab()
+    await waitFor(() => expect(screen.getByText('Bold')).toBeVisible())
+    expect(screen.getByText('Bold').parentElement).toHaveAttribute('data-tooltip-viewport')
+    expect(screen.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-describedby')
+
+    await user.tab()
+    await waitFor(() => expect(screen.getByText('Italic text')).toBeVisible())
+    await waitFor(() => expect(screen.getByText('Bold')).not.toBeVisible())
   })
 })

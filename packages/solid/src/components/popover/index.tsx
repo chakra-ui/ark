@@ -46,6 +46,12 @@ export {
   type PopoverTriggerProps,
   type PopoverTriggerState,
 } from './popover-trigger.tsx'
+export {
+  PopoverViewport,
+  type PopoverViewportBaseProps,
+  type PopoverViewportProps,
+  type PopoverViewportState,
+} from './popover-viewport.tsx'
 export { popoverAnatomy } from './popover.anatomy.ts'
 export { usePopover, type UsePopoverProps, type UsePopoverReturn } from './use-popover.ts'
 export { usePopoverContext, type UsePopoverContext } from './use-popover-context.ts'

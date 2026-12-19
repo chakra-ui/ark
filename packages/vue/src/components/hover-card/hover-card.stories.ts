@@ -7,6 +7,7 @@ import DelayExample from './examples/delay.vue'
 import MultipleTriggersExample from './examples/multiple-triggers.vue'
 import PositioningExample from './examples/positioning.vue'
 import RootProviderExample from './examples/root-provider.vue'
+import AnimatedTriggersExample from './examples/animated-triggers.vue'
 
 const meta: Meta = {
   title: 'Components / HoverCard',
@@ -59,6 +60,13 @@ export const Context = {
 export const RootProvider = {
   render: () => ({
     components: { Component: RootProviderExample },
+    template: '<Component />',
+  }),
+}
+
+export const AnimatedTriggers = {
+  render: () => ({
+    components: { Component: AnimatedTriggersExample },
     template: '<Component />',
   }),
 }

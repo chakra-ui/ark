@@ -84,25 +84,28 @@ export function definePresenceRoot<Api>(config: RootConfig<Api> & { present: (ap
 
 interface PresencePartConfig<Api, State> extends PartConfig<Api, State> {
   present?: (api: Api, el: HTMLElement) => boolean
+  /** Whether this element tracks its own presence through `present`. Otherwise it follows the root's. */
+  ownPresence?: (el: HTMLElement) => boolean
   animates?: boolean
   skipAnimationOnMount?: boolean
 }
 
 export function definePresencePart<Api, State = RootState<Api>>(config: PresencePartConfig<Api, State>) {
-  const { present, animates = true, skipAnimationOnMount = false, ...rest } = config
+  const { present, ownPresence, animates = true, skipAnimationOnMount = false, ...rest } = config
   const rootEl = (el: HTMLElement) => rootOf(el, config.root)
-  const hostOf = (el: HTMLElement) => (present ? el : rootEl(el)!)
+  const hostOf = (el: HTMLElement) => (machines.has(el) ? el : rootEl(el)!)
 
   return definePart<Api, State>({
     ...rest,
     setup(el, root) {
-      const stop = present
-        ? startPresence(
-            el,
-            () => (root.api ? present(root.api, el) : false),
-            () => root.api && el.update(root.api),
-          )
-        : undefined
+      const stop =
+        present && (ownPresence?.(el) ?? true)
+          ? startPresence(
+              el,
+              () => (root.api ? present(root.api, el) : false),
+              () => root.api && el.update(root.api),
+            )
+          : undefined
       const entry = machines.get(hostOf(el))
       if (animates && entry) apiOf(entry).setNode(targetOf(el, rest.target))
       const cleanup = rest.setup?.(el, root)
@@ -113,7 +116,7 @@ export function definePresencePart<Api, State = RootState<Api>>(config: Presence
     },
     props: (api, el) => mergeProps(rest.props(api, el), presenceProps(hostOf(el), rootEl(el), skipAnimationOnMount)),
     render(api, el) {
-      if (present) machines.get(el)?.sync()
+      machines.get(el)?.sync()
       if (animates) mountContent(el, hostOf(el), rootEl(el))
       rest.render?.(api, el)
     },

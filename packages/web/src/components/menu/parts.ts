@@ -100,7 +100,8 @@ export const MenuTriggerItem = definePart<menu.Api>({
 export const MenuContextTrigger = definePart<menu.Api>({
   tag: 'ark-menu-context-trigger',
   root,
-  props: (api) => api.getContextTriggerProps(),
+  attributes: ['value'],
+  props: (api, el) => api.getContextTriggerProps({ value: str(el, 'value') }),
 })
 
 export const MenuIndicator = definePart<menu.Api>({
@@ -117,11 +118,23 @@ export const MenuPositioner = definePresencePart<menu.Api, menu.PositionerState>
   state: (api) => api.getPositionerState(),
 })
 
+export const MenuViewport = definePresencePart<menu.Api, menu.ViewportState>({
+  tag: 'ark-menu-viewport',
+  root,
+  props: (api) => api.getViewportProps(),
+  state: (api) => api.getViewportState(),
+})
+
+const contentValue = (el: HTMLElement) => ({ value: str(el, 'value') })
+
 export const MenuContent = definePresencePart<menu.Api, menu.ContentState>({
   tag: 'ark-menu-content',
   root,
-  props: (api) => api.getContentProps(),
-  state: (api) => api.getContentState(),
+  attributes: ['value'],
+  ownPresence: (el) => el.hasAttribute('value'),
+  present: (api, el) => api.getContentState(contentValue(el)).open,
+  props: (api, el) => api.getContentProps(contentValue(el)),
+  state: (api, el) => api.getContentState(contentValue(el)),
 })
 
 export const MenuArrow = definePart<menu.Api>({ tag: 'ark-menu-arrow', root, props: (api) => api.getArrowProps() })
@@ -161,7 +174,15 @@ export const MenuInput = definePart<menu.Api>({
   props: (api) => api.getInputProps(),
 })
 
-export const MenuList = definePart<menu.Api>({ tag: 'ark-menu-list', root, props: (api) => api.getListProps() })
+const listValue = (el: HTMLElement) =>
+  str(el, 'value') ?? el.closest('ark-menu-content')?.getAttribute('value') ?? undefined
+
+export const MenuList = definePart<menu.Api>({
+  tag: 'ark-menu-list',
+  root,
+  attributes: ['value'],
+  props: (api, el) => api.getListProps({ value: listValue(el) }),
+})
 
 const itemsObserver = createSharedMutationObserver({ childList: true, subtree: true })
 

@@ -20,11 +20,23 @@ export const TooltipPositioner = definePresencePart<tooltip.Api>({
   props: (api) => api.getPositionerProps(),
 })
 
+export const TooltipViewport = definePresencePart<tooltip.Api, tooltip.ViewportState>({
+  tag: 'ark-tooltip-viewport',
+  root,
+  props: (api) => api.getViewportProps(),
+  state: (api) => api.getViewportState(),
+})
+
+const contentValue = (el: HTMLElement) => ({ value: str(el, 'value') })
+
 export const TooltipContent = definePresencePart<tooltip.Api, tooltip.ContentState>({
   tag: 'ark-tooltip-content',
   root,
-  props: (api) => api.getContentProps(),
-  state: (api) => api.getContentState(),
+  attributes: ['value'],
+  ownPresence: (el) => el.hasAttribute('value'),
+  present: (api, el) => api.getContentState(contentValue(el)).open,
+  props: (api, el) => api.getContentProps(contentValue(el)),
+  state: (api, el) => api.getContentState(contentValue(el)),
 })
 
 export const TooltipArrow = definePart<tooltip.Api>({

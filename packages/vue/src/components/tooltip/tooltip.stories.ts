@@ -15,6 +15,8 @@ import WithMenuItemExample from './examples/with-menu-item.vue'
 import WithMenuTriggerExample from './examples/with-menu-trigger.vue'
 import WithPopoverExample from './examples/with-popover.vue'
 import WithinFixedExample from './examples/within-fixed.vue'
+import AnimatedTriggersExample from './examples/animated-triggers.vue'
+import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.vue'
 
 const meta: Meta = {
   title: 'Components / Tooltip',
@@ -123,6 +125,20 @@ export const WithinFixed = {
 export const FollowCursor = {
   render: () => ({
     components: { Component: FollowCursorExample },
+    template: '<Component />',
+  }),
+}
+
+export const AnimatedTriggers = {
+  render: () => ({
+    components: { Component: AnimatedTriggersExample },
+    template: '<Component />',
+  }),
+}
+
+export const ControlledMultipleTriggers = {
+  render: () => ({
+    components: { Component: ControlledMultipleTriggersExample },
     template: '<Component />',
   }),
 }

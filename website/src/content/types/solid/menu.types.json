@@ -78,6 +78,11 @@
         "type": "RenderFn<'div', MenuContentState>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
+      },
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The trigger value this content belongs to. Use one content per trigger inside the viewport."
       }
     }
   },
@@ -291,6 +296,11 @@
         "type": "RenderFn<'div', EmptyState>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
+      },
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The trigger value of the content this list sits in. Match the content's `value` inside the viewport."
       }
     }
   },
@@ -644,6 +654,22 @@
         "type": "string",
         "isRequired": false,
         "description": "The value that identifies this specific trigger"
+      }
+    }
+  },
+  "Viewport": {
+    "props": {
+      "asChild": {
+        "type": "(props: PropsFn<'div'>) => Element",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
+      },
+      "id": { "type": "string", "isRequired": false },
+      "prop:align": { "type": "string | number", "isRequired": false },
+      "render": {
+        "type": "RenderFn<'div', MenuViewportState>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
       }
     }
   }

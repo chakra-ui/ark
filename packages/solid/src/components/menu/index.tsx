@@ -71,6 +71,12 @@ export {
   type MenuTriggerState,
 } from './menu-trigger.tsx'
 export { MenuTriggerItem, type MenuTriggerItemBaseProps, type MenuTriggerItemProps } from './menu-trigger-item.tsx'
+export {
+  MenuViewport,
+  type MenuViewportBaseProps,
+  type MenuViewportProps,
+  type MenuViewportState,
+} from './menu-viewport.tsx'
 export { menuAnatomy } from './menu.anatomy.ts'
 export { useMenu, type UseMenuProps, type UseMenuReturn } from './use-menu.ts'
 export { useMenuContext, type UseMenuContext } from './use-menu-context.ts'

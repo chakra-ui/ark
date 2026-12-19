@@ -39,6 +39,12 @@ export {
   type TooltipTriggerProps,
   type TooltipTriggerState,
 } from './tooltip-trigger.vue'
+export {
+  default as TooltipViewport,
+  type TooltipViewportBaseProps,
+  type TooltipViewportProps,
+  type TooltipViewportState,
+} from './tooltip-viewport.vue'
 export { tooltipAnatomy } from './tooltip.anatomy.ts'
 export { useTooltip, type UseTooltipProps, type UseTooltipReturn } from './use-tooltip.ts'
 export { useTooltipContext, type UseTooltipContext } from './use-tooltip-context.ts'

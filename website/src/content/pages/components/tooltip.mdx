@@ -80,6 +80,26 @@ Pass a `value` to each `Tooltip.Trigger` to share one tooltip. It moves to the h
 
 <Example id="multiple-triggers" />
 
+### Animated Triggers
+
+Wrap one `Tooltip.Content` per trigger in `Tooltip.Viewport` and give each content the matching `value`. When the active
+trigger changes, the viewport resizes to the new content while the old one animates out.
+
+Style the switch with these attributes:
+
+- `data-transitioning` on the viewport while contents are switching.
+- `data-activation-direction` on the viewport and contents (`left`, `right`, `up`, `down`) to slide in the direction of
+  the new trigger.
+- `--viewport-width` and `--viewport-height` on the positioner, set to the size of the active content.
+
+<Example id="animated-triggers" />
+
+### Controlled Multiple Triggers
+
+Control `open` and `triggerValue` together to open the tooltip for a specific trigger from your own code.
+
+<Example id="controlled-multiple-triggers" />
+
 ### With Checkbox
 
 Merge `Tooltip.Trigger` onto `Checkbox.Root` with the render API.

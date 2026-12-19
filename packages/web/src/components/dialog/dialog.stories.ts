@@ -15,6 +15,7 @@ import { mount as OpenFromMenuExample } from './examples/open-from-menu.js'
 import { mount as OutsideScrollExample } from './examples/outside-scroll.js'
 import { mount as PortalExample } from './examples/portal.js'
 import { mount as RapidStateChangeExample } from './examples/rapid-state-change.js'
+import { mount as ControlledMultipleTriggersExample } from './examples/controlled-multiple-triggers.js'
 
 const meta: Meta = { title: 'Components / Dialog' }
 export default meta
@@ -48,3 +49,8 @@ export const OutsideScroll: StoryObj = { name: 'Outside Scroll', render: renderE
 export const Portal: StoryObj = { name: 'Portal', render: renderExample(PortalExample) }
 
 export const RapidStateChange: StoryObj = { name: 'Rapid State Change', render: renderExample(RapidStateChangeExample) }
+
+export const ControlledMultipleTriggers: StoryObj = {
+  name: 'Controlled Multiple Triggers',
+  render: renderExample(ControlledMultipleTriggersExample),
+}

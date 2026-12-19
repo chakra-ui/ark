@@ -63,6 +63,20 @@ closing.
 
 <Example id="multiple-triggers" />
 
+### Animated Triggers
+
+Wrap one `HoverCard.Content` per trigger in `HoverCard.Viewport` and give each content the matching `value`. When the
+active trigger changes, the viewport resizes to the new content while the old one animates out.
+
+Style the switch with these attributes:
+
+- `data-transitioning` on the viewport while contents are switching.
+- `data-activation-direction` on the viewport and contents (`left`, `right`, `up`, `down`) to slide in the direction of
+  the new trigger.
+- `--viewport-width` and `--viewport-height` on the positioner, set to the size of the active content.
+
+<Example id="animated-triggers" />
+
 ## API Reference
 
 ### Props

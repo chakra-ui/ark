@@ -1,5 +1,5 @@
 import * as dialog from '@zag-js/dialog'
-import { controlled } from '../../utils/attrs.js'
+import { controlled, triggerValueAttributes, triggerValueProps } from '../../utils/attrs.js'
 import { definePresenceRoot } from '../../utils/presence.js'
 import { focusEl, modalOf, root } from './shared.js'
 
@@ -10,7 +10,7 @@ definePresenceRoot<dialog.Api>({
   machine: dialog.machine,
   connect: dialog.connect,
   present: (api) => api.open,
-  attributes: ['open', 'modal', 'role', 'dismissable', 'initial-focus', 'final-focus'],
+  attributes: ['open', ...triggerValueAttributes, 'modal', 'role', 'dismissable', 'initial-focus', 'final-focus'],
   state: {
     open: {
       get: (api) => api.open,
@@ -19,6 +19,7 @@ definePresenceRoot<dialog.Api>({
   },
   props: (el) => ({
     open: controlled(el, 'open'),
+    ...triggerValueProps(el),
     modal: modalOf(el),
     role: (el.getAttribute('role') as dialog.Props['role']) ?? 'dialog',
     dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
