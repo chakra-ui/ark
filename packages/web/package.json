@@ -85,6 +85,7 @@
     "@biomejs/biome": "2.5.11",
     "@storybook/addon-a11y": "10.5.10",
     "@storybook/html-vite": "10.5.10",
+    "@tanstack/form-core": "1.33.6",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/user-event": "14.6.6",
