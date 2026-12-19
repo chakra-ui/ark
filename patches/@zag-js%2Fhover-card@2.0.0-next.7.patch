@@ -1,0 +1,94 @@
+diff --git a/dist/hover-card.machine.js b/dist/hover-card.machine.js
+index 82440630cc19778dfd973a1d3faa6588cac20f8c..df84bbcfd00d81ee328f7a1fbd26b66709916ead 100644
+--- a/dist/hover-card.machine.js
++++ b/dist/hover-card.machine.js
+@@ -283,23 +283,26 @@ const machine = (0, _zag_js_core.createMachine)({
+ 				};
+ 				return (0, _zag_js_dom_query.whenNode)(() => getTriggerEl$2() ? node : null, (el) => treeObserver.observe(el, onChange), { defer: true });
+ 			},
+-			trackPositioning({ context, prop, refs, scope }) {
++			trackPositioning({ context, prop, refs, scope, watchEffect }) {
+ 				if (!context.get("currentPlacement")) context.set("currentPlacement", prop("positioning").placement);
+-				const getPositionerEl$2 = () => require_hover_card_dom.getPositionerEl(scope);
+-				const getTriggerEl$1 = () => require_hover_card_dom.getTriggerEl(scope, context.get("triggerValue"));
+-				const positioning = prop("positioning");
+-				return (0, _zag_js_popper.getPlacement)(getTriggerEl$1, getPositionerEl$2, {
+-					getArrowElement: () => require_hover_card_dom.getArrowEl(scope),
+-					...positioning,
+-					middleware: [(0, _zag_js_popper.inline)({ getCoords: () => refs.get("inlineCoords") }), ...positioning.middleware ?? []],
+-					updatePosition(data) {
+-						if (refs.get("awaitingViewportSize")) return;
+-						return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
+-					},
+-					defer: true,
+-					onComplete(data) {
+-						context.set("currentPlacement", data.placement);
+-					}
++				return watchEffect([() => context.get("triggerValue")], () => {
++					const triggerValue = context.get("triggerValue");
++					const getPositionerEl$2 = () => require_hover_card_dom.getPositionerEl(scope);
++					const getTriggerEl$1 = () => require_hover_card_dom.getTriggerEl(scope, triggerValue);
++					const positioning = prop("positioning");
++					return (0, _zag_js_popper.getPlacement)(getTriggerEl$1, getPositionerEl$2, {
++						getArrowElement: () => require_hover_card_dom.getArrowEl(scope),
++						...positioning,
++						middleware: [(0, _zag_js_popper.inline)({ getCoords: () => refs.get("inlineCoords") }), ...positioning.middleware ?? []],
++						updatePosition(data) {
++							if (refs.get("awaitingViewportSize")) return;
++							return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
++						},
++						defer: true,
++						onComplete(data) {
++							context.set("currentPlacement", data.placement);
++						}
++					});
+ 				});
+ 			},
+ 			trackViewportSize(params) {
+diff --git a/dist/hover-card.machine.mjs b/dist/hover-card.machine.mjs
+index 2a45df5878b82176b7b43b746bc2631e043cca79..1007b6709a3be372f8266e61d721c0c142f2ce92 100644
+--- a/dist/hover-card.machine.mjs
++++ b/dist/hover-card.machine.mjs
+@@ -279,23 +279,26 @@ const machine = createMachine({
+ 				};
+ 				return whenNode(() => getTriggerEl$2() ? node : null, (el) => treeObserver.observe(el, onChange), { defer: true });
+ 			},
+-			trackPositioning({ context, prop, refs, scope }) {
++			trackPositioning({ context, prop, refs, scope, watchEffect }) {
+ 				if (!context.get("currentPlacement")) context.set("currentPlacement", prop("positioning").placement);
+-				const getPositionerEl$2 = () => getPositionerEl(scope);
+-				const getTriggerEl$1 = () => getTriggerEl(scope, context.get("triggerValue"));
+-				const positioning = prop("positioning");
+-				return getPlacement(getTriggerEl$1, getPositionerEl$2, {
+-					getArrowElement: () => getArrowEl(scope),
+-					...positioning,
+-					middleware: [inline({ getCoords: () => refs.get("inlineCoords") }), ...positioning.middleware ?? []],
+-					updatePosition(data) {
+-						if (refs.get("awaitingViewportSize")) return;
+-						return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
+-					},
+-					defer: true,
+-					onComplete(data) {
+-						context.set("currentPlacement", data.placement);
+-					}
++				return watchEffect([() => context.get("triggerValue")], () => {
++					const triggerValue = context.get("triggerValue");
++					const getPositionerEl$2 = () => getPositionerEl(scope);
++					const getTriggerEl$1 = () => getTriggerEl(scope, triggerValue);
++					const positioning = prop("positioning");
++					return getPlacement(getTriggerEl$1, getPositionerEl$2, {
++						getArrowElement: () => getArrowEl(scope),
++						...positioning,
++						middleware: [inline({ getCoords: () => refs.get("inlineCoords") }), ...positioning.middleware ?? []],
++						updatePosition(data) {
++							if (refs.get("awaitingViewportSize")) return;
++							return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
++						},
++						defer: true,
++						onComplete(data) {
++							context.set("currentPlacement", data.placement);
++						}
++					});
+ 				});
+ 			},
+ 			trackViewportSize(params) {

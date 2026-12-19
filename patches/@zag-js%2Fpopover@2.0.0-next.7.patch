@@ -1,0 +1,92 @@
+diff --git a/dist/popover.machine.js b/dist/popover.machine.js
+index 2e132c0851876b0ecc151595179994266d101d9e..cc096bca2558b971a6c5a0a4e5b1d75dec70863e 100644
+--- a/dist/popover.machine.js
++++ b/dist/popover.machine.js
+@@ -148,23 +148,26 @@ const machine = (0, _zag_js_core.createMachine)({
+ 			isNewTriggerValue: ({ context, event }) => event.value !== context.get("triggerValue")
+ 		},
+ 		effects: {
+-			trackPositioning({ context, prop, scope, refs }) {
++			trackPositioning({ context, prop, scope, refs, watchEffect }) {
+ 				context.set("currentPlacement", prop("positioning").placement);
+ 				const anchorEl = require_popover_dom.getAnchorEl(scope);
+-				const getPositionerEl$2 = () => require_popover_dom.getPositionerEl(scope);
+-				const getTriggerEl$2 = () => anchorEl ?? require_popover_dom.getTriggerEl(scope, context.get("triggerValue"));
+-				const positioning = prop("positioning");
+-				return (0, _zag_js_popper.getPlacement)(getTriggerEl$2, getPositionerEl$2, {
+-					getArrowElement: () => require_popover_dom.getArrowEl(scope),
+-					...positioning,
+-					updatePosition(data) {
+-						if (refs.get("awaitingViewportSize")) return;
+-						return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
+-					},
+-					defer: true,
+-					onComplete(data) {
+-						context.set("currentPlacement", data.placement);
+-					}
++				return watchEffect([() => context.get("triggerValue")], () => {
++					const triggerValue = context.get("triggerValue");
++					const getPositionerEl$2 = () => require_popover_dom.getPositionerEl(scope);
++					const getTriggerEl$2 = () => anchorEl ?? require_popover_dom.getTriggerEl(scope, triggerValue);
++					const positioning = prop("positioning");
++					return (0, _zag_js_popper.getPlacement)(getTriggerEl$2, getPositionerEl$2, {
++						getArrowElement: () => require_popover_dom.getArrowEl(scope),
++						...positioning,
++						updatePosition(data) {
++							if (refs.get("awaitingViewportSize")) return;
++							return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
++						},
++						defer: true,
++						onComplete(data) {
++							context.set("currentPlacement", data.placement);
++						}
++					});
+ 				});
+ 			},
+ 			trackViewportSize(params) {
+diff --git a/dist/popover.machine.mjs b/dist/popover.machine.mjs
+index 70bc0aba0fa5fbe8c25d85eb084da2418a184c7f..0df7a3147e2cfde6a75e1a700ee99b39be92e9bc 100644
+--- a/dist/popover.machine.mjs
++++ b/dist/popover.machine.mjs
+@@ -144,23 +144,26 @@ const machine = createMachine({
+ 			isNewTriggerValue: ({ context, event }) => event.value !== context.get("triggerValue")
+ 		},
+ 		effects: {
+-			trackPositioning({ context, prop, scope, refs }) {
++			trackPositioning({ context, prop, scope, refs, watchEffect }) {
+ 				context.set("currentPlacement", prop("positioning").placement);
+ 				const anchorEl = getAnchorEl(scope);
+-				const getPositionerEl$2 = () => getPositionerEl(scope);
+-				const getTriggerEl$2 = () => anchorEl ?? getTriggerEl(scope, context.get("triggerValue"));
+-				const positioning = prop("positioning");
+-				return getPlacement(getTriggerEl$2, getPositionerEl$2, {
+-					getArrowElement: () => getArrowEl(scope),
+-					...positioning,
+-					updatePosition(data) {
+-						if (refs.get("awaitingViewportSize")) return;
+-						return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
+-					},
+-					defer: true,
+-					onComplete(data) {
+-						context.set("currentPlacement", data.placement);
+-					}
++				return watchEffect([() => context.get("triggerValue")], () => {
++					const triggerValue = context.get("triggerValue");
++					const getPositionerEl$2 = () => getPositionerEl(scope);
++					const getTriggerEl$2 = () => anchorEl ?? getTriggerEl(scope, triggerValue);
++					const positioning = prop("positioning");
++					return getPlacement(getTriggerEl$2, getPositionerEl$2, {
++						getArrowElement: () => getArrowEl(scope),
++						...positioning,
++						updatePosition(data) {
++							if (refs.get("awaitingViewportSize")) return;
++							return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
++						},
++						defer: true,
++						onComplete(data) {
++							context.set("currentPlacement", data.placement);
++						}
++					});
+ 				});
+ 			},
+ 			trackViewportSize(params) {

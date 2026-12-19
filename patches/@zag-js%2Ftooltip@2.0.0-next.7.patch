@@ -1,0 +1,109 @@
+diff --git a/node_modules/@zag-js/tooltip/.bun-tag-428aaef3325cc78f b/.bun-tag-428aaef3325cc78f
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/dist/tooltip.machine.js b/dist/tooltip.machine.js
+index 0a215208eee09f99a440b10cbac2614fccdc0335..346699e2274e4f7d89489a7a4a9b67a43934bd04 100644
+--- a/dist/tooltip.machine.js
++++ b/dist/tooltip.machine.js
+@@ -389,6 +389,7 @@ const machine = (0, _zag_js_core.createMachine)({
+ 				return (0, _zag_js_popper.getPlacement)(getTriggerEl$2, getPositionerEl$1, {
+ 					getArrowElement: () => require_tooltip_dom.getArrowEl(scope),
+ 					...prop("positioning"),
++					listeners: false,
+ 					onComplete(data) {
+ 						context.set("currentPlacement", data.placement);
+ 					}
+@@ -472,22 +473,25 @@ const machine = (0, _zag_js_core.createMachine)({
+ 					}
+ 				});
+ 			},
+-			trackPositioning: ({ context, prop, scope, refs }) => {
++			trackPositioning: ({ context, prop, scope, refs, watchEffect }) => {
+ 				if (!context.get("currentPlacement")) context.set("currentPlacement", prop("positioning").placement);
+-				const getPositionerEl$2 = () => require_tooltip_dom.getPositionerEl(scope);
+-				const getTriggerEl$3 = () => require_tooltip_dom.getTriggerEl(scope, context.get("triggerValue"));
+-				const positioning = prop("positioning");
+-				return (0, _zag_js_popper.getPlacement)(getTriggerEl$3, getPositionerEl$2, {
+-					getArrowElement: () => require_tooltip_dom.getArrowEl(scope),
+-					...positioning,
+-					updatePosition(data) {
+-						if (refs.get("awaitingViewportSize")) return;
+-						return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
+-					},
+-					defer: true,
+-					onComplete(data) {
+-						context.set("currentPlacement", data.placement);
+-					}
++				return watchEffect([() => context.get("triggerValue")], () => {
++					const triggerValue = context.get("triggerValue");
++					const getPositionerEl$2 = () => require_tooltip_dom.getPositionerEl(scope);
++					const getTriggerEl$3 = () => require_tooltip_dom.getTriggerEl(scope, triggerValue);
++					const positioning = prop("positioning");
++					return (0, _zag_js_popper.getPlacement)(getTriggerEl$3, getPositionerEl$2, {
++						getArrowElement: () => require_tooltip_dom.getArrowEl(scope),
++						...positioning,
++						updatePosition(data) {
++							if (refs.get("awaitingViewportSize")) return;
++							return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
++						},
++						defer: true,
++						onComplete(data) {
++							context.set("currentPlacement", data.placement);
++						}
++					});
+ 				});
+ 			},
+ 			trackViewportSize: (params) => {
+diff --git a/dist/tooltip.machine.mjs b/dist/tooltip.machine.mjs
+index 4e408a130f57c0c1ed228f359b1e7b96a5415352..5dacc3dcebd70dde0bb177f068cd8e76b609325a 100644
+--- a/dist/tooltip.machine.mjs
++++ b/dist/tooltip.machine.mjs
+@@ -385,6 +385,7 @@ const machine = createMachine({
+ 				return getPlacement(getTriggerEl$2, getPositionerEl$1, {
+ 					getArrowElement: () => getArrowEl(scope),
+ 					...prop("positioning"),
++					listeners: false,
+ 					onComplete(data) {
+ 						context.set("currentPlacement", data.placement);
+ 					}
+@@ -468,22 +469,25 @@ const machine = createMachine({
+ 					}
+ 				});
+ 			},
+-			trackPositioning: ({ context, prop, scope, refs }) => {
++			trackPositioning: ({ context, prop, scope, refs, watchEffect }) => {
+ 				if (!context.get("currentPlacement")) context.set("currentPlacement", prop("positioning").placement);
+-				const getPositionerEl$2 = () => getPositionerEl(scope);
+-				const getTriggerEl$3 = () => getTriggerEl(scope, context.get("triggerValue"));
+-				const positioning = prop("positioning");
+-				return getPlacement(getTriggerEl$3, getPositionerEl$2, {
+-					getArrowElement: () => getArrowEl(scope),
+-					...positioning,
+-					updatePosition(data) {
+-						if (refs.get("awaitingViewportSize")) return;
+-						return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
+-					},
+-					defer: true,
+-					onComplete(data) {
+-						context.set("currentPlacement", data.placement);
+-					}
++				return watchEffect([() => context.get("triggerValue")], () => {
++					const triggerValue = context.get("triggerValue");
++					const getPositionerEl$2 = () => getPositionerEl(scope);
++					const getTriggerEl$3 = () => getTriggerEl(scope, triggerValue);
++					const positioning = prop("positioning");
++					return getPlacement(getTriggerEl$3, getPositionerEl$2, {
++						getArrowElement: () => getArrowEl(scope),
++						...positioning,
++						updatePosition(data) {
++							if (refs.get("awaitingViewportSize")) return;
++							return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
++						},
++						defer: true,
++						onComplete(data) {
++							context.set("currentPlacement", data.placement);
++						}
++					});
+ 				});
+ 			},
+ 			trackViewportSize: (params) => {
