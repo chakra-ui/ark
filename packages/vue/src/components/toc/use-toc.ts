@@ -27,6 +27,7 @@ export const useToc = (props: MaybeRefOrGetter<UseTocProps>, emits?: EmitFn<Root
       ...cleanProps(localProps),
       onActiveChange: (details) => {
         emits?.('activeChange', details)
+        emits?.('update:activeIds', details.activeIds)
         localProps.onActiveChange?.(details)
       },
     }
