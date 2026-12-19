@@ -3,6 +3,7 @@ import ControlledExample from './examples/controlled.svelte'
 import ContextExample from './examples/context.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import ViewportExample from './examples/viewport.svelte'
+import NestedExample from './examples/nested.svelte'
 import type { Meta } from '@storybook/svelte'
 
 const meta: Meta = {
@@ -34,5 +35,10 @@ export const RootProvider = {
 export const Viewport = {
   render: () => ({
     Component: ViewportExample,
+  }),
+}
+export const Nested = {
+  render: () => ({
+    Component: NestedExample,
   }),
 }

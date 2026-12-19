@@ -1,0 +1,30 @@
+diff --git a/dist/navigation-menu.machine.js b/dist/navigation-menu.machine.js
+index a0ba28cc17cb5b8e3b103c66f742af8fb178c38c..00500ca11e2ba1d73a8727829e4e5858863f768d 100644
+--- a/dist/navigation-menu.machine.js
++++ b/dist/navigation-menu.machine.js
+@@ -585,8 +585,9 @@ function trackDismiss(params) {
+ }
+ /** Closes once the pointer leaves the area spanning the open trigger and the viewport */
+ function startBridge(params) {
+-	const { event, refs, scope, context } = params;
++	const { event, refs, scope, context, prop } = params;
+ 	stopBridge(refs);
++	if (prop("disablePointerLeaveClose")) return;
+ 	const isInside = (point) => {
+ 		const value = context.get("value");
+ 		const triggerEl = require_navigation_menu_dom.getTriggerEl(scope, value);
+diff --git a/dist/navigation-menu.machine.mjs b/dist/navigation-menu.machine.mjs
+index 255298bab9b25e26589e5dfd33ca2ab78dcd4e02..7ca0bc7e3055be2e5fc51a72dc1557f37748bb83 100644
+--- a/dist/navigation-menu.machine.mjs
++++ b/dist/navigation-menu.machine.mjs
+@@ -581,8 +581,9 @@ function trackDismiss(params) {
+ }
+ /** Closes once the pointer leaves the area spanning the open trigger and the viewport */
+ function startBridge(params) {
+-	const { event, refs, scope, context } = params;
++	const { event, refs, scope, context, prop } = params;
+ 	stopBridge(refs);
++	if (prop("disablePointerLeaveClose")) return;
+ 	const isInside = (point) => {
+ 		const value = context.get("value");
+ 		const triggerEl = getTriggerEl(scope, value);

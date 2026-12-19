@@ -5,6 +5,7 @@ import ControlledExample from './examples/controlled.vue'
 import ContextExample from './examples/context.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import ViewportExample from './examples/viewport.vue'
+import NestedExample from './examples/nested.vue'
 
 const meta: Meta = {
   title: 'Components / Navigation Menu',
@@ -43,6 +44,13 @@ export const RootProvider = {
 export const Viewport = {
   render: () => ({
     components: { Component: ViewportExample },
+    template: '<Component />',
+  }),
+}
+
+export const Nested = {
+  render: () => ({
+    components: { Component: NestedExample },
     template: '<Component />',
   }),
 }

@@ -7,6 +7,7 @@ const meta: Meta = {
 export default meta
 
 export { Basic } from './examples/basic.tsx'
+export { Controlled } from './examples/controlled.tsx'
 export { Formatting } from './examples/formatting.tsx'
 export { FractionDigits } from './examples/fraction-digits.tsx'
 export { MinMax } from './examples/min-max.tsx'

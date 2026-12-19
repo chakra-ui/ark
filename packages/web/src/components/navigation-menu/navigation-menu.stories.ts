@@ -6,6 +6,7 @@ import { mount as VerticalExample } from './examples/vertical.js'
 import { mount as ControlledExample } from './examples/controlled.js'
 import { mount as CurrentLinkExample } from './examples/current-link.js'
 import { mount as IndicatorExample } from './examples/indicator.js'
+import { mount as NestedExample } from './examples/nested.js'
 
 const meta: Meta = { title: 'Components / Navigation Menu' }
 export default meta
@@ -21,3 +22,5 @@ export const Controlled: StoryObj = { name: 'Controlled', render: renderExample(
 export const CurrentLink: StoryObj = { name: 'Current Link', render: renderExample(CurrentLinkExample) }
 
 export const Indicator: StoryObj = { name: 'Indicator', render: renderExample(IndicatorExample) }
+
+export const Nested: StoryObj = { name: 'Nested', render: renderExample(NestedExample) }

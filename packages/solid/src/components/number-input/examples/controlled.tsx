@@ -1,16 +1,30 @@
 import { NumberInput } from '@ark-ui/solid/number-input'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-solid'
 import { createSignal } from 'solid-js'
+import button from 'styles/button.module.css'
 import styles from 'styles/number-input.module.css'
 
+const pricePerSeat = 12
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+
 export const Controlled = () => {
-  const [value, setValue] = createSignal<number | null>(0)
+  const [seats, setSeats] = createSignal<number | null>(5)
+
+  const total = () => {
+    const value = seats()
+    return value === null ? '—' : currency.format(value * pricePerSeat)
+  }
 
   return (
     <div class="stack">
-      <output>Value: {value()}</output>
-      <NumberInput.Root class={styles.Root} value={value()} onValueChange={(e) => setValue(e.value)}>
-        <NumberInput.Label class={styles.Label}>Label</NumberInput.Label>
+      <NumberInput.Root
+        class={styles.Root}
+        min={1}
+        max={50}
+        value={seats()}
+        onValueChange={(details) => setSeats(details.value)}
+      >
+        <NumberInput.Label class={styles.Label}>Seats</NumberInput.Label>
         <NumberInput.Control class={styles.Control}>
           <NumberInput.Input class={styles.Input} />
           <div class={styles.TriggerGroup}>
@@ -23,6 +37,10 @@ export const Controlled = () => {
           </div>
         </NumberInput.Control>
       </NumberInput.Root>
+      <output>Monthly total: {total()}</output>
+      <button type="button" class={button.Root} onClick={() => setSeats(5)}>
+        Reset to 5 seats
+      </button>
     </div>
   )
 }

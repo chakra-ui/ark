@@ -54,6 +54,15 @@ triggers, and ArrowRight enters the open panel.
 
 <Example id="vertical" />
 
+### Nested
+
+Put a `NavigationMenu.Root` inside `NavigationMenu.Content` to group links. Escape closes the inner menu first.
+
+The inner menu closes with the panel. To reopen a category, control its `value` and reset it in the outer
+`onValueChange`. Add `disablePointerLeaveClose` so the category stays open while the pointer crosses the panel.
+
+<Example id="nested" />
+
 ### Indicator
 
 Render `NavigationMenu.Indicator` inside the list to highlight the active trigger, tab-style. It slides between triggers

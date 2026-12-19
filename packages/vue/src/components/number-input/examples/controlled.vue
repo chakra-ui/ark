@@ -1,17 +1,22 @@
 <script setup lang="ts">
 import { NumberInput } from '@ark-ui/vue/number-input'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-vue-next'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import button from 'styles/button.module.css'
 import styles from 'styles/number-input.module.css'
 
-const value = ref<number | null>(0)
+const pricePerSeat = 12
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+
+const seats = ref<number | null>(5)
+
+const total = computed(() => (seats.value === null ? '—' : currency.format(seats.value * pricePerSeat)))
 </script>
 
 <template>
   <div class="stack">
-    <output>Value: {{ value }}</output>
-    <NumberInput.Root :class="styles.Root" v-model="value">
-      <NumberInput.Label :class="styles.Label">Label</NumberInput.Label>
+    <NumberInput.Root :class="styles.Root" :min="1" :max="50" v-model="seats">
+      <NumberInput.Label :class="styles.Label">Seats</NumberInput.Label>
       <NumberInput.Control :class="styles.Control">
         <NumberInput.Input :class="styles.Input" />
         <div :class="styles.TriggerGroup">
@@ -24,5 +29,7 @@ const value = ref<number | null>(0)
         </div>
       </NumberInput.Control>
     </NumberInput.Root>
+    <output>Monthly total: {{ total }}</output>
+    <button type="button" :class="button.Root" @click="seats = 5">Reset to 5 seats</button>
   </div>
 </template>

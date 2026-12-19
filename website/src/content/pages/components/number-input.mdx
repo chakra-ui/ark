@@ -26,13 +26,19 @@ description: A field that allows user input of numeric values.
 
 <Example id="basic" />
 
+### Controlled
+
+Use `value` and `onValueChange`. The value is a number, or `null` when empty.
+
+<Example id="controlled" />
+
 ### Min and Max
 
 Set `min` and `max` to limit the value. The input clamps the value to that range.
 
 <Example id="min-max" />
 
-> To allow values outside the min/max range, set `clampValueOnBlur` to `false`.
+> To keep out-of-range typed values, set `allowOutOfRange`. They're reported as invalid.
 
 ### Precision
 
@@ -81,32 +87,6 @@ the [Pointer Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_
 
 > **Note:** Browsers may show a notification when pointer lock activates. The scrubber is disabled in Safari to prevent
 > layout shifts.
-
-### Controlled
-
-Keep the controlled value as a string, not a number. This matters most with `formatOptions` for currency or locales.
-
-```tsx
-const [value, setValue] = useState('0')
-
-<NumberInput.Root value={value} onValueChange={(details) => setValue(details.value)}>
-  {/* ... */}
-</NumberInput.Root>
-```
-
-Converting to numbers breaks locale formats with different decimal and thousands separators (e.g., `1.523,30` vs
-`1,523.30`). Strings keep the formatting intact.
-
-To submit a numeric value, add a hidden input that reads `value` from `NumberInput.Context`:
-
-```tsx
-<NumberInput.Root value={value} onValueChange={(details) => setValue(details.value)}>
-  <NumberInput.Input />
-  <NumberInput.Context>
-    {(context) => <input type="hidden" name="amount" value={context.value ?? ''} />}
-  </NumberInput.Context>
-</NumberInput.Root>
-```
 
 ## API Reference
 
