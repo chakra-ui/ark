@@ -70,8 +70,9 @@ export const ComboboxTrigger = definePart<combobox.Api, combobox.TriggerState>({
   tag: 'ark-combobox-trigger',
   root,
   target: wrappedButton,
-  props: (api) => api.getTriggerProps(),
-  state: (api) => api.getTriggerState(),
+  attributes: ['focusable'],
+  props: (api, el) => api.getTriggerProps({ focusable: el.hasAttribute('focusable') }),
+  state: (api, el) => api.getTriggerState({ focusable: el.hasAttribute('focusable') }),
 })
 
 export const ComboboxClearTrigger = definePart<combobox.Api>({

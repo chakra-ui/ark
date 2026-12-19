@@ -23,6 +23,7 @@ function queryOf(el: HTMLElement, { inputValue, reason }: combobox.InputValueCha
 }
 
 type SelectionBehavior = NonNullable<combobox.Props['selectionBehavior']>
+type PopupType = NonNullable<combobox.Props['popupType']>
 
 definePresenceRoot<combobox.Api>({
   tag: root,
@@ -48,6 +49,7 @@ definePresenceRoot<combobox.Api>({
     'auto-highlight',
     'dismissable',
     'selection-behavior',
+    'popup-type',
     'max-selected',
     'page-size',
     ...positioningAttributes,
@@ -108,6 +110,7 @@ definePresenceRoot<combobox.Api>({
       autoHighlight: el.hasAttribute('auto-highlight'),
       dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
       selectionBehavior: str<SelectionBehavior>(el, 'selection-behavior') ?? 'replace',
+      popupType: str<PopupType>(el, 'popup-type'),
       maxSelected: num(el, 'max-selected'),
       pageSize: num(el, 'page-size'),
       positioning: positioning(el),
