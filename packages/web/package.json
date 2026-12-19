@@ -19,6 +19,7 @@
     "@zag-js/accordion": "2.0.0-next.7",
     "@zag-js/angle-slider": "2.0.0-next.7",
     "@zag-js/async-list": "2.0.0-next.7",
+    "@zag-js/autocomplete": "2.0.0-next.7",
     "@zag-js/avatar": "2.0.0-next.7",
     "@zag-js/carousel": "2.0.0-next.7",
     "@zag-js/checkbox": "2.0.0-next.7",
@@ -131,6 +132,10 @@
     "./async-list": {
       "types": "./dist/utils/async-list.d.ts",
       "import": "./dist/utils/async-list.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/components/autocomplete/index.d.ts",
+      "import": "./dist/components/autocomplete/index.js"
     },
     "./checkbox": {
       "types": "./dist/components/checkbox/index.d.ts",

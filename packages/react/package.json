@@ -97,6 +97,7 @@
     "@zag-js/anatomy": "2.0.0-next.7",
     "@zag-js/angle-slider": "2.0.0-next.7",
     "@zag-js/async-list": "2.0.0-next.7",
+    "@zag-js/autocomplete": "2.0.0-next.7",
     "@zag-js/avatar": "2.0.0-next.7",
     "@zag-js/carousel": "2.0.0-next.7",
     "@zag-js/cascade-select": "2.0.0-next.7",

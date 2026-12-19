@@ -1,0 +1,178 @@
+---
+id: autocomplete
+title: Autocomplete
+description: A text input that suggests completions as the user types.
+---
+
+<Example id="basic" />
+
+## Anatomy
+
+```tsx
+<Autocomplete.Root>
+  <Autocomplete.Label />
+  <Autocomplete.Control>
+    <Autocomplete.Input />
+    <Autocomplete.Trigger />
+    <Autocomplete.ClearTrigger />
+  </Autocomplete.Control>
+  <Autocomplete.Positioner>
+    <Autocomplete.Content>
+      <Autocomplete.Empty />
+      <Autocomplete.List>
+        <Autocomplete.ItemGroup>
+          <Autocomplete.ItemGroupLabel />
+          <Autocomplete.Item>
+            <Autocomplete.ItemText />
+          </Autocomplete.Item>
+        </Autocomplete.ItemGroup>
+        <Autocomplete.Separator />
+      </Autocomplete.List>
+      <Autocomplete.Status />
+    </Autocomplete.Content>
+  </Autocomplete.Positioner>
+</Autocomplete.Root>
+```
+
+### Autocomplete or Combobox
+
+Both suggest options as the user types. They differ in what the value is.
+
+| Autocomplete                                   | [Combobox](/docs/components/combobox)         |
+| ---------------------------------------------- | --------------------------------------------- |
+| The value is the text in the input (`string`)  | The value is one or more items (`string[]`)   |
+| Any text is valid                              | Text that matches no item is dropped on close |
+| Choosing a suggestion writes it into the input | Choosing an item selects it                   |
+| A form submits the text                        | A form submits the item values                |
+| Search boxes, addresses, free-form fields      | Countries, assignees, labels                  |
+
+## Examples
+
+Autocomplete doesn't filter for you. Filter the collection in `onValueChange`, as the examples do with
+`useListCollection`.
+
+### Controlled
+
+Pass `value` and `onValueChange` to control the text.
+
+<Example id="controlled" />
+
+### Completion Modes
+
+Set `mode` to choose how suggestions appear: `list` filters the list, `inline` fills in the rest of the highlighted
+suggestion as you move through it, `both` does both, and `none` shows the list unfiltered. The input's
+`aria-autocomplete` follows the mode.
+
+<Example id="completion-modes" />
+
+### Auto Highlight
+
+Set `autoHighlight` to highlight the first suggestion as the user types, so Enter picks it.
+
+<Example id="auto-highlight" />
+
+### Open on Click
+
+Set `openOnClick` to show suggestions when the input is clicked, before the user types.
+
+<Example id="open-on-click" />
+
+### Grouping
+
+Use `groupBy` on the collection, and render each group with `Autocomplete.ItemGroup` and `Autocomplete.ItemGroupLabel`.
+Put `Autocomplete.Separator` between groups.
+
+<Example id="grouping" />
+
+### Highlight Matching Text
+
+Use the [Highlight](/docs/utilities/highlight) utility to mark the text that matches the input.
+
+<Example id="highlight-matching-text" />
+
+### Limit Results
+
+Set `limit` on `useListCollection` to cap how many suggestions render, and use `Autocomplete.Status` to tell users there
+are more.
+
+<Example id="limit-results" />
+
+### Async Search
+
+Use the `useAsyncList` hook to load suggestions as the user types. Set `loading` while a request is in flight.
+
+<Example id="async-search" />
+
+### Recent Searches
+
+Swap the collection based on the text. This example shows recent searches when the input is empty and matching topics
+once the user types.
+
+<Example id="recent-searches" />
+
+### Search Form
+
+Set `name` so the text submits with the form. Set `submitOnSelect` to submit as soon as a suggestion is picked.
+
+<Example id="search-form" />
+
+### Links
+
+Render each item as a link with the `render` prop. Pass `navigate` to route with your framework's router.
+
+<Example id="links" />
+
+### Field
+
+Wrap the autocomplete in `Field.Root` to connect the label, helper text and error text.
+
+<Example id="with-field" />
+
+### Virtualized
+
+Render only the visible suggestions with the [Virtualizer](/docs/utilities/virtualizer). Pass `scrollToIndexFn` so
+keyboard navigation can reach suggestions that aren't mounted yet.
+
+<Example id="virtualized" />
+
+### Context
+
+Use `Autocomplete.Context` to read the open state, the collection or the highlighted value.
+
+<Example id="context" />
+
+### Root Provider
+
+Use `useAutocomplete` with `Autocomplete.RootProvider` to control the autocomplete from outside, for example to focus or
+clear it.
+
+<Example id="root-provider" />
+
+## API Reference
+
+### Props
+
+<ComponentTypes id="autocomplete" />
+
+### Context
+
+<ContextType id="autocomplete" />
+
+## Accessibility
+
+Complies with the [Combobox WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+
+### Keyboard Support
+
+| Key                   | Description                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `ArrowDown`           | Opens the suggestions, or highlights the next one. In `both` or `inline` mode, opening highlights nothing. |
+| `ArrowUp`             | Opens the suggestions, or highlights the previous one.                                                     |
+| `Alt + ArrowDown`     | Opens the suggestions without highlighting one.                                                            |
+| `Alt + ArrowUp`       | Closes the suggestions.                                                                                    |
+| `PageDown` / `PageUp` | Moves the highlight by `pageSize` suggestions.                                                             |
+| `Home` / `End`        | Moves the caret to the start or end. In `both` or `inline` mode, `End` also accepts the filled-in text.    |
+| `ArrowRight`          | In `both` or `inline` mode, accepts the filled-in suggestion.                                              |
+| `Backspace`           | In `both` or `inline` mode, removes the filled-in suggestion and keeps the typed text.                     |
+| `Enter`               | Writes the highlighted suggestion into the input. With nothing highlighted, the form can submit.           |
+| `Escape`              | Closes the suggestions and restores the typed text.                                                        |

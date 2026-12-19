@@ -71,6 +71,7 @@
         "@zag-js/anatomy": "2.0.0-next.7",
         "@zag-js/angle-slider": "2.0.0-next.7",
         "@zag-js/async-list": "2.0.0-next.7",
+        "@zag-js/autocomplete": "2.0.0-next.7",
         "@zag-js/avatar": "2.0.0-next.7",
         "@zag-js/carousel": "2.0.0-next.7",
         "@zag-js/cascade-select": "2.0.0-next.7",
@@ -184,6 +185,7 @@
         "@zag-js/anatomy": "2.0.0-next.7",
         "@zag-js/angle-slider": "2.0.0-next.7",
         "@zag-js/async-list": "2.0.0-next.7",
+        "@zag-js/autocomplete": "2.0.0-next.7",
         "@zag-js/avatar": "2.0.0-next.7",
         "@zag-js/carousel": "2.0.0-next.7",
         "@zag-js/cascade-select": "2.0.0-next.7",
@@ -295,6 +297,7 @@
         "@zag-js/anatomy": "2.0.0-next.7",
         "@zag-js/angle-slider": "2.0.0-next.7",
         "@zag-js/async-list": "2.0.0-next.7",
+        "@zag-js/autocomplete": "2.0.0-next.7",
         "@zag-js/avatar": "2.0.0-next.7",
         "@zag-js/carousel": "2.0.0-next.7",
         "@zag-js/cascade-select": "2.0.0-next.7",
@@ -402,6 +405,7 @@
         "@zag-js/anatomy": "2.0.0-next.7",
         "@zag-js/angle-slider": "2.0.0-next.7",
         "@zag-js/async-list": "2.0.0-next.7",
+        "@zag-js/autocomplete": "2.0.0-next.7",
         "@zag-js/avatar": "2.0.0-next.7",
         "@zag-js/carousel": "2.0.0-next.7",
         "@zag-js/cascade-select": "2.0.0-next.7",
@@ -512,6 +516,7 @@
         "@zag-js/accordion": "2.0.0-next.7",
         "@zag-js/angle-slider": "2.0.0-next.7",
         "@zag-js/async-list": "2.0.0-next.7",
+        "@zag-js/autocomplete": "2.0.0-next.7",
         "@zag-js/avatar": "2.0.0-next.7",
         "@zag-js/carousel": "2.0.0-next.7",
         "@zag-js/checkbox": "2.0.0-next.7",
@@ -1932,6 +1937,8 @@
     "@zag-js/angle-slider": ["@zag-js/angle-slider@2.0.0-next.7", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.7", "@zag-js/core": "2.0.0-next.7", "@zag-js/dom-query": "2.0.0-next.7", "@zag-js/types": "2.0.0-next.7", "@zag-js/utils": "2.0.0-next.7" } }, "sha512-91rK171zVjhFsvCtAjGkJD3d0DlpzsIyRfhTk6HfqaBLjZQSvcri65oBEVppCHtNp1Ma1lpanIKJ5c3C7QujXw=="],
 
     "@zag-js/async-list": ["@zag-js/async-list@2.0.0-next.7", "", { "dependencies": { "@zag-js/core": "2.0.0-next.7", "@zag-js/utils": "2.0.0-next.7" } }, "sha512-/fRdmmE/BCCk3iCSZsYAFfkOi0SavbkMvNT/ekXGvREg6LqyhrB0CU/HNk2eVKuwPcjqapTqXtCUkbfeclT1lQ=="],
+
+    "@zag-js/autocomplete": ["@zag-js/autocomplete@2.0.0-next.7", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.7", "@zag-js/collection": "2.0.0-next.7", "@zag-js/core": "2.0.0-next.7", "@zag-js/dom-query": "2.0.0-next.7", "@zag-js/popper": "2.0.0-next.7", "@zag-js/types": "2.0.0-next.7", "@zag-js/utils": "2.0.0-next.7" } }, "sha512-iPYuXm47Bw5SbNTRB8eAWQsPU5oYYH8UHA5UMDe7NniTfEzlyT14ptIGZLDuHfP4V+/SnTmulzvWpsUBD6eAYg=="],
 
     "@zag-js/avatar": ["@zag-js/avatar@2.0.0-next.7", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.7", "@zag-js/core": "2.0.0-next.7", "@zag-js/dom-query": "2.0.0-next.7", "@zag-js/types": "2.0.0-next.7", "@zag-js/utils": "2.0.0-next.7" } }, "sha512-9EEhAY+uk7z6K60ukFXym9SnKn8zORN9bB5FrwZ/LBymkvray7LtTxj4hFg8FQBwCQDkLsfs6DLTE2T9Ar466g=="],
 

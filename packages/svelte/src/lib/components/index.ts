@@ -1,5 +1,6 @@
 export * from './accordion/index.ts'
 export * from './angle-slider/index.ts'
+export * from './autocomplete/index.ts'
 export * from './avatar/index.ts'
 export * from './drawer/index.ts'
 export * from './carousel/index.ts'

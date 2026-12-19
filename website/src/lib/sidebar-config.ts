@@ -57,6 +57,7 @@ export const sidebarConfig: SidebarTabConfig[] = [
         items: [
           { id: 'accordion' },
           { id: 'angle-slider' },
+          { id: 'autocomplete' },
           { id: 'avatar' },
           { id: 'carousel' },
           { id: 'checkbox' },
