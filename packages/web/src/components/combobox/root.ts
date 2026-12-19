@@ -109,7 +109,7 @@ definePresenceRoot<combobox.Api>({
       allowCustomValue: el.hasAttribute('allow-custom-value'),
       autoHighlight: el.hasAttribute('auto-highlight'),
       dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
-      selectionBehavior: str<SelectionBehavior>(el, 'selection-behavior') ?? 'replace',
+      selectionBehavior: str<SelectionBehavior>(el, 'selection-behavior'),
       popupType: str<PopupType>(el, 'popup-type'),
       maxSelected: num(el, 'max-selected'),
       pageSize: num(el, 'page-size'),
