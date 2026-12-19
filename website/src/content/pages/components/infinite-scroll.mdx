@@ -39,16 +39,26 @@ reload the list.
 
 <Example id="root-provider" />
 
+### Load More Button
+
+Render a button that calls `loadMore` from `InfiniteScroll.Context`, so keyboard users can reach what comes after the
+list. Set `disabled` to stop loading on scroll and load only from the button.
+
+<Example id="load-more" />
+
+### Reversed
+
+Set `edge="start"` for lists that grow upwards, such as a chat thread, and place the sentinel before the first item. The
+scroll position holds as older items load. This example starts at the latest message with `useStickToBottom`.
+
+<Example id="reversed" />
+
 ## Guides
 
 ### Scroll Container
 
 The sentinel watches the nearest scrollable ancestor. Pass `scrollEl` to observe a different element, such as the window
 or a virtualized list.
-
-### Reversed Lists
-
-Set `edge="start"` for lists that grow upwards, such as a chat thread, and place the sentinel before the first item.
 
 ## API Reference
 

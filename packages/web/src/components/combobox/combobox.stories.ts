@@ -13,6 +13,7 @@ import { mount as LimitResultsExample } from './examples/limit-results.js'
 import { mount as LinksExample } from './examples/links.js'
 import { mount as MultipleExample } from './examples/multiple.js'
 import { mount as RehydrateValueExample } from './examples/rehydrate-value.js'
+import { mount as SelectWithSearchExample } from './examples/select-with-search.js'
 import { mount as TextareaMentionExample } from './examples/textarea-mention.js'
 import { mount as VirtualizedExample } from './examples/virtualized.js'
 import { mount as WithFieldExample } from './examples/with-field.js'
@@ -50,6 +51,8 @@ export const WithField: StoryObj = { name: 'With Field', render: renderExample(W
 export const AsyncSearch: StoryObj = { name: 'Async Search', render: renderExample(AsyncSearchExample) }
 
 export const Virtualized: StoryObj = { name: 'Virtualized', render: renderExample(VirtualizedExample) }
+
+export const SelectWithSearch: StoryObj = { name: 'Select With Search', render: renderExample(SelectWithSearchExample) }
 
 export const TextareaMention: StoryObj = { name: 'Textarea Mention', render: renderExample(TextareaMentionExample) }
 

@@ -54,7 +54,8 @@ Set `orientation="vertical"` to stack the steps.
 ### Validation
 
 Mark a step `invalid` in `items` and set `linear` to block moving past it. `onNavigationBlocked` tells you which step
-blocked navigation, so you can show its errors.
+blocked navigation, so you can show its errors. `onComplete` fires when the user moves past the last step, so submit
+there.
 
 <Example id="validation" />
 

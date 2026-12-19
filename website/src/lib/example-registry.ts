@@ -116,6 +116,7 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'combobox/multiple': () => import('@examples/combobox/examples/multiple'),
   'combobox/rehydrate-value': () => import('@examples/combobox/examples/rehydrate-value'),
   'combobox/root-provider': () => import('@examples/combobox/examples/root-provider'),
+  'combobox/select-with-search': () => import('@examples/combobox/examples/select-with-search'),
   'combobox/textarea-mention': () => import('@examples/combobox/examples/textarea-mention'),
   'combobox/virtualized': () => import('@examples/combobox/examples/virtualized'),
   'combobox/with-field': () => import('@examples/combobox/examples/with-field'),
@@ -222,6 +223,7 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'field/custom-control': () => import('@examples/field/examples/custom-control'),
   'field/custom-validation': () => import('@examples/field/examples/custom-validation'),
   'field/disabled': () => import('@examples/field/examples/disabled'),
+  'field/form-library': () => import('@examples/field/examples/form-library'),
   'field/indicator': () => import('@examples/field/examples/indicator'),
   'field/input': () => import('@examples/field/examples/input'),
   'field/invalid': () => import('@examples/field/examples/invalid'),
@@ -319,6 +321,8 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'image-cropper/rotation': () => import('@examples/image-cropper/examples/rotation'),
   'image-cropper/zoom-limits': () => import('@examples/image-cropper/examples/zoom-limits'),
   'infinite-scroll/basic': () => import('@examples/infinite-scroll/examples/basic'),
+  'infinite-scroll/load-more': () => import('@examples/infinite-scroll/examples/load-more'),
+  'infinite-scroll/reversed': () => import('@examples/infinite-scroll/examples/reversed'),
   'infinite-scroll/root-provider': () => import('@examples/infinite-scroll/examples/root-provider'),
   'json-tree-view/array-data': () => import('@examples/json-tree-view/examples/array-data'),
   'json-tree-view/basic': () => import('@examples/json-tree-view/examples/basic'),
@@ -344,6 +348,7 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'listbox/virtualized': () => import('@examples/listbox/examples/virtualized'),
   'marquee/auto-fill': () => import('@examples/marquee/examples/auto-fill'),
   'marquee/basic': () => import('@examples/marquee/examples/basic'),
+  'marquee/controlled': () => import('@examples/marquee/examples/controlled'),
   'marquee/finite-loops': () => import('@examples/marquee/examples/finite-loops'),
   'marquee/pause-on-interaction': () => import('@examples/marquee/examples/pause-on-interaction'),
   'marquee/programmatic-control': () => import('@examples/marquee/examples/programmatic-control'),
@@ -724,6 +729,8 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'locale/basic': () => import('@examples/locale/examples/basic'),
   'locale/setup': () => import('@examples/locale/examples/setup'),
   'locale/usage': () => import('@examples/locale/examples/usage'),
+  'timers/animation-frame': () => import('@examples/timers/examples/animation-frame'),
+  'timers/timeout': () => import('@examples/timers/examples/timeout'),
 }
 
 /**

@@ -55,6 +55,13 @@ Set `pauseOnInteraction` to pause on hover or focus. This helps accessibility.
 
 <Example id="pause-on-interaction" />
 
+### Controlled
+
+Pass `playing` and `onPlayingChange` to control playback. Content that keeps moving needs a way to stop it, so give
+users a pause button. Hover and focus still hold the marquee without changing `playing`.
+
+<Example id="controlled" />
+
 ### Programmatic Control
 
 Use the `useMarquee` hook with `Marquee.RootProvider` to control playback through the API with `play()`, `pause()` and

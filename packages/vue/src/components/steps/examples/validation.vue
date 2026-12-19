@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Steps, type StepsNavigationBlockedDetails } from '@ark-ui/vue/steps'
+import { useTimeout } from '@ark-ui/vue/timers'
 import { computed, ref } from 'vue'
 import button from 'styles/button.module.css'
 import field from 'styles/field.module.css'
@@ -8,6 +9,15 @@ import styles from 'styles/steps.module.css'
 const name = ref('')
 const region = ref('')
 const touched = ref<string[]>([])
+const status = ref<'idle' | 'saving' | 'saved'>('idle')
+const timeout = useTimeout()
+
+const createProject = () => {
+  status.value = 'saving'
+  timeout.start(800, () => {
+    status.value = 'saved'
+  })
+}
 
 const errors = computed<Record<string, string | undefined>>(() => ({
   details: name.value.trim().length < 3 ? 'Name must be at least 3 characters' : undefined,
@@ -28,7 +38,13 @@ const onNavigationBlocked = (details: StepsNavigationBlockedDetails) => {
 </script>
 
 <template>
-  <Steps.Root :class="styles.Root" :items="items" linear @navigation-blocked="onNavigationBlocked">
+  <Steps.Root
+    :class="styles.Root"
+    :items="items"
+    linear
+    @complete="createProject"
+    @navigation-blocked="onNavigationBlocked"
+  >
     <Steps.List :class="styles.List">
       <Steps.Item v-for="(item, index) in items" :key="item.value" :class="styles.Item" :value="item.value">
         <Steps.Trigger :class="styles.Trigger">
@@ -65,7 +81,9 @@ const onNavigationBlocked = (details: StepsNavigationBlockedDetails) => {
       in {{ region }}.
     </Steps.Content>
 
-    <Steps.CompletedContent :class="styles.CompletedContent">Project created.</Steps.CompletedContent>
+    <Steps.CompletedContent :class="styles.CompletedContent">
+      {{ status === 'saved' ? 'Project created.' : 'Creating project...' }}
+    </Steps.CompletedContent>
 
     <div :class="styles.Actions">
       <Steps.PrevTrigger :class="button.Root">Back</Steps.PrevTrigger>

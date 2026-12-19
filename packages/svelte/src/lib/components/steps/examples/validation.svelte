@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Steps } from '@ark-ui/svelte/steps'
+  import { useTimeout } from '@ark-ui/svelte/timers'
   import button from 'styles/button.module.css'
   import field from 'styles/field.module.css'
   import styles from 'styles/steps.module.css'
@@ -7,6 +8,13 @@
   let name = $state('')
   let region = $state('')
   let touched = $state<string[]>([])
+  let status = $state<'idle' | 'saving' | 'saved'>('idle')
+  const timeout = useTimeout()
+
+  const createProject = () => {
+    status = 'saving'
+    timeout.start(800, () => (status = 'saved'))
+  }
 
   const errors = $derived<Record<string, string | undefined>>({
     details: name.trim().length < 3 ? 'Name must be at least 3 characters' : undefined,
@@ -26,6 +34,7 @@
   class={styles.Root}
   {items}
   linear
+  onComplete={createProject}
   onNavigationBlocked={(e) => {
     if (e.reason === 'invalid' && e.blockedBy) touched = [...touched, e.blockedBy]
   }}
@@ -71,7 +80,9 @@
     in {region}.
   </Steps.Content>
 
-  <Steps.CompletedContent class={styles.CompletedContent}>Project created.</Steps.CompletedContent>
+  <Steps.CompletedContent class={styles.CompletedContent}>
+    {status === 'saved' ? 'Project created.' : 'Creating project...'}
+  </Steps.CompletedContent>
 
   <div class={styles.Actions}>
     <Steps.PrevTrigger class={button.Root}>Back</Steps.PrevTrigger>

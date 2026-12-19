@@ -17,6 +17,7 @@ import AutoHighlightExample from './examples/auto-highlight.svelte'
 import LimitResultsExample from './examples/limit-results.svelte'
 import VirtualizedExample from './examples/virtualized.svelte'
 import AsyncSearchExample from './examples/async-search.svelte'
+import SelectWithSearchExample from './examples/select-with-search.svelte'
 
 const meta: Meta = {
   title: 'Components / Combobox',
@@ -129,5 +130,11 @@ export const AsyncSearch = {
 export const TextareaMention = {
   render: () => ({
     Component: TextareaMentionExample,
+  }),
+}
+
+export const SelectWithSearch = {
+  render: () => ({
+    Component: SelectWithSearchExample,
   }),
 }

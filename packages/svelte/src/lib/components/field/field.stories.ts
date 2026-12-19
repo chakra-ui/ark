@@ -19,6 +19,7 @@ import TextareaControlledExample from './examples/textarea-controlled.svelte'
 import CustomControlExample from './examples/custom-control.svelte'
 import SchemaValidationExample from './examples/schema-validation.svelte'
 import AsyncValidationExample from './examples/async-validation.svelte'
+import FormLibraryExample from './examples/form-library.svelte'
 
 const meta: Meta = {
   title: 'Components/Field',
@@ -137,5 +138,11 @@ export const SchemaValidation = {
 export const AsyncValidation = {
   render: () => ({
     Component: AsyncValidationExample,
+  }),
+}
+
+export const FormLibrary = {
+  render: () => ({
+    Component: FormLibraryExample,
   }),
 }

@@ -50,7 +50,7 @@ export function mount(root: HTMLElement) {
       Create <strong data-name></strong> in <span data-region></span>.
     </ark-steps-content>
 
-    <ark-steps-completed-content class="${styles.CompletedContent}">Project created.</ark-steps-completed-content>
+    <ark-steps-completed-content class="${styles.CompletedContent}">Creating project...</ark-steps-completed-content>
 
     <div class="${styles.Actions}">
       <ark-steps-prev-trigger><button class="${button.Root}">Back</button></ark-steps-prev-trigger>
@@ -85,6 +85,17 @@ export function mount(root: HTMLElement) {
     root.querySelector('[data-name]')!.textContent = name.value
     root.querySelector('[data-region]')!.textContent = region.value
   }
+
+  const completedContent = root.querySelector('ark-steps-completed-content')!
+  let timer: ReturnType<typeof setTimeout> | undefined
+
+  stepsEl.addEventListener('complete', () => {
+    completedContent.textContent = 'Creating project...'
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      completedContent.textContent = 'Project created.'
+    }, 800)
+  })
 
   name.addEventListener('input', render)
   region.addEventListener('change', render)

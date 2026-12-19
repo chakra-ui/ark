@@ -11,6 +11,7 @@ import MultipleExample from './examples/multiple.vue'
 import ContextExample from './examples/context.vue'
 import RehydrateValueExample from './examples/rehydrate-value.vue'
 import RootProviderExample from './examples/root-provider.vue'
+import SelectWithSearchExample from './examples/select-with-search.vue'
 import TextareaMentionExample from './examples/textarea-mention.vue'
 import WithFieldExample from './examples/with-field.vue'
 import HighlightMatchingTextExample from './examples/highlight-matching-text.vue'
@@ -56,6 +57,13 @@ export const WithField = {
 export const RootProvider = {
   render: () => ({
     components: { Component: RootProviderExample },
+    template: '<Component />',
+  }),
+}
+
+export const SelectWithSearch = {
+  render: () => ({
+    components: { Component: SelectWithSearchExample },
     template: '<Component />',
   }),
 }

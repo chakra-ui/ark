@@ -2,6 +2,7 @@ import { renderExample } from '../../../.storybook/render-example.js'
 import type { Meta, StoryObj } from '@storybook/html-vite'
 import { mount as BasicExample } from './examples/basic.js'
 import { mount as AutoFillExample } from './examples/auto-fill.js'
+import { mount as ControlledExample } from './examples/controlled.js'
 import { mount as FiniteLoopsExample } from './examples/finite-loops.js'
 import { mount as PauseOnInteractionExample } from './examples/pause-on-interaction.js'
 import { mount as ProgrammaticControlExample } from './examples/programmatic-control.js'
@@ -16,6 +17,8 @@ export default meta
 export const Basic: StoryObj = { name: 'Basic', render: renderExample(BasicExample) }
 
 export const AutoFill: StoryObj = { name: 'Auto Fill', render: renderExample(AutoFillExample) }
+
+export const Controlled: StoryObj = { name: 'Controlled', render: renderExample(ControlledExample) }
 
 export const FiniteLoops: StoryObj = { name: 'Finite Loops', render: renderExample(FiniteLoopsExample) }
 

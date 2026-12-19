@@ -31,6 +31,14 @@
   color: var(--demo-neutral-emphasized);
 }
 
+.Footer {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--demo-neutral-emphasized);
+}
+
 .Scrollbar {
   display: flex;
   width: 0.5rem;

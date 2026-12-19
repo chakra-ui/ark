@@ -1,4 +1,5 @@
 import { Steps } from '@ark-ui/react/steps'
+import { useTimeout } from '@ark-ui/react/timers'
 import { useState } from 'react'
 import button from 'styles/button.module.css'
 import field from 'styles/field.module.css'
@@ -8,6 +9,13 @@ export const Validation = () => {
   const [name, setName] = useState('')
   const [region, setRegion] = useState('')
   const [touched, setTouched] = useState<string[]>([])
+  const [status, setStatus] = useState<'idle' | 'saving' | 'saved'>('idle')
+  const timeout = useTimeout()
+
+  const createProject = () => {
+    setStatus('saving')
+    timeout.start(800, () => setStatus('saved'))
+  }
 
   const errors: Record<string, string | undefined> = {
     details: name.trim().length < 3 ? 'Name must be at least 3 characters' : undefined,
@@ -27,6 +35,7 @@ export const Validation = () => {
       className={styles.Root}
       items={items}
       linear
+      onComplete={createProject}
       onNavigationBlocked={(e) => {
         if (e.reason === 'invalid' && e.blockedBy) setTouched((prev) => [...prev, e.blockedBy as string])
       }}
@@ -76,7 +85,9 @@ export const Validation = () => {
         Create <strong>{name}</strong> in {region}.
       </Steps.Content>
 
-      <Steps.CompletedContent className={styles.CompletedContent}>Project created.</Steps.CompletedContent>
+      <Steps.CompletedContent className={styles.CompletedContent}>
+        {status === 'saved' ? 'Project created.' : 'Creating project...'}
+      </Steps.CompletedContent>
 
       <div className={styles.Actions}>
         <Steps.PrevTrigger className={button.Root}>Back</Steps.PrevTrigger>

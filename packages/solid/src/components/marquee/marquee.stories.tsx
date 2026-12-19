@@ -8,6 +8,7 @@ export default meta
 
 export { AutoFill } from './examples/auto-fill.tsx'
 export { Basic } from './examples/basic.tsx'
+export { Controlled } from './examples/controlled.tsx'
 export { FiniteLoops } from './examples/finite-loops.tsx'
 export { PauseOnInteraction } from './examples/pause-on-interaction.tsx'
 export { ProgrammaticControl } from './examples/programmatic-control.tsx'

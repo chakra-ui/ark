@@ -6,6 +6,7 @@ const meta: Meta = {
 
 export default meta
 
+export { FormLibrary } from './examples/form-library.tsx'
 export { Input } from './examples/input.tsx'
 export { InputControlled } from './examples/input-controlled.tsx'
 export { Invalid } from './examples/invalid.tsx'

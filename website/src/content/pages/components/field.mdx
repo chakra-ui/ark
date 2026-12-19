@@ -88,6 +88,14 @@ not empty.
 
 <Example id="server-errors" />
 
+### Form Libraries
+
+When a form library owns validation, pass its state to `Field.Root` with `invalid`, `dirty` and `touched`. The field
+reflects it in its data attributes and ARIA. This example uses TanStack Form. TanStack Form has no Solid 2 adapter yet,
+so the Solid example keeps the form state by hand.
+
+<Example id="form-library" />
+
 ### Textarea
 
 Use `Field.Textarea` for a textarea.

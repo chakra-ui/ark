@@ -2,6 +2,7 @@ import type { Meta } from '@storybook/vue3-vite'
 
 import AutoFillExample from './examples/auto-fill.vue'
 import BasicExample from './examples/basic.vue'
+import ControlledExample from './examples/controlled.vue'
 import FiniteLoopsExample from './examples/finite-loops.vue'
 import PauseOnInteractionExample from './examples/pause-on-interaction.vue'
 import ProgrammaticControlExample from './examples/programmatic-control.vue'
@@ -27,6 +28,13 @@ export const AutoFill = {
 export const Basic = {
   render: () => ({
     components: { Component: BasicExample },
+    template: '<Component />',
+  }),
+}
+
+export const Controlled = {
+  render: () => ({
+    components: { Component: ControlledExample },
     template: '<Component />',
   }),
 }

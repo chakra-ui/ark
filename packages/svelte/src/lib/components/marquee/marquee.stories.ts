@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/svelte'
 import AutoFillExample from './examples/auto-fill.svelte'
 import BasicExample from './examples/basic.svelte'
+import ControlledExample from './examples/controlled.svelte'
 import FiniteLoopsExample from './examples/finite-loops.svelte'
 import PauseOnInteractionExample from './examples/pause-on-interaction.svelte'
 import ProgrammaticControlExample from './examples/programmatic-control.svelte'
@@ -24,6 +25,12 @@ export const AutoFill = {
 export const Basic = {
   render: () => ({
     Component: BasicExample,
+  }),
+}
+
+export const Controlled = {
+  render: () => ({
+    Component: ControlledExample,
   }),
 }
 

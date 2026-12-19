@@ -1,4 +1,5 @@
 import { Steps } from '@ark-ui/solid/steps'
+import { useTimeout } from '@ark-ui/solid/timers'
 import { For, Show, createSignal } from 'solid-js'
 import button from 'styles/button.module.css'
 import field from 'styles/field.module.css'
@@ -8,6 +9,13 @@ export const Validation = () => {
   const [name, setName] = createSignal('')
   const [region, setRegion] = createSignal('')
   const [touched, setTouched] = createSignal<string[]>([])
+  const [status, setStatus] = createSignal<'idle' | 'saving' | 'saved'>('idle')
+  const timeout = useTimeout()
+
+  const createProject = () => {
+    setStatus('saving')
+    timeout.start(800, () => setStatus('saved'))
+  }
 
   const errors = (): Record<string, string | undefined> => ({
     details: name().trim().length < 3 ? 'Name must be at least 3 characters' : undefined,
@@ -27,6 +35,7 @@ export const Validation = () => {
       class={styles.Root}
       items={items()}
       linear
+      onComplete={createProject}
       onNavigationBlocked={(e) => {
         if (e.reason === 'invalid' && e.blockedBy) setTouched((prev) => [...prev, e.blockedBy as string])
       }}
@@ -82,7 +91,9 @@ export const Validation = () => {
         Create <strong>{name()}</strong> in {region()}.
       </Steps.Content>
 
-      <Steps.CompletedContent class={styles.CompletedContent}>Project created.</Steps.CompletedContent>
+      <Steps.CompletedContent class={styles.CompletedContent}>
+        {status() === 'saved' ? 'Project created.' : 'Creating project...'}
+      </Steps.CompletedContent>
 
       <div class={styles.Actions}>
         <Steps.PrevTrigger class={button.Root}>Back</Steps.PrevTrigger>

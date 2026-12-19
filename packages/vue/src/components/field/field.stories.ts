@@ -2,6 +2,7 @@ import type { Meta } from '@storybook/vue3-vite'
 
 import CustomControlExample from './examples/custom-control.vue'
 import DisabledExample from './examples/disabled.vue'
+import FormLibraryExample from './examples/form-library.vue'
 import InputControlledExample from './examples/input-controlled.vue'
 import InputExample from './examples/input.vue'
 import InvalidExample from './examples/invalid.vue'
@@ -36,6 +37,13 @@ export const CustomControl = {
 export const Disabled = {
   render: () => ({
     components: { Component: DisabledExample },
+    template: '<Component />',
+  }),
+}
+
+export const FormLibrary = {
+  render: () => ({
+    components: { Component: FormLibraryExample },
     template: '<Component />',
   }),
 }
