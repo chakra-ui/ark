@@ -1,5 +1,59 @@
 # @ark-ui/codemod
 
+## [6.0.0-next.1] - 2026-12-19
+
+### Fixed
+
+- `css/data-attributes` now also rewrites the attributes zag v2 renamed:
+  - tree-view parts (`branch*` and `item*`, except `item-indicator`) become their `node*`, `indent-guide` and
+    `node-expand-trigger` names;
+  - JsonTreeView selectors move onto the tree view's attributes;
+  - the image cropper handle's `data-position` and the floating panel resize trigger's `data-axis` become
+    `data-placement`.
+- Add `field-indicator` for every framework: `Field.RequiredIndicator` becomes `Field.Indicator type="required"`.
+
+- `css/data-attributes` renames the field `input`, `textarea` and `select` parts to `control`, and `required-indicator`
+  to `indicator`.
+- `react/as-child-to-render` no longer over-indents a multi-line child it moves into `render`. The child's lines now
+  line up under the part, and multi-line template literals inside it are left as they were.
+
+- `css/data-attributes` now also runs on `.vue`, `.svelte`, `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs` and `.cjs` files, so
+  scope/part selectors in `<style>` blocks, style objects, CSS-in-JS template literals and `querySelector` strings are
+  merged too. In those files `[data-state="on"]` is only rewritten to `[data-pressed]` when it follows a toggle or
+  toggle-group item selector.
+- Fix `css/data-attributes` rewriting removed tree-view parts like `node-checkbox-indicator` to selectors that match
+  nothing. It now leaves them and reports them.
+- Fixed the prop-rename transforms (`carousel-props`, `pin-input-count`, `tags-input-editable` and the rest) and
+  `css/data-attributes` skipping every file that didn't contain `asChild`. Once `as-child-to-render` had removed it,
+  they changed nothing.
+
+- Fixed prop renames not applying to aliased components (`import { PinInput as StyledPinInput }`) and to flat part
+  imports (`<CarouselRoot />`), and wrongly applying to another component imported under a matching name
+  (`import { Tabs as Carousel }`). Applies to React, Solid, Vue and Svelte.
+
+- Fixed `--cross-file` missing components reached through a namespace re-export (`export * as Drawer from './drawer'`)
+  or a namespace import (`import * as Checkbox from './checkbox'`). Those sites were skipped without being reported. A
+  namespace now resolves the part you use (`Drawer.Trigger`), not every export of the module.
+
+- `as-child-to-render` (React) now converts a child that is a conditional between two elements
+  (`{hero ? <Button /> : <IconButton />}`) instead of reporting it.
+
+- `--cross-file` runs are much faster: imports are resolved without building a TypeScript program for every file.
+- Add prop-rename transforms for the zag next.5 renames: `date-picker-unavailable`, `floating-panel-default-position`,
+  `image-cropper-default-crop`, `pin-input-validation-type`, `tags-input-normalize-value` and `item-remove-trigger`.
+
+- Stop renaming Carousel `padding` to `itemSpacing`, which v6 no longer has. `padding` is left for you to move to CSS.
+- Add transforms for the zag next.5 changes that map one to one: `final-focus` (`restoreFocus={false}` →
+  `finalFocusEl={false}`, and Popover `autoFocus={false}` → `initialFocusEl={false}`), `rating-group-step` (`allowHalf`
+  → `step={0.5}`), `editable-activation-mode` (`"none"` → `"manual"`), `file-upload-page-drop`
+  (`preventDocumentDrop={false}` → `pageDropBehavior="allow"`), `combobox-auto-highlight`
+  (`inputBehavior="autohighlight"` → `autoHighlight`) and `virtualizer-measure` (removes `measure`). A value they can't
+  map, such as a variable, is left in place and reported.
+
+- Add `manual-props`, which changes nothing and lists every removed prop that needs a hand rewrite, such as the
+  outside-dismiss props replaced by `dismissable`, `trapFocus` and `preventScroll` replaced by `modal`, and the Editable
+  props that moved to your own state.
+
 ## [6.0.0-next.0] - 2026-10-05
 
 ### Added
