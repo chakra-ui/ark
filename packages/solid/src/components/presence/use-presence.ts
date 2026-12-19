@@ -41,7 +41,8 @@ export const usePresence = (props: MaybeAccessor<UsePresenceProps>) => {
     ref: setNode,
     presenceProps: {
       hidden: !api().present,
-      'data-state': api().skip && localProps.skipAnimationOnMount ? undefined : localProps.present ? 'open' : 'closed',
+      'data-state':
+        api().skip && localProps.skipAnimationOnMount ? undefined : runIfFn(props).present ? 'open' : 'closed',
     },
   }))
 }
