@@ -43,12 +43,18 @@ export const SliderRange = definePart<slider.Api>({
   props: (api) => api.getRangeProps(),
 })
 
+const thumbPropsOf = (el: HTMLElement): slider.ThumbProps => ({
+  index: indexOf(el),
+  name: str(el, 'name'),
+  disabled: el.hasAttribute('disabled') || undefined,
+})
+
 export const SliderThumb = definePart<slider.Api, slider.ThumbState>({
   tag: 'ark-slider-thumb',
   root,
-  attributes: ['index', 'name'],
-  props: (api, el) => api.getThumbProps({ index: indexOf(el), name: str(el, 'name') }),
-  state: (api, el) => api.getThumbState({ index: indexOf(el), name: str(el, 'name') }),
+  attributes: ['index', 'name', 'disabled'],
+  props: (api, el) => api.getThumbProps(thumbPropsOf(el)),
+  state: (api, el) => api.getThumbState(thumbPropsOf(el)),
 })
 
 export const SliderDraggingIndicator = definePart<slider.Api, slider.ThumbState>({

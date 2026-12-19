@@ -9,6 +9,7 @@ import { mount as LazyMountExample } from './examples/lazy-mount.js'
 import { mount as MultipleExample } from './examples/multiple.js'
 import { mount as ValueChangeExample } from './examples/value-change.js'
 import { mount as WithSliderExample } from './examples/with-slider.js'
+import { mount as FindInPageExample } from './examples/find-in-page.js'
 
 const meta: Meta = { title: 'Components / Accordion' }
 export default meta
@@ -30,3 +31,5 @@ export const Multiple: StoryObj = { name: 'Multiple', render: renderExample(Mult
 export const ValueChange: StoryObj = { name: 'Value Change', render: renderExample(ValueChangeExample) }
 
 export const WithSlider: StoryObj = { name: 'With Slider', render: renderExample(WithSliderExample) }
+
+export const FindInPage: StoryObj = { name: 'Find In Page', render: renderExample(FindInPageExample) }

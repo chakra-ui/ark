@@ -4,7 +4,7 @@ import { defineRoot } from '../../utils/define.js'
 import { root } from './shared.js'
 
 defineRoot<slider.Api>({
-  properties: ['getAriaValueText', 'getAriaLabel', 'getAriaLabelledBy', 'ids'],
+  properties: ['getAriaValueText', 'getAriaLabel', 'getAriaLabelledBy', 'ids', 'scale'],
 
   tag: root,
   machine: slider.machine,
@@ -17,6 +17,7 @@ defineRoot<slider.Api>({
     'step',
     'orientation',
     'origin',
+    'scale',
     'thumb-alignment',
     'min-steps-between-thumbs',
     'thumb-collision-behavior',
@@ -40,6 +41,7 @@ defineRoot<slider.Api>({
     step: num(el, 'step') ?? 1,
     orientation: str<slider.Props['orientation'] & string>(el, 'orientation') ?? 'horizontal',
     origin: str<slider.Props['origin'] & string>(el, 'origin') ?? 'start',
+    scale: str<'linear' | 'log'>(el, 'scale') ?? 'linear',
     thumbAlignment: str<slider.Props['thumbAlignment'] & string>(el, 'thumb-alignment') ?? 'contain',
     minStepsBetweenThumbs: num(el, 'min-steps-between-thumbs') ?? 0,
     thumbCollisionBehavior:

@@ -8,6 +8,7 @@ import { mount as LazyMountExample } from './examples/lazy-mount.js'
 import { mount as LinksExample } from './examples/links.js'
 import { mount as ManualActivationExample } from './examples/manual-activation.js'
 import { mount as VerticalExample } from './examples/vertical.js'
+import { mount as AnimatedPanelsExample } from './examples/animated-panels.js'
 
 const meta: Meta = { title: 'Components / Tabs' }
 export default meta
@@ -27,3 +28,5 @@ export const Links: StoryObj = { name: 'Links', render: renderExample(LinksExamp
 export const ManualActivation: StoryObj = { name: 'Manual Activation', render: renderExample(ManualActivationExample) }
 
 export const Vertical: StoryObj = { name: 'Vertical', render: renderExample(VerticalExample) }
+
+export const AnimatedPanels: StoryObj = { name: 'Animated Panels', render: renderExample(AnimatedPanelsExample) }

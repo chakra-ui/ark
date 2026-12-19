@@ -1,6 +1,6 @@
 import type * as tabs from '@zag-js/tabs'
-import { definePart, wrappedButton, rootOf } from '../../utils/define.js'
-import { mountTemplate } from '../../utils/lazy.js'
+import { definePart, wrappedButton } from '../../utils/define.js'
+import { definePresencePart } from '../../utils/presence.js'
 import { root } from './shared.js'
 
 const itemValue = (el: HTMLElement) => el.getAttribute('value') ?? ''
@@ -18,14 +18,13 @@ export const TabsTrigger = definePart<tabs.Api, tabs.TriggerState>({
   state: (api, el) => api.getTriggerState(triggerProps(el)),
 })
 
-export const TabsContent = definePart<tabs.Api, tabs.ContentState>({
+export const TabsContent = definePresencePart<tabs.Api, tabs.ContentState>({
   tag: 'ark-tabs-content',
   root,
   attributes: ['value'],
+  present: (api, el) => api.value === itemValue(el),
   props: (api, el) => api.getContentProps({ value: itemValue(el) }),
   state: (api, el) => api.getContentState({ value: itemValue(el) }),
-  render: (api, el) =>
-    mountTemplate(el, api.value === itemValue(el), !!rootOf(el, root)?.hasAttribute('unmount-on-exit')),
 })
 
 export const TabsIndicator = definePart<tabs.Api, tabs.IndicatorState>({

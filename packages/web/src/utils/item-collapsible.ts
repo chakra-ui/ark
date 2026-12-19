@@ -5,6 +5,7 @@ interface Init {
   id: string
   contentId: string
   open: boolean
+  hiddenUntilFound?: boolean | undefined
 }
 
 export interface ItemCollapsible {
@@ -19,11 +20,12 @@ export function itemCollapsible(host: HTMLElement, init: () => Init, onChange: V
   const existing = items.get(host)
   if (existing) return existing
 
-  const { id, contentId, open } = init()
+  const { id, contentId, open, hiddenUntilFound } = init()
   let props: collapsible.Props = {
     id,
     ids: { content: contentId },
     open,
+    hiddenUntilFound,
     getRootNode: () => host.getRootNode() as Document | ShadowRoot,
   }
   const service = new VanillaMachine(collapsible.machine, () => props)

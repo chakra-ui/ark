@@ -15,6 +15,8 @@ import { mount as VerticalExample } from './examples/vertical.js'
 import { mount as WithMarksExample } from './examples/with-marks.js'
 import { mount as WithNumberInputExample } from './examples/with-number-input.js'
 import { mount as WithTooltipExample } from './examples/with-tooltip.js'
+import { mount as LogScaleExample } from './examples/log-scale.js'
+import { mount as DisabledThumbExample } from './examples/disabled-thumb.js'
 
 const meta: Meta = { title: 'Components / Slider' }
 export default meta
@@ -51,3 +53,7 @@ export const AccessibleLabels: StoryObj = { name: 'Accessible Labels', render: r
 export const WithNumberInput: StoryObj = { name: 'With Number Input', render: renderExample(WithNumberInputExample) }
 
 export const WithTooltip: StoryObj = { name: 'With Tooltip', render: renderExample(WithTooltipExample) }
+
+export const LogScale: StoryObj = { name: 'Log Scale', render: renderExample(LogScaleExample) }
+
+export const DisabledThumb: StoryObj = { name: 'Disabled Thumb', render: renderExample(DisabledThumbExample) }

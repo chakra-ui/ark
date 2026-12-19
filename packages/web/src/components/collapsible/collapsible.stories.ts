@@ -7,6 +7,7 @@ import { mount as InitialOpenExample } from './examples/initial-open.js'
 import { mount as LazyMountExample } from './examples/lazy-mount.js'
 import { mount as NestedExample } from './examples/nested.js'
 import { mount as PartialCollapseExample } from './examples/partial-collapse.js'
+import { mount as FindInPageExample } from './examples/find-in-page.js'
 
 const meta: Meta = { title: 'Components / Collapsible' }
 export default meta
@@ -24,3 +25,5 @@ export const LazyMount: StoryObj = { name: 'Lazy Mount', render: renderExample(L
 export const Nested: StoryObj = { name: 'Nested', render: renderExample(NestedExample) }
 
 export const PartialCollapse: StoryObj = { name: 'Partial Collapse', render: renderExample(PartialCollapseExample) }
+
+export const FindInPage: StoryObj = { name: 'Find In Page', render: renderExample(FindInPageExample) }

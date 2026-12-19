@@ -13,6 +13,7 @@ function collapsibleOf(item: HTMLElement, api: accordion.Api, props: accordion.I
       id: `${rootEl.machineId}:item:${props.value}`,
       contentId: api.getItemContentProps(props).id,
       open: api.getItemState(props).expanded,
+      hiddenUntilFound: rootEl.hasAttribute('hidden-until-found'),
     }),
     () => {
       if (!rootEl.api) return
