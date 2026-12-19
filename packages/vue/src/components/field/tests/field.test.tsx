@@ -2,6 +2,7 @@ import user from '@testing-library/user-event'
 import { render, screen, waitFor } from '@testing-library/vue'
 import ComponentUnderTest from './field.test.vue'
 import StandaloneControls from './field-standalone.test.vue'
+import InFieldset from './field-in-fieldset.test.vue'
 import NativeDefaults from './field-native-defaults.test.vue'
 import { nextTick } from 'vue'
 
@@ -24,6 +25,20 @@ describe('Field', () => {
     expect(document.querySelector('[data-part="root"]')).toHaveAttribute('data-disabled')
     expect(screen.getByText('Label')).toHaveAttribute('data-disabled')
     expect(screen.getByText('Some additional Info')).toHaveAttribute('data-disabled')
+  })
+
+  it('should inherit disabled from an enclosing Fieldset', () => {
+    render(InFieldset)
+    expect(document.querySelector('[data-scope="field"][data-part="root"]')).toHaveAttribute('data-disabled')
+    expect(screen.getByText('Label')).toHaveAttribute('data-disabled')
+    expect(screen.getByText('Some additional Info')).toHaveAttribute('data-disabled')
+    expect(screen.getByRole('textbox')).toBeDisabled()
+  })
+
+  it('should let an explicit disabled=false opt out of the enclosing Fieldset', () => {
+    render(InFieldset, { props: { fieldDisabled: false } })
+    expect(document.querySelector('[data-scope="field"][data-part="root"]')).not.toHaveAttribute('data-disabled')
+    expect(screen.getByText('Label')).not.toHaveAttribute('data-disabled')
   })
 
   it('should set textbox as readonly', async () => {
