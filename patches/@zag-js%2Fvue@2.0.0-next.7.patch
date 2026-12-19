@@ -1,0 +1,26 @@
+diff --git a/dist/track.js b/dist/track.js
+index 4152c389509f30f332c929f68cb6867ebebe6204..2a23703296705afe7c0279fa29aed01daf844d0e 100644
+--- a/dist/track.js
++++ b/dist/track.js
+@@ -13,7 +13,7 @@ const useTrack = (deps, effect) => {
+ 			break;
+ 		}
+ 		if (changed) effect();
+-	});
++	}, { flush: "post" });
+ };
+ /** Vue does not re-render, so `notify` bumps a version to re-subscribe when the effect set changes. */
+ const useEffectSync = (reconcile) => {
+diff --git a/dist/track.mjs b/dist/track.mjs
+index dfc0d32e3d3c087d3e371a21cd840cef8d88d7c8..f35f9d7dbdf5b0c23dddcba84af3b02d6d3a95c7 100644
+--- a/dist/track.mjs
++++ b/dist/track.mjs
+@@ -9,7 +9,7 @@ const useTrack = (deps, effect) => {
+ 			break;
+ 		}
+ 		if (changed) effect();
+-	});
++	}, { flush: "post" });
+ };
+ /** Vue does not re-render, so `notify` bumps a version to re-subscribe when the effect set changes. */
+ const useEffectSync = (reconcile) => {

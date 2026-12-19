@@ -720,6 +720,7 @@
   "patchedDependencies": {
     "@zag-js/tooltip@2.0.0-next.7": "patches/@zag-js%2Ftooltip@2.0.0-next.7.patch",
     "@zag-js/popover@2.0.0-next.7": "patches/@zag-js%2Fpopover@2.0.0-next.7.patch",
+    "@zag-js/vue@2.0.0-next.7": "patches/@zag-js%2Fvue@2.0.0-next.7.patch",
     "@zag-js/hover-card@2.0.0-next.7": "patches/@zag-js%2Fhover-card@2.0.0-next.7.patch",
     "@zag-js/menu@2.0.0-next.7": "patches/@zag-js%2Fmenu@2.0.0-next.7.patch",
   },
