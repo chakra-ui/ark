@@ -61,6 +61,14 @@ Nest scroll areas for complex layouts.
 
 <Example id="nested" />
 
+### Stick to Bottom
+
+Use `useStickToBottom` for chat and log views. Pass its `viewportRef` and `contentRef` to the viewport and content. It
+keeps the newest rows in view as they arrive, stops when the user scrolls up to read, and sets `unseen` when new rows
+arrive below.
+
+<Example id="stick-to-bottom" />
+
 ## API Reference
 
 ### Props

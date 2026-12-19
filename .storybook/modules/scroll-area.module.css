@@ -110,3 +110,30 @@
 .Corner {
   background-color: transparent;
 }
+
+.Chat {
+  position: relative;
+  height: 16rem;
+}
+
+.Message {
+  margin: 0;
+  padding: 0.375rem 0;
+  font-size: 0.875rem;
+  color: var(--demo-neutral-fg);
+}
+
+.JumpToLatest {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.25rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--demo-coral-contrast);
+  background: var(--demo-coral-solid);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}

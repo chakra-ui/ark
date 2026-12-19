@@ -6,6 +6,7 @@ import ContextExample from './examples/context.vue'
 import HorizontalExample from './examples/horizontal.vue'
 import NestedExample from './examples/nested.vue'
 import RootProviderExample from './examples/root-provider.vue'
+import StickToBottomExample from './examples/stick-to-bottom.vue'
 
 const meta: Meta = {
   title: 'Components / ScrollArea',
@@ -51,6 +52,13 @@ export const Nested = {
 export const RootProvider = {
   render: () => ({
     components: { Component: RootProviderExample },
+    template: '<Component />',
+  }),
+}
+
+export const StickToBottom = {
+  render: () => ({
+    components: { Component: StickToBottomExample },
     template: '<Component />',
   }),
 }

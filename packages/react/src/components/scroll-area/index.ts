@@ -37,5 +37,7 @@ export {
 export { scrollAreaAnatomy } from './scroll-area.anatomy.ts'
 export { useScrollArea, type UseScrollAreaProps, type UseScrollAreaReturn } from './use-scroll-area.ts'
 export { useScrollAreaContext, type UseScrollAreaContext } from './use-scroll-area-context.ts'
+export { useStickToBottom, type UseStickToBottomProps, type UseStickToBottomReturn } from './use-stick-to-bottom.ts'
+export type { StickToBottomDetails as ScrollAreaStickToBottomDetails } from '@zag-js/dom-query/scroll'
 
 export * as ScrollArea from './scroll-area.ts'

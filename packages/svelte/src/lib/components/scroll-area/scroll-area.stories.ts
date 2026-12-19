@@ -5,6 +5,7 @@ import ContextExample from './examples/context.svelte'
 import HorizontalExample from './examples/horizontal.svelte'
 import NestedExample from './examples/nested.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
+import StickToBottomExample from './examples/stick-to-bottom.svelte'
 
 const meta: Meta = {
   title: 'Components / Scroll Area',
@@ -45,5 +46,11 @@ export const Nested = {
 export const RootProvider = {
   render: () => ({
     Component: RootProviderExample,
+  }),
+}
+
+export const StickToBottom = {
+  render: () => ({
+    Component: StickToBottomExample,
   }),
 }

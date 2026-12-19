@@ -6,6 +6,7 @@ import { mount as BasicExample } from './examples/basic.js'
 import { mount as BothDirectionsExample } from './examples/both-directions.js'
 import { mount as HorizontalExample } from './examples/horizontal.js'
 import { mount as NestedExample } from './examples/nested.js'
+import { mount as StickToBottomExample } from './examples/stick-to-bottom.js'
 
 const meta: Meta = { title: 'Components / Scroll Area' }
 export default meta
@@ -17,3 +18,5 @@ export const BothDirections: StoryObj = { name: 'Both Directions', render: rende
 export const Horizontal: StoryObj = { name: 'Horizontal', render: renderExample(HorizontalExample) }
 
 export const Nested: StoryObj = { name: 'Nested', render: renderExample(NestedExample) }
+
+export const StickToBottom: StoryObj = { name: 'Stick To Bottom', render: renderExample(StickToBottomExample) }
