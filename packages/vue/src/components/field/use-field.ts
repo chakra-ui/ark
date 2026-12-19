@@ -12,8 +12,10 @@ import {
 import { useEnvironmentContext } from '../../providers/index.ts'
 import { DEFAULT_ENVIRONMENT } from '../../providers/environment/use-environment-context.ts'
 import { ariaAttr, dataAttr } from '../../utils/attr.ts'
+import { toBooleanValue } from '../../utils/boolean.ts'
 import { unrefElement } from '../../utils/unref-element.ts'
 import { parts } from './field.anatomy.ts'
+import { useFieldsetContext } from '../fieldset/index.ts'
 import type { ElementIds } from './field.types.ts'
 
 export interface UseFieldProps {
@@ -51,6 +53,9 @@ export type UseFieldReturn = ReturnType<typeof useField>
 
 export const useField = (props: MaybeRefOrGetter<UseFieldProps> = {}) => {
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
+  const fieldset = useFieldsetContext()
+
+  const isDisabled = () => toValue(props).disabled ?? toBooleanValue(fieldset?.value.disabled)
 
   const state = reactive({
     hasErrorText: false,
@@ -95,7 +100,7 @@ export const useField = (props: MaybeRefOrGetter<UseFieldProps> = {}) => {
       ...parts.root.attrs,
       id: rootId.value,
       role: 'group',
-      'data-disabled': dataAttr(values.disabled),
+      'data-disabled': dataAttr(isDisabled()),
       'data-invalid': dataAttr(values.invalid),
       'data-readonly': dataAttr(values.readOnly),
     }
@@ -111,7 +116,7 @@ export const useField = (props: MaybeRefOrGetter<UseFieldProps> = {}) => {
     return {
       ...parts.label.attrs,
       id: labelId.value,
-      'data-disabled': dataAttr(values.disabled),
+      'data-disabled': dataAttr(isDisabled()),
       'data-invalid': dataAttr(values.invalid),
       'data-readonly': dataAttr(values.readOnly),
       'data-required': dataAttr(values.required),
@@ -136,7 +141,7 @@ export const useField = (props: MaybeRefOrGetter<UseFieldProps> = {}) => {
       'data-readonly': dataAttr(values.readOnly),
       id: controlId.value,
       required: values.required,
-      disabled: values.disabled,
+      disabled: isDisabled(),
       readOnly: values.readOnly,
     }
   }
@@ -157,11 +162,10 @@ export const useField = (props: MaybeRefOrGetter<UseFieldProps> = {}) => {
   })
 
   const getHelperTextProps = () => {
-    const values = toValue(props)
     return {
       id: helperTextId.value,
       ...parts.helperText.attrs,
-      'data-disabled': dataAttr(values.disabled),
+      'data-disabled': dataAttr(isDisabled()),
     }
   }
 
@@ -190,7 +194,7 @@ export const useField = (props: MaybeRefOrGetter<UseFieldProps> = {}) => {
       refs: {
         rootRef,
       },
-      disabled: values.disabled,
+      disabled: isDisabled(),
       invalid: values.invalid,
       readOnly: values.readOnly,
       required: values.required,
