@@ -68,4 +68,8 @@ export type RootEmits = {
    * Callback when the active (visible) headings change.
    */
   activeChange: [details: toc.ActiveChangeDetails]
+  /**
+   * Emitted when the active heading ids change, to support `v-model:active-ids`.
+   */
+  'update:activeIds': [value: string[]]
 }

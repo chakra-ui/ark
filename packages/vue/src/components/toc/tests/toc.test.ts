@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/vue'
+import { fireEvent, render, screen, waitFor } from '@testing-library/vue'
 import ComponentUnderTest from './toc.test.vue'
 
 const items = [
@@ -33,5 +33,13 @@ describe('Toc', () => {
     expect(nav).toHaveAttribute('aria-labelledby', screen.getByText('On this page').id)
     expect(nav).toHaveAttribute('data-part', 'nav')
     expect(root).not.toHaveAttribute('aria-labelledby')
+  })
+
+  it('should emit update:activeIds when a link is clicked', async () => {
+    const { emitted } = render(ComponentUnderTest, { props: { items } })
+
+    await fireEvent.click(screen.getByTestId('item-usage').querySelector('a')!)
+
+    await waitFor(() => expect(emitted()['update:activeIds']).toEqual([[['usage']]]))
   })
 })
