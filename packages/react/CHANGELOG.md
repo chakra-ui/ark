@@ -1,5 +1,941 @@
 # @ark-ui/react
 
+## [6.0.0-next.1] - 2026-12-19
+
+### Changed
+
+- **Field** and **Fieldset**: Built on the `@zag-js/field` and `@zag-js/fieldset` machines. Fields now validate natively
+  and with `validate`, show results by `validationMode`, accept server `errors`, and track `touched`, `dirty` and
+  `filled`. `Field.ErrorText` takes `match` to show only for one native failure.
+
+- **Field**: Replaced `Field.RequiredIndicator` with `Field.Indicator`, whose `type` is `required`, `invalid`, `valid`
+  or `validating`. Use `<Field.Indicator type="required">*</Field.Indicator>`.
+
+- **Field**: Renamed the `input`, `textarea`, `select` and `requiredIndicator` parts to `control` and `indicator`
+  (`data-field-control`, `data-field-indicator`), and changed generated ids to `{id}:label` and `{id}:control`. Error
+  text stays mounted and hidden while the field is valid, and `Field.Root` no longer sets `role="group"`.
+- Render indicator and control parts that sit inside a `button` or `label` as `span` instead of `div`. A `div` inside a
+  `button` or `label` is invalid HTML, since both only accept phrasing content. The parts now render `span`, matching
+  Base UI:
+  - `Accordion.ItemIndicator`, `Collapsible.Indicator`, `Popover.Indicator`, `Toggle.Indicator`
+  - `Select.Indicator`, `Select.ItemIndicator`, `Combobox.ItemIndicator`, `Listbox.ItemIndicator`
+  - `Menu.Indicator`, `Menu.ItemIndicator`, `NavigationMenu.ItemIndicator`
+  - `Checkbox.Control`, `Checkbox.Indicator`, `RadioGroup.ItemControl`, `SegmentGroup.ItemControl`
+  - `Clipboard.Indicator`, `Steps.Indicator`, `Splitter.ResizeTriggerIndicator`
+  - `Avatar.Root`, `Avatar.RootProvider`, `Tabs.Indicator`, `NumberInput.Scrubber` A `span` is `display: inline` by
+    default, so styles that relied on these parts being block-level need an explicit `display` (`block`, `flex` or
+    `inline-flex`). In React, refs to these parts are now typed `HTMLSpanElement`.
+- Render the same element for every part across frameworks.
+  - `AngleSlider.Marker` renders `span` instead of `div` in React, Solid and Vue, matching `Slider.Marker`.
+  - `AngleSlider.ValueText` renders `span` instead of `div` in React and Solid, matching every other `ValueText`.
+  - `Listbox.ItemText` renders `span` instead of `div` in React, Solid and Vue, matching `Select.ItemText` and
+    `Combobox.ItemText`.
+  - `Popover.Title` renders `h2` instead of `div` in React, Solid and Vue, matching Svelte and `Dialog.Title`, so screen
+    reader users can reach it with heading navigation. Without a CSS reset it picks up the browser's default heading
+    margins and font size. Use `render` for a different heading level. Styles that relied on the `span` parts being
+    block-level need an explicit `display`.
+- **Toast**: Add `Toast.GhostBefore` and `Toast.GhostAfter`. `Toast.Root` still renders them by default, but no longer
+  adds them when you render it with `render` or `asChild`. Place them as the first and last children so hovering between
+  stacked toasts keeps the stack open.
+
+  ```diff
+    <Toast.Root render={<article />}>
+  +   <Toast.GhostBefore />
+      <Toast.Title />
+  +   <Toast.GhostAfter />
+    </Toast.Root>
+  ```
+
+- **Toast**: Fix the Vue `render` slot on `Toast.Root`, which rendered nothing.
+- Update to zag `2.0.0-next.4`.
+  - **Steps:** define steps with `items` and address them by `value` instead of `index`. `count`, `step`, `defaultStep`,
+    `isStepValid`, `isStepSkippable`, `onStepChange`, `onStepComplete` and `onStepInvalid` are replaced by `items`,
+    `value`, `defaultValue`, `invalid`/`optional` on each item, `onValueChange`, `onComplete` and `onNavigationBlocked`.
+    Add `Steps.SkipTrigger`, `completedValues` and `translations`. `Steps.ChangeDetails` and `Steps.InvalidDetails`
+    become `Steps.ValueChangeDetails` and `Steps.NavigationBlockedDetails`.
+  - **NumberInput:** the value is a `number`, with `null` for an empty input. `valueAsNumber` is removed; read `value`.
+    `allowOverflow` and `clampValueOnBlur` are replaced by `allowOutOfRange`. The input is a text field instead of a
+    spinbutton.
+  - **PinInput:** remove `blurOnComplete` and `selectOnFocus`; blur in `onValueComplete` instead. Rename `sanitizeValue`
+    to `normalizeValue`.
+  - **Accordion:** remove `loopFocus`; triggers are reached with `Tab`. `collapsible` defaults to `true`.
+  - **Combobox:** replace `disableLayer` with `inline`.
+  - **Menu:** replace `composite` with `popupType`.
+  - **Slider:** replace the `aria-label` and `aria-labelledby` arrays with `getAriaLabel` and `getAriaLabelledBy`.
+  - **Toc:** `multiple` defaults to `false`.
+  - **Tour:** the `"prev"` action is now `"previous"`.
+  - Part state types keep their names but now describe zag's root state, which absorbed the per-part states:
+    `CollapsibleTriggerState`, `EditableAreaState`/`InputState`/`LabelState`/`PreviewState`, `DateInputControlState`,
+    `PasswordInputInputState`/`VisibilityTriggerState`, `PinInputLabelState` and `RatingGroupControlState`.
+  - Context and hook APIs spell out "previous": `getPreviousTriggerProps()`, `goToPreviousPage()`,
+    `translations.previousTriggerLabel`, `goToPreviousStep()`, `hasPreviousStep`, `selectPrevious()` and
+    `scrollPrevious()`. Part names such as `Pagination.PrevTrigger` are unchanged.
+  - `StepChangeDetails` and `StepInvalidDetails` are replaced by `StepsValueChangeDetails` and
+    `StepsNavigationBlockedDetails`, alongside `StepsCompleteDetails`, `StepsCompletedChangeDetails` and
+    `StepsStepItem`.
+  - Overlays no longer get a `z-index` from zag. Set it on the positioner with `--layer-index`, e.g.
+    `z-index: calc(1400 + var(--layer-index))`.
+  - New props: `hiddenUntilFound` on Accordion and Collapsible, `maxGranularity` on DateInput, `disabled` on Splitter
+    and `Slider.Thumb`, `locale` on ColorPicker, and `collection`, `scrollToIndexFn`, `autoHighlight`, `initialFocusEl`
+    and `finalFocusEl` on Menu.
+  - **Toggle:** the hook takes an optional `id`.
+  - **Vue:** Steps uses `v-model` for the current step value instead of `v-model:step`. NumberInput's `v-model` is a
+    `number | null`.
+  - **Svelte:** Steps binds `value` instead of `step`.
+- **Carousel**: Replace `onAutoplayStatusChange` with `onPlayingChange({ playing, reason })`, and the
+  `AutoplayStatusDetails` type with `PlayingChangeDetails`. Autoplay page turns come through `onPageChange` with
+  `reason: "autoplay"`.
+
+  ```diff
+  - <Carousel.Root onAutoplayStatusChange={(details) => setPlaying(details.isPlaying)}>
+  + <Carousel.Root onPlayingChange={(details) => setPlaying(details.playing)}>
+  ```
+
+- **Carousel**: Add `playing` and `defaultPlaying` to control autoplay (`v-model:playing` in Vue, `bind:playing` in
+  Svelte). Changing `autoPlay` after mount no longer starts or stops autoplay; use `playing`.
+
+- **Carousel**: Rename `Carousel.ItemGroup` to `Carousel.Viewport` (`data-carousel-viewport`, `ark-carousel-viewport` in
+  `@ark-ui/web`). The `carousel-viewport` codemod renames it.
+
+- **Carousel**: Remove `itemSpacing`. Set `padding` and `scroll-padding` on `Carousel.Viewport` in CSS instead.
+
+- **Carousel**: Autoplay pauses while a mouse or pen is over the carousel and while the tab is hidden. Turn off the
+  hover pause with `autoPlay={{ pauseOnHover: false }}`. `autoPlay.delay` is optional.
+
+- **Carousel**: Add `reason` to the `onPageChange` details: `trigger-click`, `indicator-click`, `keyboard`, `drag`,
+  `scroll`, `autoplay` or `script`.
+- **Collection**: `createListCollection`, `createGridCollection`, `createPageListCollection` and `createTreeCollection`
+  now call Zag's collection factories. The `ListCollection`, `GridCollection`, `PageListCollection` and `TreeCollection`
+  exports stay types only.
+
+- **Collection**: Replace `collection.search(key, { state, currentValue, timeout })` with
+  `collection.findByText(query, { activeValue })`, a plain lookup with no typeahead timer.
+
+  ```diff
+  - collection.search(event.key, { state, currentValue: highlightedValue })
+  + collection.findByText(query, { activeValue: highlightedValue })
+  ```
+
+- **Collection**: Remove `ListCollection.navigate()`. Use `createListNavigation(collection, { before, after })` from
+  `@zag-js/collection`.
+
+- **Collection**: `GridCollection.getNextRowValue` and `getPreviousRowValue` return `null` at the edge instead of the
+  same value, and `columnCount` is read-only. Create a new collection to change the column count.
+
+- **Collection**: Treat the array from `getVisibleNodes()` as read-only. It is shared between calls.
+
+- **Collection**: Add `findByPrefix`, `getEnabledValues`, and the select-all and tree checked-state helpers from Zag.
+
+- **Collection**: Fix `moveBefore` and `moveAfter` corrupting the list when a moved value isn't in the collection, and
+  `useListSelection`'s `canSelect` allowing disabled items.
+- **ColorPicker**: Replace `onInteractOutside`, `onPointerDownOutside` and `onFocusOutside` with `dismissable`, a
+  boolean or a function given the `reason` and `target`. The `ColorPickerFocusOutsideEvent`,
+  `ColorPickerInteractOutsideEvent` and `ColorPickerPointerDownOutsideEvent` types are gone; use
+  `ColorPickerDismissDetails`. In Vue, the matching emits are removed.
+
+- **ColorPicker**: Remove `openAutoFocus`. Use `initialFocusEl` instead.
+
+  ```diff
+  - <ColorPicker.Root openAutoFocus={false}>
+  + <ColorPicker.Root initialFocusEl={false}>
+  ```
+
+- **ColorPicker**: Add `gamut`, `translations`, `parentId`, `persistentElements`, and `finalFocusEl` props, and `label`
+  on `ColorPicker.SwatchTrigger`.
+- **Combobox**: Replace `inputBehavior` with `autoHighlight`.
+
+  ```diff
+  - <Combobox.Root inputBehavior="autohighlight">
+  + <Combobox.Root autoHighlight>
+  ```
+
+- **Combobox**: Remove inline completion (`inputBehavior="autocomplete"`) and `alwaysSubmitOnEnter`. Zag moved them to
+  its new autocomplete machine, which Ark doesn't ship yet. The inline autocomplete example is removed.
+
+- **Combobox**: Add `Combobox.HiddenInput`. Render it to submit the value with a form. The form now gets the item's
+  value instead of its label, `name`, `form` and `required` move to the hidden input, and with `multiple` it submits one
+  entry per selected value.
+
+  ```diff
+    <Combobox.Control>
+      <Combobox.Input />
+  +   <Combobox.HiddenInput />
+    </Combobox.Control>
+  ```
+
+- **Combobox**: Replace `onInteractOutside`, `onPointerDownOutside` and `onFocusOutside` with `dismissable`, a boolean
+  or a function given the `reason` and `target`. Return `false` to keep the list open. The `FocusOutsideEvent`,
+  `InteractOutsideEvent` and `PointerDownOutsideEvent` types are removed; use `DismissDetails`. In Vue, the
+  `focusOutside`, `interactOutside` and `pointerDownOutside` events are removed.
+
+  ```diff
+  - <Combobox.Root onInteractOutside={(event) => event.preventDefault()}>
+  + <Combobox.Root dismissable={({ reason }) => !['interact-outside', 'focus-outside'].includes(reason)}>
+  ```
+
+- **Combobox**: Emptying the input now clears a single selection. `Escape` brings it back while the list is open.
+
+- **Combobox**: Add `maxSelected`, `onCreate` and `pageSize` props.
+
+- **Combobox**: Pass the surrounding `Field` to the combobox, so the input's `aria-labelledby` and `aria-describedby`
+  come from the field.
+- **DateInput**: Rename `isDateUnavailable` to `unavailable`. It takes a date, a `{ start, end }` span,
+  `{ weekday: [0, 6] }`, a function, or a list of these.
+
+  ```diff
+  - <DateInput.Root isDateUnavailable={isWeekend}>
+  + <DateInput.Root unavailable={isWeekend}>
+  ```
+
+- **DateInput**: Default `timeZone` to the browser's time zone instead of `"UTC"`. Pass `timeZone="UTC"` for the old
+  behavior.
+
+- **DateInput**: Submit a range's dates under `name`, instead of `name[0]` and `name[1]`. `DateInput.HiddenInput` now
+  renders a visually hidden text input instead of `type="hidden"`.
+- **DatePicker**: Rename `isDateUnavailable` to `unavailable`. It takes a date, a `{ start, end }` span,
+  `{ weekday: [0, 6] }`, a function, or a list of these.
+
+  ```diff
+  - <DatePicker.Root isDateUnavailable={isWeekend}>
+  + <DatePicker.Root unavailable={isWeekend}>
+  ```
+
+- **DatePicker**: Rename `outsideDaySelectable` to `allowOutsideDaySelection`.
+
+- **DatePicker**: Default `timeZone` to the browser's time zone instead of `"UTC"`. Pass `timeZone="UTC"` for the old
+  behavior.
+
+- **DatePicker**: Days blocked by `unavailable` get only `data-unavailable`, and days outside `min`/`max` get only
+  `data-disabled`. A range can no longer span an unavailable date unless `allowUnavailableInRange` is set.
+
+- **DatePicker**: `data-range-start`, `data-range-end` and `data-in-range` follow the hover preview while it shows.
+  `data-hover-range-start` and `data-hover-range-end` are removed; use `data-in-hover-range` to style the preview.
+
+- **DatePicker**: Add `allowUnavailableInRange`, `initialFocusEl`, `finalFocusEl`, `parentId`, and `persistentElements`
+  props.
+- **Dialog**: Replace `closeOnEscape`, `closeOnInteractOutside`, `onEscapeKeyDown`, `onInteractOutside`,
+  `onPointerDownOutside`, `onFocusOutside` and `onRequestDismiss` with `dismissable`: a boolean, or a function that gets
+  the `reason` and `target` and returns `false` to keep the dialog open. In Vue the `escapeKeyDown`, `interactOutside`,
+  `pointerDownOutside`, `focusOutside` and `requestDismiss` events are removed.
+
+  ```diff
+  - <Dialog.Root closeOnInteractOutside={false} onEscapeKeyDown={(event) => dirty && event.preventDefault()}>
+  + <Dialog.Root dismissable={(details) => !dirty && details.reason === 'escape-key'}>
+  ```
+
+- **Dialog**: Replace `trapFocus` and `preventScroll` with `modal`. `modal="trap-focus"` traps focus without locking
+  scroll or blocking the page.
+
+- **Dialog**: Remove `restoreFocus`. Use `finalFocusEl={false}` to leave focus where it is.
+
+- **Dialog**: Remove the `FocusOutsideEvent`, `InteractOutsideEvent` and `PointerDownOutsideEvent` types. Use
+  `DismissDetails` for the `dismissable` function.
+
+- **Dialog**: A modal dialog focuses its content when `initialFocusEl` returns `false`, and the page outside it is made
+  `inert` instead of `aria-hidden`.
+
+- **Dialog**: Add `parentId` to name the popup the dialog belongs to, and the `parent-close` reason in `onOpenChange`
+  when that popup closes it.
+- **Drawer**: Replace `closeOnEscape`, `closeOnInteractOutside`, `onEscapeKeyDown`, `onInteractOutside`,
+  `onPointerDownOutside`, `onFocusOutside` and `onRequestDismiss` with `dismissable`: a boolean, or a function that gets
+  the `reason` (including `swipe`) and `target` and returns `false` to keep the drawer open. In Vue the matching events
+  are removed.
+
+  ```diff
+  - <Drawer.Root closeOnInteractOutside={false}>
+  + <Drawer.Root dismissable={isDismissedFromInside}>
+  ```
+
+- **Drawer**: Replace `trapFocus` and `preventScroll` with `modal`. `modal="trap-focus"` traps focus without locking
+  scroll or blocking the page.
+
+- **Drawer**: Remove `restoreFocus`. Use `finalFocusEl={false}` to leave focus where it is.
+
+- **Drawer**: A modal drawer focuses its content when `initialFocusEl` returns `false`, and a non-modal drawer stays
+  open on an outside click by default.
+
+- **Drawer**: Add `parentId`, `persistentElements`, `translations.grabber`, keyboard support on the grabber with several
+  snap points, `reason` in the `onSnapPointChange` details, and the `DismissDetails` type.
+- **Editable**: Keep the text in your own state. `getValueText` fills the input when editing starts, and `onCommit`
+  hands you the new text. `value`, `defaultValue`, `onValueChange`, `onValueCommit` and `onValueRevert` are removed, and
+  `onCancel` replaces `onValueRevert`. `onCommit` no longer fires when the text didn't change.
+
+  ```diff
+  - <Editable.Root defaultValue="Hello" onValueCommit={(e) => save(e.value)}>
+  + <Editable.Root getValueText={() => title} onCommit={(e) => setTitle(e.text)}>
+  ```
+
+- **Editable**: `Editable.Root` and `Editable.RootProvider` no longer render an element. Wrap the parts in your own
+  element.
+
+- **Editable**: Remove `Label`, `Area`, `Control`, `EditTrigger`, `SubmitTrigger` and `CancelTrigger`, with their part
+  state types (`AreaState`, `InputState`, `LabelState`, `PreviewState`). Render your own buttons that call `edit()`,
+  `commit()` and `cancel()` from `Editable.Context`, and call `preventDefault()` in `onInteractOutside` when the target
+  is one of them. Name the input with `aria-label` or `Field.Label`.
+
+- **Editable**: `Editable.Preview` no longer renders the text. Render it, with your own fallback, as its children, and
+  set `placeholder` on `Editable.Input`.
+
+- **Editable**: Replace `edit`, `defaultEdit` and `onEditChange` with `editingValue`, `defaultEditingValue` and
+  `onEditingValueChange`. A single field uses `""` while editing and `null` otherwise. In Vue, `v-model:edit` becomes
+  `v-model:editingValue`; in Svelte, `bind:edit` becomes `bind:editingValue`.
+
+- **Editable**: Remove `placeholder`, `submitMode`, `selectOnFocus`, `autoResize`, `maxLength`, `name`, `form`,
+  `readOnly`, `required`, `invalid` and `translations`. Use `canEdit` for read-only items, and set `maxLength`,
+  `aria-required` and `aria-invalid` on the input. Inside `Field`, the input still gets `aria-invalid`, `aria-required`
+  and `aria-describedby`, and a read-only field stops editing.
+
+- **Editable**: `activationMode` defaults to `"click"`, `"none"` is now `"manual"`, and `"focus"` is removed. Enter,
+  Space and F2 on the focused preview start editing.
+
+- **Editable**: Replace `onPointerDownOutside` and `onFocusOutside` with `onInteractOutside`. Its details hold `type`,
+  `target` and `focusable` directly.
+
+- **Editable**: Add `canEdit` and `validate`. Rename the exported `EditChangeDetails` and `ValueChangeDetails` types to
+  `EditingValueChangeDetails`, `CommitDetails` and `CancelDetails`, and `InteractOutsideEvent` to
+  `InteractOutsideDetails`.
+- **FileUpload**: Rename `ItemDeleteTrigger` to `ItemRemoveTrigger` and `api.deleteFile` to `api.removeFile`. The part
+  attribute is now `data-file-upload-item-remove-trigger`.
+
+  ```diff
+  - <FileUpload.ItemDeleteTrigger />
+  + <FileUpload.ItemRemoveTrigger />
+  ```
+
+- **FileUpload**: Add `multiple` to choose more than one file. `maxFiles` now only caps the list and defaults to
+  `Infinity`. Without `multiple`, a new file replaces the current one.
+
+  ```diff
+  - <FileUpload.Root maxFiles={5}>
+  + <FileUpload.Root multiple maxFiles={5}>
+  ```
+
+- **FileUpload**: When more files arrive than fit, keep the first valid ones and reject only the rest with
+  `TOO_MANY_FILES`.
+
+- **FileUpload**: `onFileAccept` gets only the files just accepted, `onFileReject` fires only for new rejections, and
+  the new `onFileRemove` fires for files that leave the list. All callbacks get a `reason`.
+
+- **FileUpload**: Replace `preventDocumentDrop` with `pageDropBehavior` (`"prevent"`, `"accept"` or `"allow"`).
+
+  ```diff
+  - <FileUpload.Root preventDocumentDrop={false}>
+  + <FileUpload.Root pageDropBehavior="allow">
+  ```
+
+- **FileUpload**: Add `TRANSFORM_FAILED` to `FileUploadFileError`, so a `Record<FileUploadFileError, string>` needs it.
+
+- **FileUpload**: Add the `form` prop, and export the `FileUploadFileRemoveDetails` and `FileUploadPageDropBehavior`
+  types.
+- **FloatingPanel**: Remove `getAnchorPosition`. Pass the function to `defaultPosition` instead; it runs on each open,
+  gets the panel's `size`, and can return `undefined` to center the panel. The `FloatingPanelAnchorPositionDetails` type
+  is now `FloatingPanelOpenPositionDetails`.
+
+  ```diff
+  - <FloatingPanel.Root getAnchorPosition={({ triggerRect }) => ({ x, y })}>
+  + <FloatingPanel.Root defaultPosition={({ triggerRect }) => ({ x, y })}>
+  ```
+
+- **FloatingPanel**: Remove `restoreFocus`. Use `finalFocusEl={false}` instead.
+
+- **FloatingPanel**: Rename the `FloatingPanelHandlePosition` type to `FloatingPanelHandlePlacement`.
+- **HoverCard**: Replace `onInteractOutside`, `onPointerDownOutside` and `onFocusOutside` with `dismissable`: a boolean,
+  or a function that gets the `reason` and `target` and returns `false` to keep the card open. In Vue the matching
+  events are removed.
+
+- **HoverCard**: Remove the `FocusOutsideEvent`, `InteractOutsideEvent` and `PointerDownOutsideEvent` types. Use
+  `DismissDetails` for the `dismissable` function.
+
+- **HoverCard**: Add `data-align` next to `data-side`, and `align` to the part states that have `side`.
+- **ImageCropper**: Rename `initialCrop` to `defaultCrop`.
+
+  ```diff
+  - <ImageCropper.Root initialCrop={{ x: 50, y: 30, width: 200, height: 120 }}>
+  + <ImageCropper.Root defaultCrop={{ x: 50, y: 30, width: 200, height: 120 }}>
+  ```
+
+- **ImageCropper**: Rename the `ImageCropperHandlePosition` type to `ImageCropperHandlePlacement`.
+
+- **ImageCropper**: `getCropData()` measures in the flipped, then rotated image, and its `rotate` is now `rotation`.
+- **Listbox**: Remove `focused` from the item state. Use `highlighted`, which is set while the list has any focus, or
+  `focusVisible` for keyboard focus.
+
+  ```diff
+  - const { focused } = useListboxItemContext()
+  + const { highlighted } = useListboxItemContext()
+  ```
+
+- **Listbox**: Add `pageSize` to move the highlight with Page Up and Page Down (default `10`).
+
+- **Listbox**: Add `reason` to the `onValueChange` details (`item-select`, `select-all`, `keyboard`, `escape-key`,
+  `script`) and the `onHighlightChange` details (`pointer`, `keyboard`, `typeahead`, `script`).
+
+- **Listbox**: Show `data-highlighted` while the list has any focus, including after a click, and add
+  `data-focus-visible` to the highlighted item during keyboard focus.
+
+- **Listbox**: `selectAll()` and `Ctrl/Cmd+A` skip disabled items. A disabled listbox leaves the tab order and gets
+  `data-disabled` and `aria-disabled`.
+- **Marquee**: Rename `paused`, `defaultPaused` and `onPauseChange` to `playing`, `defaultPlaying` and
+  `onPlayingChange`, with the value flipped. In Vue, `v-model:paused` becomes `v-model:playing`; in Svelte,
+  `bind:paused` becomes `bind:playing`.
+
+  ```diff
+  - <Marquee.Root paused={paused} onPauseChange={(e) => setPaused(e.paused)}>
+  + <Marquee.Root playing={playing} onPlayingChange={(e) => setPlaying(e.playing)}>
+  ```
+
+- **Marquee**: Rename `api.resume()` to `api.play()`, `api.togglePause()` to `api.togglePlaying()`, and the
+  `PauseStatusDetails` type to `PlayingChangeDetails`.
+
+- **Marquee**: A hover or focus hold from `pauseOnInteraction` no longer changes `playing` or fires the callback. The
+  root has `data-playing` while playing, and the content gets `data-paused` whenever the motion is stopped.
+- **Menu**: Replace `onEscapeKeyDown`, `onInteractOutside`, `onPointerDownOutside`, `onFocusOutside` and
+  `onRequestDismiss` with `dismissable`: a boolean, or a function that gets the `reason` and `target` and returns
+  `false` to keep the menu open. In Vue the matching events are removed.
+
+- **Menu**: Remove the `FocusOutsideEvent`, `InteractOutsideEvent` and `PointerDownOutsideEvent` types. Use
+  `DismissDetails` for the `dismissable` function.
+
+- **Menu**: Render the items inside `Menu.List`, which is what scrolls, so a filter input, header or footer stays in
+  place.
+
+  ```diff
+    <Menu.Content>
+  -   <Menu.Item value="edit">Edit</Menu.Item>
+  +   <Menu.List>
+  +     <Menu.Item value="edit">Edit</Menu.Item>
+  +   </Menu.List>
+    </Menu.Content>
+  ```
+
+- **Menu**: Add `modal` to block outside pointers and lock scroll while a root menu is open, plus `parentId`,
+  `persistentElements` and `pageSize` for Page Up and Page Down.
+
+- **Menu**: Allow `false` for `initialFocusEl` and `finalFocusEl` to leave focus where it is.
+- **NavigationMenu**: `NavigationMenu.ViewportPositioner` now places the shared viewport with the positioner: below the
+  open trigger in a horizontal menu, beside it in a vertical one. It flips and slides to stay on screen. Add
+  `positioning` to `NavigationMenu.Root` to change the placement, gap or anchor.
+
+- **NavigationMenu**: Remove `--viewport-x` and `--viewport-y`. Drop inset, translate and margin rules from the viewport
+  and positioner, and set `positioning.gutter` for the gap. `--viewport-width` and `--viewport-height` include the
+  viewport's border, so give it `box-sizing: border-box`.
+
+  ```diff
+  - [data-navigation-menu-viewport] { margin-top: 15px; translate: var(--viewport-x) 0; }
+  + [data-navigation-menu-viewport] { position: absolute; top: 0; left: 0; box-sizing: border-box; }
+  + [data-navigation-menu-viewport-positioner] { transition: transform 300ms ease; }
+  ```
+
+- **NavigationMenu**: Move `--trigger-x`, `--trigger-y`, `--trigger-width` and `--trigger-height` from the root to the
+  indicator.
+
+- **NavigationMenu**: Mark a fresh open with `data-instant` on the indicator, viewport positioner and viewport instead
+  of an inline `transition: none`. Add `[data-instant] { transition: none; }`. Content no longer gets `data-motion`; use
+  `data-activation-direction`.
+
+- **NavigationMenu**: Rename `isViewportRendered` to `hasViewport` in the API. Add `clearValue()` and `focus()`.
+
+- **NavigationMenu**: Change the `openDelay` and `closeDelay` defaults from 200ms and 300ms to 50ms.
+- **NumberInput**: Write `onValueInvalid` reasons in kebab-case: `range-underflow` and `range-overflow`.
+
+  ```diff
+  - if (details.reason === 'rangeOverflow') {}
+  + if (details.reason === 'range-overflow') {}
+  ```
+
+- **NumberInput**: Inside `Field.Root`, the field's helper and error text now describe the control through
+  `aria-describedby` (React, Solid, Svelte and Vue).
+
+- **NumberInput**: Add `data-readonly` to the root, label, control and input, and the `input-paste` and `form-reset`
+  change reasons.
+- **PinInput**: Rename `type` to `validationType`.
+
+- **PinInput**: Remove the `placeholder` prop. Inputs no longer show `○` by default; set `placeholder` on each
+  `PinInput.Input`.
+
+  ```diff
+  - <PinInput.Root placeholder="*">
+  -   <PinInput.Input index={0} />
+  + <PinInput.Root>
+  +   <PinInput.Input index={0} placeholder="*" />
+  ```
+
+- **PinInput**: Remove `setValueAtIndex` from the API. Pass the full value to `setValue`.
+
+- **PinInput**: Add `inputMode` to choose the touch keyboard. Inside `Field.Root`, the field's helper and error text now
+  describe the inputs.
+
+- **PinInput**: Add `reason` to the `onValueChange`, `onValueComplete` and `onValueInvalid` details. `onValueComplete`
+  fires whenever a user change leaves the code full, and not when the `value` prop fills it.
+- **Popover**: Replace `closeOnEscape`, `closeOnInteractOutside`, `onEscapeKeyDown`, `onInteractOutside`,
+  `onPointerDownOutside`, `onFocusOutside` and `onRequestDismiss` with `dismissable`: a boolean, or a function that gets
+  the `reason` and `target` and returns `false` to keep the popover open. In Vue the matching events are removed.
+
+  ```diff
+  - <Popover.Root closeOnInteractOutside={false}>
+  + <Popover.Root dismissable={isDismissedFromInside}>
+  ```
+
+- **Popover**: Replace `autoFocus={false}` with `initialFocusEl={false}` and `restoreFocus={false}` with
+  `finalFocusEl={false}`.
+
+- **Popover**: Remove the `FocusOutsideEvent`, `InteractOutsideEvent` and `PointerDownOutsideEvent` types. Use
+  `DismissDetails` for the `dismissable` function.
+
+- **Popover**: Add `modal="trap-focus"` to trap focus without locking scroll or blocking the page, `parentId`, and the
+  `parent-close` reason in `onOpenChange`.
+- **Progress**: Remove `defaultValue`, `onValueChange` and the `ValueChangeDetails` type, and remove `setValue`,
+  `setToMin` and `setToMax` from the API. Pass `value` from your own state. `value` starts at `min` when omitted.
+
+  ```diff
+  - <Progress.Root defaultValue={42} onValueChange={(details) => setValue(details.value)}>
+  + <Progress.Root value={value}>
+  ```
+
+  In Vue, `v-model` and the `valueChange` event are gone; bind `:value`. In Svelte, `bind:value` is gone; pass `value`.
+
+- **Progress**: Fix a `NaN` percent when `min` equals `max`.
+- **RadioGroup**: Remove `RadioGroup.Indicator`. The sliding indicator is no longer part of the radio group.
+- **RatingGroup**: Replace `allowHalf` with `step`. Use `step={0.5}` for half stars.
+
+- **RatingGroup**: Replace the item state's `half` with `fill`, how much of the item is highlighted from `0` to `1`.
+  Each item sets `--rating-group-item-fill`, so CSS can clip a star at any step. `ark-rating-group-item-indicator` no
+  longer sets `data-half`.
+
+  ```diff
+  - [data-half] .star { clip-path: inset(0 50% 0 0); }
+  + .star { clip-path: inset(0 calc(100% - var(--rating-group-item-fill)) 0 0); }
+  ```
+
+- **RatingGroup**: Submit an empty value while unrated, instead of `-1`, so `required` catches it.
+
+- **RatingGroup**: Add `invalid`, and `reason` to the `onValueChange` details.
+- **ScrollArea**: Rename the `--thumb-width`, `--thumb-height`, `--corner-width` and `--corner-height` CSS variables to
+  `--scroll-area-thumb-width`, `--scroll-area-thumb-height`, `--scroll-area-corner-width` and
+  `--scroll-area-corner-height`.
+
+- **ScrollArea**: Add `orientation` (`"vertical"`, `"horizontal"` or `"both"`) and `edgeThreshold`. A vertical area no
+  longer sets `min-width: fit-content` on its content, so long text can truncate.
+- **SegmentGroup**: Build on `@zag-js/segmented-control` instead of `@zag-js/radio-group`. Parts carry
+  `data-segmented-control-*` instead of `data-radio-group-*`, so update selectors.
+
+  ```diff
+  - [data-radio-group-item] { }
+  + [data-segmented-control-item] { }
+  ```
+
+- **SegmentGroup**: Render `SegmentGroup.Item` as a `button` with the `radio` role instead of a `label`. In React, the
+  ref is `HTMLButtonElement`.
+
+- **SegmentGroup**: Remove `SegmentGroup.ItemControl` (`ark-segment-group-item-control`).
+
+- **SegmentGroup**: Replace `SegmentGroup.ItemHiddenInput` with `SegmentGroup.HiddenInput`, rendered once inside the
+  root. The value submits through one input instead of one per item.
+
+  ```diff
+   <SegmentGroup.Item value="react">
+     <SegmentGroup.ItemText>React</SegmentGroup.ItemText>
+  -  <SegmentGroup.ItemControl />
+  -  <SegmentGroup.ItemHiddenInput />
+   </SegmentGroup.Item>
+  +<SegmentGroup.HiddenInput />
+  ```
+
+- **SegmentGroup**: Default `orientation` to `horizontal`.
+
+- **SegmentGroup**: Add `loopFocus` (on by default) to stop arrow keys at the ends, and `Home` and `End` to move to the
+  first and last item.
+
+- **SegmentGroup**: Add `previewOnHover` to move the indicator to the hovered item until the pointer leaves the group.
+- **Select**: Replace `onInteractOutside`, `onPointerDownOutside` and `onFocusOutside` with `dismissable`, a boolean or
+  a function given the `reason` and `target`. Return `false` to keep it open. The `SelectFocusOutsideEvent`,
+  `SelectInteractOutsideEvent` and `SelectPointerDownOutsideEvent` types are gone; use `SelectDismissDetails`.
+
+  ```diff
+  - <Select.Root onInteractOutside={(e) => e.preventDefault()}>
+  + <Select.Root dismissable={({ reason }) => !['interact-outside', 'focus-outside'].includes(reason)}>
+  ```
+
+  In Vue, the `focusOutside`, `interactOutside` and `pointerDownOutside` emits are removed.
+
+- **Select**: Add `maxSelected`, `pageSize`, and `finalFocusEl` props, and allow `false` for `initialFocusEl`.
+- **SignaturePad**: Remove the `easing`, `start`, `end` and `last` options from `drawing`. Strokes always have round
+  ends.
+
+- **SignaturePad**: Add the `invalid` prop. `SignaturePad.Root` also picks up `invalid` from `Field.Root`.
+- **Slider**: Submit a range's values under `name`, instead of `name[]`.
+
+- **Slider**: Add `scale` for log and custom scales.
+  ```tsx
+  <Slider.Root scale="log" min={20} max={20000} />
+  ```
+- **Steps**: Remove `completedValues`, `defaultCompletedValues`, `onCompletedChange` and the `CompletedChangeDetails`
+  type. Mark a step done from your own data with `completed: true` on its item.
+
+  ```diff
+  - <Steps.Root items={items} completedValues={['shipping']}>
+  + <Steps.Root items={items.map((item) => ({ ...item, completed: item.value === 'shipping' }))}>
+  ```
+
+- **Steps**: Rename the item flags `disabled` to `hidden` and `editable` to `locked` (`locked: true` replaces
+  `editable: false`). Remove `canSkip` and `canComplete` from the API; add `isLastStep` and `completedCount`.
+
+- **Steps**: Rename the `prev-trigger` change reason to `previous-trigger`, and add `reason` to the `onValueChange`
+  details: `trigger-click`, `next-trigger`, `previous-trigger`, `skip-trigger` or `script`.
+- **TagsInput**: Rename `ItemDeleteTrigger` to `ItemRemoveTrigger` (React, Solid, Svelte, Vue). The part attribute is
+  now `data-tags-input-item-remove-trigger`, `ids.itemDeleteTrigger` is `ids.itemRemoveTrigger`, `data-delete-intent` is
+  `data-remove-intent`, and the `deleteTagTriggerLabel` and `tagDeleted` translations are `removeTagTriggerLabel` and
+  `tagRemoved`.
+
+  ```diff
+  - <TagsInput.ItemDeleteTrigger>×</TagsInput.ItemDeleteTrigger>
+  + <TagsInput.ItemRemoveTrigger>×</TagsInput.ItemRemoveTrigger>
+  ```
+
+- **TagsInput**: `HiddenInput` submits each tag as its own value under `name`, instead of one comma-separated string.
+  Read them with `formData.getAll(name)`.
+
+- **TagsInput**: Tags are no longer editable by default (React, Solid, Svelte, Vue). Set `editable` to keep inline
+  editing.
+
+  ```diff
+  - <TagsInput.Root>
+  + <TagsInput.Root editable>
+  ```
+
+- **TagsInput**: Rename `sanitizeValue` to `normalizeValue`.
+
+- **TagsInput**: Remove a single tag with `api.removeValue(value)`. `api.clearValue()` now only removes every tag; it
+  used to take an item id. `api.setValueAtIndex` and `api.clearInputValue` are removed: use
+  `api.setValue(api.value.with(index, tag))` and `api.setInputValue('')`. `api.atMax` is now `api.isAtMax`.
+
+- **TagsInput**: `onValueInvalid` reasons are kebab-case (`range-overflow`, `invalid-tag`), and a new `duplicate` reason
+  reports a tag that already exists.
+
+- **TagsInput**: Remove `onPointerDownOutside` and `onFocusOutside` (and the Vue `pointerDownOutside` and `focusOutside`
+  events). `onInteractOutside` covers both, and its details hold `type`, `target` and `focusable` directly. The
+  `TagsInputFocusOutsideEvent`, `TagsInputInteractOutsideEvent` and `TagsInputPointerDownOutsideEvent` types are
+  replaced by `TagsInputInteractOutsideDetails`.
+
+- **TagsInput**: Inside `Field.Root`, the field's helper and error text now describe the input through
+  `aria-describedby`.
+- **Timer**: Rename `progressPercent` to `progress` in the API. It rises from 0 to 1 for a countdown too; use
+  `1 - progress` for a draining bar. `reset()` while running returns to the start and stops; use `restart()` to keep
+  running.
+- **Toast**: Replace `src` in the `onStatusChange` details with `reason`: `timeout`, `close-trigger`, `escape-key`,
+  `swipe`, `action` or `script`.
+
+- **Toast**: Each toast is a `group` instead of a `status`, and the group no longer has `aria-live`. Toasts are
+  announced through shared live regions. Add `announce` to set how urgently a toast is read, `polite` or `assertive`.
+
+- **Toast**: `action.onClick` receives the click event; call `event.preventDefault()` to keep the toast open.
+- **Toggle**: `onPressedChange` receives a details object, `{ pressed }`. Export the `PressedChangeDetails` type
+  (`TogglePressedChangeDetails` from the package root).
+  ```diff
+  - <Toggle.Root onPressedChange={(pressed) => setPressed(pressed)}>
+  + <Toggle.Root onPressedChange={(details) => setPressed(details.pressed)}>
+  ```
+  In Vue, the `pressedChange` event receives the details object; `update:pressed` still receives the boolean.
+- **Tooltip**: Remove `closeOnPointerDown`. `closeOnClick` closes the tooltip on a pointer press and on keyboard
+  activation.
+
+- **Tooltip**: Remove `closeOnEscape` and `closeOnScroll`. <kbd>Escape</kbd> always closes the tooltip, and scrolling
+  closes only a tooltip the pointer opened.
+
+- **Tooltip**: Remove the `aria-label` prop. Set `aria-label` on `Tooltip.Content` instead.
+
+- **Tooltip**: Default `interactive` to `true`, so the tooltip stays open while the pointer moves onto its content.
+  ```diff
+  - <Tooltip.Root>
+  + <Tooltip.Root interactive={false}>
+  ```
+- **Tour**: Replace `closeOnEscape`, `closeOnInteractOutside`, `onInteractOutside`, `onPointerDownOutside` and
+  `onFocusOutside` with `dismissable`, a boolean or a function given the `reason` and `target`. The
+  `TourFocusOutsideEvent`, `TourInteractOutsideEvent` and `TourPointerDownOutsideEvent` types are gone; use
+  `TourDismissDetails`. In Vue, the matching emits are removed.
+
+  ```diff
+  - useTour({ steps, closeOnEscape: false })
+  + useTour({ steps, dismissable: false })
+  ```
+
+- **Tour**: Remove the `stepId` prop, which never moved the tour. Use `api.start(stepId)` to open at a step.
+
+- **Tour**: `api.next()` and `api.previous()` no longer wrap between the last and first step.
+- **Virtualizer**: Rename `estimatedSize` to `estimatedItemSize`. It also takes a number, which is refined with the
+  average measured size.
+
+  ```diff
+  - useListVirtualizer({ count, estimatedSize: () => 48 })
+  + useListVirtualizer({ count, estimatedItemSize: 48 })
+  ```
+
+- **Virtualizer**: Measure rendered items and grid rows automatically. The `measure` prop on `ListVirtualizer.Item`,
+  `WindowVirtualizer.Item` and `GridVirtualizer.Row` is removed. Set `itemSize` when every item has the same size, so
+  items aren't measured.
+
+  ```diff
+  - useListVirtualizer({ count, estimatedSize: () => 48 })
+  + useListVirtualizer({ count, itemSize: 48 })
+  - useListVirtualizer({ count, estimatedSize: () => 64 })
+  - <ListVirtualizer.Item item={item} measure>
+  + useListVirtualizer({ count, estimatedItemSize: 64 })
+  + <ListVirtualizer.Item item={item}>
+  ```
+
+- **Virtualizer**: Remove the virtualizer's style, ARIA and measurement helpers (`getContainerStyle`,
+  `getContainerAriaAttrs`, `getContentStyle`, `getItemStyle`, `getItemAriaAttrs`, `getRowStyle`, `getCellStyleInRow`,
+  `getScrollHandler`, `item.measureElement`, `row.measureRow` and the rest). Use the prop getters `getRootProps`,
+  `getContentProps`, `getItemProps`, `getRowProps` and `getCellProps`. The parts use them, so this only affects code
+  that calls the virtualizer directly.
+
+- **Virtualizer**: `scrollToIndex` and the grid's scroll methods default to `align: "auto"`, scrolling only when the
+  item isn't fully visible.
+
+- **Virtualizer**: Add the new zag options, such as `itemSize`, `stickToEnd`, `onEndReached`, `retainedIndexes` and
+  `aria`, and the `scrollToEnd()`, `getItemMetrics()` and `remeasure()` methods.
+
+### Added
+
+- **Autocomplete**: Add the Autocomplete component, a text input that suggests completions as the user types. Unlike
+  Combobox, its value is the text itself, so any text is valid.
+- **Combobox**: Add `Combobox.ChipGroup`, `Combobox.Chip` and `Combobox.ChipRemoveTrigger` to show selected items as
+  removable chips next to the input, with keyboard support for moving between and removing chips.
+- Add the `Command` component for command palettes and quick switchers. Focus stays in the input while the arrow keys
+  move the highlight, and Enter or a click calls `onSelect`.
+  ```tsx
+  <Command.Root collection={collection} onSelect={(details) => run(details.itemValue)}>
+    <Command.Label>Commands</Command.Label>
+    <Command.Control>
+      <Command.Input placeholder="Type a command or search..." />
+    </Command.Control>
+    <Command.Context>
+      {(command) => (
+        <Command.List>
+          {command.collection.items.map((item) => (
+            <Command.Item key={item.value} item={item}>
+              <Command.ItemText>{item.label}</Command.ItemText>
+            </Command.Item>
+          ))}
+        </Command.List>
+      )}
+    </Command.Context>
+    <Command.Empty>No results found</Command.Empty>
+  </Command.Root>
+  ```
+  Items are fuzzy-matched on their text and `keywords`; pass `filter` to replace it. Build the collection with the new
+  `createPageListCollection` for nested pages: an item's `parent` puts it on that item's page, and Backspace goes up.
+- **InfiniteScroll**: Add the `InfiniteScroll` component and the `useInfiniteScroll` hook. Place
+  `InfiniteScroll.Sentinel` after the last item of any scroll container, and `onLoadMore` runs as it scrolls into view.
+  `InfiniteScroll.Indicator` shows the `loading` or `complete` state. `InfiniteScroll.Root` renders no element.
+- Add `Menu.Input` and `Menu.List` for filterable menus. Filter the items yourself, for example with `useFilter` and
+  `useListCollection`, and the input keeps focus while the arrow keys move the highlight through the list.
+  ```tsx
+  <Menu.Root popupType="dialog">
+    <Menu.Trigger>Actions</Menu.Trigger>
+    <Menu.Positioner>
+      <Menu.Content>
+        <Menu.Input value={query} onChange={(e) => setQuery(e.currentTarget.value)} />
+        <Menu.List>{/* filtered items */}</Menu.List>
+      </Menu.Content>
+    </Menu.Positioner>
+  </Menu.Root>
+  ```
+  Set `popupType="dialog"` so the popup is a dialog holding the input and the `menu` list. `autoHighlight` on
+  `Menu.Root` highlights the first match as the query changes, or always with `"always"`. Submenus can have their own
+  input, and Escape or the left arrow on an empty input returns to the parent's.
+- Add the `Meter` component, which displays a numeric value within a known range, such as disk usage or battery level.
+  ```tsx
+  <Meter.Root value={24}>
+    <Meter.Label>Storage used</Meter.Label>
+    <Meter.ValueText />
+    <Meter.Track>
+      <Meter.Indicator />
+    </Meter.Track>
+  </Meter.Root>
+  ```
+  `low`, `high`, and `optimum` grade the value the way the HTML `<meter>` element does, exposed as `data-state`
+  (`optimal`, `suboptimal`, or `least-optimal`) for styling. The value is formatted with `Intl.NumberFormat` and
+  announced through `aria-valuetext`.
+- Render `Pagination.Item`, `Pagination.PrevTrigger`, `Pagination.NextTrigger`, `Pagination.FirstTrigger` and
+  `Pagination.LastTrigger` as anchors when the machine is `type="link"`. They rendered buttons carrying the `href` the
+  machine emits, which navigates nowhere.
+- **Dialog, Drawer, Popover, Menu, DatePicker, ColorPicker**: A popup rendered inside another popup's `Root` or
+  `RootProvider` now knows its parent even when a portal moves it out of the parent's DOM and it opens without a
+  trigger, so closing the parent closes it with the `parent-close` reason. `parentId` is no longer a prop: the parent
+  passes its id through context.
+
+- The `use*` hooks of these popups return `id`, the machine's id, which `Root` and `RootProvider` pass to nested popups.
+- Add the `NumberFlow` component, which animates a number by rolling each digit to its new value.
+  ```tsx
+  <NumberFlow.Root value={price} formatOptions={{ style: 'currency', currency: 'USD' }}>
+    <NumberFlow.Segments />
+    <NumberFlow.HiddenValueText />
+  </NumberFlow.Root>
+  ```
+  Formatting goes through `Intl.NumberFormat`, including currency, percent, compact notation, and non-Latin numeral
+  systems. `spinMode` picks how digits roll: the way the value moved (`auto`), along their shortest path, always up or
+  down, or through every value in between (`continuous`), with configurable `spinTiming` (including `stagger`) and
+  `transformTiming`. The number snaps instead of rolling when the user prefers reduced motion, and `aria-live` announces
+  the settled value to screen readers. Use `Segments` for the default rendering, or compose `Digit`, `DigitTrack`,
+  `DigitCell`, and `Symbol` to style individual digits and symbols.
+- **Select**: Add `Select.HiddenInput`, which submits the value through hidden inputs instead of a hidden `<select>`.
+  Use it for large or virtualized collections, where `Select.HiddenSelect` would render an `<option>` per item.
+- **ScrollArea**: Add the `useStickToBottom` hook for chat and log views. It keeps the newest rows in view, stops
+  following when the user scrolls up, and reports `unseen` when rows arrive below. Call `scrollToBottom` to follow
+  again.
+- **Timers**: Add `useTimeout` and `useAnimationFrame` from `@ark-ui/<framework>/timers`. Each keeps one pending call
+  and cancels it when the component unmounts.
+- **Tooltip**, **Popover**, **HoverCard**, **Menu**: Add a `Viewport` part, and a `value` prop on `Content` that ties it
+  to one trigger. Render one `Content` per trigger inside `Viewport` to animate between them when the active trigger
+  changes. The viewport sets `data-transitioning` and `data-activation-direction`, and the positioner sets
+  `--viewport-width` and `--viewport-height`.
+
+- **Menu**: Add a `value` prop to `Menu.List`. Inside a `Menu.Content` with a `value`, the list picks it up on its own.
+
+- **Tooltip**, **Popover**, **Menu**, **Dialog** (web): Add the `trigger-value` and `default-trigger-value` attributes
+  to the root.
+- **AngleSlider**: Add PageUp and PageDown, make ArrowUp increase the angle like other sliders, and add `reason` to the
+  `onValueChange` and `onValueChangeEnd` details.
+- **Checkbox**: Inside `Field.Root`, the field's helper and error text now describe the control through
+  `aria-describedby` (React, Solid, Svelte and Vue).
+
+- **Checkbox**: Fix `setChecked` and `toggleChecked` on a controlled checkbox reporting a second change that undid the
+  first.
+- **Dialog**: Export `isDismissedFromInside` for `dismissable`. It lets <kbd>Escape</kbd> close the dialog but not an
+  outside press or focus, the replacement for `closeOnInteractOutside={false}`.
+
+- **Drawer**: Export `isDismissedFromInside` for `dismissable`. It lets <kbd>Escape</kbd> and a swipe close the drawer
+  but not an outside press or focus, the replacement for `closeOnInteractOutside={false}`.
+
+- **Popover**: Export `isDismissedFromInside` for `dismissable`. It lets <kbd>Escape</kbd> close the popover but not an
+  outside press or focus, the replacement for `closeOnInteractOutside={false}`.
+
+  ```tsx
+  import { Dialog, isDismissedFromInside } from '@ark-ui/react/dialog'
+  ;<Dialog.Root dismissable={isDismissedFromInside} />
+  ```
+
+- **Dialog**: Export the `DialogDismissable` and `DialogOpenChangeReason` types.
+
+- **Drawer**: Export the `DrawerDismissable` and `DrawerOpenChangeReason` types.
+
+- **Popover**: Export the `PopoverDismissable` and `PopoverOpenChangeReason` types.
+
+- **HoverCard**: Export the `HoverCardDismissable` and `HoverCardOpenChangeReason` types.
+
+- **Menu**: Export the `MenuDismissable` and `MenuOpenChangeReason` types.
+
+- **Select**: Export the `SelectDismissable` and `SelectOpenChangeReason` types.
+
+- **Combobox**: Export the `ComboboxDismissable` and `ComboboxOpenChangeReason` types.
+
+- **ColorPicker**: Export the `ColorPickerDismissable` and `ColorPickerOpenChangeReason` types.
+
+- **Tour**: Export the `TourDismissable` type.
+
+- **DatePicker**: Export the `DatePickerOpenChangeReason` type.
+
+- **Tooltip**: Export the `TooltipOpenChangeReason` type.
+
+- **FloatingPanel**: Export the `FloatingPanelOpenChangeReason` type.
+- **Pagination**: Add `disabled` to ignore presses on pages and triggers, and `reason` to the `onPageChange` details.
+- **PasswordInput**: Inside `Field.Root`, the field's helper and error text now describe the control through
+  `aria-describedby` (React, Solid, Svelte and Vue).
+
+- **PasswordInput**: Add `capsLock` to the API and `data-capslock` to every part while Caps Lock is on and the input has
+  focus.
+
+- **PasswordInput**: Add `reason` to the `onVisibilityChange` details, and hide the password when the form submits or
+  the page is hidden.
+- **QrCode**: Add `shape`, `finderMode` and `excavate` to the root.
+- **Splitter**: Add `largeStep` to set how far `Shift` and an arrow key move a handle, and `reason` to the `onResize`
+  and `onResizeEnd` details.
+- **Switch**: Inside `Field.Root`, the field's helper and error text now describe the control through `aria-describedby`
+  (React, Solid, Svelte and Vue).
+
+- **Switch**: Add `role="switch"` to the hidden input, so screen readers announce a switch.
+- **Tabs**: Add `previewOnHover` to move the indicator to the hovered tab until the pointer leaves the list.
+- **TreeView**: Add `reason` to the `onSelectionChange`, `onExpandedChange` and `onCheckedChange` details.
+
+- **TreeView**: Remove `aria-current` from selected nodes. `aria-selected` already marks them.
+
+- **TreeView**: Label `TreeView.NodeCheckbox` with its node's text.
+
+- **TreeView**: Fix `*` adding leaf nodes to the expanded value, `Ctrl+A` select-all on Windows and Linux, and
+  `api.select([...])` selecting several nodes in single selection.
+
+### Fixed
+
+- `asChild` is no longer marked deprecated. It stays supported alongside `render`, matching the web package's `as-child`
+  attribute. Use `render` when you need the part's state.
+- **ColorPicker**: Inside a `Field`, the hidden input now takes the field's control id, so the field label and native
+  validation target it. Svelte already did this.
+- **ColorPicker**: Add `oklab` and `oklch` to the options `ColorPicker.FormatSelect` renders, and render your own
+  children in place of the default options when you pass them.
+- **DatePicker**: `MonthSelect` and `YearSelect` disable the options outside `min` and `max`, so they can no longer be
+  picked.
+- **Field**: Fixed helper and error text not being announced on the focused element of Select, TagsInput, ColorPicker,
+  FileUpload, SignaturePad, RatingGroup and PinInput. `PinInput.Control` now renders as a labelled group.
+- **Field**: Fixed `ids.root` being ignored and `ids.control` being applied to the root element instead of the control.
+- **FileUpload**: Fixed `Field.Root readOnly` not making the file upload read-only.
+- **FileUpload**: Fixed `FileUpload.ItemPreviewImage` revoking its blob URL on every re-render, which caused
+  intermittent `ERR_FILE_NOT_FOUND` requests. The URL is now recreated only when the file changes.
+- **Menu**: Forward `value` on `Menu.ContextTrigger` the same way `Menu.Trigger` does. In web, set it with the `value`
+  attribute on `ark-menu-context-trigger`.
+- Fix part types that named a different element than the one the part renders.
+  - React: the refs of `Clipboard.ValueText`, `ColorPicker.ValueText`, `Combobox.ItemText`, `Select.ItemText` and
+    `Slider.ValueText` are now `HTMLSpanElement`, `FloatingPanel.Title` is `HTMLHeadingElement`, and
+    `FileUpload.ItemPreview` is `HTMLDivElement`.
+  - Solid: `ColorPicker.ChannelSliderValueText` takes `span` props.
+  - Svelte: `TreeView.Tree` takes `div` props and `AngleSlider.ValueText` takes `span` props.
+  - Vue: `Drawer.Trigger`, `Drawer.CloseTrigger` and `PasswordInput.VisibilityTrigger` accept button attributes,
+    `PasswordInput.Input` accepts input attributes, and `PasswordInput.Label`, `SignaturePad.Label` and
+    `ColorPicker.ChannelSliderLabel` accept label attributes.
+- **FocusTrap**: The trap no longer deactivates and reactivates on every re-render of its parent, which fired
+  `onDeactivate` and `onActivate` again and could move focus. Callbacks and function options always use their latest
+  value; other options are read when the trap starts.
+- **Locale**: `useFilter`, `useDateFormatter` and `useCollator` return the same instance across renders while their
+  options and locale stay the same, including when the options are an inline object. A filter or formatter used as a
+  memo dependency no longer re-runs that memo on every render.
+
+- **Highlight**: `useHighlight` returns the same chunks across renders while `text`, `query` and the options stay the
+  same.
+- Fix `Toast.Root` with `asChild` applying the root props to the internal ghost element instead of the child. The ghost
+  elements now render inside the child, since they belong to the root and keep the pointer inside the group between
+  toasts.
+- **Toc**: Fix `Toc.Indicator` rendering a `div` inside the `ul` of `Toc.List`; it now renders an `li` hidden from
+  screen readers.
+- **Toc**: Add `getNavProps()` to `useToc` and render `Toc.Nav` with it. `Toc.Nav` rendered the root props, so it
+  carried `data-toc-root` and no `id`. It now carries `data-toc-nav` and its own `id`, so update any styles that target
+  the nav through `[data-toc-root]`.
+
+- **Toc**: Move `aria-labelledby` from `Root` to `Nav`, and render the root props on `RootProvider` in React and on
+  `Root` in Svelte so the indicator keeps its position.
+
+- **Toc (Svelte)**: `Toc.Nav` now reads the Toc from `Toc.Root` like the other frameworks and no longer accepts `useToc`
+  props or creates its own Toc. Wrap it in `Toc.Root` if you were rendering it on its own.
+- **Toc**: Fix type declarations failing under `moduleResolution: node16` and `nodenext` without `skipLibCheck`.
+- **React factory**: `ark.*` element components now show their tag name (for example `div`) as their display name in
+  React DevTools.
+
+- **Vue Format.Number**: `currencyDisplay` and `currencySign` are typed with the values `Intl.NumberFormat` accepts.
+- **Virtualizer**: `useListVirtualizer` and `useGridVirtualizer` now re-measure when the scroll container resizes
+  (`observeScrollElementSize` defaults to `true`), matching `@ark-ui/web`. Lists mounted inside a hidden tab, dialog or
+  collapsed panel no longer render empty. Pass `observeScrollElementSize: false` to opt out.
+- **Command**: Highlight the first match as you type with the combobox's new `autoHighlight` option. Behavior is
+  unchanged.
+- Update Zag.js to 2.0.0-next.7.
+  - **DatePicker**: `api.format()` uses the picker's `timeZone` instead of the host's, so it no longer shows the
+    previous or next day. Preset triggers are labelled with dates in the picker's `locale` and `timeZone`, such as
+    "select March 9, 2025 to March 15, 2025", and the `thisWeek` and `lastWeek` presets follow `startOfWeek`.
+  - **DateInput**: Typing in the era segment can switch to another era.
+  - **Editable**: In React, clearing the whole input updates the draft, so committing saves the empty text.
+  - **Combobox**: In React, `onChange` fires when the first edit after setting the input value from code matches the
+    earlier text.
+  - **Slider**: The thumb of a read-only slider sets `data-readonly`.
+  - **Menu, Listbox, ColorPicker, SignaturePad**: No focus ring after pointer interaction.
+
 ## [6.0.0-next.0] - 2026-10-05
 
 ### Changed
