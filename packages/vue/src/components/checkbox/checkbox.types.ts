@@ -4,12 +4,12 @@ export interface RootProps {
   /**
    * The controlled checked state of the checkbox
    */
-  checked?: checkbox.CheckedState
+  checked?: boolean | 'indeterminate'
   /**
    * The initial checked state of the checkbox when rendered.
    * Use when you don't need to control the checked state of the checkbox.
    */
-  defaultChecked?: checkbox.CheckedState
+  defaultChecked?: boolean | 'indeterminate'
   /**
    * Whether the checkbox is disabled
    */
