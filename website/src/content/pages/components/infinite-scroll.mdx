@@ -1,0 +1,61 @@
+---
+id: infinite-scroll
+title: Infinite Scroll
+description: Loads more items as the user scrolls to the end of a list.
+status: new
+---
+
+<ComponentPreview id="InfiniteScroll" />
+
+## Anatomy
+
+<Anatomy id="infinite-scroll" />
+
+```tsx
+<InfiniteScroll.Root>
+  {/* your scroll container and items */}
+  <InfiniteScroll.Sentinel />
+  <InfiniteScroll.Indicator type="loading" />
+  <InfiniteScroll.Indicator type="complete" />
+</InfiniteScroll.Root>
+```
+
+`InfiniteScroll.Root` renders no element. Place the sentinel after the last item, inside any scroll container such as
+`ScrollArea.Viewport`. When the sentinel scrolls into view, `onLoadMore` runs.
+
+## Examples
+
+### Basic
+
+Pass the item `count`, `hasMore` and `loading` state, and load the next page in `onLoadMore`. Pair it with
+`useAsyncList`, which tracks the cursor and loading state for you.
+
+<Example id="basic" />
+
+### Root Provider
+
+Use `useInfiniteScroll` with `InfiniteScroll.RootProvider` to read or drive the state from outside, for example to
+reload the list.
+
+<Example id="root-provider" />
+
+## Guides
+
+### Scroll Container
+
+The sentinel watches the nearest scrollable ancestor. Pass `scrollEl` to observe a different element, such as the window
+or a virtualized list.
+
+### Reversed Lists
+
+Set `edge="start"` for lists that grow upwards, such as a chat thread, and place the sentinel before the first item.
+
+## API Reference
+
+### Props
+
+<ComponentTypes id="infinite-scroll" />
+
+### Context
+
+<ContextType id="infinite-scroll" />

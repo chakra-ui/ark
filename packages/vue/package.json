@@ -118,6 +118,7 @@
     "@zag-js/hotkeys": "2.0.0-next.7",
     "@zag-js/hover-card": "2.0.0-next.7",
     "@zag-js/image-cropper": "2.0.0-next.7",
+    "@zag-js/infinite-scroll": "2.0.0-next.7",
     "@zag-js/listbox": "2.0.0-next.7",
     "@zag-js/marquee": "2.0.0-next.7",
     "@zag-js/menu": "2.0.0-next.7",

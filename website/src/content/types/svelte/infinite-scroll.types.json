@@ -1,0 +1,103 @@
+{
+  "Indicator": {
+    "props": {
+      "asChild": {
+        "type": "Snippet<[PropsFn<'div'>]>",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
+      },
+      "ref": { "type": "Element", "isRequired": false },
+      "render": {
+        "type": "Snippet<[PropsFn<'div'>, EmptyState]>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
+      },
+      "type": {
+        "type": "\"loading\" | \"complete\"",
+        "isRequired": true,
+        "description": "Which status this indicator renders for."
+      }
+    }
+  },
+  "Root": {
+    "props": {
+      "count": {
+        "type": "number",
+        "isRequired": true,
+        "description": "The number of items currently loaded.\n\nThis is the growth signal: a load is only allowed when it has increased since the last one,\nwhich is what makes an unbounded fetch loop impossible."
+      },
+      "disabled": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether automatic loading is paused."
+      },
+      "edge": {
+        "type": "Edge",
+        "defaultValue": "\"end\"",
+        "isRequired": false,
+        "description": "Which edge of the scroller triggers loading. Use `start` for reversed layouts."
+      },
+      "hasMore": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether more items are available."
+      },
+      "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
+      "ids": {
+        "type": "Partial<{ sentinel: string; indicator: string }>",
+        "isRequired": false,
+        "description": "The ids of the elements. Useful for composition."
+      },
+      "loading": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether a load is in flight. When omitted, it is derived from the promise\nreturned by `onLoadMore`."
+      },
+      "offset": {
+        "type": "string | number",
+        "defaultValue": "1",
+        "isRequired": false,
+        "description": "How far ahead of the edge to trigger. A number is a ratio of the viewport size\n(`1` = one viewport ahead); a string is any CSS length."
+      },
+      "onLoadMore": {
+        "type": "(details: LoadMoreDetails) => void | Promise<void>",
+        "isRequired": false,
+        "description": "Called when the sentinel approaches the leading edge of the scroller.\nIf it returns a promise, the loading state is derived from it."
+      },
+      "orientation": {
+        "type": "Orientation",
+        "defaultValue": "\"vertical\"",
+        "isRequired": false,
+        "description": "The scroll axis."
+      },
+      "scrollEl": {
+        "type": "() => HTMLElement | null",
+        "isRequired": false,
+        "description": "Returns the scroll container. Use when the nearest scrolling ancestor of the sentinel\nis not the right element, e.g. an external scroll area."
+      },
+      "translations": {
+        "type": "IntlTranslations",
+        "isRequired": false,
+        "description": "Specifies the localized strings that represent the element state."
+      }
+    }
+  },
+  "RootProvider": { "props": { "value": { "type": "UseInfiniteScrollContext", "isRequired": true } } },
+  "Sentinel": {
+    "props": {
+      "asChild": {
+        "type": "Snippet<[PropsFn<'div'>]>",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
+      },
+      "ref": { "type": "Element", "isRequired": false },
+      "render": {
+        "type": "Snippet<[PropsFn<'div'>, EmptyState]>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
+      }
+    }
+  }
+}

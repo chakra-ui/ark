@@ -76,6 +76,7 @@ export const sidebarConfig: SidebarTabConfig[] = [
           { id: 'floating-panel' },
           { id: 'hover-card' },
           { id: 'image-cropper' },
+          { id: 'infinite-scroll' },
           { id: 'json-tree-view', title: 'JSON Tree View' },
           { id: 'listbox' },
           { id: 'marquee' },

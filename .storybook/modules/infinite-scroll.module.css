@@ -1,0 +1,48 @@
+.Root {
+  position: relative;
+  width: 20rem;
+  height: 16rem;
+  color: var(--demo-neutral-fg);
+}
+
+.Viewport {
+  height: 100%;
+  border-radius: 0.5rem;
+  outline: 1px solid var(--demo-border);
+  outline-offset: -1px;
+}
+
+.List {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  list-style: none;
+}
+
+.Item {
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--demo-border);
+}
+
+.Indicator {
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--demo-neutral-emphasized);
+}
+
+.Scrollbar {
+  display: flex;
+  width: 0.5rem;
+  padding: 2px;
+
+  &[data-state='hidden'] {
+    opacity: 0;
+  }
+}
+
+.Thumb {
+  flex: 1;
+  border-radius: 999px;
+  background: var(--demo-border-emphasized);
+}
