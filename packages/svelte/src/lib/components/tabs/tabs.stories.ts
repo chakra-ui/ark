@@ -8,6 +8,7 @@ import ManualActivation from './examples/manual-activation.svelte'
 import RootProvider from './examples/root-provider.svelte'
 import Vertical from './examples/vertical.svelte'
 import LinksExample from './examples/links.svelte'
+import AnimatedPanelsExample from './examples/animated-panels.svelte'
 
 const meta = {
   title: 'Components / Tabs',
@@ -74,5 +75,11 @@ export const RootProviderStory = {
 export const Links = {
   render: () => ({
     Component: LinksExample,
+  }),
+}
+
+export const AnimatedPanels = {
+  render: () => ({
+    Component: AnimatedPanelsExample,
   }),
 }

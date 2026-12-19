@@ -7,6 +7,7 @@ import LazyMountExample from './examples/lazy-mount.vue'
 import NestedExample from './examples/nested.vue'
 import PartialCollapseExample from './examples/partial-collapse.vue'
 import RootProviderExample from './examples/root-provider.vue'
+import FindInPageExample from './examples/find-in-page.vue'
 
 const meta: Meta = {
   title: 'Components / Collapsible',
@@ -59,6 +60,13 @@ export const PartialCollapse = {
 export const RootProvider = {
   render: () => ({
     components: { Component: RootProviderExample },
+    template: '<Component />',
+  }),
+}
+
+export const FindInPage = {
+  render: () => ({
+    components: { Component: FindInPageExample },
     template: '<Component />',
   }),
 }

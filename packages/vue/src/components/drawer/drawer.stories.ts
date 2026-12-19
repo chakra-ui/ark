@@ -12,6 +12,8 @@ import RootProviderExample from './examples/root-provider.vue'
 import ScrollableExample from './examples/scrollable.vue'
 import SnapPointsExample from './examples/snap-points.vue'
 import SwipeDirectionExample from './examples/swipe-direction.vue'
+import ActionSheetExample from './examples/action-sheet.vue'
+import SwipeAreaExample from './examples/swipe-area.vue'
 
 const meta: Meta = {
   title: 'Components / Drawer',
@@ -99,6 +101,20 @@ export const SwipeDirection = {
 export const Nested = {
   render: () => ({
     components: { Component: NestedExample },
+    template: '<Component />',
+  }),
+}
+
+export const ActionSheet = {
+  render: () => ({
+    components: { Component: ActionSheetExample },
+    template: '<Component />',
+  }),
+}
+
+export const SwipeArea = {
+  render: () => ({
+    components: { Component: SwipeAreaExample },
     template: '<Component />',
   }),
 }

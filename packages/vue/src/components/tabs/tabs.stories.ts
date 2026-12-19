@@ -9,6 +9,7 @@ import LazyMountExample from './examples/lazy-mount.vue'
 import ManualActivationExample from './examples/manual-activation.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import VerticalExample from './examples/vertical.vue'
+import AnimatedPanelsExample from './examples/animated-panels.vue'
 
 const meta: Meta = {
   title: 'Components / Tabs',
@@ -75,6 +76,13 @@ export const RootProvider = {
 export const Vertical = {
   render: () => ({
     components: { Component: VerticalExample },
+    template: '<Component />',
+  }),
+}
+
+export const AnimatedPanels = {
+  render: () => ({
+    components: { Component: AnimatedPanelsExample },
     template: '<Component />',
   }),
 }

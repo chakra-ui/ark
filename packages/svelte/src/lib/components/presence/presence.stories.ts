@@ -4,6 +4,7 @@ import LazyMountAndUnmountOnExitExample from './examples/lazy-mount-and-unmount-
 import LazyMountExample from './examples/lazy-mount.svelte'
 import SkipAnimationOnMountExample from './examples/skip-animation-on-mount.svelte'
 import UnmountOnExitExample from './examples/unmount-on-exit.svelte'
+import AnimateExample from './examples/animate.svelte'
 
 const meta = {
   title: 'Components / Presence',
@@ -43,5 +44,11 @@ export const SkipAnimationOnMount = {
   render: (args: Record<string, unknown>) => ({
     Component: SkipAnimationOnMountExample,
     props: args,
+  }),
+}
+
+export const Animate = {
+  render: () => ({
+    Component: AnimateExample,
   }),
 }

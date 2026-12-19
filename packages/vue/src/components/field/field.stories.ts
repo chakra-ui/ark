@@ -17,6 +17,8 @@ import SelectExample from './examples/select.vue'
 import TextareaAutoresizeExample from './examples/textarea-autoresize.vue'
 import TextareaControlledExample from './examples/textarea-controlled.vue'
 import TextareaExample from './examples/textarea.vue'
+import AsyncValidationExample from './examples/async-validation.vue'
+import SchemaValidationExample from './examples/schema-validation.vue'
 
 const meta: Meta = {
   title: 'Components / Field',
@@ -139,6 +141,20 @@ export const TextareaControlled = {
 export const Textarea = {
   render: () => ({
     components: { Component: TextareaExample },
+    template: '<Component />',
+  }),
+}
+
+export const AsyncValidation = {
+  render: () => ({
+    components: { Component: AsyncValidationExample },
+    template: '<Component />',
+  }),
+}
+
+export const SchemaValidation = {
+  render: () => ({
+    components: { Component: SchemaValidationExample },
     template: '<Component />',
   }),
 }

@@ -17,6 +17,8 @@ import TextareaAutoresizeExample from './examples/textarea-autoresize.svelte'
 import TextareaExample from './examples/textarea.svelte'
 import TextareaControlledExample from './examples/textarea-controlled.svelte'
 import CustomControlExample from './examples/custom-control.svelte'
+import SchemaValidationExample from './examples/schema-validation.svelte'
+import AsyncValidationExample from './examples/async-validation.svelte'
 
 const meta: Meta = {
   title: 'Components/Field',
@@ -123,5 +125,17 @@ export const CustomControl = {
 export const RootProvider = {
   render: () => ({
     Component: RootProviderExample,
+  }),
+}
+
+export const SchemaValidation = {
+  render: () => ({
+    Component: SchemaValidationExample,
+  }),
+}
+
+export const AsyncValidation = {
+  render: () => ({
+    Component: AsyncValidationExample,
   }),
 }

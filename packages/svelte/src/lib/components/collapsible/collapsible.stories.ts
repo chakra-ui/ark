@@ -6,6 +6,7 @@ import LazyMountExample from './examples/lazy-mount.svelte'
 import NestedExample from './examples/nested.svelte'
 import PartialCollapseExample from './examples/partial-collapse.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
+import FindInPageExample from './examples/find-in-page.svelte'
 
 const meta: Meta = {
   title: 'Components/Collapsible',
@@ -52,5 +53,11 @@ export const PartialCollapse = {
 export const RootProvider = {
   render: () => ({
     Component: RootProviderExample,
+  }),
+}
+
+export const FindInPage = {
+  render: () => ({
+    Component: FindInPageExample,
   }),
 }

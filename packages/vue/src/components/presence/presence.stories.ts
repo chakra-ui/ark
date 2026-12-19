@@ -5,6 +5,7 @@ import LazyMountExample from './examples/lazy-mount.vue'
 import LazyMountAndUnmountOnExitExample from './examples/lazy-mount-and-unmount-on-exit.vue'
 import SkipAnimationOnMountExample from './examples/skip-animation-on-mount.vue'
 import UnmountOnExitExample from './examples/unmount-on-exit.vue'
+import AnimateExample from './examples/animate.vue'
 
 const meta: Meta = {
   title: 'Components / Presence',
@@ -43,6 +44,13 @@ export const SkipAnimationOnMount = {
 export const UnmountOnExit = {
   render: () => ({
     components: { Component: UnmountOnExitExample },
+    template: '<Component />',
+  }),
+}
+
+export const Animate = {
+  render: () => ({
+    components: { Component: AnimateExample },
     template: '<Component />',
   }),
 }

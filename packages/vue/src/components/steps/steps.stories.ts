@@ -4,6 +4,9 @@ import BasicExample from './examples/basic.vue'
 import ControlledExample from './examples/controlled.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import VerticalExample from './examples/vertical.vue'
+import ConditionalStepsExample from './examples/conditional-steps.vue'
+import LockedStepsExample from './examples/locked-steps.vue'
+import ValidationExample from './examples/validation.vue'
 
 const meta: Meta = {
   title: 'Components / Steps',
@@ -35,6 +38,27 @@ export const RootProvider = {
 export const Vertical = {
   render: () => ({
     components: { Component: VerticalExample },
+    template: '<Component />',
+  }),
+}
+
+export const ConditionalSteps = {
+  render: () => ({
+    components: { Component: ConditionalStepsExample },
+    template: '<Component />',
+  }),
+}
+
+export const LockedSteps = {
+  render: () => ({
+    components: { Component: LockedStepsExample },
+    template: '<Component />',
+  }),
+}
+
+export const Validation = {
+  render: () => ({
+    components: { Component: ValidationExample },
     template: '<Component />',
   }),
 }

@@ -15,6 +15,8 @@ import VerticalExample from './examples/vertical.svelte'
 import WithMarksExample from './examples/with-marks.svelte'
 import WithNumberInputExample from './examples/with-number-input.svelte'
 import WithTooltipExample from './examples/with-tooltip.svelte'
+import LogScaleExample from './examples/log-scale.svelte'
+import DisabledThumbExample from './examples/disabled-thumb.svelte'
 
 const meta = {
   title: 'Components/Slider',
@@ -117,5 +119,17 @@ export const WithNumberInput = {
 export const WithTooltip = {
   render: () => ({
     Component: WithTooltipExample,
+  }),
+}
+
+export const LogScale = {
+  render: () => ({
+    Component: LogScaleExample,
+  }),
+}
+
+export const DisabledThumb = {
+  render: () => ({
+    Component: DisabledThumbExample,
   }),
 }

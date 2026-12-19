@@ -12,6 +12,8 @@ import { mount as NonDraggableExample } from './examples/non-draggable.js'
 import { mount as ScrollableExample } from './examples/scrollable.js'
 import { mount as SnapPointsExample } from './examples/snap-points.js'
 import { mount as SwipeDirectionExample } from './examples/swipe-direction.js'
+import { mount as ActionSheetExample } from './examples/action-sheet.js'
+import { mount as SwipeAreaExample } from './examples/swipe-area.js'
 
 const meta: Meta = { title: 'Components / Drawer' }
 export default meta
@@ -43,3 +45,7 @@ export const Scrollable: StoryObj = { name: 'Scrollable', render: renderExample(
 export const SnapPoints: StoryObj = { name: 'Snap Points', render: renderExample(SnapPointsExample) }
 
 export const SwipeDirection: StoryObj = { name: 'Swipe Direction', render: renderExample(SwipeDirectionExample) }
+
+export const ActionSheet: StoryObj = { name: 'Action Sheet', render: renderExample(ActionSheetExample) }
+
+export const SwipeArea: StoryObj = { name: 'Swipe Area', render: renderExample(SwipeAreaExample) }

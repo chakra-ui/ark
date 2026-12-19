@@ -17,6 +17,7 @@ import TimeOnlyExample from './examples/time-only.vue'
 import TimeZoneExample from './examples/time-zone.vue'
 import WithClearButtonExample from './examples/with-clear-button.vue'
 import WithDatePickerExample from './examples/with-date-picker.vue'
+import HourCycleExample from './examples/hour-cycle.vue'
 
 const meta: Meta = {
   title: 'Components / Date Input',
@@ -139,6 +140,13 @@ export const WithClearButton = {
 export const WithDatePicker = {
   render: () => ({
     components: { Component: WithDatePickerExample },
+    template: '<Component />',
+  }),
+}
+
+export const HourCycle = {
+  render: () => ({
+    components: { Component: HourCycleExample },
     template: '<Component />',
   }),
 }

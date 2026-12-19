@@ -9,6 +9,7 @@ import ItemContextExample from './examples/item-context.svelte'
 import LazyMountExample from './examples/lazy-mount.svelte'
 import MultipleExample from './examples/multiple.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
+import FindInPageExample from './examples/find-in-page.svelte'
 
 const meta: Meta = {
   title: 'Components/Accordion',
@@ -73,5 +74,11 @@ export const Context = {
 export const ItemContext = {
   render: () => ({
     Component: ItemContextExample,
+  }),
+}
+
+export const FindInPage = {
+  render: () => ({
+    Component: FindInPageExample,
   }),
 }

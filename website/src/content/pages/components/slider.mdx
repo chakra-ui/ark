@@ -57,6 +57,13 @@ between `5` and `10` with two decimal places.
 
 <Example id="step" />
 
+### Logarithmic Scale
+
+Set `scale="log"` for ranges that span orders of magnitude, such as audio frequencies. Each step of the thumb covers
+more values as it moves right.
+
+<Example id="log-scale" />
+
 ### Change Events
 
 `onValueChange` fires as the value changes. `onValueChangeEnd` fires when the interaction ends.
@@ -112,6 +119,12 @@ Set `minStepsBetweenThumbs` to keep a minimum gap between range thumbs, as in a 
 `thumbCollisionBehavior` sets what happens when thumbs collide while dragging: `push` (default), `swap` or `none`.
 
 <Example id="thumb-collision" />
+
+### Disabled Thumb
+
+Set `disabled` on a `Slider.Thumb` to lock one end of a range while the other stays interactive.
+
+<Example id="disabled-thumb" />
 
 ## API Reference
 

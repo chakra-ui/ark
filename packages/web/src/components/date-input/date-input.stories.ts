@@ -16,6 +16,7 @@ import { mount as TimeOnlyExample } from './examples/time-only.js'
 import { mount as TimeZoneExample } from './examples/time-zone.js'
 import { mount as WithClearButtonExample } from './examples/with-clear-button.js'
 import { mount as WithDatePickerExample } from './examples/with-date-picker.js'
+import { mount as HourCycleExample } from './examples/hour-cycle.js'
 
 const meta: Meta = { title: 'Components / Date Input' }
 export default meta
@@ -57,3 +58,5 @@ export const WithDatePicker: StoryObj = {
   name: 'With Date Picker',
   render: renderExample(WithDatePickerExample),
 }
+
+export const HourCycle: StoryObj = { name: 'Hour Cycle', render: renderExample(HourCycleExample) }

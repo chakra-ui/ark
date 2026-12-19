@@ -7,6 +7,7 @@ import { mount as IgnorePasswordManagerExample } from './examples/ignore-passwor
 import { mount as StrengthMeterExample } from './examples/strength-meter.js'
 import { mount as WithValidationExample } from './examples/with-validation.js'
 import { mount as WithFieldExample } from './examples/with-field.js'
+import { mount as CapsLockExample } from './examples/caps-lock.js'
 
 const meta: Meta = { title: 'Components / Password Input' }
 export default meta
@@ -30,3 +31,5 @@ export const WithValidation: StoryObj = { name: 'With Validation', render: rende
 export const StrengthMeter: StoryObj = { name: 'Strength Meter', render: renderExample(StrengthMeterExample) }
 
 export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }
+
+export const CapsLock: StoryObj = { name: 'Caps Lock', render: renderExample(CapsLockExample) }

@@ -8,6 +8,7 @@ import RootProviderExample from './examples/root-provider.vue'
 import StrengthMeterExample from './examples/strength-meter.vue'
 import WithFieldExample from './examples/with-field.vue'
 import WithValidationExample from './examples/with-validation.vue'
+import CapsLockExample from './examples/caps-lock.vue'
 
 const meta: Meta = {
   title: 'Components / Password Input',
@@ -67,6 +68,13 @@ export const WithField = {
 export const WithValidation = {
   render: () => ({
     components: { Component: WithValidationExample },
+    template: '<Component />',
+  }),
+}
+
+export const CapsLock = {
+  render: () => ({
+    components: { Component: CapsLockExample },
     template: '<Component />',
   }),
 }

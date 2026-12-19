@@ -16,6 +16,8 @@ import VerticalExample from './examples/vertical.vue'
 import WithMarksExample from './examples/with-marks.vue'
 import WithNumberInputExample from './examples/with-number-input.vue'
 import WithTooltipExample from './examples/with-tooltip.vue'
+import DisabledThumbExample from './examples/disabled-thumb.vue'
+import LogScaleExample from './examples/log-scale.vue'
 
 const meta: Meta = {
   title: 'Components / Slider',
@@ -131,6 +133,20 @@ export const WithNumberInput = {
 export const WithTooltip = {
   render: () => ({
     components: { Component: WithTooltipExample },
+    template: '<Component />',
+  }),
+}
+
+export const DisabledThumb = {
+  render: () => ({
+    components: { Component: DisabledThumbExample },
+    template: '<Component />',
+  }),
+}
+
+export const LogScale = {
+  render: () => ({
+    components: { Component: LogScaleExample },
     template: '<Component />',
   }),
 }

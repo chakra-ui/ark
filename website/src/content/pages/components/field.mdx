@@ -69,6 +69,18 @@ It can also return a promise. The messages are available as `errors` on the fiel
 
 <Example id="custom-validation" />
 
+### Schema Validation
+
+Return the issues from a schema library, such as Zod, in `validate` to show every rule the value breaks.
+
+<Example id="schema-validation" />
+
+### Async Validation
+
+Return a promise from `validate` to check the value on a server. `validating` is `true` while the promise is pending.
+
+<Example id="async-validation" />
+
 ### Server Errors
 
 Pass `errors` to show errors from outside the field, such as a server response. The field is invalid while `errors` is

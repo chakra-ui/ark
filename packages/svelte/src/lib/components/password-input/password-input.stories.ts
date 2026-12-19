@@ -7,6 +7,7 @@ import RootProviderExample from './examples/root-provider.svelte'
 import WithFieldExample from './examples/with-field.svelte'
 import StrengthMeterExample from './examples/strength-meter.svelte'
 import WithValidationExample from './examples/with-validation.svelte'
+import CapsLockExample from './examples/caps-lock.svelte'
 
 const meta: Meta = {
   title: 'Components/PasswordInput',
@@ -59,5 +60,11 @@ export const RootProvider = {
 export const WithValidation = {
   render: () => ({
     Component: WithValidationExample,
+  }),
+}
+
+export const CapsLock = {
+  render: () => ({
+    Component: CapsLockExample,
   }),
 }

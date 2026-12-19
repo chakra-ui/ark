@@ -51,6 +51,26 @@ Set `orientation="vertical"` to stack the steps.
 
 <Example id="vertical" />
 
+### Validation
+
+Mark a step `invalid` in `items` and set `linear` to block moving past it. `onNavigationBlocked` tells you which step
+blocked navigation, so you can show its errors.
+
+<Example id="validation" />
+
+### Locked Steps
+
+Set `locked` in `items` for steps that can't be revisited, such as after a setup is confirmed.
+
+<Example id="locked-steps" />
+
+### Conditional Steps
+
+Set `hidden` in `items` for steps that don't apply. They're skipped during navigation and left out of `items` in the
+context, so the step numbers stay in sequence.
+
+<Example id="conditional-steps" />
+
 ## API Reference
 
 ### Props

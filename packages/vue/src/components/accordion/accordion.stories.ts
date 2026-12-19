@@ -10,6 +10,7 @@ import RootProviderExample from './examples/root-provider.vue'
 import ContextExample from './examples/context.vue'
 import ItemContextExample from './examples/item-context.vue'
 import LazyMountExample from './examples/lazy-mount.vue'
+import FindInPageExample from './examples/find-in-page.vue'
 
 const meta: Meta = {
   title: 'Components / Accordion',
@@ -83,6 +84,13 @@ export const ItemContext = {
 export const LazyMount = {
   render: () => ({
     components: { Component: LazyMountExample },
+    template: '<Component />',
+  }),
+}
+
+export const FindInPage = {
+  render: () => ({
+    components: { Component: FindInPageExample },
     template: '<Component />',
   }),
 }

@@ -167,6 +167,7 @@
         "vite-plugin-dts": "5.0.3",
         "vitest": "4.1.11",
         "vitest-axe": "1.0.0-pre.5",
+        "zod": "4.5.4",
       },
       "peerDependencies": {
         "react": ">=18.0.0",
@@ -277,6 +278,7 @@
         "vite": "8.2.2",
         "vitest": "4.1.11",
         "vitest-axe": "1.0.0-pre.5",
+        "zod": "4.5.4",
       },
       "peerDependencies": {
         "@solidjs/web": ">=2.0.0",
@@ -384,6 +386,7 @@
         "vite": "8.2.2",
         "vitest": "4.1.11",
         "vitest-axe": "1.0.0-pre.5",
+        "zod": "4.5.4",
       },
       "peerDependencies": {
         "svelte": ">=5.29.0",
@@ -493,6 +496,7 @@
         "vitest-axe": "1.0.0-pre.5",
         "vue": "3.5.42",
         "vue-tsc": "3.3.11",
+        "zod": "4.5.4",
       },
       "peerDependencies": {
         "vue": ">=3.5.0",
@@ -582,6 +586,7 @@
         "typescript": "6.0.3",
         "vite": "8.2.2",
         "vitest": "4.1.11",
+        "zod": "4.5.4",
       },
     },
     "scripts": {

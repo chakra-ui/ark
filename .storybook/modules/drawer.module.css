@@ -388,3 +388,78 @@
     transform: translate3d(100%, 0, 0);
   }
 }
+
+.ActionSheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  padding: 0.5rem;
+  outline: none;
+  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+
+  &[data-state='open'] {
+    animation: slide-in-bottom 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  &[data-state='closed'] {
+    animation: slide-out-bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+.ActionGroup {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--demo-bg-popover);
+  box-shadow: var(--demo-shadow-md);
+}
+
+.ActionTitle {
+  padding: 0.75rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--demo-neutral-emphasized);
+  border-bottom: 1px solid var(--demo-border);
+}
+
+.ActionButton {
+  padding: 0.875rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--demo-coral-fg);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  & + & {
+    border-top: 1px solid var(--demo-border);
+  }
+
+  &:hover {
+    background: var(--demo-neutral-subtle);
+  }
+
+  &[data-variant='danger'] {
+    color: var(--demo-error);
+  }
+
+  &[data-variant='cancel'] {
+    font-weight: 600;
+  }
+}
+
+.SwipeArea {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2.5rem;
+  z-index: 1;
+}
+
+.SwipeHint {
+  font-size: 0.875rem;
+  color: var(--demo-neutral-emphasized);
+}

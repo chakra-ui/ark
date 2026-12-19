@@ -16,6 +16,7 @@ import TimeOnlyExample from './examples/time-only.svelte'
 import TimeZoneExample from './examples/time-zone.svelte'
 import WithClearButtonExample from './examples/with-clear-button.svelte'
 import WithDatePickerExample from './examples/with-date-picker.svelte'
+import HourCycleExample from './examples/hour-cycle.svelte'
 
 const meta: Meta = {
   title: 'Components / Date Input',
@@ -122,5 +123,11 @@ export const WithClearButton = {
 export const WithDatePicker = {
   render: () => ({
     Component: WithDatePickerExample,
+  }),
+}
+
+export const HourCycle = {
+  render: () => ({
+    Component: HourCycleExample,
   }),
 }

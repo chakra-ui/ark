@@ -12,6 +12,8 @@ import NonDraggableExample from './examples/non-draggable.svelte'
 import IndentBackgroundExample from './examples/indent-background.svelte'
 import SwipeDirectionExample from './examples/swipe-direction.svelte'
 import NestedExample from './examples/nested.svelte'
+import ActionSheetExample from './examples/action-sheet.svelte'
+import SwipeAreaExample from './examples/swipe-area.svelte'
 
 const meta: Meta = {
   title: 'Components / Drawer',
@@ -88,5 +90,17 @@ export const SwipeDirection = {
 export const Nested = {
   render: () => ({
     Component: NestedExample,
+  }),
+}
+
+export const ActionSheet = {
+  render: () => ({
+    Component: ActionSheetExample,
+  }),
+}
+
+export const SwipeArea = {
+  render: () => ({
+    Component: SwipeAreaExample,
   }),
 }

@@ -191,7 +191,8 @@
     "vite": "8.2.2",
     "vite-plugin-dts": "5.0.3",
     "vitest": "4.1.11",
-    "vitest-axe": "1.0.0-pre.5"
+    "vitest-axe": "1.0.0-pre.5",
+    "zod": "4.5.4"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
