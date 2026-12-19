@@ -7,20 +7,26 @@
     { label: 'React', value: 'react' },
     { label: 'Solid', value: 'solid' },
     { label: 'Vue', value: 'vue' },
+    { label: 'Qwik', value: 'qwik', disabled: true },
   ]
+
+  const enabled = items.filter((item) => !item.disabled).map((item) => item.value)
 
   let value = $state<string[]>([])
 
+  const locked = $derived(value.filter((v) => !enabled.includes(v)))
+
   function handleSelectAll(checked: boolean) {
-    value = checked ? items.map((item) => item.value) : []
+    value = checked ? [...locked, ...enabled] : locked
   }
 
-  const allSelected = $derived(value.length === items.length)
-  const indeterminate = $derived(value.length > 0 && value.length < items.length)
+  const selected = $derived(enabled.filter((v) => value.includes(v)).length)
+  const allSelected = $derived(selected === enabled.length)
+  const indeterminate = $derived(selected > 0 && !allSelected)
 </script>
 
 {#snippet CheckboxItem(item: (typeof items)[number])}
-  <Checkbox.Root class={styles.Root} value={item.value}>
+  <Checkbox.Root class={styles.Root} value={item.value} disabled={item.disabled}>
     <Checkbox.Control class={styles.Control}>
       <Checkbox.Indicator class={styles.Indicator}>
         <CheckIcon />

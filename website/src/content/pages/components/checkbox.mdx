@@ -48,6 +48,13 @@ Set `disabled` to make the checkbox non-interactive.
 
 <Example id="disabled" />
 
+### Read-only
+
+Set `readOnly` to show a value that can't be changed. Unlike a disabled checkbox, a read-only checkbox stays focusable and
+is still submitted with its form.
+
+<Example id="read-only" />
+
 ### Indeterminate
 
 Set `indeterminate` to show a partially checked state.
@@ -118,7 +125,7 @@ Set `maxSelectedValues` to cap how many checkboxes can be checked. Once the cap 
 ### Select All
 
 A parent checkbox can toggle every item in the group. It shows an indeterminate state when some items are checked and is
-checked when all are.
+checked when all are. Disabled items keep their value, so select all only changes the enabled ones.
 
 <Example id="group-with-select-all" />
 

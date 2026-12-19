@@ -6,18 +6,23 @@ import styles from 'styles/checkbox.module.css'
 
 const value = ref<string[]>([])
 
-const handleSelectAll = (checked: boolean) => {
-  value.value = checked ? items.map((item) => item.value) : []
-}
-
-const allSelected = computed(() => value.value.length === items.length)
-const indeterminate = computed(() => value.value.length > 0 && value.value.length < items.length)
-
 const items = [
   { label: 'React', value: 'react' },
   { label: 'Solid', value: 'solid' },
   { label: 'Vue', value: 'vue' },
+  { label: 'Qwik', value: 'qwik', disabled: true },
 ]
+
+const enabled = items.filter((item) => !item.disabled).map((item) => item.value)
+const locked = computed(() => value.value.filter((v) => !enabled.includes(v)))
+
+const handleSelectAll = (checked: boolean) => {
+  value.value = checked ? [...locked.value, ...enabled] : locked.value
+}
+
+const selected = computed(() => enabled.filter((v) => value.value.includes(v)).length)
+const allSelected = computed(() => selected.value === enabled.length)
+const indeterminate = computed(() => selected.value > 0 && !allSelected.value)
 </script>
 
 <template>
@@ -42,7 +47,13 @@ const items = [
     </Checkbox.Root>
 
     <Checkbox.Group :class="styles.Group" style="margin-inline-start: 1rem" v-model="value" name="framework">
-      <Checkbox.Root :class="styles.Root" v-for="item in items" :key="item.value" :value="item.value">
+      <Checkbox.Root
+        :class="styles.Root"
+        v-for="item in items"
+        :key="item.value"
+        :value="item.value"
+        :disabled="item.disabled"
+      >
         <Checkbox.Control :class="styles.Control">
           <Checkbox.Indicator :class="styles.Indicator">
             <CheckIcon />

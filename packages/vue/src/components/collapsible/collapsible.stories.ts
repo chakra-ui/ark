@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/vue3-vite'
 
 import BasicExample from './examples/basic.vue'
+import ControlledExample from './examples/controlled.vue'
 import DisabledExample from './examples/disabled.vue'
 import InitialOpenExample from './examples/initial-open.vue'
 import LazyMountExample from './examples/lazy-mount.vue'
@@ -18,6 +19,13 @@ export default meta
 export const Basic = {
   render: () => ({
     components: { Component: BasicExample },
+    template: '<Component />',
+  }),
+}
+
+export const Controlled = {
+  render: () => ({
+    components: { Component: ControlledExample },
     template: '<Component />',
   }),
 }

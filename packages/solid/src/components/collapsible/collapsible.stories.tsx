@@ -7,6 +7,7 @@ const meta: Meta = {
 export default meta
 
 export { Basic } from './examples/basic.tsx'
+export { Controlled } from './examples/controlled.tsx'
 export { Disabled } from './examples/disabled.tsx'
 export { InitialOpen } from './examples/initial-open.tsx'
 export { LazyMount } from './examples/lazy-mount.tsx'

@@ -12,6 +12,7 @@ import { mount as GroupWithMaxSelectedExample } from './examples/group-with-max-
 import { mount as GroupWithSelectAllExample } from './examples/group-with-select-all.js'
 import { mount as GroupExample } from './examples/group.js'
 import { mount as IndeterminateExample } from './examples/indeterminate.js'
+import { mount as ReadOnlyExample } from './examples/read-only.js'
 import { mount as WithFieldExample } from './examples/with-field.js'
 import { mount as WithFormExample } from './examples/with-form.js'
 
@@ -54,3 +55,5 @@ export const Indeterminate: StoryObj = { name: 'Indeterminate', render: renderEx
 export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }
 
 export const WithForm: StoryObj = { name: 'With Form', render: renderExample(WithFormExample) }
+
+export const ReadOnly: StoryObj = { name: 'Read Only', render: renderExample(ReadOnlyExample) }

@@ -17,6 +17,7 @@ import ContextExample from './examples/context.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import WithFieldExample from './examples/with-field.vue'
 import WithFormExample from './examples/with-form.vue'
+import ReadOnlyExample from './examples/read-only.vue'
 
 const meta: Meta = {
   title: 'Components / Checkbox',
@@ -139,6 +140,13 @@ export const GroupWithMaxSelected = {
 export const GroupWithSelectAll = {
   render: () => ({
     components: { Component: GroupWithSelectAllExample },
+    template: '<Component />',
+  }),
+}
+
+export const ReadOnly = {
+  render: () => ({
+    components: { Component: ReadOnlyExample },
     template: '<Component />',
   }),
 }

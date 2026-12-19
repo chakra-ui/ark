@@ -21,12 +21,16 @@ const CheckboxItem = (props: Checkbox.RootProps) => (
 export const GroupWithSelectAll = () => {
   const [value, setValue] = createSignal<string[]>([])
 
+  const enabled = items.filter((item) => !item.disabled).map((item) => item.value)
+  const locked = createMemo(() => value().filter((v) => !enabled.includes(v)))
+
   const handleSelectAll = (checked: boolean) => {
-    setValue(checked ? items.map((item) => item.value) : [])
+    setValue(checked ? [...locked(), ...enabled] : locked())
   }
 
-  const allSelected = createMemo(() => value().length === items.length)
-  const indeterminate = createMemo(() => value().length > 0 && value().length < items.length)
+  const selected = createMemo(() => enabled.filter((v) => value().includes(v)).length)
+  const allSelected = createMemo(() => selected() === enabled.length)
+  const indeterminate = createMemo(() => selected() > 0 && !allSelected())
 
   return (
     <div style={{ display: 'flex', 'flex-direction': 'column', gap: '10px' }}>
@@ -46,7 +50,13 @@ export const GroupWithSelectAll = () => {
         onValueChange={setValue}
         name="framework"
       >
-        <For each={items}>{(item) => <CheckboxItem value={item.value}>{item.label}</CheckboxItem>}</For>
+        <For each={items}>
+          {(item) => (
+            <CheckboxItem value={item.value} disabled={item.disabled}>
+              {item.label}
+            </CheckboxItem>
+          )}
+        </For>
       </Checkbox.Group>
     </div>
   )
@@ -56,4 +66,5 @@ const items = [
   { label: 'React', value: 'react' },
   { label: 'Solid', value: 'solid' },
   { label: 'Vue', value: 'vue' },
+  { label: 'Qwik', value: 'qwik', disabled: true },
 ]

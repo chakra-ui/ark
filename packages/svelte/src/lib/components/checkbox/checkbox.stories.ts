@@ -16,6 +16,7 @@ import WithFieldExample from './examples/with-field.svelte'
 import GroupWithFieldsetExample from './examples/group-with-fieldset.svelte'
 import WithFormExample from './examples/with-form.svelte'
 import GroupControlledExample from './examples/group-controlled.svelte'
+import ReadOnlyExample from './examples/read-only.svelte'
 
 const meta: Meta = {
   title: 'Components/Checkbox',
@@ -125,5 +126,11 @@ export const GroupProvider = {
 export const GroupControlled = {
   render: () => ({
     Component: GroupControlledExample,
+  }),
+}
+
+export const ReadOnly = {
+  render: () => ({
+    Component: ReadOnlyExample,
   }),
 }
