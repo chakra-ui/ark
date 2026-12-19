@@ -61,9 +61,17 @@ Use `asChild` to render a menu item as an anchor.
 
 ### Checkbox
 
-Use `Menu.Checkbox` for checkbox items.
+Use `Menu.CheckboxItem` for options that can be toggled. Set `closeOnSelect={false}` so the menu stays open while the
+user toggles several options.
 
 <Example id="checkbox-items" />
+
+### Disabled Items
+
+Set `disabled` on an item when its action can't run right now, for example Paste before anything is copied. Disabled
+items stay in the menu and are announced as disabled, but can't be selected.
+
+<Example id="disabled-items" />
 
 ### Radio Group
 

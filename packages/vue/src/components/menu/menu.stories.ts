@@ -23,6 +23,7 @@ import SelectEventExample from './examples/select-event.vue'
 import AnimatedTriggersExample from './examples/animated-triggers.vue'
 import ContextMultipleTriggersExample from './examples/context-multiple-triggers.vue'
 import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.vue'
+import DisabledItemsExample from './examples/disabled-items.vue'
 
 const meta: Meta = {
   title: 'Components / Menu',
@@ -187,6 +188,13 @@ export const ContextMultipleTriggers = {
 export const ControlledMultipleTriggers = {
   render: () => ({
     components: { Component: ControlledMultipleTriggersExample },
+    template: '<Component />',
+  }),
+}
+
+export const DisabledItems = {
+  render: () => ({
+    components: { Component: DisabledItemsExample },
     template: '<Component />',
   }),
 }

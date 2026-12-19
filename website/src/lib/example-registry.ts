@@ -388,6 +388,7 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'menu/context': () => import('@examples/menu/examples/context'),
   'menu/controlled-multiple-triggers': () => import('@examples/menu/examples/controlled-multiple-triggers'),
   'menu/controlled': () => import('@examples/menu/examples/controlled'),
+  'menu/disabled-items': () => import('@examples/menu/examples/disabled-items'),
   'menu/filtering-submenu': () => import('@examples/menu/examples/filtering-submenu'),
   'menu/filtering': () => import('@examples/menu/examples/filtering'),
   'menu/group': () => import('@examples/menu/examples/group'),

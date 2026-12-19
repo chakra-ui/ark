@@ -22,6 +22,7 @@ import RootProviderExample from './examples/root-provider.svelte'
 import SelectEventExample from './examples/select-event.svelte'
 import AnimatedTriggersExample from './examples/animated-triggers.svelte'
 import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.svelte'
+import DisabledItemsExample from './examples/disabled-items.svelte'
 import ContextMultipleTriggersExample from './examples/context-multiple-triggers.svelte'
 
 const meta: Meta = {
@@ -159,6 +160,12 @@ export const AnimatedTriggers = {
 export const ControlledMultipleTriggers = {
   render: () => ({
     Component: ControlledMultipleTriggersExample,
+  }),
+}
+
+export const DisabledItems = {
+  render: () => ({
+    Component: DisabledItemsExample,
   }),
 }
 

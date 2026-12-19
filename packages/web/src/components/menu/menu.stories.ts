@@ -21,6 +21,7 @@ import { mount as SelectEventExample } from './examples/select-event.js'
 import { mount as AnimatedTriggersExample } from './examples/animated-triggers.js'
 import { mount as ControlledMultipleTriggersExample } from './examples/controlled-multiple-triggers.js'
 import { mount as ContextMultipleTriggersExample } from './examples/context-multiple-triggers.js'
+import { mount as DisabledItemsExample } from './examples/disabled-items.js'
 
 const meta: Meta = { title: 'Components / Menu' }
 export default meta
@@ -72,3 +73,5 @@ export const ContextMultipleTriggers: StoryObj = {
   name: 'Context Multiple Triggers',
   render: renderExample(ContextMultipleTriggersExample),
 }
+
+export const DisabledItems: StoryObj = { name: 'Disabled Items', render: renderExample(DisabledItemsExample) }
