@@ -43,6 +43,25 @@ description.
 
 <Example id="value-text" />
 
+### Formatting
+
+Pass `formatOptions` and `locale` to format the value text. Use the `formatter` in `translations.value` to show the
+value against the max.
+
+```tsx
+<Progress.Root
+  value={1.2}
+  max={4}
+  formatOptions={{ style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 }}
+  translations={{
+    value: ({ value, max, formatter }) =>
+      value === null ? 'Starting download' : `${formatter.format(value)} of ${formatter.format(max)}`,
+  }}
+>
+  <Progress.ValueText /> {/* 1.2 GB of 4 GB */}
+</Progress.Root>
+```
+
 ### Orientation
 
 Set `orientation="vertical"` for a vertical progress.
