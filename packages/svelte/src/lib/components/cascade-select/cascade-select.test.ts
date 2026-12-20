@@ -158,6 +158,15 @@ describe('CascadeSelect', () => {
     await waitFor(() => expect(trigger).toHaveTextContent('Fruits'))
   })
 
+  it('should keep the default placement when positioning only sets the gutter', async () => {
+    render(ComponentUnderTest, { props: { positioning: { gutter: 4 } } })
+
+    const trigger = screen.getByRole('combobox', { name: 'Category' })
+    await user.click(trigger)
+
+    await waitFor(() => expect(trigger).toHaveAttribute('data-placement', 'bottom-start'))
+  })
+
   it('should select an item with the keyboard', async () => {
     const onValueChange = vi.fn()
     render(ComponentUnderTest, { props: { onValueChange } })

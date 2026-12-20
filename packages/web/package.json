@@ -22,6 +22,7 @@
     "@zag-js/autocomplete": "2.0.0-next.7",
     "@zag-js/avatar": "2.0.0-next.7",
     "@zag-js/carousel": "2.0.0-next.7",
+    "@zag-js/cascade-select": "2.0.0-next.7",
     "@zag-js/checkbox": "2.0.0-next.7",
     "@zag-js/clipboard": "2.0.0-next.7",
     "@zag-js/collapsible": "2.0.0-next.7",
@@ -213,6 +214,10 @@
     "./carousel": {
       "types": "./dist/components/carousel/index.d.ts",
       "import": "./dist/components/carousel/index.js"
+    },
+    "./cascade-select": {
+      "types": "./dist/components/cascade-select/index.d.ts",
+      "import": "./dist/components/cascade-select/index.js"
     },
     "./date-picker": {
       "types": "./dist/components/date-picker/index.d.ts",

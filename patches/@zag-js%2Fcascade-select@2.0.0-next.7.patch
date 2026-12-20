@@ -1,0 +1,36 @@
+diff --git a/dist/cascade-select.machine.js b/dist/cascade-select.machine.js
+index 8853442cbe7a35925aa6f86b0e7da6d6c02134a8..df7be2e77b6123c815847559858f46b7b3ffc544 100644
+--- a/dist/cascade-select.machine.js
++++ b/dist/cascade-select.machine.js
+@@ -28,12 +28,12 @@ const machine = (0, _zag_js_core.createMachine)({
+ 			multiple: false,
+ 			highlightTrigger: "click",
+ 			allowParentSelection: false,
++			...props,
+ 			positioning: {
+ 				placement: "bottom-start",
+ 				gutter: 8,
+ 				...props.positioning
+ 			},
+-			...props,
+ 			disabled: props.disabled || props.field?.disabled,
+ 			invalid: props.invalid || props.field?.invalid,
+ 			required: props.required || props.field?.required,
+diff --git a/dist/cascade-select.machine.mjs b/dist/cascade-select.machine.mjs
+index 46192cccdc339644bb20affe5f6915a4a12d79d1..a82186316b4d1bb50ec30139efa8ad0f9626bb42 100644
+--- a/dist/cascade-select.machine.mjs
++++ b/dist/cascade-select.machine.mjs
+@@ -24,12 +24,12 @@ const machine = createMachine({
+ 			multiple: false,
+ 			highlightTrigger: "click",
+ 			allowParentSelection: false,
++			...props,
+ 			positioning: {
+ 				placement: "bottom-start",
+ 				gutter: 8,
+ 				...props.positioning
+ 			},
+-			...props,
+ 			disabled: props.disabled || props.field?.disabled,
+ 			invalid: props.invalid || props.field?.invalid,
+ 			required: props.required || props.field?.required,
