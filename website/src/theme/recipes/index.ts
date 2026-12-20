@@ -5,6 +5,7 @@ import { badge } from './badge'
 import { button } from './button'
 import { card } from './card'
 import { carousel } from './carousel'
+import { cascadeSelect } from './cascade-select'
 import { checkbox } from './checkbox'
 import { clipboard } from './clipboard'
 import { code } from './code'
@@ -77,6 +78,7 @@ export const slotRecipes = {
   avatar,
   card,
   carousel,
+  cascadeSelect,
   checkbox,
   clipboard,
   collapsible,
