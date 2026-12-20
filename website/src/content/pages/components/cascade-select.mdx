@@ -45,12 +45,16 @@ Use the `value` and `onValueChange` props to control the selected value.
 
 <Example id="controlled" />
 
+<FrameworkOnly framework={['react', 'solid', 'vue', 'svelte']}>
+
 ### Root Provider
 
 An alternative way to control the cascade select is to use the `RootProvider` component and the `useCascadeSelect` hook.
 This gives you access to state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Multiple
 
@@ -83,6 +87,8 @@ Use `onValueChange`, `onHighlightChange`, and `onOpenChange` to respond to state
 <Example id="events" />
 
 ## Guides
+
+<FrameworkOnly framework={['react', 'solid', 'vue', 'svelte']}>
 
 ### Building the Tree
 
@@ -164,6 +170,34 @@ DOM, enabling native form submission with the selected value.
   {/* Other CascadeSelect components */}
 </CascadeSelect.Root>
 ```
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+### Web Components
+
+In `@ark-ui/web`, the `ark-cascade-select` element renders the panels for you:
+
+- Give it the tree as a `collection` property from `createTreeCollection`, or as a `<script type="application/json">`
+  child whose items can include `children`.
+- Write one `ark-cascade-select-list` in the content. It becomes the first panel and is cloned for each deeper level.
+  Inside it, a `<template>` is stamped for leaf items and a `<template data-branch>` for items with children.
+- The `value` and `default-value` attributes take JSON value paths, and the root renders a hidden input for forms.
+
+```ts
+import { createTreeCollection } from '@ark-ui/web/cascade-select'
+
+const cascadeSelect = document.querySelector('ark-cascade-select')!
+cascadeSelect.collection = createTreeCollection({
+  rootNode: { value: 'root', label: 'Root', children: locations },
+})
+cascadeSelect.addEventListener('valuechange', (event) => {
+  const [path] = event.detail.value
+})
+```
+
+</FrameworkOnly>
 
 ## API Reference
 

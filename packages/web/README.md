@@ -3,13 +3,13 @@
 Unstyled, accessible web components powered by Zag.js state machines. Components use light DOM, native controls, and
 ordinary CSS. No framework runtime is required.
 
-This package is a prerelease. It includes accordion, angle slider, avatar, carousel, checkbox and checkbox group,
-clipboard, collapsible, color picker, combobox, command, date input, date picker, dialog, download trigger, drawer,
-editable, field, fieldset, file upload, floating panel, focus trap, format, frame, highlight, hover card, image cropper,
-JSON tree view, listbox, marquee, menu, menubar, meter, navigation menu, number flow, number input, pagination, password
-input, pin input, popover, progress, qr code, radio group, rating group, scroll area, segment group, select, signature
-pad, slider, splitter, steps, swap, switch, table of contents, tabs, tags input, timer, toast, toggle, toggle group,
-tooltip, tour, tree view, and virtualizer.
+This package is a prerelease. It includes accordion, angle slider, avatar, carousel, cascade select, checkbox and
+checkbox group, clipboard, collapsible, color picker, combobox, command, date input, date picker, dialog, download
+trigger, drawer, editable, field, fieldset, file upload, floating panel, focus trap, format, frame, highlight, hover
+card, image cropper, JSON tree view, listbox, marquee, menu, menubar, meter, navigation menu, number flow, number input,
+pagination, password input, pin input, popover, progress, qr code, radio group, rating group, scroll area, segment
+group, select, signature pad, slider, splitter, steps, swap, switch, table of contents, tabs, tags input, timer, toast,
+toggle, toggle group, tooltip, tour, tree view, and virtualizer.
 
 ## Usage
 
@@ -156,20 +156,20 @@ Actions that aren't state are element methods. Like properties, they can be call
 once it starts; removing the element cancels calls that haven't run yet. Unlike property writes, they dispatch the same
 events as the matching user interaction.
 
-| Element                                     | Methods                                                                                                                                            |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ark-timer`                                 | `start()`, `pause()`, `resume()`, `reset()`, `restart()`                                                                                           |
-| `ark-clipboard`                             | `copy()`                                                                                                                                           |
-| `ark-signature-pad`                         | `clear()`                                                                                                                                          |
-| `ark-file-upload`                           | `clearFiles()`, `openFilePicker()`                                                                                                                 |
-| `ark-number-input`                          | `increment()`, `decrement()`                                                                                                                       |
-| `ark-tree-view`                             | `expand(values?)`, `collapse(values?)`                                                                                                             |
-| `ark-combobox`, `ark-select`, `ark-listbox` | `clearValue(value?)`                                                                                                                               |
-| `ark-carousel`                              | `scrollNext(instant?)`, `scrollPrevious(instant?)`                                                                                                 |
-| `ark-floating-panel`                        | `minimize()`, `maximize()`, `restore()`                                                                                                            |
-| `ark-marquee`                               | `restart()`                                                                                                                                        |
-| `ark-tour`                                  | `start(id?)`, `next()`, `previous()`                                                                                                               |
-| `ark-image-cropper`                         | `zoomBy(delta)`, `rotateBy(degrees)`, `flipHorizontally(value?)`, `flipVertically(value?)`, `resize(placement, delta)`, `setCrop(crop)`, `reset()` |
+| Element                                                           | Methods                                                                                                                                            |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ark-timer`                                                       | `start()`, `pause()`, `resume()`, `reset()`, `restart()`                                                                                           |
+| `ark-clipboard`                                                   | `copy()`                                                                                                                                           |
+| `ark-signature-pad`                                               | `clear()`                                                                                                                                          |
+| `ark-file-upload`                                                 | `clearFiles()`, `openFilePicker()`                                                                                                                 |
+| `ark-number-input`                                                | `increment()`, `decrement()`                                                                                                                       |
+| `ark-tree-view`                                                   | `expand(values?)`, `collapse(values?)`                                                                                                             |
+| `ark-combobox`, `ark-select`, `ark-listbox`, `ark-cascade-select` | `clearValue(value?)`                                                                                                                               |
+| `ark-carousel`                                                    | `scrollNext(instant?)`, `scrollPrevious(instant?)`                                                                                                 |
+| `ark-floating-panel`                                              | `minimize()`, `maximize()`, `restore()`                                                                                                            |
+| `ark-marquee`                                                     | `restart()`                                                                                                                                        |
+| `ark-tour`                                                        | `start(id?)`, `next()`, `previous()`                                                                                                               |
+| `ark-image-cropper`                                               | `zoomBy(delta)`, `rotateBy(degrees)`, `flipHorizontally(value?)`, `flipVertically(value?)`, `resize(placement, delta)`, `setCrop(crop)`, `reset()` |
 
 ```ts
 const timer = document.createElement('ark-timer')
@@ -209,10 +209,12 @@ select.api!.getItemState({ item })
 
 ## Collections and forms
 
-Select, combobox, command, listbox, and tree view read their items from one of three sources, highest priority first:
+Select, cascade select, combobox, command, listbox, and tree view read their items from one of three sources, highest
+priority first:
 
 1. A `collection` property, created with `createListCollection` (or `createGridCollection` for a listbox grid,
-   `createPageListCollection` for command pages, `createTreeCollection` for a tree view). These are exported from the
+   `createPageListCollection` for command pages, `createTreeCollection` for a tree view or cascade
+   select). These are exported from the
    package root, `@ark-ui/web/collection` and each component's module, as in the framework packages.
 2. A direct `<script type="application/json">` child with an array of strings or `{ value, label, disabled, group }`
    objects. Tree items can include `children`; command items can include `keywords` and a `parent`.
@@ -246,6 +248,12 @@ Without templates, minimal item parts are rendered, e.g.
 attribute to the list to render items yourself, e.g. a virtualized window; see
 `src/components/select/examples/virtualized.ts`. Item parts set `aria-posinset` and `aria-setsize` from the collection,
 and `scrollToIndexFn` lets keyboard navigation reach items that aren't rendered.
+
+Cascade select takes its tree from a `collection` property or a JSON script, not from markup, because it only shows the
+panels along the highlighted path. Its content renders one `ark-cascade-select-list` per open level: the list you write
+becomes the first panel and is cloned for the deeper ones. Inside it, a `<template>` is stamped for leaf items and a
+`<template data-branch>` for items with children. The `value` and `default-value` attributes take JSON value paths, e.g.
+`value='[["europe","france","paris"]]'`, and the root renders a hidden input for form submission.
 
 Menu takes a `collection` too. Items render as plain items, or as checkbox or radio items when they have
 `type: 'checkbox'` or `type: 'radio'`, checked by `checked`. Add `<template data-type="checkbox">` or

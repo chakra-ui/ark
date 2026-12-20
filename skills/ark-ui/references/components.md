@@ -16,7 +16,7 @@ Section: `components`.
 | Angle Slider        | `angle-slider`      | `@ark-ui/{framework}/angle-slider`    | Yes | A component for selecting a value within a circular range.                                                     |
 | Avatar              | `avatar`            | `@ark-ui/{framework}/avatar`          | Yes | A graphical representation of the user, often used in profile sections.                                        |
 | Carousel            | `carousel`          | `@ark-ui/{framework}/carousel`        | Yes | An interactive slideshow component for cycling through elements.                                               |
-| Cascade Select      | `cascade-select`    | `@ark-ui/{framework}/cascade-select`  | No  | Displays nested options in cascading dropdown panels.                                                          |
+| Cascade Select      | `cascade-select`    | `@ark-ui/{framework}/cascade-select`  | Yes | Displays nested options in cascading dropdown panels.                                                          |
 | Checkbox            | `checkbox`          | `@ark-ui/{framework}/checkbox`        | Yes | A control element that allows for multiple selections within a set.                                            |
 | Clipboard           | `clipboard`         | `@ark-ui/{framework}/clipboard`       | Yes | A component to copy text to the clipboard                                                                      |
 | Collapsible         | `collapsible`       | `@ark-ui/{framework}/collapsible`     | Yes | An interactive component that can be expanded or collapsed.                                                    |
