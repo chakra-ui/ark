@@ -3,6 +3,7 @@
     CascadeSelect,
     createCascadeCollection,
     type CascadeSelectOpenChangeDetails,
+    type CascadeSelectPositioningOptions,
     type CascadeSelectValueChangeDetails,
     type UseCascadeSelectReturn,
   } from '../index.ts'
@@ -16,6 +17,7 @@
   interface Props {
     allowParentSelection?: boolean
     defaultValue?: string[][]
+    positioning?: CascadeSelectPositioningOptions
     disabled?: boolean
     multiple?: boolean
     readOnly?: boolean
@@ -28,6 +30,7 @@
   let {
     allowParentSelection,
     defaultValue,
+    positioning,
     disabled,
     multiple,
     readOnly,
@@ -69,6 +72,7 @@
   {collection}
   {allowParentSelection}
   {defaultValue}
+  {positioning}
   {disabled}
   {multiple}
   {readOnly}
