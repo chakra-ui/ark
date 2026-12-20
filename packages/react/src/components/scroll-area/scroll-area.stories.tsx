@@ -7,6 +7,7 @@ const meta: Meta = {
 export default meta
 
 export { Basic } from './examples/basic.tsx'
+export { EdgeFade } from './examples/edge-fade.tsx'
 export { BothDirections } from './examples/both-directions.tsx'
 export { Horizontal } from './examples/horizontal.tsx'
 export { Nested } from './examples/nested.tsx'

@@ -137,3 +137,41 @@
   border-radius: 999px;
   cursor: pointer;
 }
+
+.FadeRoot {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 1px;
+    height: 2.5rem;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+
+  &::before {
+    top: 1px;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: linear-gradient(to bottom, var(--demo-bg-popover), transparent);
+  }
+
+  &::after {
+    bottom: 1px;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: linear-gradient(to top, var(--demo-bg-popover), transparent);
+  }
+
+  &:has([data-scroll-area-viewport][data-at-top])::before,
+  &:has([data-scroll-area-viewport][data-at-bottom])::after {
+    opacity: 0;
+  }
+}
+
+.Heading {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}

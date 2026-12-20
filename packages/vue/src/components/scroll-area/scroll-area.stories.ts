@@ -3,6 +3,7 @@ import type { Meta } from '@storybook/vue3-vite'
 import BasicExample from './examples/basic.vue'
 import BothDirectionsExample from './examples/both-directions.vue'
 import ContextExample from './examples/context.vue'
+import EdgeFadeExample from './examples/edge-fade.vue'
 import HorizontalExample from './examples/horizontal.vue'
 import NestedExample from './examples/nested.vue'
 import RootProviderExample from './examples/root-provider.vue'
@@ -31,6 +32,13 @@ export const BothDirections = {
 export const Context = {
   render: () => ({
     components: { Component: ContextExample },
+    template: '<Component />',
+  }),
+}
+
+export const EdgeFade = {
+  render: () => ({
+    components: { Component: EdgeFadeExample },
     template: '<Component />',
   }),
 }

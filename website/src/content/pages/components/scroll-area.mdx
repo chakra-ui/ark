@@ -61,6 +61,13 @@ Nest scroll areas for complex layouts.
 
 <Example id="nested" />
 
+### Edge Fade
+
+The viewport sets `data-at-top` and `data-at-bottom`. Use them to fade the edges while there's more to scroll. Read
+`isAtBottom` from `useScrollArea` to know when the user reached the end.
+
+<Example id="edge-fade" />
+
 ### Stick to Bottom
 
 Use `useStickToBottom` for chat and log views. Pass its `viewportRef` and `contentRef` to the viewport and content. It

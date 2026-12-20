@@ -546,6 +546,7 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'rating-group/with-field': () => import('@examples/rating-group/examples/with-field'),
   'scroll-area/basic': () => import('@examples/scroll-area/examples/basic'),
   'scroll-area/both-directions': () => import('@examples/scroll-area/examples/both-directions'),
+  'scroll-area/edge-fade': () => import('@examples/scroll-area/examples/edge-fade'),
   'scroll-area/horizontal': () => import('@examples/scroll-area/examples/horizontal'),
   'scroll-area/nested': () => import('@examples/scroll-area/examples/nested'),
   'scroll-area/root-provider': () => import('@examples/scroll-area/examples/root-provider'),

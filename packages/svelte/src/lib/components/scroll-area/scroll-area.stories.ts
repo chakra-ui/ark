@@ -2,6 +2,7 @@ import type { Meta } from '@storybook/svelte'
 import BasicExample from './examples/basic.svelte'
 import BothDirectionsExample from './examples/both-directions.svelte'
 import ContextExample from './examples/context.svelte'
+import EdgeFadeExample from './examples/edge-fade.svelte'
 import HorizontalExample from './examples/horizontal.svelte'
 import NestedExample from './examples/nested.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
@@ -28,6 +29,12 @@ export const BothDirections = {
 export const Context = {
   render: () => ({
     Component: ContextExample,
+  }),
+}
+
+export const EdgeFade = {
+  render: () => ({
+    Component: EdgeFadeExample,
   }),
 }
 
