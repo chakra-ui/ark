@@ -22,6 +22,7 @@ export const TabsContent = definePresencePart<tabs.Api, tabs.ContentState>({
   tag: 'ark-tabs-content',
   root,
   attributes: ['value'],
+  immediate: true,
   present: (api, el) => api.value === itemValue(el),
   props: (api, el) => api.getContentProps({ value: itemValue(el) }),
   state: (api, el) => api.getContentState({ value: itemValue(el) }),

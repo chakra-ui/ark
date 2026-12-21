@@ -32,6 +32,7 @@ export const usePresence = (props: MaybeRefOrGetter<UsePresenceProps>, emit?: Em
     const presenceProps = toValue(props)
     return {
       present: presenceProps.present,
+      immediate: presenceProps.immediate,
       onEnterComplete: () => emit?.('enterComplete'),
       onExitComplete: () => emit?.('exitComplete'),
     }

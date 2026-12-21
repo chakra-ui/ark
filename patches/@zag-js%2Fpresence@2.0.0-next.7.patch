@@ -1,0 +1,66 @@
+diff --git a/dist/presence.machine.js b/dist/presence.machine.js
+index 7e33248deb620494ad82388d668f937562513980..6e3b7bef8d2f6108a3c9106fe0f5ad8bab0f0b01 100644
+--- a/dist/presence.machine.js
++++ b/dist/presence.machine.js
+@@ -112,7 +112,7 @@ const machine = (0, _zag_js_core.createMachine)({
+ 					type: "UNMOUNT",
+ 					src: "visibilitychange"
+ 				});
+-				refs.get("unmountFrame").request(() => {
++				const checkUnmount = () => {
+ 					if (prop("present")) return;
+ 					const animationName = getAnimationName(refs.get("styles"));
+ 					context.set("unmountAnimationName", animationName);
+@@ -121,12 +121,14 @@ const machine = (0, _zag_js_core.createMachine)({
+ 						src: "presence.changed"
+ 					});
+ 					else send({ type: "UNMOUNT.SUSPEND" });
+-				});
++				};
++				if (prop("immediate")) checkUnmount();
++				else refs.get("unmountFrame").request(checkUnmount);
+ 			},
+-			setPrevAnimationName: ({ context, refs }) => {
+-				refs.get("prevAnimationFrame").request(() => {
+-					context.set("prevAnimationName", getAnimationName(refs.get("styles")));
+-				});
++			setPrevAnimationName: ({ context, refs, prop }) => {
++				const setName = () => context.set("prevAnimationName", getAnimationName(refs.get("styles")));
++				if (prop("immediate")) setName();
++				else refs.get("prevAnimationFrame").request(setName);
+ 			},
+ 			clearPrevAnimationName: ({ context }) => {
+ 				context.set("prevAnimationName", null);
+diff --git a/dist/presence.machine.mjs b/dist/presence.machine.mjs
+index ff48ef14402ce4f6a75c44e52e62363256ae87f1..0c239296e42b3f8b0f622f5203f257e76a789f8d 100644
+--- a/dist/presence.machine.mjs
++++ b/dist/presence.machine.mjs
+@@ -108,7 +108,7 @@ const machine = createMachine({
+ 					type: "UNMOUNT",
+ 					src: "visibilitychange"
+ 				});
+-				refs.get("unmountFrame").request(() => {
++				const checkUnmount = () => {
+ 					if (prop("present")) return;
+ 					const animationName = getAnimationName(refs.get("styles"));
+ 					context.set("unmountAnimationName", animationName);
+@@ -117,12 +117,14 @@ const machine = createMachine({
+ 						src: "presence.changed"
+ 					});
+ 					else send({ type: "UNMOUNT.SUSPEND" });
+-				});
++				};
++				if (prop("immediate")) checkUnmount();
++				else refs.get("unmountFrame").request(checkUnmount);
+ 			},
+-			setPrevAnimationName: ({ context, refs }) => {
+-				refs.get("prevAnimationFrame").request(() => {
+-					context.set("prevAnimationName", getAnimationName(refs.get("styles")));
+-				});
++			setPrevAnimationName: ({ context, refs, prop }) => {
++				const setName = () => context.set("prevAnimationName", getAnimationName(refs.get("styles")));
++				if (prop("immediate")) setName();
++				else refs.get("prevAnimationFrame").request(setName);
+ 			},
+ 			clearPrevAnimationName: ({ context }) => {
+ 				context.set("prevAnimationName", null);

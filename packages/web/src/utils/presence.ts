@@ -18,8 +18,9 @@ function startPresence(
   present: () => boolean,
   onChange: VoidFunction,
   onExitComplete?: VoidFunction,
+  immediate?: boolean,
 ) {
-  const service = new VanillaMachine(presence.machine, () => ({ present: present(), onExitComplete }))
+  const service = new VanillaMachine(presence.machine, () => ({ present: present(), onExitComplete, immediate }))
   let last = present()
   const sync = () => {
     if (present() === last) return
@@ -88,10 +89,12 @@ interface PresencePartConfig<Api, State> extends PartConfig<Api, State> {
   ownPresence?: (el: HTMLElement) => boolean
   animates?: boolean
   skipAnimationOnMount?: boolean
+  /** Whether to hide the element in the same frame its presence ends, when it has no exit animation */
+  immediate?: boolean
 }
 
 export function definePresencePart<Api, State = RootState<Api>>(config: PresencePartConfig<Api, State>) {
-  const { present, ownPresence, animates = true, skipAnimationOnMount = false, ...rest } = config
+  const { present, ownPresence, animates = true, skipAnimationOnMount = false, immediate, ...rest } = config
   const rootEl = (el: HTMLElement) => rootOf(el, config.root)
   const hostOf = (el: HTMLElement) => (machines.has(el) ? el : rootEl(el)!)
 
@@ -104,6 +107,8 @@ export function definePresencePart<Api, State = RootState<Api>>(config: Presence
               el,
               () => (root.api ? present(root.api, el) : false),
               () => root.api && el.update(root.api),
+              undefined,
+              immediate,
             )
           : undefined
       const entry = machines.get(hostOf(el))
