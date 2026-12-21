@@ -1,0 +1,190 @@
+{
+  "Root": {
+    "tag": "ark-toolbar",
+    "props": {
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the toolbar is disabled. This cascades into every item's\neffective `disabled` state, but never affects `getLinkProps`."
+      },
+      "orientation": {
+        "type": "Orientation",
+        "defaultValue": "\"horizontal\"",
+        "isRequired": false,
+        "description": "The orientation of the toolbar."
+      },
+      "loop-focus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether to loop focus inside the toolbar when navigating with the keyboard."
+      },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "debug": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Log state transitions, events and prop changes to the console. Applies to descendants too."
+      }
+    },
+    "properties": {
+      "ids": {
+        "type": "Partial<{ root: string; item: (value: string) => string; group: (value: string) => string; }>",
+        "isRequired": false,
+        "description": "The ids of the elements in the toolbar. Useful for composition."
+      },
+      "ready": {
+        "type": "Promise<void>",
+        "isRequired": false,
+        "description": "Resolves once the element's machine has started, so `api`, state and parts are in place."
+      },
+      "api": {
+        "type": "ToolbarApi<PropTypes>",
+        "isRequired": false,
+        "description": "The Zag API of the component. `undefined` until it connects."
+      }
+    }
+  },
+  "Group": {
+    "tag": "ark-toolbar-group",
+    "props": {
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The unique value of the group."
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the group is disabled. This is a purely visual/ARIA concern:\nit does not automatically cascade into the disabled state of items\nrendered inside it. Thread it into each item's own `disabled` prop, e.g.\n`api.getItemProps({ value, disabled: groupDisabled || itemDisabled })`."
+      },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {}
+  },
+  "Input": {
+    "tag": "ark-toolbar-input",
+    "props": {
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The unique value of the item."
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the item is disabled."
+      },
+      "focusable-when-disabled": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the item remains focusable (and reachable via arrow keys) while disabled.\nKeeping disabled controls in the roving tabindex sequence makes them discoverable."
+      },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "ItemState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "Item": {
+    "tag": "ark-toolbar-item",
+    "props": {
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The unique value of the item."
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the item is disabled."
+      },
+      "focusable-when-disabled": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the item remains focusable (and reachable via arrow keys) while disabled.\nKeeping disabled controls in the roving tabindex sequence makes them discoverable."
+      },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "ItemState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "Link": {
+    "tag": "ark-toolbar-link",
+    "props": {
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The unique value of the link."
+      },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {}
+  },
+  "Separator": {
+    "tag": "ark-toolbar-separator",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {}
+  }
+}

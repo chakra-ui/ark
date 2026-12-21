@@ -112,6 +112,7 @@ export const sidebarConfig: SidebarTabConfig[] = [
           { id: 'toast' },
           { id: 'toggle' },
           { id: 'toggle-group' },
+          { id: 'toolbar' },
           { id: 'tooltip' },
           { id: 'tour' },
           { id: 'tree-view' },

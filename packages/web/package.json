@@ -74,6 +74,7 @@
     "@zag-js/toc": "2.0.0-next.7",
     "@zag-js/toggle": "2.0.0-next.7",
     "@zag-js/toggle-group": "2.0.0-next.7",
+    "@zag-js/toolbar": "2.0.0-next.7",
     "@zag-js/tooltip": "2.0.0-next.7",
     "@zag-js/tour": "2.0.0-next.7",
     "@zag-js/tree-view": "2.0.0-next.7",
@@ -285,6 +286,10 @@
     "./toggle-group": {
       "types": "./dist/components/toggle-group/index.d.ts",
       "import": "./dist/components/toggle-group/index.js"
+    },
+    "./toolbar": {
+      "types": "./dist/components/toolbar/index.d.ts",
+      "import": "./dist/components/toolbar/index.js"
     },
     "./avatar": {
       "types": "./dist/components/avatar/index.d.ts",

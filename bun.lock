@@ -129,6 +129,7 @@
         "@zag-js/toc": "2.0.0-next.7",
         "@zag-js/toggle": "2.0.0-next.7",
         "@zag-js/toggle-group": "2.0.0-next.7",
+        "@zag-js/toolbar": "2.0.0-next.7",
         "@zag-js/tooltip": "2.0.0-next.7",
         "@zag-js/tour": "2.0.0-next.7",
         "@zag-js/tree-view": "2.0.0-next.7",
@@ -243,6 +244,7 @@
         "@zag-js/toc": "2.0.0-next.7",
         "@zag-js/toggle": "2.0.0-next.7",
         "@zag-js/toggle-group": "2.0.0-next.7",
+        "@zag-js/toolbar": "2.0.0-next.7",
         "@zag-js/tooltip": "2.0.0-next.7",
         "@zag-js/tour": "2.0.0-next.7",
         "@zag-js/tree-view": "2.0.0-next.7",
@@ -355,6 +357,7 @@
         "@zag-js/toc": "2.0.0-next.7",
         "@zag-js/toggle": "2.0.0-next.7",
         "@zag-js/toggle-group": "2.0.0-next.7",
+        "@zag-js/toolbar": "2.0.0-next.7",
         "@zag-js/tooltip": "2.0.0-next.7",
         "@zag-js/tour": "2.0.0-next.7",
         "@zag-js/tree-view": "2.0.0-next.7",
@@ -462,6 +465,7 @@
         "@zag-js/toc": "2.0.0-next.7",
         "@zag-js/toggle": "2.0.0-next.7",
         "@zag-js/toggle-group": "2.0.0-next.7",
+        "@zag-js/toolbar": "2.0.0-next.7",
         "@zag-js/tooltip": "2.0.0-next.7",
         "@zag-js/tour": "2.0.0-next.7",
         "@zag-js/tree-view": "2.0.0-next.7",
@@ -571,6 +575,7 @@
         "@zag-js/toc": "2.0.0-next.7",
         "@zag-js/toggle": "2.0.0-next.7",
         "@zag-js/toggle-group": "2.0.0-next.7",
+        "@zag-js/toolbar": "2.0.0-next.7",
         "@zag-js/tooltip": "2.0.0-next.7",
         "@zag-js/tour": "2.0.0-next.7",
         "@zag-js/tree-view": "2.0.0-next.7",
@@ -2065,6 +2070,8 @@
     "@zag-js/toggle": ["@zag-js/toggle@2.0.0-next.7", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.7", "@zag-js/core": "2.0.0-next.7", "@zag-js/dom-query": "2.0.0-next.7", "@zag-js/types": "2.0.0-next.7", "@zag-js/utils": "2.0.0-next.7" } }, "sha512-1c+c9vvePuSmdsYQO+1qJHxWb/dBxBb3zP2J3dIFlQXITH4G6LDWbxidJSoYy1rwVP/h1xm9JMVSRyuuvpCnEQ=="],
 
     "@zag-js/toggle-group": ["@zag-js/toggle-group@2.0.0-next.7", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.7", "@zag-js/core": "2.0.0-next.7", "@zag-js/dom-query": "2.0.0-next.7", "@zag-js/types": "2.0.0-next.7", "@zag-js/utils": "2.0.0-next.7" } }, "sha512-d7JQ4tE762oOxoznpdkWK3VLzWuvgo27Wdlcz/7zz/w1gQS217+EvjS5HtGiCmVzJTNhfOfwOazjychEuJd5fQ=="],
+
+    "@zag-js/toolbar": ["@zag-js/toolbar@2.0.0-next.7", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.7", "@zag-js/core": "2.0.0-next.7", "@zag-js/dom-query": "2.0.0-next.7", "@zag-js/types": "2.0.0-next.7", "@zag-js/utils": "2.0.0-next.7" } }, "sha512-duvXav7Xe5T+GnLgXYwLz8EH9tHWHsUwIry4AbA4hwGeZVPJM8+N5W3xnoQ+mujV9yUfihr5shN6ctM9JYI+Eg=="],
 
     "@zag-js/tooltip": ["@zag-js/tooltip@2.0.0-next.7", "", { "dependencies": { "@zag-js/anatomy": "2.0.0-next.7", "@zag-js/core": "2.0.0-next.7", "@zag-js/dom-query": "2.0.0-next.7", "@zag-js/popper": "2.0.0-next.7", "@zag-js/types": "2.0.0-next.7", "@zag-js/utils": "2.0.0-next.7" } }, "sha512-cNagENO02HeIJmxELWYyWnjwdZHndBcNHaQP3d7/6sjp3+Nmwd6M8P+iylyfqf2BcpI/Cc9+vuoC0f8rVYU+Jw=="],
 

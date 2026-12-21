@@ -155,6 +155,7 @@
     "@zag-js/toc": "2.0.0-next.7",
     "@zag-js/toggle": "2.0.0-next.7",
     "@zag-js/toggle-group": "2.0.0-next.7",
+    "@zag-js/toolbar": "2.0.0-next.7",
     "@zag-js/tooltip": "2.0.0-next.7",
     "@zag-js/tour": "2.0.0-next.7",
     "@zag-js/tree-view": "2.0.0-next.7",

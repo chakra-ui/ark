@@ -1,0 +1,85 @@
+---
+id: toolbar
+title: Toolbar
+description: A row of controls that shares one tab stop and moves focus with the arrow keys.
+---
+
+<Example id="basic" />
+
+## Anatomy
+
+```tsx
+<Toolbar.Root>
+  <Toolbar.Group>
+    <Toolbar.Item />
+    <Toolbar.Input />
+    <Toolbar.Link />
+  </Toolbar.Group>
+  <Toolbar.Separator />
+</Toolbar.Root>
+```
+
+## Examples
+
+### Groups
+
+Wrap related items in `Toolbar.Group` and split groups with `Toolbar.Separator`. A disabled item stays focusable so
+keyboard users can still find it; set `focusableWhenDisabled` to `false` to skip it.
+
+<Example id="groups" />
+
+### Vertical
+
+Set `orientation` to `vertical` to move focus with the up and down arrows.
+
+<Example id="vertical" />
+
+### With Toggle Group
+
+Render each `ToggleGroup.Item` through a `Toolbar.Item` and pass the toolbar's `getItemId` to the toggle group's
+`ids.item`, so both parts agree on the element. Set `rovingFocus` to `false` on the toggle group to leave focus to the
+toolbar.
+
+<Example id="with-toggle-group" />
+
+### With Input
+
+Render an input through `Toolbar.Input`. Arrow keys move the caret until it reaches either end of the text, then move
+focus to the next item.
+
+<Example id="font-size" />
+
+### With Menu
+
+Render `Menu.Trigger` through a `Toolbar.Item` and pass the toolbar's item id to the menu's `ids.trigger`.
+
+<Example id="with-menu" />
+
+<FrameworkOnly framework="web">
+
+On web, nest the elements and set the composed component's `ids` once the toolbar is ready:
+
+```ts
+await toolbar.ready
+menu.ids = { trigger: toolbar.api.getItemId('insert') }
+```
+
+</FrameworkOnly>
+
+## API Reference
+
+### Props
+
+<ComponentTypes id="toolbar" />
+
+### Context
+
+<ContextType id="toolbar" />
+
+## Accessibility
+
+Give the toolbar an `aria-label` that names what it controls, such as "Formatting".
+
+### Keyboard Support
+
+<KeyBindingsTable id="toolbar" />
