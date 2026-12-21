@@ -4,6 +4,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/svelte'
 import { type MaybeFunction, runIfFn } from '@zag-js/utils'
 import { usePopupParentContext } from '$lib/utils/popup-parent'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.js'
+import { useFieldContext } from '../field/index.ts'
 
 export interface UseDatePickerProps extends Omit<datePicker.Props, 'dir' | 'field' | 'getRootNode' | 'parentId'> {}
 
@@ -13,6 +14,7 @@ export const useDatePicker = (props: MaybeFunction<UseDatePickerProps>): UseDate
   const env = useEnvironmentContext()
   const parentId = usePopupParentContext()
   const locale = useLocaleContext()
+  const field = useFieldContext()
 
   const machineProps = $derived.by(() => {
     const resolvedProps = runIfFn(props)
@@ -21,6 +23,7 @@ export const useDatePicker = (props: MaybeFunction<UseDatePickerProps>): UseDate
       locale: locale().locale,
       getRootNode: env().getRootNode,
       parentId: parentId?.(),
+      field: field?.(),
       ...resolvedProps,
     }
   })
