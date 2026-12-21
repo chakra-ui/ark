@@ -25,7 +25,6 @@ export function mount(root: HTMLElement) {
     </ark-toolbar>
     <p class="${styles.Preview}">Release notes</p>`
 
-  const toolbar = host.querySelector('ark-toolbar')!
   const numberInput = host.querySelector('ark-number-input')!
   const smaller = host.querySelector('ark-toolbar-item[value=smaller]')!
   const larger = host.querySelector('ark-toolbar-item[value=larger]')!
@@ -37,7 +36,6 @@ export function mount(root: HTMLElement) {
     preview.style.fontSize = `${size}px`
     smaller.toggleAttribute('disabled', size <= min)
     larger.toggleAttribute('disabled', size >= max)
-    toolbar.render()
   }
 
   setSize(16)

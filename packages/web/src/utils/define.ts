@@ -195,6 +195,8 @@ export interface RootElement<Api = Dict, Props extends object = {}> extends Even
   readonly service: VanillaMachine<any>['service'] | undefined
   refresh(): void
   render(): void
+  /** Refreshes and renders once in a microtask, however many times it's called before then. */
+  requestRender(): void
   register(part: PartElement<Api, unknown>): void
   unregister(part: PartElement<Api, unknown>): void
 }
@@ -230,6 +232,7 @@ export function defineRoot<Api>(config: RootConfig<Api>): { new (): RootElement<
     private started = false
     private assigned = new Map<string, unknown>()
     private pending: Array<(api: Api) => void> = []
+    private renderQueued = false
     private readiness = deferred()
 
     constructor() {
@@ -336,6 +339,16 @@ export function defineRoot<Api>(config: RootConfig<Api>): { new (): RootElement<
     refresh() {
       this.snapshot = undefined
       this.machine?.updateProps({})
+    }
+
+    requestRender() {
+      if (this.renderQueued) return
+      this.renderQueued = true
+      queueMicrotask(() => {
+        this.renderQueued = false
+        this.refresh()
+        this.render()
+      })
     }
 
     readState(name: string) {
@@ -459,6 +472,8 @@ export function definePart<Api, State = RootState<Api>>(
   config: PartConfig<Api, State>,
 ): { new (): PartElement<Api, State> } {
   class Part extends HTMLElement implements PartElement<Api, State> {
+    static observedAttributes = config.attributes ?? []
+
     static meta: ElementMeta = { kind: 'part', root: config.root, attributes: config.attributes ?? [] }
 
     private rootEl: RootElement<Api> | null = null
@@ -466,6 +481,7 @@ export function definePart<Api, State = RootState<Api>>(
     private setupCleanup: VoidFunction | undefined = undefined
     private unobserve: VoidFunction | undefined
     private unwait: VoidFunction | undefined
+    private updating = false
 
     connectedCallback() {
       adoptDisplay(this, config.display ?? (config.target ? 'contents' : 'block'))
@@ -514,6 +530,12 @@ export function definePart<Api, State = RootState<Api>>(
       this.rootEl = null
     }
 
+    attributeChangedCallback(_name: string, previous: string | null, next: string | null) {
+      // Ignore what the part writes on itself while it renders, and writes that change nothing
+      if (previous === next || this.updating) return
+      this.rootEl?.requestRender()
+    }
+
     get state(): State | undefined {
       const api = this.rootEl?.api
       if (!api) return undefined
@@ -522,8 +544,13 @@ export function definePart<Api, State = RootState<Api>>(
 
     update(api: Api) {
       if (!this.rootEl) return
-      this.target.spread(targetOf(this, config.target), config.props(api, this), this.rootEl.machineId)
-      config.render?.(api, this)
+      this.updating = true
+      try {
+        this.target.spread(targetOf(this, config.target), config.props(api, this), this.rootEl.machineId)
+        config.render?.(api, this)
+      } finally {
+        this.updating = false
+      }
     }
   }
 

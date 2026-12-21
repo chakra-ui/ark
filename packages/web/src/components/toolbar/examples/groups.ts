@@ -28,7 +28,6 @@ export function mount(root: HTMLElement) {
     </ark-toolbar>
     <p class="${styles.Preview}">${versions[last]}</p>`
 
-  const toolbar = host.querySelector('ark-toolbar')!
   const preview = host.querySelector('p')!
   const undo = host.querySelector('ark-toolbar-item[value=undo]')!
   const redo = host.querySelector('ark-toolbar-item[value=redo]')!
@@ -41,7 +40,6 @@ export function mount(root: HTMLElement) {
     preview.textContent = versions[index]
     undo.toggleAttribute('disabled', index === 0)
     redo.toggleAttribute('disabled', index === last)
-    toolbar.render()
   }
 
   undo.addEventListener('click', () => go(index - 1))
