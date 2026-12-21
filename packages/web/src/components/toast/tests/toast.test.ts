@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
+import type { ToastElement } from '../index.js'
 
 import { mount as Action } from '../examples/action.js'
 import { mount as Basic } from '../examples/basic.js'
@@ -244,7 +245,9 @@ test('the toast element exposes its meta and the toaster fires toastchange', asy
 
   const toast = await screen.findByRole('group')
   await waitFor(() => expect(toast).toHaveAttribute('data-state', 'open'))
-  expect(document.querySelector('ark-toast[data-rendered]')!.toast?.meta).toMatchObject({ commit: 'a1b2c3d' })
+  expect(document.querySelector<ToastElement>('ark-toast[data-rendered]')!.toast?.meta).toMatchObject({
+    commit: 'a1b2c3d',
+  })
   expect(changes).toEqual(['a1b2c3d'])
   expect(within(toast).getByText('main · Ana Lima')).toBeVisible()
 })
