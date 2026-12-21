@@ -2,11 +2,13 @@ import type { Meta } from '@storybook/vue3-vite'
 
 import BasicExample from './examples/basic.vue'
 import ControlledExample from './examples/controlled.vue'
+import DeselectableExample from './examples/deselectable.vue'
 import DisabledTabExample from './examples/disabled-tab.vue'
 import IndicatorExample from './examples/indicator.vue'
 import LinksExample from './examples/links.vue'
 import LazyMountExample from './examples/lazy-mount.vue'
 import ManualActivationExample from './examples/manual-activation.vue'
+import PreviewOnHoverExample from './examples/preview-on-hover.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import VerticalExample from './examples/vertical.vue'
 import AnimatedPanelsExample from './examples/animated-panels.vue'
@@ -27,6 +29,13 @@ export const Basic = {
 export const Controlled = {
   render: () => ({
     components: { Component: ControlledExample },
+    template: '<Component />',
+  }),
+}
+
+export const Deselectable = {
+  render: () => ({
+    components: { Component: DeselectableExample },
     template: '<Component />',
   }),
 }
@@ -62,6 +71,13 @@ export const Links = {
 export const ManualActivation = {
   render: () => ({
     components: { Component: ManualActivationExample },
+    template: '<Component />',
+  }),
+}
+
+export const PreviewOnHover = {
+  render: () => ({
+    components: { Component: PreviewOnHoverExample },
     template: '<Component />',
   }),
 }

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/svelte'
 import BasicExample from './examples/basic.svelte'
 import CenterOriginExample from './examples/center-origin.svelte'
 import ContextExample from './examples/context.svelte'
+import ControlledExample from './examples/controlled.svelte'
 import DraggingIndicatorExample from './examples/dragging-indicator.svelte'
 import MinMaxExample from './examples/min-max.svelte'
 import OnEventExample from './examples/on-event.svelte'
@@ -41,6 +42,12 @@ export const CenterOrigin: Story = {
 export const Context: Story = {
   render: () => ({
     Component: ContextExample,
+  }),
+}
+
+export const Controlled = {
+  render: () => ({
+    Component: ControlledExample,
   }),
 }
 

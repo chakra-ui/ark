@@ -9,6 +9,7 @@ export default meta
 export { Basic } from './examples/basic.tsx'
 export { CenterOrigin } from './examples/center-origin.tsx'
 export { Context } from './examples/context.tsx'
+export { Controlled } from './examples/controlled.tsx'
 export { DraggingIndicator } from './examples/dragging-indicator.tsx'
 export { MinMax } from './examples/min-max.tsx'
 export { OnEvent } from './examples/on-event.tsx'

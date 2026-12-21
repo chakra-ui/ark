@@ -4,9 +4,11 @@ import BasicExample from './examples/basic.vue'
 import ControlledExample from './examples/controlled.vue'
 import DisabledExample from './examples/disabled.vue'
 import InitialCheckedExample from './examples/initial-checked.vue'
+import ReadOnlyExample from './examples/read-only.vue'
 import ContextExample from './examples/context.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import WithFieldExample from './examples/with-field.vue'
+import WithFormExample from './examples/with-form.vue'
 
 const meta: Meta = {
   title: 'Components / Switch',
@@ -42,6 +44,13 @@ export const InitialChecked = {
   }),
 }
 
+export const ReadOnly = {
+  render: () => ({
+    components: { Component: ReadOnlyExample },
+    template: '<Component />',
+  }),
+}
+
 export const Context = {
   render: () => ({
     components: { Component: ContextExample },
@@ -59,6 +68,13 @@ export const RootProvider = {
 export const WithField = {
   render: () => ({
     components: { Component: WithFieldExample },
+    template: '<Component />',
+  }),
+}
+
+export const WithForm = {
+  render: () => ({
+    components: { Component: WithFormExample },
     template: '<Component />',
   }),
 }

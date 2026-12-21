@@ -3,6 +3,7 @@ import type { Meta } from '@storybook/vue3-vite'
 import BasicExample from './examples/basic.vue'
 import CenterOriginExample from './examples/center-origin.vue'
 import ContextExample from './examples/context.vue'
+import ControlledExample from './examples/controlled.vue'
 import DraggingIndicatorExample from './examples/dragging-indicator.vue'
 import MinMaxExample from './examples/min-max.vue'
 import OnEventExample from './examples/on-event.vue'
@@ -42,6 +43,13 @@ export const CenterOrigin = {
 export const Context = {
   render: () => ({
     components: { Component: ContextExample },
+    template: '<Component />',
+  }),
+}
+
+export const Controlled = {
+  render: () => ({
+    components: { Component: ControlledExample },
     template: '<Component />',
   }),
 }

@@ -64,6 +64,11 @@
     color: var(--demo-coral-fg);
   }
 
+  & svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
   &:focus-visible {
     outline: 2px solid var(--demo-coral-focus-ring);
     outline-offset: 2px;
@@ -191,4 +196,107 @@
     opacity: 0;
     transform: translateX(calc(var(--slide) * -1));
   }
+}
+
+.Workbench {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  width: 100%;
+  max-width: 40rem;
+  height: 16rem;
+  border: 1px solid var(--demo-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  color: var(--demo-neutral-fg);
+  font-size: 0.8125rem;
+}
+
+.ActivityBar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-inline-end: 1px solid var(--demo-border);
+}
+
+.SidePanel {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 12rem;
+  padding: 0.5rem;
+  border-inline-end: 1px solid var(--demo-border);
+  overflow-y: auto;
+  outline: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.PanelTitle {
+  margin: 0 0 0.25rem;
+  padding-inline: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--demo-neutral-fg-muted);
+}
+
+.FileRow {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.375rem;
+
+  & svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    color: var(--demo-neutral-fg-muted);
+  }
+}
+
+.FileStatus {
+  margin-inline-start: auto;
+  font-weight: 600;
+  color: var(--demo-coral-fg);
+}
+
+.SearchInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.25rem 0.5rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid var(--demo-border-emphasized);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.Editor {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.EditorTab {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--demo-border);
+  font-weight: 500;
+}
+
+.EditorBody {
+  flex: 1;
+  margin: 0;
+  padding: 0.75rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--demo-neutral-fg-muted);
+  white-space: pre-wrap;
 }

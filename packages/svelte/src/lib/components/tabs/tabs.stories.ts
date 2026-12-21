@@ -1,10 +1,12 @@
 import type { Meta } from '@storybook/svelte'
 import Basic from './examples/basic.svelte'
 import Controlled from './examples/controlled.svelte'
+import DeselectableExample from './examples/deselectable.svelte'
 import DisabledTab from './examples/disabled-tab.svelte'
 import Indicator from './examples/indicator.svelte'
 import LazyMount from './examples/lazy-mount.svelte'
 import ManualActivation from './examples/manual-activation.svelte'
+import PreviewOnHoverExample from './examples/preview-on-hover.svelte'
 import RootProvider from './examples/root-provider.svelte'
 import Vertical from './examples/vertical.svelte'
 import LinksExample from './examples/links.svelte'
@@ -27,6 +29,12 @@ export const ControlledStory = {
   name: 'Controlled',
   render: () => ({
     Component: Controlled,
+  }),
+}
+
+export const Deselectable = {
+  render: () => ({
+    Component: DeselectableExample,
   }),
 }
 
@@ -55,6 +63,12 @@ export const ManualActivationStory = {
   name: 'Manual Activation',
   render: () => ({
     Component: ManualActivation,
+  }),
+}
+
+export const PreviewOnHover = {
+  render: () => ({
+    Component: PreviewOnHoverExample,
   }),
 }
 

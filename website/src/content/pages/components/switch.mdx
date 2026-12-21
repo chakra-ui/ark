@@ -30,6 +30,19 @@ Pass `checked` and update it in `onCheckedChange`.
 
 <Example id="controlled" />
 
+### Read Only
+
+Set `readOnly` to show a setting users can't change. The switch stays focusable and is still submitted.
+
+<Example id="read-only" />
+
+### Form
+
+Set `name` and `value` to submit a switch with a form. Only checked switches are submitted, and form reset restores
+`defaultChecked`.
+
+<Example id="with-form" />
+
 ### Root Provider
 
 Use `RootProvider` with the `useSwitch` hook to access the state and methods from outside the component.

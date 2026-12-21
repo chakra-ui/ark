@@ -42,6 +42,13 @@ Use `RootProvider` with the `useTabs` hook to access the state and methods from 
 
 <Example id="indicator" />
 
+### Preview on Hover
+
+Set `previewOnHover` to move the indicator to the hovered tab. It returns to the selected tab when the pointer leaves
+the list, and the value doesn't change.
+
+<Example id="preview-on-hover" />
+
 ### Animated Panels
 
 Stack the panels in one grid cell and animate them with `data-state`. `data-activation-direction` tells you which way
@@ -60,6 +67,13 @@ Pass `disabled` to a `Tabs.Trigger`.
 Tabs are horizontal by default. Set `orientation="vertical"` to stack them.
 
 <Example id="vertical" />
+
+### Deselectable
+
+Set `deselectable` to let users click the selected tab to deselect it. The value becomes `null`, which suits a side bar
+that collapses when its open icon is clicked again.
+
+<Example id="deselectable" />
 
 ### Lazy Mount
 
