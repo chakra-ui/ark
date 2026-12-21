@@ -5,6 +5,7 @@ import DisabledExample from './examples/disabled.svelte'
 import NestedExample from './examples/nested.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import VerticalExample from './examples/vertical.svelte'
+import ViewOptionsExample from './examples/view-options.svelte'
 
 const meta: Meta = {
   title: 'Components / Menubar',
@@ -39,5 +40,11 @@ export const RootProvider = {
 export const Vertical = {
   render: () => ({
     Component: VerticalExample,
+  }),
+}
+
+export const ViewOptions = {
+  render: () => ({
+    Component: ViewOptionsExample,
   }),
 }

@@ -60,3 +60,51 @@
   font-size: 0.75rem;
   color: var(--demo-neutral-emphasized);
 }
+
+.Editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 22rem;
+}
+
+.Document {
+  overflow: auto;
+  border: 1px solid var(--demo-border);
+  border-radius: 0.5rem;
+  color: var(--demo-neutral-fg);
+}
+
+.Ruler {
+  height: 0.75rem;
+  border-bottom: 1px solid var(--demo-border);
+  background: repeating-linear-gradient(to right, var(--demo-border-emphasized) 0 1px, transparent 1px 1rem) bottom /
+    100% 0.375rem no-repeat;
+}
+
+.Page {
+  margin: 0;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  &[data-zoom='75'] {
+    font-size: 0.75rem;
+  }
+
+  &[data-zoom='125'] {
+    font-size: 1.125rem;
+  }
+
+  &[data-nowrap] {
+    white-space: nowrap;
+  }
+}
+
+.OptionItem {
+  grid-template-columns: 1rem 1fr auto;
+
+  & > .Shortcut:last-child {
+    grid-column: 3;
+  }
+}

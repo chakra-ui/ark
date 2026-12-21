@@ -16,6 +16,8 @@ import WithPopoverExample from './examples/with-popover.svelte'
 import WithinFixedExample from './examples/within-fixed.svelte'
 import AnimatedTriggersExample from './examples/animated-triggers.svelte'
 import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.svelte'
+import DisabledReasonExample from './examples/disabled-reason.svelte'
+import TruncatedTextExample from './examples/truncated-text.svelte'
 
 const meta: Meta = {
   title: 'Components/Tooltip',
@@ -122,5 +124,17 @@ export const AnimatedTriggers = {
 export const ControlledMultipleTriggers = {
   render: () => ({
     Component: ControlledMultipleTriggersExample,
+  }),
+}
+
+export const DisabledReason = {
+  render: () => ({
+    Component: DisabledReasonExample,
+  }),
+}
+
+export const TruncatedText = {
+  render: () => ({
+    Component: TruncatedTextExample,
   }),
 }

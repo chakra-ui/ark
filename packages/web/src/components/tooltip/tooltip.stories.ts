@@ -16,6 +16,8 @@ import { mount as WithPopoverExample } from './examples/with-popover.js'
 import { mount as WithinFixedExample } from './examples/within-fixed.js'
 import { mount as AnimatedTriggersExample } from './examples/animated-triggers.js'
 import { mount as ControlledMultipleTriggersExample } from './examples/controlled-multiple-triggers.js'
+import { mount as DisabledReasonExample } from './examples/disabled-reason.js'
+import { mount as TruncatedTextExample } from './examples/truncated-text.js'
 
 const meta: Meta = { title: 'Components / Tooltip' }
 export default meta
@@ -54,3 +56,7 @@ export const ControlledMultipleTriggers: StoryObj = {
   name: 'Controlled Multiple Triggers',
   render: renderExample(ControlledMultipleTriggersExample),
 }
+
+export const DisabledReason: StoryObj = { name: 'Disabled Reason', render: renderExample(DisabledReasonExample) }
+
+export const TruncatedText: StoryObj = { name: 'Truncated Text', render: renderExample(TruncatedTextExample) }

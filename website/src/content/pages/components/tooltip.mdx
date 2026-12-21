@@ -32,6 +32,27 @@ Pass `open` to control the tooltip.
 
 <Example id="controlled" />
 
+### Disabled Reason
+
+A disabled button can't receive hover or focus, so its tooltip never shows. Use `aria-disabled` on the trigger instead,
+ignore clicks while it's blocked, and set `disabled` on the tooltip once the reason is gone.
+
+<Example id="disabled-reason" />
+
+### Truncated Text
+
+Control `open` and only accept an open in `onOpenChange` when the trigger's text overflows, so the tooltip shows the
+full text only when it's cut off.
+
+<Example id="truncated-text" />
+
+<FrameworkOnly framework="svelte">
+
+In Svelte, pass a function binding, `bind:open={() => open, (next) => (open = next && isTruncated())}`, so the tooltip
+can't keep an open you rejected.
+
+</FrameworkOnly>
+
 ### Root Provider
 
 Use `RootProvider` with the `useTooltip` hook to access the state and methods from outside the component.

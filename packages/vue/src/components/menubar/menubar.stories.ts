@@ -5,6 +5,7 @@ import DisabledExample from './examples/disabled.vue'
 import NestedExample from './examples/nested.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import VerticalExample from './examples/vertical.vue'
+import ViewOptionsExample from './examples/view-options.vue'
 
 const meta: Meta = {
   title: 'Components / Menubar',
@@ -43,6 +44,13 @@ export const RootProvider = {
 export const Vertical = {
   render: () => ({
     components: { Component: VerticalExample },
+    template: '<Component />',
+  }),
+}
+
+export const ViewOptions = {
+  render: () => ({
+    components: { Component: ViewOptionsExample },
     template: '<Component />',
   }),
 }

@@ -17,6 +17,8 @@ import WithPopoverExample from './examples/with-popover.vue'
 import WithinFixedExample from './examples/within-fixed.vue'
 import AnimatedTriggersExample from './examples/animated-triggers.vue'
 import ControlledMultipleTriggersExample from './examples/controlled-multiple-triggers.vue'
+import DisabledReasonExample from './examples/disabled-reason.vue'
+import TruncatedTextExample from './examples/truncated-text.vue'
 
 const meta: Meta = {
   title: 'Components / Tooltip',
@@ -139,6 +141,20 @@ export const AnimatedTriggers = {
 export const ControlledMultipleTriggers = {
   render: () => ({
     components: { Component: ControlledMultipleTriggersExample },
+    template: '<Component />',
+  }),
+}
+
+export const DisabledReason = {
+  render: () => ({
+    components: { Component: DisabledReasonExample },
+    template: '<Component />',
+  }),
+}
+
+export const TruncatedText = {
+  render: () => ({
+    components: { Component: TruncatedTextExample },
     template: '<Component />',
   }),
 }
