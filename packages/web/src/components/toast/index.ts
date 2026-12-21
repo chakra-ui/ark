@@ -7,8 +7,19 @@ import type { ToastContent, ToastTitle, ToastDescription, ToastActionTrigger, To
 
 export type { Api as ToastApi, GroupApi as ToasterApi, Options as ToastOptions } from '@zag-js/toast'
 export { createToaster, type CreateToasterProps } from './shared.js'
-export interface ToastElement extends RootElement<toast.Api, toast.Props> {}
-export interface ToasterElement extends RootElement<toast.GroupApi> {
+export interface ToastElement extends RootElement<toast.Api, toast.Props> {
+  /** The options the toast was created or last updated with, including `meta`. */
+  readonly toast: toast.Options<string> | undefined
+}
+export interface ToastChangeDetails {
+  toast: toast.Options<string>
+  element: ToastElement
+}
+interface ToasterCallbacks {
+  /** Fires when a toast is added, or created again with the same `id`. */
+  onToastChange?: ((details: ToastChangeDetails) => void) | undefined
+}
+export interface ToasterElement extends RootElement<toast.GroupApi, ToasterCallbacks> {
   toaster: toast.Store<string>
 }
 
@@ -25,3 +36,4 @@ declare global {
 }
 
 export type ToastEventMap = CallbackEvents<toast.Props>
+export type ToasterEventMap = CallbackEvents<ToasterCallbacks>

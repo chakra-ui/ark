@@ -2,6 +2,7 @@ import * as toast from '@zag-js/toast'
 import { spreadProps } from '@zag-js/vanilla'
 import { list, num, str } from '../../utils/attrs.js'
 import { defineRoot, type RootElement } from '../../utils/define.js'
+import { emit } from '../../utils/events.js'
 import { repeat, templateOf } from '../../utils/repeat.js'
 import { createToaster, entries, root, toaster } from './shared.js'
 
@@ -54,15 +55,19 @@ const Toaster = defineRoot<toast.GroupApi>({
     const template = templateOf(el)
     if (!template) return
     const parent = el.service as unknown as toast.GroupService
+    const changed: Array<[HTMLElement, toast.Options<string>]> = []
     repeat(
       template,
       api.getToasts(),
       (item) => item.id!,
       (node, item, index) => {
+        if (entries.get(node)?.toast !== item) changed.push([node, item as toast.Options<string>])
         entries.set(node, { toast: item as toast.Options<string>, index, parent })
         ;(node as Partial<RootElement>).refresh?.()
       },
     )
+    // After `repeat`, so new toasts are in the document when listeners run
+    for (const [element, item] of changed) emit(el, 'toastchange', { toast: item, element })
   },
 })
 
@@ -82,7 +87,7 @@ Object.defineProperty(Toaster.prototype, 'toaster', {
 
 const ghosts = new WeakMap<HTMLElement, HTMLElement[]>()
 
-defineRoot<toast.Api>({
+const ToastRoot = defineRoot<toast.Api>({
   events: { onStatusChange: 'statuschange' },
   tag: root,
   machine: toast.machine,
@@ -108,5 +113,11 @@ defineRoot<toast.Api>({
     if (!before || !after) return
     spreadProps(before, api.getGhostBeforeProps(), el.machineId)
     spreadProps(after, api.getGhostAfterProps(), el.machineId)
+  },
+})
+
+Object.defineProperty(ToastRoot.prototype, 'toast', {
+  get(this: HTMLElement) {
+    return entries.get(this)?.toast
   },
 })
