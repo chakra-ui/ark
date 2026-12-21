@@ -1,11 +1,29 @@
+diff --git a/node_modules/@zag-js/tooltip/.bun-tag-303ec9319e4c140d b/.bun-tag-303ec9319e4c140d
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
 diff --git a/node_modules/@zag-js/tooltip/.bun-tag-428aaef3325cc78f b/.bun-tag-428aaef3325cc78f
 new file mode 100644
 index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
 diff --git a/dist/tooltip.machine.js b/dist/tooltip.machine.js
-index 0a215208eee09f99a440b10cbac2614fccdc0335..346699e2274e4f7d89489a7a4a9b67a43934bd04 100644
+index 0a215208eee09f99a440b10cbac2614fccdc0335..378c44adb04231cb0de90696d15af2dca2956374 100644
 --- a/dist/tooltip.machine.js
 +++ b/dist/tooltip.machine.js
-@@ -389,6 +389,7 @@ const machine = (0, _zag_js_core.createMachine)({
+@@ -103,6 +103,14 @@ const machine = (0, _zag_js_core.createMachine)({
+ 						"setPointerMoveOpened",
+ 						"setIsPointer"
+ 					]
++				}, {
++					guard: and(not("hasPointerMoveOpened"), "isOpenControlled"),
++					actions: [
++						"setPointerMoveOpened",
++						"setIsPointer",
++						"invokeOnOpen",
++						"setTriggerValue"
++					]
+ 				}, {
+ 					guard: not("hasPointerMoveOpened"),
+ 					target: "open",
+@@ -389,6 +397,7 @@ const machine = (0, _zag_js_core.createMachine)({
  				return (0, _zag_js_popper.getPlacement)(getTriggerEl$2, getPositionerEl$1, {
  					getArrowElement: () => require_tooltip_dom.getArrowEl(scope),
  					...prop("positioning"),
@@ -13,7 +31,7 @@ index 0a215208eee09f99a440b10cbac2614fccdc0335..346699e2274e4f7d89489a7a4a9b67a4
  					onComplete(data) {
  						context.set("currentPlacement", data.placement);
  					}
-@@ -472,22 +473,25 @@ const machine = (0, _zag_js_core.createMachine)({
+@@ -472,22 +481,25 @@ const machine = (0, _zag_js_core.createMachine)({
  					}
  				});
  			},
@@ -55,10 +73,25 @@ index 0a215208eee09f99a440b10cbac2614fccdc0335..346699e2274e4f7d89489a7a4a9b67a4
  			},
  			trackViewportSize: (params) => {
 diff --git a/dist/tooltip.machine.mjs b/dist/tooltip.machine.mjs
-index 4e408a130f57c0c1ed228f359b1e7b96a5415352..5dacc3dcebd70dde0bb177f068cd8e76b609325a 100644
+index 4e408a130f57c0c1ed228f359b1e7b96a5415352..cd93b6956e4f9d5f433628f91aeadf98003488ee 100644
 --- a/dist/tooltip.machine.mjs
 +++ b/dist/tooltip.machine.mjs
-@@ -385,6 +385,7 @@ const machine = createMachine({
+@@ -99,6 +99,14 @@ const machine = createMachine({
+ 						"setPointerMoveOpened",
+ 						"setIsPointer"
+ 					]
++				}, {
++					guard: and(not("hasPointerMoveOpened"), "isOpenControlled"),
++					actions: [
++						"setPointerMoveOpened",
++						"setIsPointer",
++						"invokeOnOpen",
++						"setTriggerValue"
++					]
+ 				}, {
+ 					guard: not("hasPointerMoveOpened"),
+ 					target: "open",
+@@ -385,6 +393,7 @@ const machine = createMachine({
  				return getPlacement(getTriggerEl$2, getPositionerEl$1, {
  					getArrowElement: () => getArrowEl(scope),
  					...prop("positioning"),
@@ -66,7 +99,7 @@ index 4e408a130f57c0c1ed228f359b1e7b96a5415352..5dacc3dcebd70dde0bb177f068cd8e76
  					onComplete(data) {
  						context.set("currentPlacement", data.placement);
  					}
-@@ -468,22 +469,25 @@ const machine = createMachine({
+@@ -468,22 +477,25 @@ const machine = createMachine({
  					}
  				});
  			},
