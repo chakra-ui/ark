@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 import ComponentUnderTest from './tests/toolbar.test.svelte'
+import ComposedComponent from './tests/toolbar-composed.test.svelte'
+import FocusComponent from './tests/toolbar-focus.test.svelte'
 
 describe('Toolbar', () => {
   it('should have no a11y violations', async () => {
@@ -66,5 +68,18 @@ describe('Toolbar', () => {
 
     expect(screen.getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical')
     expect(screen.getByRole('group', { name: 'Text style' })).toBeInTheDocument()
+  })
+
+  it('should leave the id of a composed component alone', () => {
+    render(ComposedComponent)
+
+    expect(screen.getByRole('button', { name: 'Insert' })).toHaveAttribute('id', 'insert-trigger')
+  })
+
+  it('should focus an item by value', async () => {
+    render(FocusComponent)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Jump to font size' }))
+    expect(screen.getByRole('textbox', { name: 'Font size' })).toHaveFocus()
   })
 })

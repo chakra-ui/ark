@@ -24,15 +24,13 @@ const current = computed(() => size.value ?? 16)
       >
         <MinusIcon />
       </Toolbar.Item>
-      <Toolbar.Context v-slot="toolbar">
-        <NumberInput.Root v-model="size" :ids="{ input: toolbar.getItemId('font-size') }" :min="min" :max="max">
-          <Toolbar.Input value="font-size">
-            <template #render="ctx">
-              <NumberInput.Input v-bind="ctx.props" :class="styles.Input" aria-label="Font size" />
-            </template>
-          </Toolbar.Input>
-        </NumberInput.Root>
-      </Toolbar.Context>
+      <NumberInput.Root v-model="size" :min="min" :max="max">
+        <Toolbar.Input value="font-size">
+          <template #render="ctx">
+            <NumberInput.Input v-bind="ctx.props" :class="styles.Input" aria-label="Font size" />
+          </template>
+        </Toolbar.Input>
+      </NumberInput.Root>
       <Toolbar.Item
         value="larger"
         :class="styles.Item"

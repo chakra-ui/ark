@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import ComponentUnderTest from './toolbar.test.vue'
+import ComposedComponent from './toolbar-composed.test.vue'
+import FocusComponent from './toolbar-focus.test.vue'
 
 describe('Toolbar', () => {
   it('should have no a11y violations', async () => {
@@ -65,5 +67,18 @@ describe('Toolbar', () => {
 
     expect(screen.getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical')
     expect(screen.getByRole('group', { name: 'Text style' })).toBeInTheDocument()
+  })
+
+  it('should leave the id of a composed component alone', () => {
+    render(ComposedComponent)
+
+    expect(screen.getByRole('button', { name: 'Insert' })).toHaveAttribute('id', 'insert-trigger')
+  })
+
+  it('should focus an item by value', async () => {
+    render(FocusComponent)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Jump to font size' }))
+    expect(screen.getByRole('textbox', { name: 'Font size' })).toHaveFocus()
   })
 })

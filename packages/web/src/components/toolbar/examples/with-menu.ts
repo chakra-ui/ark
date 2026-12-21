@@ -34,14 +34,9 @@ export function mount(root: HTMLElement) {
     </ark-toolbar>
     <p class="${styles.Preview}">Nothing inserted yet</p>`
 
-  const toolbar = host.querySelector('ark-toolbar')!
   const menuEl = host.querySelector('ark-menu')!
   const preview = host.querySelector('p')!
   const inserted: string[] = []
-
-  toolbar.ready.then(() => {
-    menuEl.ids = { trigger: toolbar.api!.getItemId('insert') }
-  })
 
   menuEl.addEventListener('itemselect', (event) => {
     inserted.push(blocks.find((block) => block.value === event.detail.value)?.label ?? '')

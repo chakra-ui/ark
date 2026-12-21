@@ -40,10 +40,6 @@ export function mount(root: HTMLElement) {
     toolbar.render()
   }
 
-  toolbar.ready.then(() => {
-    numberInput.ids = { input: toolbar.api!.getItemId('font-size') }
-  })
-
   setSize(16)
   numberInput.addEventListener('valuechange', (event) => setSize(event.detail.value))
   smaller.addEventListener('click', () => setSize(Math.max(min, Number(numberInput.getAttribute('value')) - 1)))

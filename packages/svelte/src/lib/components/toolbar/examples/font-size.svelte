@@ -22,17 +22,13 @@
     >
       <MinusIcon />
     </Toolbar.Item>
-    <Toolbar.Context>
-      {#snippet render(toolbar)}
-        <NumberInput.Root ids={{ input: toolbar().getItemId('font-size') }} {min} {max} bind:value={size}>
-          <Toolbar.Input value="font-size">
-            {#snippet render(props)}
-              <NumberInput.Input {...props({ class: styles.Input, 'aria-label': 'Font size' })} />
-            {/snippet}
-          </Toolbar.Input>
-        </NumberInput.Root>
-      {/snippet}
-    </Toolbar.Context>
+    <NumberInput.Root {min} {max} bind:value={size}>
+      <Toolbar.Input value="font-size">
+        {#snippet render(props)}
+          <NumberInput.Input {...props({ class: styles.Input, 'aria-label': 'Font size' })} />
+        {/snippet}
+      </Toolbar.Input>
+    </NumberInput.Root>
     <Toolbar.Item
       value="larger"
       class={styles.Item}

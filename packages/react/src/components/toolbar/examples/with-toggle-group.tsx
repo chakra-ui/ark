@@ -22,55 +22,47 @@ export const WithToggleGroup = () => {
   return (
     <div className={styles.Editor}>
       <Toolbar.Root className={styles.Root} aria-label="Formatting">
-        <Toolbar.Context>
-          {(toolbar) => (
-            <>
-              <ToggleGroup.Root
-                className={styles.Group}
-                aria-label="Text style"
-                ids={{ item: toolbar.getItemId }}
-                rovingFocus={false}
-                multiple
-                value={format}
-                onValueChange={(details) => setFormat(details.value)}
-              >
-                {formats.map(({ value, label, icon: Icon }) => (
-                  <Toolbar.Item
-                    key={value}
-                    value={value}
-                    render={
-                      <ToggleGroup.Item value={value} className={styles.Item} aria-label={label}>
-                        <Icon />
-                      </ToggleGroup.Item>
-                    }
-                  />
-                ))}
-              </ToggleGroup.Root>
-              <Toolbar.Separator className={styles.Separator} />
-              <ToggleGroup.Root
-                className={styles.Group}
-                aria-label="Text alignment"
-                ids={{ item: toolbar.getItemId }}
-                rovingFocus={false}
-                deselectable={false}
-                value={align}
-                onValueChange={(details) => setAlign(details.value)}
-              >
-                {alignments.map(({ value, label, icon: Icon }) => (
-                  <Toolbar.Item
-                    key={value}
-                    value={value}
-                    render={
-                      <ToggleGroup.Item value={value} className={styles.Item} aria-label={label}>
-                        <Icon />
-                      </ToggleGroup.Item>
-                    }
-                  />
-                ))}
-              </ToggleGroup.Root>
-            </>
-          )}
-        </Toolbar.Context>
+        <ToggleGroup.Root
+          className={styles.Group}
+          aria-label="Text style"
+          rovingFocus={false}
+          multiple
+          value={format}
+          onValueChange={(details) => setFormat(details.value)}
+        >
+          {formats.map(({ value, label, icon: Icon }) => (
+            <Toolbar.Item
+              key={value}
+              value={value}
+              render={
+                <ToggleGroup.Item value={value} className={styles.Item} aria-label={label}>
+                  <Icon />
+                </ToggleGroup.Item>
+              }
+            />
+          ))}
+        </ToggleGroup.Root>
+        <Toolbar.Separator className={styles.Separator} />
+        <ToggleGroup.Root
+          className={styles.Group}
+          aria-label="Text alignment"
+          rovingFocus={false}
+          deselectable={false}
+          value={align}
+          onValueChange={(details) => setAlign(details.value)}
+        >
+          {alignments.map(({ value, label, icon: Icon }) => (
+            <Toolbar.Item
+              key={value}
+              value={value}
+              render={
+                <ToggleGroup.Item value={value} className={styles.Item} aria-label={label}>
+                  <Icon />
+                </ToggleGroup.Item>
+              }
+            />
+          ))}
+        </ToggleGroup.Root>
       </Toolbar.Root>
       <p className={styles.Preview} data-format={format.join(' ')} data-align={align[0]}>
         Meeting notes, Thursday 10:00

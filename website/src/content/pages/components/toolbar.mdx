@@ -36,9 +36,8 @@ Set `orientation` to `vertical` to move focus with the up and down arrows.
 
 ### With Toggle Group
 
-Render each `ToggleGroup.Item` through a `Toolbar.Item` and pass the toolbar's `getItemId` to the toggle group's
-`ids.item`, so both parts agree on the element. Set `rovingFocus` to `false` on the toggle group to leave focus to the
-toolbar.
+Render each `ToggleGroup.Item` through a `Toolbar.Item`. Set `rovingFocus` to `false` on the toggle group to leave the
+arrow keys to the toolbar.
 
 <Example id="with-toggle-group" />
 
@@ -51,20 +50,19 @@ focus to the next item.
 
 ### With Menu
 
-Render `Menu.Trigger` through a `Toolbar.Item` and pass the toolbar's item id to the menu's `ids.trigger`.
+Render `Menu.Trigger` through a `Toolbar.Item`. The toolbar doesn't set an id on its items, so a composed component
+keeps its own and its labels and ARIA references stay correct.
 
 <Example id="with-menu" />
 
-<FrameworkOnly framework="web">
+### Focus an Item
 
-On web, nest the elements and set the composed component's `ids` once the toolbar is ready:
+Call `focus` with an item's value to move focus into the toolbar, such as from an `Alt+F10` shortcut. Pass
+`focusedValue` to return to the item focused last.
 
-```ts
-await toolbar.ready
-menu.ids = { trigger: toolbar.api.getItemId('insert') }
+```tsx
+toolbar.focus(toolbar.focusedValue ?? 'bold')
 ```
-
-</FrameworkOnly>
 
 ## API Reference
 

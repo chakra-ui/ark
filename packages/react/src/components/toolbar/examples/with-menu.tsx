@@ -18,38 +18,33 @@ export const WithMenu = () => {
   return (
     <div className={styles.Editor}>
       <Toolbar.Root className={styles.Root} aria-label="Document">
-        <Toolbar.Context>
-          {(toolbar) => (
-            <Menu.Root
-              ids={{ trigger: toolbar.getItemId('insert') }}
-              onSelect={(details) =>
-                setInserted((prev) => [...prev, blocks.find((block) => block.value === details.value)?.label ?? ''])
-              }
-            >
-              <Toolbar.Item
-                value="insert"
-                render={
-                  <Menu.Trigger className={styles.Item}>
-                    Insert <ChevronDownIcon />
-                  </Menu.Trigger>
-                }
-              />
-              <Portal>
-                <Menu.Positioner className={menu.Positioner}>
-                  <Menu.Content className={menu.Content}>
-                    <Menu.List className={menu.List}>
-                      {blocks.map((block) => (
-                        <Menu.Item key={block.value} value={block.value} className={menu.Item}>
-                          {block.label}
-                        </Menu.Item>
-                      ))}
-                    </Menu.List>
-                  </Menu.Content>
-                </Menu.Positioner>
-              </Portal>
-            </Menu.Root>
-          )}
-        </Toolbar.Context>
+        <Menu.Root
+          onSelect={(details) =>
+            setInserted((prev) => [...prev, blocks.find((block) => block.value === details.value)?.label ?? ''])
+          }
+        >
+          <Toolbar.Item
+            value="insert"
+            render={
+              <Menu.Trigger className={styles.Item}>
+                Insert <ChevronDownIcon />
+              </Menu.Trigger>
+            }
+          />
+          <Portal>
+            <Menu.Positioner className={menu.Positioner}>
+              <Menu.Content className={menu.Content}>
+                <Menu.List className={menu.List}>
+                  {blocks.map((block) => (
+                    <Menu.Item key={block.value} value={block.value} className={menu.Item}>
+                      {block.label}
+                    </Menu.Item>
+                  ))}
+                </Menu.List>
+              </Menu.Content>
+            </Menu.Positioner>
+          </Portal>
+        </Menu.Root>
       </Toolbar.Root>
       <p className={styles.Preview}>{inserted.length ? `Inserted: ${inserted.join(', ')}` : 'Nothing inserted yet'}</p>
     </div>

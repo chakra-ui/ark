@@ -1,6 +1,8 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
+import { Menu } from '../../menu/index.ts'
+import { Toolbar, useToolbar } from '../index.ts'
 import { ComponentUnderTest } from './basic.tsx'
 
 describe('Toolbar', () => {
@@ -65,5 +67,38 @@ describe('Toolbar', () => {
 
     expect(screen.getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical')
     expect(screen.getByRole('group', { name: 'Text style' })).toBeInTheDocument()
+  })
+
+  it('should leave the id of a composed component alone', () => {
+    render(
+      <Toolbar.Root aria-label="Formatting">
+        <Menu.Root ids={{ trigger: 'insert-trigger' }}>
+          <Toolbar.Item value="insert" render={<Menu.Trigger>Insert</Menu.Trigger>} />
+        </Menu.Root>
+      </Toolbar.Root>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Insert' })).toHaveAttribute('id', 'insert-trigger')
+  })
+
+  it('should focus an item by value', async () => {
+    const FocusShortcut = () => {
+      const toolbar = useToolbar()
+      return (
+        <>
+          <button type="button" onClick={() => toolbar.focus('size')}>
+            Jump to font size
+          </button>
+          <Toolbar.RootProvider value={toolbar} aria-label="Formatting">
+            <Toolbar.Item value="bold">Bold</Toolbar.Item>
+            <Toolbar.Input value="size" aria-label="Font size" />
+          </Toolbar.RootProvider>
+        </>
+      )
+    }
+    render(<FocusShortcut />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Jump to font size' }))
+    expect(screen.getByRole('textbox', { name: 'Font size' })).toHaveFocus()
   })
 })

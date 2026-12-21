@@ -46,13 +46,8 @@ export function mount(root: HTMLElement) {
     </ark-toolbar>
     <p class="${styles.Preview}" data-align="left">Meeting notes, Thursday 10:00</p>`
 
-  const toolbar = host.querySelector('ark-toolbar')!
   const preview = host.querySelector('p')!
   const [format, align] = Array.from(host.querySelectorAll('ark-toggle-group'))
-
-  toolbar.ready.then(() => {
-    for (const group of [format, align]) group.ids = { item: (value) => toolbar.api!.getItemId(value) }
-  })
 
   format.addEventListener('valuechange', (event) => {
     preview.dataset.format = event.detail.value.join(' ')

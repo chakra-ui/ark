@@ -22,29 +22,27 @@ const insert = (value: string) => {
 <template>
   <div :class="styles.Editor">
     <Toolbar.Root :class="styles.Root" aria-label="Document">
-      <Toolbar.Context v-slot="toolbar">
-        <Menu.Root :ids="{ trigger: toolbar.getItemId('insert') }" @select="(details) => insert(details.value)">
-          <Toolbar.Item value="insert">
-            <template #render="ctx">
-              <Menu.Trigger v-bind="ctx.props" :class="styles.Item">
-                Insert
-                <ChevronDownIcon />
-              </Menu.Trigger>
-            </template>
-          </Toolbar.Item>
-          <Teleport to="body">
-            <Menu.Positioner :class="menu.Positioner">
-              <Menu.Content :class="menu.Content">
-                <Menu.List :class="menu.List">
-                  <Menu.Item v-for="block in blocks" :key="block.value" :value="block.value" :class="menu.Item">
-                    {{ block.label }}
-                  </Menu.Item>
-                </Menu.List>
-              </Menu.Content>
-            </Menu.Positioner>
-          </Teleport>
-        </Menu.Root>
-      </Toolbar.Context>
+      <Menu.Root @select="(details) => insert(details.value)">
+        <Toolbar.Item value="insert">
+          <template #render="ctx">
+            <Menu.Trigger v-bind="ctx.props" :class="styles.Item">
+              Insert
+              <ChevronDownIcon />
+            </Menu.Trigger>
+          </template>
+        </Toolbar.Item>
+        <Teleport to="body">
+          <Menu.Positioner :class="menu.Positioner">
+            <Menu.Content :class="menu.Content">
+              <Menu.List :class="menu.List">
+                <Menu.Item v-for="block in blocks" :key="block.value" :value="block.value" :class="menu.Item">
+                  {{ block.label }}
+                </Menu.Item>
+              </Menu.List>
+            </Menu.Content>
+          </Menu.Positioner>
+        </Teleport>
+      </Menu.Root>
     </Toolbar.Root>
     <p :class="styles.Preview">{{ inserted.length ? `Inserted: ${inserted.join(', ')}` : 'Nothing inserted yet' }}</p>
   </div>

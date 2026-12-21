@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { mount as Basic } from '../examples/basic.js'
 import { mount as Groups } from '../examples/groups.js'
 import { mount as Vertical } from '../examples/vertical.js'
+import { mount as WithMenu } from '../examples/with-menu.js'
 import { mount as WithToggleGroup } from '../examples/with-toggle-group.js'
 import { mount } from '../../../test-utils.js'
 
@@ -84,4 +85,21 @@ test('toggle group items join the toolbar', async () => {
 
   await user.keyboard('{ArrowRight}{Enter}')
   await waitFor(() => expect(document.querySelector('p')).toHaveAttribute('data-align', 'center'))
+})
+
+test('a composed menu trigger keeps its own id', async () => {
+  mount(WithMenu)
+  await screen.findByRole('toolbar')
+  await settle()
+
+  expect(screen.getByRole('button', { name: /Insert/ }).id).toMatch(/:trigger$/)
+})
+
+test('focuses an item by value', async () => {
+  mount(Basic)
+  const toolbar = document.querySelector('ark-toolbar')!
+  await toolbar.ready
+
+  toolbar.api!.focus('italic')
+  expect(screen.getByRole('button', { name: 'Italic' })).toHaveFocus()
 })

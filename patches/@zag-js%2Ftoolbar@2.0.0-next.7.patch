@@ -1,0 +1,296 @@
+diff --git a/dist/toolbar.connect.js b/dist/toolbar.connect.js
+index 493a7c7013adcddac837ed6cdcff08f568466489..77061e297883331c17d380db19612438209a03be 100644
+--- a/dist/toolbar.connect.js
++++ b/dist/toolbar.connect.js
+@@ -15,7 +15,6 @@ function connect(service, normalize) {
+ 	const rootDisabled = !!prop("disabled");
+ 	function getItemState(props) {
+ 		return {
+-			id: require_toolbar_dom.getItemId(scope, props.value),
+ 			disabled: Boolean(props.disabled || rootDisabled),
+ 			focusableWhenDisabled: props.focusableWhenDisabled ?? true,
+ 			focused: context.get("focusedValue") === props.value,
+@@ -44,8 +43,8 @@ function connect(service, normalize) {
+ 		disabled: rootDisabled,
+ 		focusedValue: context.get("focusedValue"),
+ 		orientation,
+-		getItemId(value) {
+-			return require_toolbar_dom.getItemId(scope, value);
++		focus(value) {
++			require_toolbar_dom.focusItem(scope, require_toolbar_dom.getItemEl(scope, value));
+ 		},
+ 		getItemState,
+ 		getRootProps() {
+@@ -124,7 +123,7 @@ function connect(service, normalize) {
+ 			const isNativelyDisabled = itemState.disabled && !itemState.focusableWhenDisabled;
+ 			return normalize.button({
+ 				...require_toolbar_anatomy.parts.item.attrs(scope.id),
+-				id: itemState.id,
++				"data-toolbar-value": props.value,
+ 				type: "button",
+ 				dir: prop("dir"),
+ 				disabled: isNativelyDisabled || void 0,
+@@ -145,7 +144,7 @@ function connect(service, normalize) {
+ 			const itemState = getItemState(props);
+ 			return normalize.element({
+ 				...require_toolbar_anatomy.parts.item.attrs(scope.id),
+-				id: itemState.id,
++				"data-toolbar-value": props.value,
+ 				dir: prop("dir"),
+ 				"data-orientation": itemState.orientation,
+ 				tabIndex: itemState.focused ? 0 : -1,
+@@ -162,7 +161,7 @@ function connect(service, normalize) {
+ 			const isNativelyDisabled = itemState.disabled && !itemState.focusableWhenDisabled;
+ 			return normalize.input({
+ 				...require_toolbar_anatomy.parts.item.attrs(scope.id),
+-				id: itemState.id,
++				"data-toolbar-value": props.value,
+ 				dir: prop("dir"),
+ 				disabled: isNativelyDisabled || void 0,
+ 				readOnly: itemState.disabled && itemState.focusableWhenDisabled ? true : void 0,
+diff --git a/dist/toolbar.connect.mjs b/dist/toolbar.connect.mjs
+index 9e69793ad1d9d0e0b2c9fc6cbda31eb8522dd51f..c714491c050aebb97ca0fd9160a2334709862454 100644
+--- a/dist/toolbar.connect.mjs
++++ b/dist/toolbar.connect.mjs
+@@ -2,7 +2,7 @@ import { ariaAttr, contains, dataAttr, getEventKey, getEventTarget } from "@zag-
+ import { isCaretAtEnd, isCaretAtStart } from "@zag-js/dom-query/caret";
+ import { getFocusTarget } from "@zag-js/dom-query/tabbable";
+ import { parts } from "./toolbar.anatomy.mjs";
+-import { getGroupId, getItemId, getRootId, isItemEl } from "./toolbar.dom.mjs";
++import { focusItem, getGroupId, getItemEl, getRootId, isItemEl } from "./toolbar.dom.mjs";
+ // src/toolbar.connect.ts
+ function connect(service, normalize) {
+ 	const { context, send, prop, scope } = service;
+@@ -11,7 +11,6 @@ function connect(service, normalize) {
+ 	const rootDisabled = !!prop("disabled");
+ 	function getItemState(props) {
+ 		return {
+-			id: getItemId(scope, props.value),
+ 			disabled: Boolean(props.disabled || rootDisabled),
+ 			focusableWhenDisabled: props.focusableWhenDisabled ?? true,
+ 			focused: context.get("focusedValue") === props.value,
+@@ -40,8 +39,8 @@ function connect(service, normalize) {
+ 		disabled: rootDisabled,
+ 		focusedValue: context.get("focusedValue"),
+ 		orientation,
+-		getItemId(value) {
+-			return getItemId(scope, value);
++		focus(value) {
++			focusItem(scope, getItemEl(scope, value));
+ 		},
+ 		getItemState,
+ 		getRootProps() {
+@@ -120,7 +119,7 @@ function connect(service, normalize) {
+ 			const isNativelyDisabled = itemState.disabled && !itemState.focusableWhenDisabled;
+ 			return normalize.button({
+ 				...parts.item.attrs(scope.id),
+-				id: itemState.id,
++				"data-toolbar-value": props.value,
+ 				type: "button",
+ 				dir: prop("dir"),
+ 				disabled: isNativelyDisabled || void 0,
+@@ -141,7 +140,7 @@ function connect(service, normalize) {
+ 			const itemState = getItemState(props);
+ 			return normalize.element({
+ 				...parts.item.attrs(scope.id),
+-				id: itemState.id,
++				"data-toolbar-value": props.value,
+ 				dir: prop("dir"),
+ 				"data-orientation": itemState.orientation,
+ 				tabIndex: itemState.focused ? 0 : -1,
+@@ -158,7 +157,7 @@ function connect(service, normalize) {
+ 			const isNativelyDisabled = itemState.disabled && !itemState.focusableWhenDisabled;
+ 			return normalize.input({
+ 				...parts.item.attrs(scope.id),
+-				id: itemState.id,
++				"data-toolbar-value": props.value,
+ 				dir: prop("dir"),
+ 				disabled: isNativelyDisabled || void 0,
+ 				readOnly: itemState.disabled && itemState.focusableWhenDisabled ? true : void 0,
+diff --git a/dist/toolbar.dom.d.mts b/dist/toolbar.dom.d.mts
+index 16622cb49810140918f357d3869fa7f671984dd2..cf5be9a6bc98333080b2f2c9a7e47b43a16ee9a1 100644
+--- a/dist/toolbar.dom.d.mts
++++ b/dist/toolbar.dom.d.mts
+@@ -1,6 +1,6 @@
+ import { Scope } from "@zag-js/core";
+ export declare const getRootId: (ctx: Scope) => any;
+-export declare const getItemId: (ctx: Scope, value: string) => any;
++export declare const getItemEl: (ctx: Scope, value: string) => HTMLElement | undefined;
+ export declare const getGroupId: (ctx: Scope, value: string) => any;
+ export declare const getRootEl: (ctx: Scope) => HTMLElement | null;
+ export declare const isItemEl: (ctx: Scope, el: HTMLElement | null) => boolean;
+diff --git a/dist/toolbar.dom.d.ts b/dist/toolbar.dom.d.ts
+index 16622cb49810140918f357d3869fa7f671984dd2..cf5be9a6bc98333080b2f2c9a7e47b43a16ee9a1 100644
+--- a/dist/toolbar.dom.d.ts
++++ b/dist/toolbar.dom.d.ts
+@@ -1,6 +1,6 @@
+ import { Scope } from "@zag-js/core";
+ export declare const getRootId: (ctx: Scope) => any;
+-export declare const getItemId: (ctx: Scope, value: string) => any;
++export declare const getItemEl: (ctx: Scope, value: string) => HTMLElement | undefined;
+ export declare const getGroupId: (ctx: Scope, value: string) => any;
+ export declare const getRootEl: (ctx: Scope) => HTMLElement | null;
+ export declare const isItemEl: (ctx: Scope, el: HTMLElement | null) => boolean;
+diff --git a/dist/toolbar.dom.js b/dist/toolbar.dom.js
+index 13dfcc7b381c8249300ff568dc1d419dea2e2945..7dc8a956595c29881d2d7197034871b568ef3d44 100644
+--- a/dist/toolbar.dom.js
++++ b/dist/toolbar.dom.js
+@@ -7,7 +7,6 @@ let _zag_js_utils_array = require("@zag-js/utils/array");
+ const require_toolbar_anatomy = require("./toolbar.anatomy.js");
+ // src/toolbar.dom.ts
+ const getRootId = (ctx) => ctx.ids?.root ?? `toolbar:${ctx.id}`;
+-const getItemId = (ctx, value) => ctx.ids?.item?.(value) ?? `toolbar:${ctx.id}:item:${value}`;
+ const getGroupId = (ctx, value) => ctx.ids?.group?.(value) ?? `toolbar:${ctx.id}:group:${value}`;
+ const getRootEl = (ctx) => ctx.query(ctx.selector(require_toolbar_anatomy.parts.root));
+ const isItemEl = (ctx, el) => !!el?.matches(ctx.selector(require_toolbar_anatomy.parts.item));
+@@ -25,16 +24,21 @@ const getLastEl = (ctx) => {
+ 	return els[els.length - 1];
+ };
+ const hasFocusableItem = (ctx) => getElements(ctx).some((el) => el.tabIndex === 0);
++const getActiveIndex = (ctx, els) => {
++	const active = ctx.getActiveElement();
++	return active ? els.findIndex((el) => el === active || el.contains(active)) : -1;
++};
+ const getNextEl = (ctx, loopFocus) => {
+-	const id = ctx.getActiveElement()?.id;
+ 	const els = getElements(ctx);
+-	return id ? (0, _zag_js_utils_array.next)(els, els.findIndex((el) => el.id === id), { loop: loopFocus }) : els[0];
++	const index = getActiveIndex(ctx, els);
++	return index === -1 ? els[0] : (0, _zag_js_utils_array.next)(els, index, { loop: loopFocus });
+ };
+ const getPrevEl = (ctx, loopFocus) => {
+-	const id = ctx.getActiveElement()?.id;
+ 	const els = getElements(ctx);
+-	return id ? (0, _zag_js_utils_array.prev)(els, els.findIndex((el) => el.id === id), { loop: loopFocus }) : els[0];
++	const index = getActiveIndex(ctx, els);
++	return index === -1 ? els[0] : (0, _zag_js_utils_array.prev)(els, index, { loop: loopFocus });
+ };
++const getItemEl = (ctx, value) => getElements(ctx).find((el) => el.getAttribute("data-toolbar-value") === value);
+ const focusItem = (ctx, el) => {
+ 	if (!el) return;
+ 	el.focus({ preventScroll: true });
+@@ -44,7 +48,7 @@ exports.focusItem = focusItem;
+ exports.getElements = getElements;
+ exports.getFirstEl = getFirstEl;
+ exports.getGroupId = getGroupId;
+-exports.getItemId = getItemId;
++exports.getItemEl = getItemEl;
+ exports.getLastEl = getLastEl;
+ exports.getNextEl = getNextEl;
+ exports.getPrevEl = getPrevEl;
+diff --git a/dist/toolbar.dom.mjs b/dist/toolbar.dom.mjs
+index e04a3344fedd582d6511004fad73b787db18e503..01183e179c64e0e8b3eac1d98218307a696bbb9c 100644
+--- a/dist/toolbar.dom.mjs
++++ b/dist/toolbar.dom.mjs
+@@ -3,7 +3,6 @@ import { next, prev } from "@zag-js/utils/array";
+ import { parts } from "./toolbar.anatomy.mjs";
+ // src/toolbar.dom.ts
+ const getRootId = (ctx) => ctx.ids?.root ?? `toolbar:${ctx.id}`;
+-const getItemId = (ctx, value) => ctx.ids?.item?.(value) ?? `toolbar:${ctx.id}:item:${value}`;
+ const getGroupId = (ctx, value) => ctx.ids?.group?.(value) ?? `toolbar:${ctx.id}:group:${value}`;
+ const getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
+ const isItemEl = (ctx, el) => !!el?.matches(ctx.selector(parts.item));
+@@ -21,19 +20,24 @@ const getLastEl = (ctx) => {
+ 	return els[els.length - 1];
+ };
+ const hasFocusableItem = (ctx) => getElements(ctx).some((el) => el.tabIndex === 0);
++const getActiveIndex = (ctx, els) => {
++	const active = ctx.getActiveElement();
++	return active ? els.findIndex((el) => el === active || el.contains(active)) : -1;
++};
+ const getNextEl = (ctx, loopFocus) => {
+-	const id = ctx.getActiveElement()?.id;
+ 	const els = getElements(ctx);
+-	return id ? next(els, els.findIndex((el) => el.id === id), { loop: loopFocus }) : els[0];
++	const index = getActiveIndex(ctx, els);
++	return index === -1 ? els[0] : next(els, index, { loop: loopFocus });
+ };
+ const getPrevEl = (ctx, loopFocus) => {
+-	const id = ctx.getActiveElement()?.id;
+ 	const els = getElements(ctx);
+-	return id ? prev(els, els.findIndex((el) => el.id === id), { loop: loopFocus }) : els[0];
++	const index = getActiveIndex(ctx, els);
++	return index === -1 ? els[0] : prev(els, index, { loop: loopFocus });
+ };
++const getItemEl = (ctx, value) => getElements(ctx).find((el) => el.getAttribute("data-toolbar-value") === value);
+ const focusItem = (ctx, el) => {
+ 	if (!el) return;
+ 	el.focus({ preventScroll: true });
+ 	scrollToNearest(el, { rootEl: getRootEl(ctx) });
+ };
+-export { focusItem, getElements, getFirstEl, getGroupId, getItemId, getLastEl, getNextEl, getPrevEl, getRootEl, getRootId, hasFocusableItem, isItemEl };
++export { focusItem, getElements, getFirstEl, getGroupId, getItemEl, getLastEl, getNextEl, getPrevEl, getRootEl, getRootId, hasFocusableItem, isItemEl };
+diff --git a/dist/toolbar.types.d.mts b/dist/toolbar.types.d.mts
+index 67a2511978521f5c3f2bf59f060a1210f4aa2478..5951e4cac80d1d7aeb5f48b2ce82a911c7dc3dc6 100644
+--- a/dist/toolbar.types.d.mts
++++ b/dist/toolbar.types.d.mts
+@@ -3,7 +3,6 @@ import { AnimationFrame } from "@zag-js/dom-query";
+ import { CommonProperties, DirectionProperty, Orientation, PropTypes } from "@zag-js/types";
+ export type ElementIds = Partial<{
+   root: string;
+-  item: (value: string) => string;
+   group: (value: string) => string;
+ }>;
+ export interface ToolbarProps extends DirectionProperty, CommonProperties {
+@@ -76,10 +75,6 @@ export interface ItemProps {
+   focusableWhenDisabled?: boolean | undefined;
+ }
+ export interface ItemState {
+-  /**
+-   * The underlying id of the item.
+-   */
+-  id: string;
+   /**
+    * Whether the item is disabled. When `focusableWhenDisabled` is `true`, guard your
+    * own action handler with this, e.g. `onClick={itemState.disabled ? undefined : fn}`.
+@@ -131,11 +126,9 @@ export interface ToolbarApi<T extends PropTypes = PropTypes> {
+    */
+   orientation: Orientation;
+   /**
+-   * Returns the resolved DOM id for the given item value. Useful for aligning
+-   * a composed machine's own id (e.g. `select`'s `ids.trigger`) with a toolbar
+-   * item, so the two machines agree on one DOM node.
++   * Focuses the item with the given value.
+    */
+-  getItemId: (value: string) => string;
++  focus: (value: string) => void;
+   /**
+    * Returns the state details of the given item.
+    */
+diff --git a/dist/toolbar.types.d.ts b/dist/toolbar.types.d.ts
+index 67a2511978521f5c3f2bf59f060a1210f4aa2478..5951e4cac80d1d7aeb5f48b2ce82a911c7dc3dc6 100644
+--- a/dist/toolbar.types.d.ts
++++ b/dist/toolbar.types.d.ts
+@@ -3,7 +3,6 @@ import { AnimationFrame } from "@zag-js/dom-query";
+ import { CommonProperties, DirectionProperty, Orientation, PropTypes } from "@zag-js/types";
+ export type ElementIds = Partial<{
+   root: string;
+-  item: (value: string) => string;
+   group: (value: string) => string;
+ }>;
+ export interface ToolbarProps extends DirectionProperty, CommonProperties {
+@@ -76,10 +75,6 @@ export interface ItemProps {
+   focusableWhenDisabled?: boolean | undefined;
+ }
+ export interface ItemState {
+-  /**
+-   * The underlying id of the item.
+-   */
+-  id: string;
+   /**
+    * Whether the item is disabled. When `focusableWhenDisabled` is `true`, guard your
+    * own action handler with this, e.g. `onClick={itemState.disabled ? undefined : fn}`.
+@@ -131,11 +126,9 @@ export interface ToolbarApi<T extends PropTypes = PropTypes> {
+    */
+   orientation: Orientation;
+   /**
+-   * Returns the resolved DOM id for the given item value. Useful for aligning
+-   * a composed machine's own id (e.g. `select`'s `ids.trigger`) with a toolbar
+-   * item, so the two machines agree on one DOM node.
++   * Focuses the item with the given value.
+    */
+-  getItemId: (value: string) => string;
++  focus: (value: string) => void;
+   /**
+    * Returns the state details of the given item.
+    */

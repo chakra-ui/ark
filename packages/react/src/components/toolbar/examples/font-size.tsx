@@ -23,22 +23,12 @@ export const FontSize = () => {
         >
           <MinusIcon />
         </Toolbar.Item>
-        <Toolbar.Context>
-          {(toolbar) => (
-            <NumberInput.Root
-              ids={{ input: toolbar.getItemId('font-size') }}
-              min={min}
-              max={max}
-              value={size}
-              onValueChange={(details) => setSize(details.value)}
-            >
-              <Toolbar.Input
-                value="font-size"
-                render={<NumberInput.Input className={styles.Input} aria-label="Font size" />}
-              />
-            </NumberInput.Root>
-          )}
-        </Toolbar.Context>
+        <NumberInput.Root min={min} max={max} value={size} onValueChange={(details) => setSize(details.value)}>
+          <Toolbar.Input
+            value="font-size"
+            render={<NumberInput.Input className={styles.Input} aria-label="Font size" />}
+          />
+        </NumberInput.Root>
         <Toolbar.Item
           value="larger"
           className={styles.Item}

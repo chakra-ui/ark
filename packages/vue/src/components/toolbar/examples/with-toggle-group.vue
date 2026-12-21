@@ -23,41 +23,31 @@ const align = ref(['left'])
 <template>
   <div :class="styles.Editor">
     <Toolbar.Root :class="styles.Root" aria-label="Formatting">
-      <Toolbar.Context v-slot="toolbar">
-        <ToggleGroup.Root
-          v-model="format"
-          :class="styles.Group"
-          aria-label="Text style"
-          :ids="{ item: toolbar.getItemId }"
-          :roving-focus="false"
-          multiple
-        >
-          <Toolbar.Item v-for="item in formats" :key="item.value" :value="item.value">
-            <template #render="ctx">
-              <ToggleGroup.Item v-bind="ctx.props" :value="item.value" :class="styles.Item" :aria-label="item.label">
-                <component :is="item.icon" />
-              </ToggleGroup.Item>
-            </template>
-          </Toolbar.Item>
-        </ToggleGroup.Root>
-        <Toolbar.Separator :class="styles.Separator" />
-        <ToggleGroup.Root
-          v-model="align"
-          :class="styles.Group"
-          aria-label="Text alignment"
-          :ids="{ item: toolbar.getItemId }"
-          :roving-focus="false"
-          :deselectable="false"
-        >
-          <Toolbar.Item v-for="item in alignments" :key="item.value" :value="item.value">
-            <template #render="ctx">
-              <ToggleGroup.Item v-bind="ctx.props" :value="item.value" :class="styles.Item" :aria-label="item.label">
-                <component :is="item.icon" />
-              </ToggleGroup.Item>
-            </template>
-          </Toolbar.Item>
-        </ToggleGroup.Root>
-      </Toolbar.Context>
+      <ToggleGroup.Root v-model="format" :class="styles.Group" aria-label="Text style" :roving-focus="false" multiple>
+        <Toolbar.Item v-for="item in formats" :key="item.value" :value="item.value">
+          <template #render="ctx">
+            <ToggleGroup.Item v-bind="ctx.props" :value="item.value" :class="styles.Item" :aria-label="item.label">
+              <component :is="item.icon" />
+            </ToggleGroup.Item>
+          </template>
+        </Toolbar.Item>
+      </ToggleGroup.Root>
+      <Toolbar.Separator :class="styles.Separator" />
+      <ToggleGroup.Root
+        v-model="align"
+        :class="styles.Group"
+        aria-label="Text alignment"
+        :roving-focus="false"
+        :deselectable="false"
+      >
+        <Toolbar.Item v-for="item in alignments" :key="item.value" :value="item.value">
+          <template #render="ctx">
+            <ToggleGroup.Item v-bind="ctx.props" :value="item.value" :class="styles.Item" :aria-label="item.label">
+              <component :is="item.icon" />
+            </ToggleGroup.Item>
+          </template>
+        </Toolbar.Item>
+      </ToggleGroup.Root>
     </Toolbar.Root>
     <p :class="styles.Preview" :data-format="format.join(' ')" :data-align="align[0]">Meeting notes, Thursday 10:00</p>
   </div>

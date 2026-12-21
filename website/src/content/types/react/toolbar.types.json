@@ -96,7 +96,7 @@
       },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
-        "type": "Partial<{ root: string; item: (value: string) => string; group: (value: string) => string }>",
+        "type": "Partial<{ root: string; group: (value: string) => string }>",
         "isRequired": false,
         "description": "The ids of the elements in the toolbar. Useful for composition."
       },
