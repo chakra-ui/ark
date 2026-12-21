@@ -7,6 +7,8 @@ const meta: Meta = {
 export default meta
 
 export { Basic } from './examples/basic.tsx'
+export { CustomData } from './examples/custom-data.tsx'
+export { Deduplicate } from './examples/deduplicate.tsx'
 export { Duration } from './examples/duration.tsx'
 export { MaxToasts } from './examples/max-toasts.tsx'
 export { Placement } from './examples/placement.tsx'

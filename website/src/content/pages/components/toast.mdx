@@ -70,6 +70,12 @@ Update a toast with `toast.update`.
 
 <Example id="update" />
 
+### Deduplicate
+
+Pass the same `id` to `toaster.create` to update the toast that's already showing instead of stacking a new one.
+
+<Example id="deduplicate" />
+
 ### Duration
 
 Set `duration` in milliseconds, or `Infinity` to keep the toast until it's dismissed.
@@ -100,7 +106,32 @@ Archive a file, then restore it from `Toast.ActionTrigger`.
 
 <Example id="undo" />
 
+### Custom Data
+
+Pass structured data in `meta` and read it back when rendering the toast.
+
+<Example id="custom-data" />
+
+<FrameworkOnly framework="web">
+
+In `@ark-ui/web`, each `<ark-toast>` exposes its options as `toast`. `<ark-toaster>` fires `toastchange` when a toast is
+added or created again with the same `id`, with the toast and its element in `event.detail`:
+
+```ts
+toaster.addEventListener('toastchange', (event) => {
+  const { toast, element } = event.detail
+  element.querySelector('[data-author]')!.textContent = toast.meta?.author
+})
+```
+
+</FrameworkOnly>
+
 ## Guides
+
+### Keyboard Shortcut
+
+Pressing `Alt+T` moves focus to the toasts. Change the keys with `hotkey` in `createToaster`, such as
+`hotkey: ['altKey', 'KeyN']`.
 
 ### Toast in Effects
 

@@ -2,6 +2,7 @@ import type { Meta } from '@storybook/vue3-vite'
 
 import BasicExample from './examples/basic.vue'
 import ControlledExample from './examples/controlled.vue'
+import KeepSelectionExample from './examples/keep-selection.vue'
 import MultipleExample from './examples/multiple.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import WithTooltipExample from './examples/with-tooltip.vue'
@@ -22,6 +23,13 @@ export const Basic = {
 export const Controlled = {
   render: () => ({
     components: { Component: ControlledExample },
+    template: '<Component />',
+  }),
+}
+
+export const KeepSelection = {
+  render: () => ({
+    components: { Component: KeepSelectionExample },
     template: '<Component />',
   }),
 }

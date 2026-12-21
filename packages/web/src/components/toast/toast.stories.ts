@@ -2,6 +2,8 @@ import { renderExample } from '../../../.storybook/render-example.js'
 import type { Meta, StoryObj } from '@storybook/html-vite'
 import { mount as ActionExample } from './examples/action.js'
 import { mount as BasicExample } from './examples/basic.js'
+import { mount as CustomDataExample } from './examples/custom-data.js'
+import { mount as DeduplicateExample } from './examples/deduplicate.js'
 import { mount as DurationExample } from './examples/duration.js'
 import { mount as MaxToastsExample } from './examples/max-toasts.js'
 import { mount as PlacementExample } from './examples/placement.js'
@@ -17,6 +19,10 @@ export default meta
 export const Action: StoryObj = { name: 'Action', render: renderExample(ActionExample) }
 
 export const Basic: StoryObj = { name: 'Basic', render: renderExample(BasicExample) }
+
+export const CustomData: StoryObj = { name: 'Custom Data', render: renderExample(CustomDataExample) }
+
+export const Deduplicate: StoryObj = { name: 'Deduplicate', render: renderExample(DeduplicateExample) }
 
 export const Duration: StoryObj = { name: 'Duration', render: renderExample(DurationExample) }
 

@@ -1,6 +1,8 @@
 import type { Meta } from '@storybook/svelte'
 import ActionExample from './examples/action.svelte'
 import BasicExample from './examples/basic.svelte'
+import CustomDataExample from './examples/custom-data.svelte'
+import DeduplicateExample from './examples/deduplicate.svelte'
 import DurationExample from './examples/duration.svelte'
 import MaxToastsExample from './examples/max-toasts.svelte'
 import PlacementExample from './examples/placement.svelte'
@@ -19,6 +21,18 @@ export default meta
 export const Basic = {
   render: () => ({
     Component: BasicExample,
+  }),
+}
+
+export const CustomData = {
+  render: () => ({
+    Component: CustomDataExample,
+  }),
+}
+
+export const Deduplicate = {
+  render: () => ({
+    Component: DeduplicateExample,
   }),
 }
 

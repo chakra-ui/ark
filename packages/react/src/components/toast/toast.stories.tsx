@@ -8,6 +8,8 @@ export default meta
 
 export { Action } from './examples/action.tsx'
 export { Basic } from './examples/basic.tsx'
+export { CustomData } from './examples/custom-data.tsx'
+export { Deduplicate } from './examples/deduplicate.tsx'
 export { Duration } from './examples/duration.tsx'
 export { MaxToasts } from './examples/max-toasts.tsx'
 export { Placement } from './examples/placement.tsx'

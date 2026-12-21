@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/svelte'
 import BasicExample from './examples/basic.svelte'
 import ControlledExample from './examples/controlled.svelte'
+import KeepSelectionExample from './examples/keep-selection.svelte'
 import MultipleExample from './examples/multiple.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import WithTooltipExample from './examples/with-tooltip.svelte'
@@ -20,6 +21,12 @@ export const Basic = {
 export const Controlled = {
   render: () => ({
     Component: ControlledExample,
+  }),
+}
+
+export const KeepSelection = {
+  render: () => ({
+    Component: KeepSelectionExample,
   }),
 }
 

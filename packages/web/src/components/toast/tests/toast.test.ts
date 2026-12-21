@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event'
 
 import { mount as Action } from '../examples/action.js'
 import { mount as Basic } from '../examples/basic.js'
+import { mount as CustomData } from '../examples/custom-data.js'
+import { mount as Deduplicate } from '../examples/deduplicate.js'
 import { mount as Duration } from '../examples/duration.js'
 import { mount as MaxToasts } from '../examples/max-toasts.js'
 import { mount as Placement } from '../examples/placement.js'
@@ -219,4 +221,30 @@ test('the region and its toasts carry the store placement', async () => {
   expect(toast).toHaveAttribute('data-placement', 'top-end')
   expect(toast).toHaveAttribute('data-side', 'top')
   expect(toast).toHaveAttribute('data-align', 'end')
+})
+
+test('creating a toast with the same id updates it instead of stacking', async () => {
+  await setup(Deduplicate)
+  const button = screen.getByRole('button', { name: 'Add to cart' })
+
+  await user.click(button)
+  await user.click(button)
+  await user.click(button)
+
+  await waitFor(() => expect(visibleToasts()).toHaveLength(1))
+  expect(within(visibleToasts()[0]).getByText('3 items in your cart')).toBeVisible()
+})
+
+test('the toast element exposes its meta and the toaster fires toastchange', async () => {
+  const toaster = await setup(CustomData)
+  const changes: string[] = []
+  toaster.addEventListener('toastchange', (event) => changes.push(event.detail.toast.meta?.commit))
+
+  await user.click(screen.getByRole('button', { name: 'Deploy' }))
+
+  const toast = await screen.findByRole('group')
+  await waitFor(() => expect(toast).toHaveAttribute('data-state', 'open'))
+  expect(document.querySelector('ark-toast[data-rendered]')!.toast?.meta).toMatchObject({ commit: 'a1b2c3d' })
+  expect(changes).toEqual(['a1b2c3d'])
+  expect(within(toast).getByText('main · Ana Lima')).toBeVisible()
 })

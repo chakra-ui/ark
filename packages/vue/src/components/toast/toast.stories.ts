@@ -2,6 +2,8 @@ import type { Meta } from '@storybook/vue3-vite'
 
 import ActionExample from './examples/action.vue'
 import BasicExample from './examples/basic.vue'
+import CustomDataExample from './examples/custom-data.vue'
+import DeduplicateExample from './examples/deduplicate.vue'
 import DurationExample from './examples/duration.vue'
 import MaxToastsExample from './examples/max-toasts.vue'
 import PlacementExample from './examples/placement.vue'
@@ -27,6 +29,20 @@ export const Action = {
 export const Basic = {
   render: () => ({
     components: { Component: BasicExample },
+    template: '<Component />',
+  }),
+}
+
+export const CustomData = {
+  render: () => ({
+    components: { Component: CustomDataExample },
+    template: '<Component />',
+  }),
+}
+
+export const Deduplicate = {
+  render: () => ({
+    components: { Component: DeduplicateExample },
     template: '<Component />',
   }),
 }

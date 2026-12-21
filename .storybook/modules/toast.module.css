@@ -195,3 +195,43 @@
     transform: rotate(360deg);
   }
 }
+
+.Deploy {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.25rem;
+}
+
+.Avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--demo-coral-subtle);
+  color: var(--demo-coral-fg);
+}
+
+.DeployCommit {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+
+  & code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8125rem;
+    opacity: 0.7;
+  }
+}
+
+.DeployInfo {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  opacity: 0.7;
+}
