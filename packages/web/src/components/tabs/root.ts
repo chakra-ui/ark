@@ -16,6 +16,7 @@ defineRoot<tabs.Api>({
     'activation-mode',
     'loop-focus',
     'deselectable',
+    'preview-on-hover',
     'unmount-on-exit',
   ],
   state: {
@@ -25,12 +26,13 @@ defineRoot<tabs.Api>({
     },
   },
   props: (el) => ({
-    value: el.hasAttribute('value') ? str(el, 'value') : undefined,
+    value: el.hasAttribute('value') ? str(el, 'value') || null : undefined,
     defaultValue: str(el, 'default-value'),
     orientation: str<tabs.Props['orientation'] & string>(el, 'orientation') ?? 'horizontal',
     activationMode: str<tabs.Props['activationMode'] & string>(el, 'activation-mode') ?? 'automatic',
     loopFocus: el.getAttribute('loop-focus') !== 'false',
     deselectable: el.hasAttribute('deselectable'),
+    previewOnHover: el.hasAttribute('preview-on-hover'),
   }),
   events: { onValueChange: 'valuechange', onFocusChange: 'focuschange' },
   rootProps: (api) => api.getRootProps(),
