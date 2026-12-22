@@ -5,6 +5,7 @@ import ControlledExample from './examples/controlled.svelte'
 import ThumbnailIndicatorExample from './examples/thumbnail-indicator.svelte'
 import DynamicSlidesExample from './examples/dynamic-slides.svelte'
 import PauseOnHoverExample from './examples/pause-on-hover.svelte'
+import ProgressExample from './examples/progress.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import ScrollToExample from './examples/scroll-to.svelte'
 import SlidesPerPageExample from './examples/slides-per-page.svelte'
@@ -45,6 +46,12 @@ export const DynamicSlides = {
 export const PauseOnHover = {
   render: () => ({
     Component: PauseOnHoverExample,
+  }),
+}
+
+export const Progress = {
+  render: () => ({
+    Component: ProgressExample,
   }),
 }
 

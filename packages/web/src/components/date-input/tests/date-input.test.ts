@@ -5,6 +5,7 @@ import { mount as Basic } from '../examples/basic.js'
 import { mount as DefaultValue } from '../examples/default-value.js'
 import { mount as LeadingZeros } from '../examples/leading-zeros.js'
 import { mount as TimeZone } from '../examples/time-zone.js'
+import { mount as UnavailableDates } from '../examples/unavailable-dates.js'
 import { mount as WithClearButton } from '../examples/with-clear-button.js'
 import { mount } from '../../../test-utils.js'
 
@@ -116,4 +117,17 @@ test('a zoned default value shows its time zone until hide-time-zone is set', as
   await user.click(screen.getByRole('checkbox', { name: 'Hide time zone' }))
 
   await waitFor(() => expect(zone()).toBeNull())
+})
+
+test('an unavailable date marks the input invalid', async () => {
+  mount(UnavailableDates)
+  const dateInput = document.querySelector('ark-date-input')!
+  const [, day] = await findSegments()
+  expect(dateInput).not.toHaveAttribute('data-invalid')
+
+  day.focus()
+  await user.keyboard('{ArrowUp}')
+
+  await waitFor(() => expect(dateInput).toHaveAttribute('data-invalid'))
+  expect(screen.getByText('We don’t deliver on weekends or public holidays.')).toBeInTheDocument()
 })

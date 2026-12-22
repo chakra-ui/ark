@@ -4,7 +4,9 @@ import AsyncExample from './examples/async.vue'
 import BasicExample from './examples/basic.vue'
 import EmptyStateExample from './examples/empty-state.vue'
 import GroupsExample from './examples/groups.vue'
+import HighlightMatchesExample from './examples/highlight-matches.vue'
 import KeywordsExample from './examples/keywords.vue'
+import LiveShortcutsExample from './examples/live-shortcuts.vue'
 import PagesExample from './examples/pages.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import WithDialogExample from './examples/with-dialog.vue'
@@ -43,9 +45,23 @@ export const Groups = {
   }),
 }
 
+export const HighlightMatches = {
+  render: () => ({
+    components: { Component: HighlightMatchesExample },
+    template: '<Component />',
+  }),
+}
+
 export const Keywords = {
   render: () => ({
     components: { Component: KeywordsExample },
+    template: '<Component />',
+  }),
+}
+
+export const LiveShortcuts = {
+  render: () => ({
+    components: { Component: LiveShortcutsExample },
     template: '<Component />',
   }),
 }

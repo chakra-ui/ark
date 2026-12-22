@@ -6,6 +6,7 @@ import ControlledExample from './examples/controlled.vue'
 import ThumbnailIndicatorExample from './examples/thumbnail-indicator.vue'
 import DynamicSlidesExample from './examples/dynamic-slides.vue'
 import PauseOnHoverExample from './examples/pause-on-hover.vue'
+import ProgressExample from './examples/progress.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import ScrollToExample from './examples/scroll-to.vue'
 import SlidesPerPageExample from './examples/slides-per-page.vue'
@@ -50,6 +51,13 @@ export const DynamicSlides = {
 export const PauseOnHover = {
   render: () => ({
     components: { Component: PauseOnHoverExample },
+    template: '<Component />',
+  }),
+}
+
+export const Progress = {
+  render: () => ({
+    components: { Component: ProgressExample },
     template: '<Component />',
   }),
 }

@@ -3,7 +3,9 @@ import AsyncExample from './examples/async.svelte'
 import BasicExample from './examples/basic.svelte'
 import EmptyStateExample from './examples/empty-state.svelte'
 import GroupsExample from './examples/groups.svelte'
+import HighlightMatchesExample from './examples/highlight-matches.svelte'
 import KeywordsExample from './examples/keywords.svelte'
+import LiveShortcutsExample from './examples/live-shortcuts.svelte'
 import PagesExample from './examples/pages.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import WithDialogExample from './examples/with-dialog.svelte'
@@ -38,9 +40,21 @@ export const Groups = {
   }),
 }
 
+export const HighlightMatches = {
+  render: () => ({
+    Component: HighlightMatchesExample,
+  }),
+}
+
 export const Keywords = {
   render: () => ({
     Component: KeywordsExample,
+  }),
+}
+
+export const LiveShortcuts = {
+  render: () => ({
+    Component: LiveShortcutsExample,
   }),
 }
 

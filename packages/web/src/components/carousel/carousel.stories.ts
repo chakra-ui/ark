@@ -5,6 +5,7 @@ import { mount as BasicExample } from './examples/basic.js'
 import { mount as ControlledExample } from './examples/controlled.js'
 import { mount as DynamicSlidesExample } from './examples/dynamic-slides.js'
 import { mount as PauseOnHoverExample } from './examples/pause-on-hover.js'
+import { mount as ProgressExample } from './examples/progress.js'
 import { mount as ScrollToExample } from './examples/scroll-to.js'
 import { mount as SlidesPerPageExample } from './examples/slides-per-page.js'
 import { mount as SpacingExample } from './examples/spacing.js'
@@ -24,6 +25,8 @@ export const Controlled: StoryObj = { name: 'Controlled', render: renderExample(
 export const DynamicSlides: StoryObj = { name: 'Dynamic Slides', render: renderExample(DynamicSlidesExample) }
 
 export const PauseOnHover: StoryObj = { name: 'Pause On Hover', render: renderExample(PauseOnHoverExample) }
+
+export const Progress: StoryObj = { name: 'Progress', render: renderExample(ProgressExample) }
 
 export const ScrollTo: StoryObj = { name: 'Scroll To', render: renderExample(ScrollToExample) }
 

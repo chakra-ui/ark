@@ -4,6 +4,7 @@ import BasicExample from './examples/basic.vue'
 import ControlledExample from './examples/controlled.vue'
 import DefaultValueExample from './examples/default-value.vue'
 import DisabledExample from './examples/disabled.vue'
+import FormExample from './examples/form.vue'
 import GranularityExample from './examples/granularity.vue'
 import InvalidExample from './examples/invalid.vue'
 import LeadingZerosExample from './examples/leading-zeros.vue'
@@ -15,6 +16,7 @@ import RootProviderExample from './examples/root-provider.vue'
 import RTLExample from './examples/rtl.vue'
 import TimeOnlyExample from './examples/time-only.vue'
 import TimeZoneExample from './examples/time-zone.vue'
+import UnavailableDatesExample from './examples/unavailable-dates.vue'
 import WithClearButtonExample from './examples/with-clear-button.vue'
 import WithDatePickerExample from './examples/with-date-picker.vue'
 import HourCycleExample from './examples/hour-cycle.vue'
@@ -49,6 +51,13 @@ export const DefaultValue = {
 export const Disabled = {
   render: () => ({
     components: { Component: DisabledExample },
+    template: '<Component />',
+  }),
+}
+
+export const Form = {
+  render: () => ({
+    components: { Component: FormExample },
     template: '<Component />',
   }),
 }
@@ -126,6 +135,13 @@ export const TimeOnly = {
 export const TimeZone = {
   render: () => ({
     components: { Component: TimeZoneExample },
+    template: '<Component />',
+  }),
+}
+
+export const UnavailableDates = {
+  render: () => ({
+    components: { Component: UnavailableDatesExample },
     template: '<Component />',
   }),
 }

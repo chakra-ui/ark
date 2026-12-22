@@ -3,6 +3,7 @@ import BasicExample from './examples/basic.svelte'
 import ControlledExample from './examples/controlled.svelte'
 import DefaultValueExample from './examples/default-value.svelte'
 import DisabledExample from './examples/disabled.svelte'
+import FormExample from './examples/form.svelte'
 import GranularityExample from './examples/granularity.svelte'
 import InvalidExample from './examples/invalid.svelte'
 import LeadingZerosExample from './examples/leading-zeros.svelte'
@@ -14,6 +15,7 @@ import RootProviderExample from './examples/root-provider.svelte'
 import RTLExample from './examples/rtl.svelte'
 import TimeOnlyExample from './examples/time-only.svelte'
 import TimeZoneExample from './examples/time-zone.svelte'
+import UnavailableDatesExample from './examples/unavailable-dates.svelte'
 import WithClearButtonExample from './examples/with-clear-button.svelte'
 import WithDatePickerExample from './examples/with-date-picker.svelte'
 import HourCycleExample from './examples/hour-cycle.svelte'
@@ -45,6 +47,12 @@ export const DefaultValue = {
 export const Disabled = {
   render: () => ({
     Component: DisabledExample,
+  }),
+}
+
+export const Form = {
+  render: () => ({
+    Component: FormExample,
   }),
 }
 
@@ -111,6 +119,12 @@ export const TimeOnly = {
 export const TimeZone = {
   render: () => ({
     Component: TimeZoneExample,
+  }),
+}
+
+export const UnavailableDates = {
+  render: () => ({
+    Component: UnavailableDatesExample,
   }),
 }
 

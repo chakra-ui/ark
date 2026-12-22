@@ -6,7 +6,9 @@ import { mount as DialogExample } from './examples/dialog.js'
 import { mount as EmptyStateExample } from './examples/empty-state.js'
 import { mount as FromJsonExample } from './examples/from-json.js'
 import { mount as GroupsExample } from './examples/groups.js'
+import { mount as HighlightMatchesExample } from './examples/highlight-matches.js'
 import { mount as KeywordsExample } from './examples/keywords.js'
+import { mount as LiveShortcutsExample } from './examples/live-shortcuts.js'
 import { mount as PagesExample } from './examples/pages.js'
 import { mount as WithDialogExample } from './examples/with-dialog.js'
 
@@ -25,7 +27,11 @@ export const FromJson: StoryObj = { name: 'From Json', render: renderExample(Fro
 
 export const Groups: StoryObj = { name: 'Groups', render: renderExample(GroupsExample) }
 
+export const HighlightMatches: StoryObj = { name: 'Highlight Matches', render: renderExample(HighlightMatchesExample) }
+
 export const Keywords: StoryObj = { name: 'Keywords', render: renderExample(KeywordsExample) }
+
+export const LiveShortcuts: StoryObj = { name: 'Live Shortcuts', render: renderExample(LiveShortcutsExample) }
 
 export const Pages: StoryObj = { name: 'Pages', render: renderExample(PagesExample) }
 

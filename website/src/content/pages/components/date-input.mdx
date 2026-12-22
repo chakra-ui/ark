@@ -69,6 +69,13 @@ Set `min` and `max` with `parseDate` to restrict the range. Dates outside it are
 
 <Example id="min-max" />
 
+### Unavailable Dates
+
+Pass `unavailable` to reject dates such as weekends (`{ weekday: [0, 6] }`) or a list of holidays. A matching date marks
+the input invalid, so read `invalid` from `DateInput.Context` to show an error.
+
+<Example id="unavailable-dates" />
+
 ### Disabled
 
 Set `disabled` to block interaction.
@@ -86,6 +93,13 @@ Set `readOnly` to prevent edits while keeping the input focusable.
 Set `invalid` to show an error state.
 
 <Example id="invalid" />
+
+### Form
+
+Set `name` and `required` and render `DateInput.HiddenInput` to submit the date with a native form. An empty required
+date blocks submission, and resetting the form clears the segments.
+
+<Example id="form" />
 
 ### Leading Zeros
 

@@ -80,6 +80,14 @@ Call `api.scrollToIndex(index)` from `Carousel.Context` to jump to a specific sl
 
 <Example id="scroll-to" />
 
+### Progress
+
+Render your own text inside `Carousel.ProgressText` to replace the default "1 / 4". Read `page` and `canScrollNext` from
+`useCarousel` to fill a progress bar and swap the last Next button for a finish action, as in an onboarding tour. Set
+`translations` so the triggers' accessible names match their visible "Back" and "Next" labels.
+
+<Example id="progress" />
+
 ### Slides Per Page
 
 Set `slidesPerPage` on `Carousel.Root` to show several slides at once. Render indicators from `api.pageSnapPoints` so

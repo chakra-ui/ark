@@ -312,3 +312,28 @@
     transform: translateY(0) scale(1);
   }
 }
+
+.ItemText mark {
+  background: transparent;
+  color: var(--demo-coral-fg);
+  font-weight: 600;
+}
+
+.Status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--demo-neutral-fg-muted);
+
+  & span {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--demo-border-muted);
+    border-radius: 9999px;
+  }
+
+  & [data-on] {
+    border-color: var(--demo-coral-fg);
+    color: var(--demo-coral-fg);
+  }
+}

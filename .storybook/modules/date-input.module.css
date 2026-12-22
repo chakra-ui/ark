@@ -138,3 +138,20 @@
     color: var(--demo-neutral-emphasized);
   }
 }
+
+.Form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 20rem;
+
+  & output {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.Actions {
+  display: flex;
+  gap: 0.5rem;
+}

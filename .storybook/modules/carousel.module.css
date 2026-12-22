@@ -213,3 +213,48 @@
   font-size: 0.875rem;
   color: var(--demo-neutral-fg);
 }
+
+.Step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 12rem;
+  padding: 1.5rem;
+  background: var(--demo-neutral-subtle);
+  border-radius: 0.5rem;
+
+  & h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  & p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--demo-neutral-emphasized);
+  }
+}
+
+.ProgressTrack {
+  height: 0.25rem;
+  overflow: hidden;
+  background: var(--demo-neutral-subtle);
+  border-radius: 9999px;
+}
+
+.ProgressFill {
+  height: 100%;
+  background: var(--demo-coral-solid);
+  border-radius: inherit;
+  transition: width 150ms ease;
+}
+
+.Footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}

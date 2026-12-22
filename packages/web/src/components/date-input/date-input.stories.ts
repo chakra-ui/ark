@@ -4,6 +4,7 @@ import { mount as BasicExample } from './examples/basic.js'
 import { mount as ControlledExample } from './examples/controlled.js'
 import { mount as DefaultValueExample } from './examples/default-value.js'
 import { mount as DisabledExample } from './examples/disabled.js'
+import { mount as FormExample } from './examples/form.js'
 import { mount as GranularityExample } from './examples/granularity.js'
 import { mount as InvalidExample } from './examples/invalid.js'
 import { mount as LeadingZerosExample } from './examples/leading-zeros.js'
@@ -14,6 +15,7 @@ import { mount as ReadOnlyExample } from './examples/read-only.js'
 import { mount as RtlExample } from './examples/rtl.js'
 import { mount as TimeOnlyExample } from './examples/time-only.js'
 import { mount as TimeZoneExample } from './examples/time-zone.js'
+import { mount as UnavailableDatesExample } from './examples/unavailable-dates.js'
 import { mount as WithClearButtonExample } from './examples/with-clear-button.js'
 import { mount as WithDatePickerExample } from './examples/with-date-picker.js'
 import { mount as HourCycleExample } from './examples/hour-cycle.js'
@@ -28,6 +30,8 @@ export const Controlled: StoryObj = { name: 'Controlled', render: renderExample(
 export const DefaultValue: StoryObj = { name: 'Default Value', render: renderExample(DefaultValueExample) }
 
 export const Disabled: StoryObj = { name: 'Disabled', render: renderExample(DisabledExample) }
+
+export const Form: StoryObj = { name: 'Form', render: renderExample(FormExample) }
 
 export const Granularity: StoryObj = { name: 'Granularity', render: renderExample(GranularityExample) }
 
@@ -48,6 +52,8 @@ export const RTL: StoryObj = { name: 'RTL', render: renderExample(RtlExample) }
 export const TimeOnly: StoryObj = { name: 'Time Only', render: renderExample(TimeOnlyExample) }
 
 export const TimeZone: StoryObj = { name: 'Time Zone', render: renderExample(TimeZoneExample) }
+
+export const UnavailableDates: StoryObj = { name: 'Unavailable Dates', render: renderExample(UnavailableDatesExample) }
 
 export const WithClearButton: StoryObj = {
   name: 'With Clear Button',

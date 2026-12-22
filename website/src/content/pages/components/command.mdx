@@ -66,6 +66,20 @@ Items are fuzzy-matched on their text and an optional `keywords` array, best mat
 
 <Example id="keywords" />
 
+### Highlight Matches
+
+Wrap each item's text in `HighlightFuzzy` and pass the input value as `query` to bold the characters the filter matched.
+It uses the same fuzzy matching as `Command`, so "setbil" marks the "set" and "bil" in `settings/billing.tsx`.
+
+<Example id="highlight-matches" />
+
+### Live Shortcuts
+
+Register each command's shortcut with `useHotkeys` so it runs whether or not the palette is open, and show it with
+`useFormatHotkey`. Shortcuts with a modifier like `mod` or `alt` keep working while the input has focus.
+
+<Example id="live-shortcuts" />
+
 ### Pages
 
 Use `createPageListCollection` and give an item a `parent` to put it on that item's page. Selecting the parent opens the
