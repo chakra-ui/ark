@@ -24,6 +24,7 @@ import type {
   ComboboxChipGroup,
   ComboboxChip,
   ComboboxChipRemoveTrigger,
+  ComboboxSelectAll,
 } from './parts.js'
 
 type PropTypes = Api extends Api<infer P> ? P : never
@@ -73,6 +74,7 @@ declare global {
     'ark-combobox-positioner': InstanceType<typeof ComboboxPositioner>
     'ark-combobox-content': InstanceType<typeof ComboboxContent>
     'ark-combobox-list': InstanceType<typeof ComboboxList>
+    'ark-combobox-select-all': InstanceType<typeof ComboboxSelectAll>
     'ark-combobox-empty': InstanceType<typeof ComboboxEmpty>
     'ark-combobox-item-group': InstanceType<typeof ComboboxItemGroup>
     'ark-combobox-item-group-label': InstanceType<typeof ComboboxItemGroupLabel>

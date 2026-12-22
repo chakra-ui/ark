@@ -49,6 +49,12 @@ export {
   type ListboxRootComponentProps,
 } from './listbox-root.tsx'
 export {
+  ListboxSelectAll,
+  type ListboxSelectAllBaseProps,
+  type ListboxSelectAllProps,
+  type ListboxSelectAllState,
+} from './listbox-select-all.tsx'
+export {
   ListboxRootProvider,
   type ListboxRootProviderBaseProps,
   type ListboxRootProviderProps,

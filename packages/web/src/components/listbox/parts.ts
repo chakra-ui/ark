@@ -58,6 +58,13 @@ export const ListboxList = definePart<listbox.Api, listbox.ListState>({
   state: (api) => api.getListState(),
 })
 
+export const ListboxSelectAll = definePart<listbox.Api, listbox.SelectAllState>({
+  tag: 'ark-listbox-select-all',
+  root,
+  props: (api) => api.getSelectAllProps(),
+  state: (api) => api.getSelectAllState(),
+})
+
 export const ListboxItemGroup = definePart<listbox.Api>({
   tag: 'ark-listbox-item-group',
   root,

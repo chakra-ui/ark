@@ -107,6 +107,12 @@ export {
   type ComboboxRootState,
 } from './combobox-root.vue'
 export {
+  default as ComboboxSelectAll,
+  type ComboboxSelectAllBaseProps,
+  type ComboboxSelectAllProps,
+  type ComboboxSelectAllState,
+} from './combobox-select-all.vue'
+export {
   default as ComboboxStatus,
   type ComboboxStatusProps,
   type ComboboxStatusBaseProps,

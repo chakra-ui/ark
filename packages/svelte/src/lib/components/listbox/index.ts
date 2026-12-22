@@ -57,6 +57,12 @@ export {
   type ListboxRootComponentProps,
 } from './listbox-root.svelte'
 export {
+  default as ListboxSelectAll,
+  type ListboxSelectAllBaseProps,
+  type ListboxSelectAllProps,
+  type ListboxSelectAllState,
+} from './listbox-select-all.svelte'
+export {
   default as ListboxRootProvider,
   type ListboxRootProviderBaseProps,
   type ListboxRootProviderProps,

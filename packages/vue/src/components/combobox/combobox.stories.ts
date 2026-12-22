@@ -12,6 +12,7 @@ import MultipleChipsExample from './examples/multiple-chips.vue'
 import ContextExample from './examples/context.vue'
 import RehydrateValueExample from './examples/rehydrate-value.vue'
 import RootProviderExample from './examples/root-provider.vue'
+import SelectAllExample from './examples/select-all.vue'
 import SelectWithSearchExample from './examples/select-with-search.vue'
 import TextareaMentionExample from './examples/textarea-mention.vue'
 import WithFieldExample from './examples/with-field.vue'
@@ -59,6 +60,13 @@ export const WithField = {
 export const RootProvider = {
   render: () => ({
     components: { Component: RootProviderExample },
+    template: '<Component />',
+  }),
+}
+
+export const SelectAll = {
+  render: () => ({
+    components: { Component: SelectAllExample },
     template: '<Component />',
   }),
 }

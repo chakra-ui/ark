@@ -103,6 +103,13 @@ export const ComboboxList = definePart<combobox.Api>({
   props: (api) => api.getListProps(),
 })
 
+export const ComboboxSelectAll = definePart<combobox.Api, combobox.SelectAllState>({
+  tag: 'ark-combobox-select-all',
+  root,
+  props: (api) => api.getSelectAllProps(),
+  state: (api) => api.getSelectAllState(),
+})
+
 export const ComboboxEmpty = definePart<combobox.Api>({
   tag: 'ark-combobox-empty',
   root,

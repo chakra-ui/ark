@@ -98,6 +98,12 @@ export {
   type ComboboxRootState,
 } from './combobox-root.svelte'
 export {
+  default as ComboboxSelectAll,
+  type ComboboxSelectAllBaseProps,
+  type ComboboxSelectAllProps,
+  type ComboboxSelectAllState,
+} from './combobox-select-all.svelte'
+export {
   default as ComboboxRootProvider,
   type ComboboxRootProviderBaseProps,
   type ComboboxRootProviderProps,

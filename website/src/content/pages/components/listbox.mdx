@@ -13,14 +13,19 @@ description: A component for selecting a single or multiple items from a list.
 ```tsx
 <Listbox.Root>
   <Listbox.Label />
+  <Listbox.Input />
   <Listbox.Content>
-    <Listbox.ItemGroup>
-      <Listbox.ItemGroupLabel />
-      <Listbox.Item>
-        <Listbox.ItemText />
-        <Listbox.ItemIndicator />
-      </Listbox.Item>
-    </Listbox.ItemGroup>
+    <Listbox.List>
+      <Listbox.SelectAll />
+      <Listbox.ItemGroup>
+        <Listbox.ItemGroupLabel />
+        <Listbox.Item>
+          <Listbox.ItemText />
+          <Listbox.ItemIndicator />
+        </Listbox.Item>
+      </Listbox.ItemGroup>
+    </Listbox.List>
+    <Listbox.Empty />
   </Listbox.Content>
   <Listbox.ValueText />
 </Listbox.Root>
@@ -90,7 +95,8 @@ Use the `filter` function from `useListCollection` to filter items.
 
 ### Select All
 
-Use `useListboxContext` to build a "Select All" control that selects or clears every item.
+Put `Listbox.SelectAll` at the top of the list when `selectionMode` is `multiple`. Selecting it picks every enabled
+item, or clears them when all are already picked. It gets `data-state="indeterminate"` when only some items are picked.
 
 <Example id="select-all" />
 

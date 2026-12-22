@@ -1,48 +1,58 @@
 <script lang="ts">
   import { Portal } from '@ark-ui/svelte/portal'
   import { Select, createListCollection } from '@ark-ui/svelte/select'
-  import { ChevronsUpDownIcon } from 'lucide-svelte'
+  import { CheckIcon, ChevronsUpDownIcon, MinusIcon } from 'lucide-svelte'
   import styles from 'styles/select.module.css'
-  import button from 'styles/button.module.css'
 
-  const collection = createListCollection({
-    items: ['React', 'Solid', 'Vue', 'Svelte'],
+  const regions = createListCollection({
+    items: [
+      { label: 'US East (Virginia)', value: 'us-east-1' },
+      { label: 'US West (Oregon)', value: 'us-west-2' },
+      { label: 'Europe (Frankfurt)', value: 'eu-central-1' },
+      { label: 'Europe (Ireland)', value: 'eu-west-1' },
+      { label: 'Asia Pacific (Tokyo)', value: 'ap-northeast-1' },
+      { label: 'South America (São Paulo)', value: 'sa-east-1' },
+    ],
   })
 </script>
 
-<Select.Root class={styles.Root} {collection}>
-  <Select.Label class={styles.Label}>Framework</Select.Label>
+<Select.Root class={styles.Root} collection={regions} defaultValue={['us-east-1']} closeOnSelect={false} multiple>
+  <Select.Label class={styles.Label}>Deploy to</Select.Label>
   <Select.Control class={styles.Control}>
     <Select.Trigger class={styles.Trigger}>
-      <Select.ValueText class={styles.ValueText} placeholder="Select a Framework" />
+      <Select.Context>
+        {#snippet render(select)}
+          <span class={styles.ValueText}>
+            {select().value.length === regions.size
+              ? 'All regions'
+              : `${select().value.length} region${select().value.length === 1 ? '' : 's'}`}
+          </span>
+        {/snippet}
+      </Select.Context>
       <Select.Indicator class={styles.Indicator}>
         <ChevronsUpDownIcon />
       </Select.Indicator>
     </Select.Trigger>
-    <Select.ClearTrigger class={styles.ClearTrigger}>Clear</Select.ClearTrigger>
   </Select.Control>
   <Portal>
     <Select.Positioner class={styles.Positioner}>
       <Select.Content class={styles.Content}>
         <Select.List class={styles.List}>
-          <Select.Context>
-            {#snippet render(api)}
-              <button
-                class={button.Root}
-                type="button"
-                style="width: 100%; margin-bottom: 0.25rem"
-                onclick={() => {
-                  api().selectAll()
-                  api().setOpen(false)
-                }}
-              >
-                Select All
-              </button>
-            {/snippet}
-          </Select.Context>
-          {#each collection.items as item}
+          <Select.SelectAll class={styles.SelectAll}>
+            <span class={styles.SelectAllCheck}>
+              <CheckIcon class={styles.CheckMark} />
+              <MinusIcon class={styles.MixedMark} />
+            </span>
+            All regions
+            <Select.Context>
+              {#snippet render(select)}
+                <span class={styles.SelectAllCount}>{select().value.length} of {regions.size}</span>
+              {/snippet}
+            </Select.Context>
+          </Select.SelectAll>
+          {#each regions.items as item (item.value)}
             <Select.Item class={styles.Item} {item}>
-              <Select.ItemText class={styles.ItemText}>{item}</Select.ItemText>
+              <Select.ItemText class={styles.ItemText}>{item.label}</Select.ItemText>
               <Select.ItemIndicator class={styles.ItemIndicator}>✓</Select.ItemIndicator>
             </Select.Item>
           {/each}

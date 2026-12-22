@@ -26,13 +26,17 @@ description: A single input field that combines the functionality of a select an
   </Combobox.Control>
   <Combobox.Positioner>
     <Combobox.Content>
-      <Combobox.ItemGroup>
-        <Combobox.ItemGroupLabel />
-        <Combobox.Item>
-          <Combobox.ItemText />
-          <Combobox.ItemIndicator />
-        </Combobox.Item>
-      </Combobox.ItemGroup>
+      <Combobox.List>
+        <Combobox.SelectAll />
+        <Combobox.ItemGroup>
+          <Combobox.ItemGroupLabel />
+          <Combobox.Item>
+            <Combobox.ItemText />
+            <Combobox.ItemIndicator />
+          </Combobox.Item>
+        </Combobox.ItemGroup>
+      </Combobox.List>
+      <Combobox.Empty />
     </Combobox.Content>
   </Combobox.Positioner>
 </Combobox.Root>
@@ -115,12 +119,20 @@ Set `multiple` to allow several selections. You can show selected items as tags 
 
 <Example id="multiple" />
 
+### Select All
+
+Put `Combobox.SelectAll` at the top of the list in a multiple combobox. It selects the items that match the current
+input, so typing "docs" and picking it selects only the docs labels. It gets `data-state="indeterminate"` when only some
+of those items are picked.
+
+<Example id="select-all" />
+
 ### Chips
 
-Render each selected item as a `Combobox.Chip` inside `Combobox.ChipGroup`, next to the input. `Combobox.ChipRemoveTrigger`
-removes it. In an empty input, Backspace moves to the last chip and Backspace again removes it, and the arrow keys move
-between chips. The chip group is a toolbar named by the combobox label. To cap how many chips show, render the first few
-and a count of the rest.
+Render each selected item as a `Combobox.Chip` inside `Combobox.ChipGroup`, next to the input.
+`Combobox.ChipRemoveTrigger` removes it. In an empty input, Backspace moves to the last chip and Backspace again removes
+it, and the arrow keys move between chips. The chip group is a toolbar named by the combobox label. To cap how many
+chips show, render the first few and a count of the rest.
 
 <Example id="multiple-chips" />
 

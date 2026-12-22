@@ -75,6 +75,12 @@ export {
   type ListboxRootProps as RootProps,
 } from './listbox-root.vue'
 export {
+  default as SelectAll,
+  type ListboxSelectAllProps as SelectAllProps,
+  type ListboxSelectAllBaseProps as SelectAllBaseProps,
+  type ListboxSelectAllState as SelectAllState,
+} from './listbox-select-all.vue'
+export {
   default as Status,
   type ListboxStatusProps as StatusProps,
   type ListboxStatusBaseProps as StatusBaseProps,

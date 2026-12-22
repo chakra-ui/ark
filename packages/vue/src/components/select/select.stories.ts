@@ -6,6 +6,7 @@ import BasicExample from './examples/basic.vue'
 import ControlledExample from './examples/controlled.vue'
 import DisabledExample from './examples/disabled.vue'
 import DynamicItemsExample from './examples/dynamic-items.vue'
+import FilterExample from './examples/filter.vue'
 import FormLibraryExample from './examples/form-library.vue'
 import GroupingExample from './examples/grouping.vue'
 import LazyMountExample from './examples/lazy-mount.vue'
@@ -65,6 +66,13 @@ export const Disabled = {
 export const DynamicItems = {
   render: () => ({
     components: { Component: DynamicItemsExample },
+    template: '<Component />',
+  }),
+}
+
+export const Filter = {
+  render: () => ({
+    components: { Component: FilterExample },
     template: '<Component />',
   }),
 }

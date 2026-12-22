@@ -17,6 +17,7 @@ import type {
   ListboxItem,
   ListboxItemText,
   ListboxItemIndicator,
+  ListboxSelectAll,
 } from './parts.js'
 
 type PropTypes = Api extends Api<infer P> ? P : never
@@ -54,6 +55,7 @@ declare global {
     'ark-listbox-content': InstanceType<typeof ListboxContent>
     'ark-listbox-empty': InstanceType<typeof ListboxEmpty>
     'ark-listbox-list': InstanceType<typeof ListboxList>
+    'ark-listbox-select-all': InstanceType<typeof ListboxSelectAll>
     'ark-listbox-item-group': InstanceType<typeof ListboxItemGroup>
     'ark-listbox-item-group-label': InstanceType<typeof ListboxItemGroupLabel>
     'ark-listbox-item': InstanceType<typeof ListboxItem>

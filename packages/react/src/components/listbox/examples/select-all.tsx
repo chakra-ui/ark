@@ -1,51 +1,44 @@
-import { Listbox, createListCollection, useListboxContext } from '@ark-ui/react/listbox'
+import { Listbox, createListCollection } from '@ark-ui/react/listbox'
 import { CheckIcon, MinusIcon } from 'lucide-react'
 import styles from 'styles/listbox.module.css'
 
-const frameworks = createListCollection({
+const columns = createListCollection({
   items: [
-    { label: 'React', value: 'react' },
-    { label: 'Vue', value: 'vue' },
-    { label: 'Angular', value: 'angular' },
-    { label: 'Svelte', value: 'svelte' },
-    { label: 'Next.js', value: 'nextjs' },
-    { label: 'Nuxt.js', value: 'nuxtjs' },
-    { label: 'Remix', value: 'remix' },
-    { label: 'Gatsby', value: 'gatsby' },
+    { label: 'Name', value: 'name' },
+    { label: 'Email', value: 'email' },
+    { label: 'Role', value: 'role' },
+    { label: 'Team', value: 'team' },
+    { label: 'Last active', value: 'last-active' },
+    { label: 'Joined', value: 'joined' },
   ],
 })
 
-const SelectAllHeader = () => {
-  const listbox = useListboxContext()
-  const isAllSelected = listbox.value.length === frameworks.items.length
-  const isSomeSelected = listbox.value.length > 0 && listbox.value.length < frameworks.items.length
-
-  const handleSelectAll = () => {
-    if (isAllSelected) {
-      listbox.setValue([])
-    } else {
-      listbox.setValue(frameworks.items.map((item) => item.value))
-    }
-  }
-
-  return (
-    <button className={styles.SelectAllHeader} type="button" onClick={handleSelectAll}>
-      <span className={styles.SelectAllHeaderIndicator}>
-        {isAllSelected ? <CheckIcon /> : isSomeSelected ? <MinusIcon /> : null}
-      </span>
-      <span className={styles.Label}>Select All</span>
-    </button>
-  )
-}
-
 export const SelectAll = () => {
   return (
-    <Listbox.Root className={styles.Root} collection={frameworks} selectionMode="multiple">
-      <Listbox.Label className={styles.Label}>Frameworks</Listbox.Label>
-      <SelectAllHeader />
+    <Listbox.Root
+      className={styles.Root}
+      collection={columns}
+      defaultValue={['name', 'email', 'role']}
+      selectionMode="multiple"
+    >
+      <Listbox.Label className={styles.Label}>Visible columns</Listbox.Label>
       <Listbox.Content className={styles.Content}>
         <Listbox.List className={styles.List}>
-          {frameworks.items.map((item) => (
+          <Listbox.SelectAll className={styles.SelectAll}>
+            <span className={styles.SelectAllCheck}>
+              <CheckIcon className={styles.CheckMark} />
+              <MinusIcon className={styles.MixedMark} />
+            </span>
+            All columns
+            <Listbox.Context>
+              {(listbox) => (
+                <span className={styles.SelectAllCount}>
+                  {listbox.value.length} of {columns.size}
+                </span>
+              )}
+            </Listbox.Context>
+          </Listbox.SelectAll>
+          {columns.items.map((item) => (
             <Listbox.Item className={styles.Item} key={item.value} item={item}>
               <Listbox.ItemText className={styles.ItemText}>{item.label}</Listbox.ItemText>
               <Listbox.ItemIndicator className={styles.ItemIndicator}>

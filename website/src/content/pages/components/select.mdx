@@ -22,13 +22,18 @@ description: Displays a list of options for the user to pick from.
   </Select.Control>
   <Select.Positioner>
     <Select.Content>
-      <Select.ItemGroup>
-        <Select.ItemGroupLabel />
-        <Select.Item>
-          <Select.ItemText />
-          <Select.ItemIndicator />
-        </Select.Item>
-      </Select.ItemGroup>
+      <Select.Input />
+      <Select.List>
+        <Select.SelectAll />
+        <Select.ItemGroup>
+          <Select.ItemGroupLabel />
+          <Select.Item>
+            <Select.ItemText />
+            <Select.ItemIndicator />
+          </Select.Item>
+        </Select.ItemGroup>
+      </Select.List>
+      <Select.Empty />
     </Select.Content>
   </Select.Positioner>
   <Select.HiddenSelect />
@@ -111,9 +116,21 @@ Limit how many items a multiple select accepts.
 
 ### Select All
 
-Call `selectAll()` from the select context to select every item.
+Put `Select.SelectAll` at the top of the list in a multiple select. It's an option like the others: arrow keys reach it,
+and selecting it picks every enabled item, or clears them when all are already picked. It gets
+`data-state="indeterminate"` when only some items are picked, and it's hidden when the select isn't `multiple`.
 
 <Example id="select-all" />
+
+### Filter
+
+Put `Select.Input` in the content to let people search a long list. Filter the collection as they type, and set
+`popupType="dialog"` so screen readers announce the content as a dialog with a search field. `Select.Empty` shows its
+children when the collection is empty.
+
+<Example id="filter" />
+
+> For a text field that filters as you type, without a trigger button, use a [Combobox](/docs/components/combobox).
 
 ### Overflow
 
@@ -194,29 +211,6 @@ Avoid `Select.HiddenSelect` with virtualized collections. It renders an `<option
   {/* Other Select components */}
   <Select.HiddenInput />
 </Select.Root>
-```
-
-### Empty State
-
-Check the collection size with `useSelectContext` to show an empty state:
-
-```tsx
-const SelectEmpty = (props: React.ComponentProps<'div'>) => {
-  const select = useSelectContext()
-  if (select.collection.size === 0) {
-    return <div {...props} role="presentation" />
-  }
-  return null
-}
-```
-
-Render it inside the content:
-
-```tsx
-<Select.Content>
-  <SelectEmpty>No items to display</SelectEmpty>
-  {/* Your items */}
-</Select.Content>
 ```
 
 ### Available Size

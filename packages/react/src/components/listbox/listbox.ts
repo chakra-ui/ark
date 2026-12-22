@@ -77,6 +77,12 @@ export {
   type ListboxRootProviderComponent as RootProviderComponent,
 } from './listbox-root-provider.tsx'
 export {
+  ListboxSelectAll as SelectAll,
+  type ListboxSelectAllBaseProps as SelectAllBaseProps,
+  type ListboxSelectAllProps as SelectAllProps,
+  type ListboxSelectAllState as SelectAllState,
+} from './listbox-select-all.tsx'
+export {
   ListboxStatus as Status,
   type ListboxStatusBaseProps as StatusBaseProps,
   type ListboxStatusProps as StatusProps,

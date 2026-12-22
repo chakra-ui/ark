@@ -90,6 +90,12 @@ export {
   type ComboboxRootState,
 } from './combobox-root.tsx'
 export {
+  ComboboxSelectAll,
+  type ComboboxSelectAllBaseProps,
+  type ComboboxSelectAllProps,
+  type ComboboxSelectAllState,
+} from './combobox-select-all.tsx'
+export {
   ComboboxRootProvider,
   type ComboboxRootProviderBaseProps,
   type ComboboxRootProviderProps,

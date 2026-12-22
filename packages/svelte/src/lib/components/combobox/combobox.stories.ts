@@ -19,6 +19,7 @@ import VirtualizedExample from './examples/virtualized.svelte'
 import AsyncMultipleExample from './examples/async-multiple.svelte'
 import AsyncSearchExample from './examples/async-search.svelte'
 import MultipleChipsExample from './examples/multiple-chips.svelte'
+import SelectAllExample from './examples/select-all.svelte'
 import SelectWithSearchExample from './examples/select-with-search.svelte'
 
 const meta: Meta = {
@@ -144,6 +145,12 @@ export const AsyncSearch = {
 export const TextareaMention = {
   render: () => ({
     Component: TextareaMentionExample,
+  }),
+}
+
+export const SelectAll = {
+  render: () => ({
+    Component: SelectAllExample,
   }),
 }
 

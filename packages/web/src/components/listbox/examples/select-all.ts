@@ -4,60 +4,52 @@ import '@ark-ui/web/listbox'
 
 import styles from 'styles/listbox.module.css'
 
-const fragment = (html: string) => {
-  const host = document.createElement('div')
-  host.style.cssText = 'width: 100%; max-width: 16rem'
-  host.innerHTML = html
-  return host
-}
-
 interface Item {
   value: string
   label: string
 }
 
+const columns: Item[] = [
+  { label: 'Name', value: 'name' },
+  { label: 'Email', value: 'email' },
+  { label: 'Role', value: 'role' },
+  { label: 'Team', value: 'team' },
+  { label: 'Last active', value: 'last-active' },
+  { label: 'Joined', value: 'joined' },
+]
+
+const icon = (node: typeof Check, className?: string) =>
+  createElement(node, { 'aria-hidden': 'true', ...(className && { class: className }) }).outerHTML
+
 const item = ({ value, label }: Item) => /* html */ `
   <ark-listbox-item class="${styles.Item}" value="${value}">
     <ark-listbox-item-text class="${styles.ItemText}">${label}</ark-listbox-item-text>
-    <ark-listbox-item-indicator class="${styles.ItemIndicator}">${createElement(Check, { 'aria-hidden': 'true' }).outerHTML}</ark-listbox-item-indicator>
+    <ark-listbox-item-indicator class="${styles.ItemIndicator}">${icon(Check)}</ark-listbox-item-indicator>
   </ark-listbox-item>`
 
 export function mount(root: HTMLElement) {
-  const all: Item[] = [
-    { label: 'React', value: 'react' },
-    { label: 'Vue', value: 'vue' },
-    { label: 'Angular', value: 'angular' },
-    { label: 'Svelte', value: 'svelte' },
-    { label: 'Next.js', value: 'nextjs' },
-    { label: 'Nuxt.js', value: 'nuxtjs' },
-    { label: 'Remix', value: 'remix' },
-    { label: 'Gatsby', value: 'gatsby' },
-  ]
-  const host = fragment(/* html */ `
-    <ark-listbox class="${styles.Root}" selection-mode="multiple">
-      <ark-listbox-label class="${styles.Label}">Frameworks</ark-listbox-label>
-      <button class="${styles.SelectAllHeader}" type="button">
-        <span class="${styles.SelectAllHeaderIndicator}"></span>
-        <span class="${styles.Label}">Select All</span>
-      </button>
+  const host = document.createElement('div')
+  host.style.cssText = 'width: 100%; max-width: 16rem'
+  host.innerHTML = /* html */ `
+    <ark-listbox class="${styles.Root}" selection-mode="multiple" default-value="name,email,role">
+      <ark-listbox-label class="${styles.Label}">Visible columns</ark-listbox-label>
       <ark-listbox-content class="${styles.Content}">
-        <ark-listbox-list class="${styles.List}">${all.map((entry) => item(entry)).join('')}</ark-listbox-list>
+        <ark-listbox-list class="${styles.List}">
+          <ark-listbox-select-all class="${styles.SelectAll}">
+            <span class="${styles.SelectAllCheck}">${icon(Check, styles.CheckMark)}${icon(Minus, styles.MixedMark)}</span>
+            All columns
+            <span class="${styles.SelectAllCount}" data-count></span>
+          </ark-listbox-select-all>
+          ${columns.map(item).join('')}
+        </ark-listbox-list>
       </ark-listbox-content>
-    </ark-listbox>`)
+    </ark-listbox>`
   const el = host.querySelector('ark-listbox')!
-  const indicator = host.querySelector(`.${styles.SelectAllHeaderIndicator}`)!
-  const allSelected = () => (el.api?.value.length ?? 0) === all.length
-  host.querySelector('button')!.addEventListener('click', () => {
-    el.api?.setValue(allSelected() ? [] : all.map((it) => it.value))
-  })
-  el.addEventListener('valuechange', (event) => {
-    const count = event.detail.value.length
-    indicator.innerHTML =
-      count === all.length
-        ? createElement(Check, { 'aria-hidden': 'true' }).outerHTML
-        : count > 0
-          ? createElement(Minus, { 'aria-hidden': 'true' }).outerHTML
-          : ''
-  })
+  const count = host.querySelector('[data-count]')!
+  const sync = (value: string[]) => {
+    count.textContent = `${value.length} of ${columns.length}`
+  }
+  sync(['name', 'email', 'role'])
+  el.addEventListener('valuechange', (event) => sync(event.detail.value))
   root.replaceChildren(host)
 }

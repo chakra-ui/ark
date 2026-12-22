@@ -24,6 +24,7 @@ definePresenceRoot<select.Api>({
     'max-selected',
     'page-size',
     'dismissable',
+    'popup-type',
     ...positioningAttributes,
   ],
   properties: [
@@ -69,6 +70,7 @@ definePresenceRoot<select.Api>({
       maxSelected: num(el, 'max-selected'),
       pageSize: num(el, 'page-size'),
       dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
+      popupType: el.getAttribute('popup-type') === 'dialog' ? 'dialog' : undefined,
       positioning: { ...positioning(el), ...(el.hasAttribute('fit-viewport') && { fitViewport: true }) },
     }),
 

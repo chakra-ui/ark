@@ -96,6 +96,12 @@ export {
   type ComboboxRootProviderComponent,
   type ComboboxRootProviderState,
 } from './combobox-root-provider.tsx'
+export {
+  ComboboxSelectAll,
+  type ComboboxSelectAllBaseProps,
+  type ComboboxSelectAllProps,
+  type ComboboxSelectAllState,
+} from './combobox-select-all.tsx'
 export { ComboboxStatus, type ComboboxStatusBaseProps, type ComboboxStatusProps } from './combobox-status.tsx'
 export {
   ComboboxTrigger,

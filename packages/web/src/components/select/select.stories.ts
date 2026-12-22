@@ -21,6 +21,7 @@ import { mount as ShadowRootExample } from './examples/shadow-root.js'
 import { mount as VirtualizedExample } from './examples/virtualized.js'
 import { mount as WithFieldExample } from './examples/with-field.js'
 import { mount as WithTabsExample } from './examples/with-tabs.js'
+import { mount as FilterExample } from './examples/filter.js'
 import { mount as FormLibraryExample } from './examples/form-library.js'
 
 const meta: Meta = { title: 'Components / Select' }
@@ -77,4 +78,5 @@ export const ReactiveCollection: StoryObj = {
   render: renderExample(ReactiveCollectionExample),
 }
 
+export const Filter: StoryObj = { name: 'Filter', render: renderExample(FilterExample) }
 export const FormLibrary: StoryObj = { name: 'Form Library', render: renderExample(FormLibraryExample) }

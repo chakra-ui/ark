@@ -1,48 +1,42 @@
 <script lang="ts">
   import { Listbox, createListCollection } from '@ark-ui/svelte/listbox'
-  import CheckIcon from 'lucide-svelte/icons/check'
-  import MinusIcon from 'lucide-svelte/icons/minus'
+  import { CheckIcon, MinusIcon } from 'lucide-svelte'
   import styles from 'styles/listbox.module.css'
 
-  const frameworks = createListCollection({
+  const columns = createListCollection({
     items: [
-      { label: 'React', value: 'react' },
-      { label: 'Vue', value: 'vue' },
-      { label: 'Angular', value: 'angular' },
-      { label: 'Svelte', value: 'svelte' },
-      { label: 'Next.js', value: 'nextjs' },
-      { label: 'Nuxt.js', value: 'nuxtjs' },
-      { label: 'Remix', value: 'remix' },
-      { label: 'Gatsby', value: 'gatsby' },
+      { label: 'Name', value: 'name' },
+      { label: 'Email', value: 'email' },
+      { label: 'Role', value: 'role' },
+      { label: 'Team', value: 'team' },
+      { label: 'Last active', value: 'last-active' },
+      { label: 'Joined', value: 'joined' },
     ],
   })
 </script>
 
-<Listbox.Root class={styles.Root} collection={frameworks} selectionMode="multiple">
-  <Listbox.Label class={styles.Label}>Frameworks</Listbox.Label>
-  <Listbox.Context>
-    {#snippet render(listbox)}
-      {@const selectedCount = listbox().value.length}
-      {@const isAllSelected = selectedCount === frameworks.items.length}
-      <button
-        class={styles.SelectAllHeader}
-        type="button"
-        onclick={() => listbox().setValue(isAllSelected ? [] : frameworks.items.map((item) => item.value))}
-      >
-        <span class={styles.SelectAllHeaderIndicator}>
-          {#if isAllSelected}
-            <CheckIcon />
-          {:else if selectedCount > 0}
-            <MinusIcon />
-          {/if}
-        </span>
-        <span class={styles.Label}>Select All</span>
-      </button>
-    {/snippet}
-  </Listbox.Context>
+<Listbox.Root
+  class={styles.Root}
+  collection={columns}
+  defaultValue={['name', 'email', 'role']}
+  selectionMode="multiple"
+>
+  <Listbox.Label class={styles.Label}>Visible columns</Listbox.Label>
   <Listbox.Content class={styles.Content}>
     <Listbox.List class={styles.List}>
-      {#each frameworks.items as item (item.value)}
+      <Listbox.SelectAll class={styles.SelectAll}>
+        <span class={styles.SelectAllCheck}>
+          <CheckIcon class={styles.CheckMark} />
+          <MinusIcon class={styles.MixedMark} />
+        </span>
+        All columns
+        <Listbox.Context>
+          {#snippet render(listbox)}
+            <span class={styles.SelectAllCount}>{listbox().value.length} of {columns.size}</span>
+          {/snippet}
+        </Listbox.Context>
+      </Listbox.SelectAll>
+      {#each columns.items as item (item.value)}
         <Listbox.Item class={styles.Item} {item}>
           <Listbox.ItemText class={styles.ItemText}>{item.label}</Listbox.ItemText>
           <Listbox.ItemIndicator class={styles.ItemIndicator}>

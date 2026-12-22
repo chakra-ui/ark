@@ -22,6 +22,9 @@ import type {
   SelectItemText,
   SelectItemIndicator,
   SelectHiddenInput,
+  SelectInput,
+  SelectEmpty,
+  SelectSelectAll,
 } from './parts.js'
 
 type PropTypes = Api extends Api<infer P> ? P : never
@@ -64,6 +67,9 @@ declare global {
     'ark-select-positioner': InstanceType<typeof SelectPositioner>
     'ark-select-content': InstanceType<typeof SelectContent>
     'ark-select-list': InstanceType<typeof SelectList>
+    'ark-select-select-all': InstanceType<typeof SelectSelectAll>
+    'ark-select-empty': InstanceType<typeof SelectEmpty>
+    'ark-select-input': InstanceType<typeof SelectInput>
     'ark-select-scroll-arrow': InstanceType<typeof SelectScrollArrow>
     'ark-select-item-group': InstanceType<typeof SelectItemGroup>
     'ark-select-item-group-label': InstanceType<typeof SelectItemGroupLabel>

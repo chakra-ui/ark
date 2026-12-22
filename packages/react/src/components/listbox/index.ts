@@ -54,6 +54,12 @@ export {
   type ListboxRootProviderProps,
   type ListboxRootProviderComponent,
 } from './listbox-root-provider.tsx'
+export {
+  ListboxSelectAll,
+  type ListboxSelectAllBaseProps,
+  type ListboxSelectAllProps,
+  type ListboxSelectAllState,
+} from './listbox-select-all.tsx'
 export { ListboxStatus, type ListboxStatusBaseProps, type ListboxStatusProps } from './listbox-status.tsx'
 export { ListboxValueText, type ListboxValueTextBaseProps, type ListboxValueTextProps } from './listbox-value-text.tsx'
 export { listboxAnatomy } from './listbox.anatomy.ts'

@@ -5,6 +5,7 @@ import AlignItemWithTriggerExample from './examples/align-item-with-trigger.svel
 import BasicExample from './examples/basic.svelte'
 import ControlledExample from './examples/controlled.svelte'
 import DisabledExample from './examples/disabled.svelte'
+import FilterExample from './examples/filter.svelte'
 import FormLibraryExample from './examples/form-library.svelte'
 import GroupingExample from './examples/grouping.svelte'
 import LazyMountExample from './examples/lazy-mount.svelte'
@@ -85,6 +86,12 @@ export const WithField = {
     props: {
       invalid: true,
     },
+  }),
+}
+
+export const Filter = {
+  render: () => ({
+    Component: FilterExample,
   }),
 }
 

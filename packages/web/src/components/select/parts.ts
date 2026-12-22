@@ -1,7 +1,7 @@
 import type * as select from '@zag-js/select'
 
 import { positionOf } from '../../utils/collection.js'
-import { definePart, wrappedButton } from '../../utils/define.js'
+import { definePart, wrapped, wrappedButton } from '../../utils/define.js'
 import { definePresencePart } from '../../utils/presence.js'
 import { itemOf, root, syncHiddenInputs } from './shared.js'
 import { describedBy } from '../../utils/field.js'
@@ -74,6 +74,29 @@ export const SelectList = definePart<select.Api>({
   root,
   attributes: ['manual'],
   props: (api) => api.getListProps(),
+})
+
+export const SelectInput = definePart<select.Api>({
+  tag: 'ark-select-input',
+  root,
+  target: wrapped('input'),
+  props: (api) => api.getInputProps(),
+})
+
+export const SelectEmpty = definePart<select.Api>({
+  tag: 'ark-select-empty',
+  root,
+  props: (api) => ({
+    ...api.getEmptyProps(),
+    hidden: api.collection.size > 0,
+  }),
+})
+
+export const SelectSelectAll = definePart<select.Api, select.SelectAllState>({
+  tag: 'ark-select-select-all',
+  root,
+  props: (api) => api.getSelectAllProps(),
+  state: (api) => api.getSelectAllState(),
 })
 
 export const SelectScrollArrow = definePart<select.Api>({

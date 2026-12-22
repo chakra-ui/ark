@@ -15,6 +15,7 @@ import { mount as LinksExample } from './examples/links.js'
 import { mount as MultipleExample } from './examples/multiple.js'
 import { mount as MultipleChipsExample } from './examples/multiple-chips.js'
 import { mount as RehydrateValueExample } from './examples/rehydrate-value.js'
+import { mount as SelectAllExample } from './examples/select-all.js'
 import { mount as SelectWithSearchExample } from './examples/select-with-search.js'
 import { mount as TextareaMentionExample } from './examples/textarea-mention.js'
 import { mount as VirtualizedExample } from './examples/virtualized.js'
@@ -58,6 +59,7 @@ export const AsyncMultiple: StoryObj = { name: 'Async Multiple', render: renderE
 
 export const Virtualized: StoryObj = { name: 'Virtualized', render: renderExample(VirtualizedExample) }
 
+export const SelectAll: StoryObj = { name: 'Select All', render: renderExample(SelectAllExample) }
 export const SelectWithSearch: StoryObj = { name: 'Select With Search', render: renderExample(SelectWithSearchExample) }
 
 export const TextareaMention: StoryObj = { name: 'Textarea Mention', render: renderExample(TextareaMentionExample) }
