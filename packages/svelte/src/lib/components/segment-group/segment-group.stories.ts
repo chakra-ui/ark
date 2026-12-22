@@ -4,6 +4,7 @@ import BasicExample from './examples/basic.svelte'
 import ConditionalExample from './examples/conditional.svelte'
 import ControlledExample from './examples/controlled.svelte'
 import DisabledExample from './examples/disabled.svelte'
+import FormExample from './examples/form.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 
 const meta: Meta = {
@@ -27,6 +28,12 @@ export const Controlled = {
 export const Disabled = {
   render: () => ({
     Component: DisabledExample,
+  }),
+}
+
+export const Form = {
+  render: () => ({
+    Component: FormExample,
   }),
 }
 

@@ -4,6 +4,7 @@ import BasicExample from './examples/basic.vue'
 import ConditionalExample from './examples/conditional.vue'
 import ControlledExample from './examples/controlled.vue'
 import DisabledExample from './examples/disabled.vue'
+import FormExample from './examples/form.vue'
 import RootProviderExample from './examples/root-provider.vue'
 
 const meta: Meta = {
@@ -29,6 +30,13 @@ export const Controlled = {
 export const Disabled = {
   render: () => ({
     components: { Component: DisabledExample },
+    template: '<Component />',
+  }),
+}
+
+export const Form = {
+  render: () => ({
+    components: { Component: FormExample },
     template: '<Component />',
   }),
 }

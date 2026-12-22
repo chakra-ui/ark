@@ -70,3 +70,26 @@
     clip-path: inset(0 100% 0 0);
   }
 }
+
+.Summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+
+  & small {
+    font-size: 0.875rem;
+    color: var(--demo-neutral-fg-muted);
+  }
+}
+
+.Score {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+
+  & strong {
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 600;
+  }
+}

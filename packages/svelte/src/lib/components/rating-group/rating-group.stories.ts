@@ -5,6 +5,7 @@ import ControlledExample from './examples/controlled.svelte'
 import DisabledExample from './examples/disabled.svelte'
 import FormUsageExample from './examples/form-usage.svelte'
 import HalfStarExample from './examples/half-star.svelte'
+import ReviewSummaryExample from './examples/review-summary.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import WithFieldExample from './examples/with-field.svelte'
 
@@ -41,6 +42,12 @@ export const FormUsage = {
 export const HalfStar = {
   render: () => ({
     Component: HalfStarExample,
+  }),
+}
+
+export const ReviewSummary = {
+  render: () => ({
+    Component: ReviewSummaryExample,
   }),
 }
 
