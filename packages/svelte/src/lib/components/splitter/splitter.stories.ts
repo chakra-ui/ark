@@ -9,6 +9,8 @@ import ResizeIndicatorExample from './examples/resize-indicator.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
 import VerticalExample from './examples/vertical.svelte'
 import DynamicCollapsibleExample from './examples/dynamic-collapsible.svelte'
+import PersistLayoutExample from './examples/persist-layout.svelte'
+import PixelSizesExample from './examples/pixel-sizes.svelte'
 
 const meta: Meta = {
   title: 'Components/Splitter',
@@ -67,5 +69,17 @@ export const RootProvider = {
 export const DynamicCollapsible = {
   render: () => ({
     Component: DynamicCollapsibleExample,
+  }),
+}
+
+export const PersistLayout = {
+  render: () => ({
+    Component: PersistLayoutExample,
+  }),
+}
+
+export const PixelSizes = {
+  render: () => ({
+    Component: PixelSizesExample,
   }),
 }

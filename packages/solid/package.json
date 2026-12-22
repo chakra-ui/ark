@@ -72,6 +72,7 @@
     "./hotkeys": "./src/providers/hotkeys/index.tsx",
     "./interaction": "./src/providers/interaction/index.tsx",
     "./locale": "./src/providers/locale/index.tsx",
+    "./storage": "./src/providers/storage/index.tsx",
     "./timers": "./src/providers/timers/index.tsx"
   },
   "scripts": {

@@ -13,6 +13,7 @@
       "@ark-ui/web/async-list": ["./src/utils/async-list.ts"],
       "@ark-ui/web/hotkeys": ["./src/providers/hotkeys/index.ts"],
       "@ark-ui/web/locale": ["./src/utils/locale.ts"],
+      "@ark-ui/web/storage": ["./src/providers/storage/index.ts"],
       "@ark-ui/web/*": ["./src/components/*/index.ts"],
       "styles/*": ["../../.storybook/modules/*"]
     }

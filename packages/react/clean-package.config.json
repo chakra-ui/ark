@@ -54,6 +54,16 @@
           "default": "./dist/providers/locale/index.cjs"
         }
       },
+      "./storage": {
+        "import": {
+          "types": "./dist/providers/storage/index.d.ts",
+          "default": "./dist/providers/storage/index.js"
+        },
+        "require": {
+          "types": "./dist/providers/storage/index.d.cts",
+          "default": "./dist/providers/storage/index.cjs"
+        }
+      },
       "./timers": {
         "import": {
           "types": "./dist/providers/timers/index.d.ts",

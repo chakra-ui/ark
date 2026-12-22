@@ -46,6 +46,21 @@ Set `collapsible` on a panel to let it collapse. `collapsedSize` sets its collap
 
 <Example id="multiple-panels" />
 
+### Pixel Sizes
+
+Sizes and limits also take pixels, like `"220px"`. Set `resizeBehavior: 'preserve-pixel-size'` on a panel to keep its
+width when the splitter itself resizes, like a file sidebar next to an editor.
+
+<Example id="pixel-sizes" />
+
+### Persist Layout
+
+Save the sizes from `onResizeEnd` with [`useStorage`](/docs/utilities/storage) and pass the saved ones back as
+`defaultSize`, so the layout survives a reload. Skip resizes whose `reason` is `"script"`: those come from your own
+`setSizes` calls, like the reset button.
+
+<Example id="persist-layout" />
+
 ### Root Provider
 
 Use `RootProvider` with the `useSplitter` hook to access the state and methods from outside the component.

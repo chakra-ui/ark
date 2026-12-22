@@ -1,0 +1,37 @@
+.Banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 24rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--demo-coral-muted, var(--demo-border));
+  border-radius: 0.5rem;
+  background: var(--demo-coral-subtle);
+  color: var(--demo-neutral-fg);
+  font-size: 0.875rem;
+
+  & p {
+    flex: 1;
+    margin: 0;
+  }
+
+  & strong {
+    color: var(--demo-coral-fg);
+  }
+}
+
+.Draft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 24rem;
+}
+
+.Actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--demo-neutral-emphasized);
+}

@@ -7,6 +7,8 @@ import { mount as MultiplePanelsExample } from './examples/multiple-panels.js'
 import { mount as NestedExample } from './examples/nested.js'
 import { mount as ResizeIndicatorExample } from './examples/resize-indicator.js'
 import { mount as VerticalExample } from './examples/vertical.js'
+import { mount as PersistLayoutExample } from './examples/persist-layout.js'
+import { mount as PixelSizesExample } from './examples/pixel-sizes.js'
 
 const meta: Meta = { title: 'Components / Splitter' }
 export default meta
@@ -27,3 +29,7 @@ export const Nested: StoryObj = { name: 'Nested', render: renderExample(NestedEx
 export const ResizeIndicator: StoryObj = { name: 'Resize Indicator', render: renderExample(ResizeIndicatorExample) }
 
 export const Vertical: StoryObj = { name: 'Vertical', render: renderExample(VerticalExample) }
+
+export const PersistLayout: StoryObj = { name: 'Persist Layout', render: renderExample(PersistLayoutExample) }
+
+export const PixelSizes: StoryObj = { name: 'Pixel Sizes', render: renderExample(PixelSizesExample) }

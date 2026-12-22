@@ -142,6 +142,7 @@ export const sidebarConfig: SidebarTabConfig[] = [
           { id: 'locale' },
           { id: 'portal' },
           { id: 'presence' },
+          { id: 'storage' },
           { id: 'timers' },
           { id: 'virtualizer' },
         ],

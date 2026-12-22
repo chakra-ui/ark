@@ -609,6 +609,8 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'splitter/dynamic-collapsible': () => import('@examples/splitter/examples/dynamic-collapsible'),
   'splitter/multiple-panels': () => import('@examples/splitter/examples/multiple-panels'),
   'splitter/nested': () => import('@examples/splitter/examples/nested'),
+  'splitter/persist-layout': () => import('@examples/splitter/examples/persist-layout'),
+  'splitter/pixel-sizes': () => import('@examples/splitter/examples/pixel-sizes'),
   'splitter/resize-indicator': () => import('@examples/splitter/examples/resize-indicator'),
   'splitter/root-provider': () => import('@examples/splitter/examples/root-provider'),
   'splitter/vertical': () => import('@examples/splitter/examples/vertical'),
@@ -781,6 +783,8 @@ const exampleModules: Record<string, () => Promise<ExampleModule>> = {
   'locale/basic': () => import('@examples/locale/examples/basic'),
   'locale/setup': () => import('@examples/locale/examples/setup'),
   'locale/usage': () => import('@examples/locale/examples/usage'),
+  'storage/local-storage': () => import('@examples/storage/examples/local-storage'),
+  'storage/session-storage': () => import('@examples/storage/examples/session-storage'),
   'timers/animation-frame': () => import('@examples/timers/examples/animation-frame'),
   'timers/timeout': () => import('@examples/timers/examples/timeout'),
 }

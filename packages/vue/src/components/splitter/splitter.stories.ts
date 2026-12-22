@@ -9,6 +9,8 @@ import ResizeIndicatorExample from './examples/resize-indicator.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import VerticalExample from './examples/vertical.vue'
 import DynamicCollapsibleExample from './examples/dynamic-collapsible.vue'
+import PersistLayoutExample from './examples/persist-layout.vue'
+import PixelSizesExample from './examples/pixel-sizes.vue'
 
 const meta: Meta = {
   title: 'Components / Splitter',
@@ -75,6 +77,20 @@ export const RootProvider = {
 export const DynamicCollapsible = {
   render: () => ({
     components: { Component: DynamicCollapsibleExample },
+    template: '<Component />',
+  }),
+}
+
+export const PersistLayout = {
+  render: () => ({
+    components: { Component: PersistLayoutExample },
+    template: '<Component />',
+  }),
+}
+
+export const PixelSizes = {
+  render: () => ({
+    components: { Component: PixelSizesExample },
     template: '<Component />',
   }),
 }

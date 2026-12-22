@@ -80,6 +80,17 @@ export {
   type HotkeyStore,
 } from './providers/hotkeys/index.js'
 export {
+  createCookieStorage,
+  createLocalStorage,
+  createSessionStorage,
+  type CookieJar,
+  type CookieStorageOptions,
+  type CookieValueStorage,
+  type StorageOptions,
+  type ValueStorage,
+  type WebValueStorage,
+} from './providers/storage/index.js'
+export {
   createCollator,
   createDateFormatter,
   createFilter,

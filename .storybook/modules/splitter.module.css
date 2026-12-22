@@ -104,3 +104,64 @@
     visibility: hidden;
   }
 }
+
+.Layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.Toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--demo-neutral-emphasized);
+}
+
+.Pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  padding-block: 0.75rem;
+  overflow: hidden;
+
+  & > * {
+    margin-inline: 0.75rem;
+  }
+  font-size: 0.875rem;
+  color: var(--demo-neutral-fg);
+}
+
+.PaneTitle {
+  margin-block: 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--demo-neutral-emphasized);
+}
+
+.PaneItem {
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &[data-current] {
+    background: var(--demo-neutral-subtle);
+    color: var(--demo-coral-fg);
+  }
+}
+
+.Resizable {
+  width: 100%;
+  min-width: 24rem;
+  max-width: 100%;
+  overflow: hidden;
+  resize: horizontal;
+}

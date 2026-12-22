@@ -362,6 +362,10 @@
       "types": "./dist/components/tour/index.d.ts",
       "import": "./dist/components/tour/index.js"
     },
+    "./storage": {
+      "types": "./dist/providers/storage/index.d.ts",
+      "import": "./dist/providers/storage/index.js"
+    },
     "./swap": {
       "types": "./dist/components/swap/index.d.ts",
       "import": "./dist/components/swap/index.js"

@@ -29,6 +29,11 @@
         "solid": "./dist/providers/locale/index.jsx",
         "default": "./dist/providers/locale/index.js"
       },
+      "./storage": {
+        "types": "./dist/providers/storage/index.d.ts",
+        "solid": "./dist/providers/storage/index.jsx",
+        "default": "./dist/providers/storage/index.js"
+      },
       "./timers": {
         "types": "./dist/providers/timers/index.d.ts",
         "solid": "./dist/providers/timers/index.jsx",

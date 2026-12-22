@@ -1,0 +1,171 @@
+---
+id: storage
+title: Storage
+description: Save a value in local storage, session storage or a cookie, and keep every component that reads it in sync.
+---
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
+Create a storage once, outside your components, with `createLocalStorage`, `createSessionStorage` or
+`createCookieStorage`. Then read it with `useStorage`, which updates when the value changes on this page or in another
+tab.
+
+```tsx
+import { createLocalStorage, useStorage } from '@ark-ui/react/storage'
+
+const densityStorage = createLocalStorage({ key: 'density', defaultValue: 'comfortable' })
+
+const density = useStorage({ storage: densityStorage })
+
+density.value // 'comfortable' until something is saved
+density.set('compact')
+density.remove() // back to 'comfortable'
+```
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+Create a storage once with `createLocalStorage`, `createSessionStorage` or `createCookieStorage`. Read it with `get()`,
+and `subscribe()` to hear when it changes on this page or in another tab.
+
+```ts
+import { createLocalStorage } from '@ark-ui/web/storage'
+
+const densityStorage = createLocalStorage({ key: 'density', defaultValue: 'comfortable' })
+
+densityStorage.get() // 'comfortable' until something is saved
+densityStorage.set('compact')
+densityStorage.remove() // back to 'comfortable'
+
+const unsubscribe = densityStorage.subscribe((density) => {
+  table.dataset.density = density
+})
+```
+
+</FrameworkOnly>
+
+| Storage                | Kept                                | Other tabs                            |
+| ---------------------- | ----------------------------------- | ------------------------------------- |
+| `createLocalStorage`   | Until removed                       | Updated                               |
+| `createSessionStorage` | While the tab is open               | Not shared                            |
+| `createCookieStorage`  | Until `maxAge`, one year by default | Updated where the browser supports it |
+
+## Examples
+
+### Local Storage
+
+Dismiss the announcement, then reload or open the page in another tab: it stays dismissed.
+
+<Example id="local-storage" component="storage" />
+
+### Session Storage
+
+The draft survives a reload, and is gone when the tab closes.
+
+<Example id="session-storage" component="storage" />
+
+### Splitter Layout
+
+See [Splitter](/docs/components/splitter#persist-layout) for a layout saved with `onResizeEnd` and restored as
+`defaultSize`.
+
+## Guides
+
+### Saving other types
+
+Strings, numbers and booleans are saved as text, and anything else as JSON. Pass `serialize` and `deserialize` to save
+it another way. When `deserialize` throws or returns `undefined`, `value` falls back to `defaultValue`.
+
+```tsx
+const lastVisit = createLocalStorage({
+  key: 'last-visit',
+  defaultValue: new Date(0),
+  serialize: (date) => date.toISOString(),
+  deserialize: (raw) => new Date(raw),
+})
+```
+
+### Avoiding a flash on first load
+
+The server can't read local or session storage, so it renders `defaultValue`, and the saved value only shows once the
+page loads. For a setting that changes how the page looks, render the inline script from `script()` right after the
+element. It copies the saved value onto the element's `data-*` attribute before anything paints, and your CSS styles
+from that attribute.
+
+```tsx
+const densityStorage = createLocalStorage({ key: 'density', defaultValue: 'comfortable' })
+
+const densityScript = densityStorage.script({ attribute: 'data-density', values: ['compact', 'comfortable'] })
+
+export const Inbox = () => (
+  <>
+    <main data-density="comfortable">...</main>
+    <script dangerouslySetInnerHTML={{ __html: densityScript }} />
+  </>
+)
+```
+
+```css
+[data-density='compact'] {
+  --row-height: 2rem;
+}
+```
+
+`values` lists the strings the script may write, so a value edited by hand never reaches the page. In Vue, templates
+drop `<script>` tags: render it with `<component :is="'script'" v-html="densityScript" />`.
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
+### Reading a cookie on the server
+
+A cookie travels with the request, so the server can render the saved value directly. Read it with `read()`, from the
+`Cookie` header or your framework's cookie object, and pass it as `serverValue` so the first render matches.
+
+```tsx
+export const sidebarStorage = createCookieStorage({ key: 'sidebar', defaultValue: 'expanded' })
+
+// On the server
+const sidebar = sidebarStorage.read(request.headers.get('cookie'))
+
+// In the component
+const state = useStorage({ storage: sidebarStorage, serverValue: sidebar })
+```
+
+</FrameworkOnly>
+
+## API Reference
+
+### Storage Options
+
+| Option         | Type                   | Description                                                                            |
+| -------------- | ---------------------- | -------------------------------------------------------------------------------------- |
+| `key`          | `string`               | The storage key, or the cookie's name.                                                 |
+| `defaultValue` | `T`                    | The value when nothing is saved, the saved value can't be read, or storage is blocked. |
+| `serialize`    | `(value: T) => string` | Turns a value into the saved string.                                                   |
+| `deserialize`  | `(raw: string) => T`   | Reads a saved string. Throw or return `undefined` to fall back to `defaultValue`.      |
+| `sync`         | `boolean`              | Whether to follow changes from other tabs. Defaults to `true`.                         |
+
+`createCookieStorage` also takes `maxAge` (seconds, one year by default), `path` (`"/"`), `domain`, `sameSite` (`"lax"`)
+and `secure` (on for HTTPS pages).
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
+### useStorage
+
+| Property      | Type              | Description                                                                        |
+| ------------- | ----------------- | ---------------------------------------------------------------------------------- |
+| `storage`     | `ValueStorage<T>` | The storage to read and write.                                                     |
+| `serverValue` | `T`               | The value to render on the server and while hydrating. Defaults to `defaultValue`. |
+
+It returns:
+
+| Property | Type                    | Description                                                    |
+| -------- | ----------------------- | -------------------------------------------------------------- |
+| `value`  | `T`                     | The saved value, or `defaultValue`.                            |
+| `set`    | `(value: T) => boolean` | Saves a value. Returns `false` when the write fails.           |
+| `remove` | `() => boolean`         | Removes the saved value. Returns `false` when the write fails. |
+
+In Solid and Svelte `value` is a function, `value()`. In Vue it's a read-only ref.
+
+</FrameworkOnly>

@@ -12,6 +12,7 @@ const components = readdirSync(src('components'))
 
 const entries = {
   hotkeys: src('providers/hotkeys/index.ts'),
+  storage: src('providers/storage/index.ts'),
   locale: src('utils/locale.ts'),
   'async-list': src('utils/async-list.ts'),
   ...Object.fromEntries(components.map((name) => [name, src(`components/${name}/index.ts`)])),
