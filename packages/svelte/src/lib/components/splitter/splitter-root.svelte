@@ -26,7 +26,7 @@
     size,
     onResize: (details: any) => {
       useSplitterProps.onResize?.(details)
-      size = details.size
+      if (size !== undefined) size = details.size
     },
   }))
 
