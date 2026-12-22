@@ -9,6 +9,7 @@ import { mount as MaxToastsExample } from './examples/max-toasts.js'
 import { mount as PlacementExample } from './examples/placement.js'
 import { mount as PromiseToastExample } from './examples/promise-toast.js'
 import { mount as TypesExample } from './examples/types.js'
+import { mount as ProgressExample } from './examples/progress.js'
 import { mount as UndoExample } from './examples/undo.js'
 import { mount as UpdateExample } from './examples/update.js'
 import { mount as VaryingHeightExample } from './examples/varying-height.js'
@@ -34,6 +35,7 @@ export const PromiseToast: StoryObj = { name: 'Promise Toast', render: renderExa
 
 export const Types: StoryObj = { name: 'Types', render: renderExample(TypesExample) }
 
+export const Progress: StoryObj = { name: 'Progress', render: renderExample(ProgressExample) }
 export const Undo: StoryObj = { name: 'Undo', render: renderExample(UndoExample) }
 
 export const Update: StoryObj = { name: 'Update', render: renderExample(UpdateExample) }

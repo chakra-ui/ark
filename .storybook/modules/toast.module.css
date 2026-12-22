@@ -235,3 +235,34 @@
   line-height: 1rem;
   opacity: 0.7;
 }
+
+.Progress {
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.375rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--demo-neutral-subtle);
+}
+
+.ProgressBar {
+  height: 100%;
+  background: var(--demo-coral-solid);
+  transform-origin: left;
+  animation: toast-progress var(--duration) linear forwards;
+
+  [dir='rtl'] & {
+    transform-origin: right;
+  }
+
+  .Root[data-paused] & {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes toast-progress {
+  to {
+    scale: 0 1;
+  }
+}

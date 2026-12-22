@@ -82,6 +82,30 @@ Set `duration` in milliseconds, or `Infinity` to keep the toast until it's dismi
 
 <Example id="duration" />
 
+### Progress
+
+The toast root sets `--duration` to its duration and gets `data-paused` while it's paused, for example while the pointer
+is over it. Animate a bar over `--duration` and pause the animation with the toast.
+
+<Example id="progress" />
+
+```css
+.progress-bar {
+  transform-origin: left;
+  animation: shrink var(--duration) linear forwards;
+}
+
+[data-toast-root][data-paused] .progress-bar {
+  animation-play-state: paused;
+}
+
+@keyframes shrink {
+  to {
+    scale: 0 1;
+  }
+}
+```
+
 ### Max Visible
 
 Set `max` in `createToaster` to cap the number of visible toasts. Extra toasts queue until one is dismissed.
