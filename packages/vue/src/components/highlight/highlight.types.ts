@@ -31,3 +31,15 @@ export interface HighlightSpan {
   end: number
   match?: boolean
 }
+
+export interface UseHighlightFuzzyProps {
+  /**
+   * The text to highlight
+   */
+  text: string
+  /**
+   * The query to match. Marks the letters a fuzzy search matched, like `btn` in `button`,
+   * ignoring case and accents. An array is matched word by word.
+   */
+  query: string | string[]
+}

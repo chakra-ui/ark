@@ -3,6 +3,7 @@ import type { Meta } from '@storybook/vue3-vite'
 import BasicExample from './examples/basic.vue'
 import DynamicQueryExample from './examples/dynamic-query.vue'
 import ExactMatchExample from './examples/exact-match.vue'
+import FuzzyExample from './examples/fuzzy.vue'
 import IgnoreCaseExample from './examples/ignore-case.vue'
 import MatchAllExample from './examples/match-all.vue'
 import MultipleExample from './examples/multiple.vue'
@@ -31,6 +32,13 @@ export const DynamicQuery = {
 export const ExactMatch = {
   render: () => ({
     components: { Component: ExactMatchExample },
+    template: '<Component />',
+  }),
+}
+
+export const Fuzzy = {
+  render: () => ({
+    components: { Component: FuzzyExample },
     template: '<Component />',
   }),
 }

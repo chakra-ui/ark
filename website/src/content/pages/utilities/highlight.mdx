@@ -45,6 +45,17 @@ match the query exactly.
 
 <Example id="exact-match" />
 
+### Fuzzy
+
+`HighlightFuzzy` marks the letters a fuzzy search matched, so `fxlg` marks `fix/login-redirect`. It ignores case and
+accents and marks every matched letter. Use it next to a fuzzy filter, like `Command`'s, so the marked letters explain
+why each result matched. An array query is matched word by word.
+
+<Example id="fuzzy" />
+
+`HighlightFuzzy` takes `text` and `query` only. It ships separately from `Highlight`, so apps that don't use it don't
+load the fuzzy matcher.
+
 ## API Reference
 
 <ComponentTypes id="highlight" />
@@ -90,6 +101,12 @@ Set the `query` property to update the highlight or to pass several terms:
 ```ts
 const highlight = document.querySelector('ark-highlight')!
 highlight.query = ['headless', 'accessible']
+```
+
+For fuzzy matching, use `<ark-highlight-fuzzy>`, which takes `text` and `query` only:
+
+```html
+<ark-highlight-fuzzy query="fxlg">fix/login-redirect</ark-highlight-fuzzy>
 ```
 
 Each match is a `mark` element with a `data-highlight-mark` attribute:

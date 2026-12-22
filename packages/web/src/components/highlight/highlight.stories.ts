@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/html-vite'
 import { mount as BasicExample } from './examples/basic.js'
 import { mount as DynamicQueryExample } from './examples/dynamic-query.js'
 import { mount as ExactMatchExample } from './examples/exact-match.js'
+import { mount as FuzzyExample } from './examples/fuzzy.js'
 import { mount as IgnoreCaseExample } from './examples/ignore-case.js'
 import { mount as MatchAllExample } from './examples/match-all.js'
 import { mount as MultipleExample } from './examples/multiple.js'
@@ -20,6 +21,8 @@ export const IgnoreCase: StoryObj = { name: 'Ignore Case', render: renderExample
 export const MatchAll: StoryObj = { name: 'Match All', render: renderExample(MatchAllExample) }
 
 export const ExactMatch: StoryObj = { name: 'Exact Match', render: renderExample(ExactMatchExample) }
+
+export const Fuzzy: StoryObj = { name: 'Fuzzy', render: renderExample(FuzzyExample) }
 
 export const Multiple: StoryObj = { name: 'Multiple', render: renderExample(MultipleExample) }
 

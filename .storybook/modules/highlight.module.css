@@ -30,3 +30,25 @@
   flex-direction: column;
   gap: 0.5rem;
 }
+
+.List {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--demo-font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  color: var(--demo-neutral-fg);
+
+  & li {
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--demo-border);
+  }
+
+  & mark {
+    background: transparent;
+    color: var(--demo-coral-fg);
+    font-weight: 700;
+  }
+}
