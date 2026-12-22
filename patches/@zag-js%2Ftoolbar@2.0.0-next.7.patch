@@ -1,5 +1,5 @@
 diff --git a/dist/toolbar.connect.js b/dist/toolbar.connect.js
-index 493a7c7013adcddac837ed6cdcff08f568466489..77061e297883331c17d380db19612438209a03be 100644
+index 493a7c7..77061e2 100644
 --- a/dist/toolbar.connect.js
 +++ b/dist/toolbar.connect.js
 @@ -15,7 +15,6 @@ function connect(service, normalize) {
@@ -49,7 +49,7 @@ index 493a7c7013adcddac837ed6cdcff08f568466489..77061e297883331c17d380db19612438
  				disabled: isNativelyDisabled || void 0,
  				readOnly: itemState.disabled && itemState.focusableWhenDisabled ? true : void 0,
 diff --git a/dist/toolbar.connect.mjs b/dist/toolbar.connect.mjs
-index 9e69793ad1d9d0e0b2c9fc6cbda31eb8522dd51f..c714491c050aebb97ca0fd9160a2334709862454 100644
+index 9e69793..c714491 100644
 --- a/dist/toolbar.connect.mjs
 +++ b/dist/toolbar.connect.mjs
 @@ -2,7 +2,7 @@ import { ariaAttr, contains, dataAttr, getEventKey, getEventTarget } from "@zag-
@@ -108,7 +108,7 @@ index 9e69793ad1d9d0e0b2c9fc6cbda31eb8522dd51f..c714491c050aebb97ca0fd9160a23347
  				disabled: isNativelyDisabled || void 0,
  				readOnly: itemState.disabled && itemState.focusableWhenDisabled ? true : void 0,
 diff --git a/dist/toolbar.dom.d.mts b/dist/toolbar.dom.d.mts
-index 16622cb49810140918f357d3869fa7f671984dd2..cf5be9a6bc98333080b2f2c9a7e47b43a16ee9a1 100644
+index 16622cb..cf5be9a 100644
 --- a/dist/toolbar.dom.d.mts
 +++ b/dist/toolbar.dom.d.mts
 @@ -1,6 +1,6 @@
@@ -120,7 +120,7 @@ index 16622cb49810140918f357d3869fa7f671984dd2..cf5be9a6bc98333080b2f2c9a7e47b43
  export declare const getRootEl: (ctx: Scope) => HTMLElement | null;
  export declare const isItemEl: (ctx: Scope, el: HTMLElement | null) => boolean;
 diff --git a/dist/toolbar.dom.d.ts b/dist/toolbar.dom.d.ts
-index 16622cb49810140918f357d3869fa7f671984dd2..cf5be9a6bc98333080b2f2c9a7e47b43a16ee9a1 100644
+index 16622cb..cf5be9a 100644
 --- a/dist/toolbar.dom.d.ts
 +++ b/dist/toolbar.dom.d.ts
 @@ -1,6 +1,6 @@
@@ -132,10 +132,10 @@ index 16622cb49810140918f357d3869fa7f671984dd2..cf5be9a6bc98333080b2f2c9a7e47b43
  export declare const getRootEl: (ctx: Scope) => HTMLElement | null;
  export declare const isItemEl: (ctx: Scope, el: HTMLElement | null) => boolean;
 diff --git a/dist/toolbar.dom.js b/dist/toolbar.dom.js
-index 13dfcc7b381c8249300ff568dc1d419dea2e2945..7dc8a956595c29881d2d7197034871b568ef3d44 100644
+index 13dfcc7..b0a1cb1 100644
 --- a/dist/toolbar.dom.js
 +++ b/dist/toolbar.dom.js
-@@ -7,7 +7,6 @@ let _zag_js_utils_array = require("@zag-js/utils/array");
+@@ -7,14 +7,13 @@ let _zag_js_utils_array = require("@zag-js/utils/array");
  const require_toolbar_anatomy = require("./toolbar.anatomy.js");
  // src/toolbar.dom.ts
  const getRootId = (ctx) => ctx.ids?.root ?? `toolbar:${ctx.id}`;
@@ -143,6 +143,14 @@ index 13dfcc7b381c8249300ff568dc1d419dea2e2945..7dc8a956595c29881d2d7197034871b5
  const getGroupId = (ctx, value) => ctx.ids?.group?.(value) ?? `toolbar:${ctx.id}:group:${value}`;
  const getRootEl = (ctx) => ctx.query(ctx.selector(require_toolbar_anatomy.parts.root));
  const isItemEl = (ctx, el) => !!el?.matches(ctx.selector(require_toolbar_anatomy.parts.item));
+ const getElements = (ctx) => {
+ 	const root = getRootEl(ctx);
+ 	if (!root) return [];
+-	return ctx.queryAll(`${ctx.selector(require_toolbar_anatomy.parts.item)}, [data-toggle-group-item]`).filter((el) => {
++	return ctx.queryAll(`${ctx.selector(require_toolbar_anatomy.parts.item)}, [data-toggle-group-item], [data-segmented-control-item]`).filter((el) => {
+ 		if (el.closest(ctx.selector(require_toolbar_anatomy.parts.root)) !== root) return false;
+ 		return !el.hasAttribute("data-disabled") || el.hasAttribute("data-focusable-when-disabled");
+ 	});
 @@ -25,16 +24,21 @@ const getLastEl = (ctx) => {
  	return els[els.length - 1];
  };
@@ -179,10 +187,10 @@ index 13dfcc7b381c8249300ff568dc1d419dea2e2945..7dc8a956595c29881d2d7197034871b5
  exports.getNextEl = getNextEl;
  exports.getPrevEl = getPrevEl;
 diff --git a/dist/toolbar.dom.mjs b/dist/toolbar.dom.mjs
-index e04a3344fedd582d6511004fad73b787db18e503..01183e179c64e0e8b3eac1d98218307a696bbb9c 100644
+index e04a334..0ebc7ef 100644
 --- a/dist/toolbar.dom.mjs
 +++ b/dist/toolbar.dom.mjs
-@@ -3,7 +3,6 @@ import { next, prev } from "@zag-js/utils/array";
+@@ -3,14 +3,13 @@ import { next, prev } from "@zag-js/utils/array";
  import { parts } from "./toolbar.anatomy.mjs";
  // src/toolbar.dom.ts
  const getRootId = (ctx) => ctx.ids?.root ?? `toolbar:${ctx.id}`;
@@ -190,6 +198,14 @@ index e04a3344fedd582d6511004fad73b787db18e503..01183e179c64e0e8b3eac1d98218307a
  const getGroupId = (ctx, value) => ctx.ids?.group?.(value) ?? `toolbar:${ctx.id}:group:${value}`;
  const getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
  const isItemEl = (ctx, el) => !!el?.matches(ctx.selector(parts.item));
+ const getElements = (ctx) => {
+ 	const root = getRootEl(ctx);
+ 	if (!root) return [];
+-	return ctx.queryAll(`${ctx.selector(parts.item)}, [data-toggle-group-item]`).filter((el) => {
++	return ctx.queryAll(`${ctx.selector(parts.item)}, [data-toggle-group-item], [data-segmented-control-item]`).filter((el) => {
+ 		if (el.closest(ctx.selector(parts.root)) !== root) return false;
+ 		return !el.hasAttribute("data-disabled") || el.hasAttribute("data-focusable-when-disabled");
+ 	});
 @@ -21,19 +20,24 @@ const getLastEl = (ctx) => {
  	return els[els.length - 1];
  };
@@ -221,7 +237,7 @@ index e04a3344fedd582d6511004fad73b787db18e503..01183e179c64e0e8b3eac1d98218307a
 -export { focusItem, getElements, getFirstEl, getGroupId, getItemId, getLastEl, getNextEl, getPrevEl, getRootEl, getRootId, hasFocusableItem, isItemEl };
 +export { focusItem, getElements, getFirstEl, getGroupId, getItemEl, getLastEl, getNextEl, getPrevEl, getRootEl, getRootId, hasFocusableItem, isItemEl };
 diff --git a/dist/toolbar.types.d.mts b/dist/toolbar.types.d.mts
-index 67a2511978521f5c3f2bf59f060a1210f4aa2478..5951e4cac80d1d7aeb5f48b2ce82a911c7dc3dc6 100644
+index 67a2511..5951e4c 100644
 --- a/dist/toolbar.types.d.mts
 +++ b/dist/toolbar.types.d.mts
 @@ -3,7 +3,6 @@ import { AnimationFrame } from "@zag-js/dom-query";
@@ -258,7 +274,7 @@ index 67a2511978521f5c3f2bf59f060a1210f4aa2478..5951e4cac80d1d7aeb5f48b2ce82a911
     * Returns the state details of the given item.
     */
 diff --git a/dist/toolbar.types.d.ts b/dist/toolbar.types.d.ts
-index 67a2511978521f5c3f2bf59f060a1210f4aa2478..5951e4cac80d1d7aeb5f48b2ce82a911c7dc3dc6 100644
+index 67a2511..5951e4c 100644
 --- a/dist/toolbar.types.d.ts
 +++ b/dist/toolbar.types.d.ts
 @@ -3,7 +3,6 @@ import { AnimationFrame } from "@zag-js/dom-query";

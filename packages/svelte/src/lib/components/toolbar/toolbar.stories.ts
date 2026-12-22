@@ -5,6 +5,7 @@ import GroupsExample from './examples/groups.svelte'
 import VerticalExample from './examples/vertical.svelte'
 import WithMenuExample from './examples/with-menu.svelte'
 import WithToggleGroupExample from './examples/with-toggle-group.svelte'
+import WithSegmentGroupExample from './examples/with-segment-group.svelte'
 
 const meta: Meta = {
   title: 'Components / Toolbar',
@@ -45,5 +46,11 @@ export const WithMenu = {
 export const WithToggleGroup = {
   render: () => ({
     Component: WithToggleGroupExample,
+  }),
+}
+
+export const WithSegmentGroup = {
+  render: () => ({
+    Component: WithSegmentGroupExample,
   }),
 }

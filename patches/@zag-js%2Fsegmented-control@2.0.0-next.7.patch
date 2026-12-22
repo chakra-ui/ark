@@ -1,0 +1,287 @@
+diff --git a/dist/segmented-control.connect.js b/dist/segmented-control.connect.js
+index f2a61d1..96a730c 100644
+--- a/dist/segmented-control.connect.js
++++ b/dist/segmented-control.connect.js
+@@ -9,6 +9,7 @@ let _zag_js_utils_number = require("@zag-js/utils/number");
+ const require_segmented_control_anatomy = require("./segmented-control.anatomy.js");
+ const require_segmented_control_dom = require("./segmented-control.dom.js");
+ // src/segmented-control.connect.ts
++const isToolbarKey = (key, orientation) => key === "Home" || key === "End" || (orientation === "horizontal" ? key === "ArrowLeft" || key === "ArrowRight" : key === "ArrowUp" || key === "ArrowDown");
+ function connect(service, normalize) {
+ 	const { context, send, computed, prop, scope } = service;
+ 	const rendered = context.get("rendered");
+@@ -18,6 +19,8 @@ function connect(service, normalize) {
+ 	const readOnly = !!prop("readOnly");
+ 	const orientation = prop("orientation");
+ 	const tabStopValue = context.get("tabStopValue") ?? value;
++	const toolbarOrientation = context.get("toolbarOrientation");
++	const toolbarTabStopValue = context.get("toolbarTabStopValue");
+ 	const indicatorValue = computed("indicatorValue");
+ 	const indicatorRect = context.get("indicatorRect");
+ 	const indicatorPending = context.get("ssr") || indicatorRect != null && isRectEmpty(indicatorRect);
+@@ -125,7 +128,7 @@ function connect(service, normalize) {
+ 				role: "radio",
+ 				dir: prop("dir"),
+ 				disabled: itemState.disabled,
+-				tabIndex: tabStopValue === props.value ? 0 : -1,
++				tabIndex: (toolbarOrientation ? toolbarTabStopValue : tabStopValue) === props.value ? 0 : -1,
+ 				"aria-checked": itemState.checked,
+ 				"aria-labelledby": require_segmented_control_dom.getItemTextId(scope, props.value),
+ 				"aria-invalid": itemState.invalid || void 0,
+@@ -167,12 +170,18 @@ function connect(service, normalize) {
+ 						focusVisible: (0, _zag_js_dom_query_focus_visible.isFocusVisible)()
+ 					});
+ 				},
+-				onBlur() {
+-					send({ type: "ITEM.BLUR" });
++				onBlur(event) {
++					const toolbar = toolbarOrientation ? event.currentTarget.closest("[role=toolbar]") : null;
++					send({
++						type: "ITEM.BLUR",
++						withinToolbar: (0, _zag_js_dom_query.contains)(toolbar, event.relatedTarget)
++					});
+ 				},
+ 				onKeyDown(event) {
+ 					if (event.defaultPrevented) return;
+ 					if ((0, _zag_js_dom_query.isComposingEvent)(event) || (0, _zag_js_dom_query.isModifierKey)(event)) return;
++					const key = (0, _zag_js_dom_query.getEventKey)(event, { dir: prop("dir") });
++					if (toolbarOrientation && isToolbarKey(key, toolbarOrientation)) return;
+ 					const exec = {
+ 						ArrowRight() {
+ 							send({
+@@ -210,7 +219,7 @@ function connect(service, normalize) {
+ 								to: "last"
+ 							});
+ 						}
+-					}[(0, _zag_js_dom_query.getEventKey)(event, { dir: prop("dir") })];
++					}[key];
+ 					if (!exec) return;
+ 					event.preventDefault();
+ 					exec(event);
+diff --git a/dist/segmented-control.connect.mjs b/dist/segmented-control.connect.mjs
+index c24eb60..390eae1 100644
+--- a/dist/segmented-control.connect.mjs
++++ b/dist/segmented-control.connect.mjs
+@@ -1,10 +1,11 @@
+-import { dataAttr, getEventKey, getNativeEvent, isComposingEvent, isLeftClick, isModifierKey, isSafari, visuallyHiddenStyle } from "@zag-js/dom-query";
++import { contains, dataAttr, getEventKey, getNativeEvent, isComposingEvent, isLeftClick, isModifierKey, isSafari, visuallyHiddenStyle } from "@zag-js/dom-query";
+ import { isInternalChangeEvent } from "@zag-js/dom-query/form";
+ import { isFocusVisible } from "@zag-js/dom-query/focus-visible";
+ import { toPx } from "@zag-js/utils/number";
+ import { parts } from "./segmented-control.anatomy.mjs";
+ import { getHiddenInputId, getIndicatorId, getItemEl, getItemId, getItemTextId, getLabelId, getRootId } from "./segmented-control.dom.mjs";
+ // src/segmented-control.connect.ts
++const isToolbarKey = (key, orientation) => key === "Home" || key === "End" || (orientation === "horizontal" ? key === "ArrowLeft" || key === "ArrowRight" : key === "ArrowUp" || key === "ArrowDown");
+ function connect(service, normalize) {
+ 	const { context, send, computed, prop, scope } = service;
+ 	const rendered = context.get("rendered");
+@@ -14,6 +15,8 @@ function connect(service, normalize) {
+ 	const readOnly = !!prop("readOnly");
+ 	const orientation = prop("orientation");
+ 	const tabStopValue = context.get("tabStopValue") ?? value;
++	const toolbarOrientation = context.get("toolbarOrientation");
++	const toolbarTabStopValue = context.get("toolbarTabStopValue");
+ 	const indicatorValue = computed("indicatorValue");
+ 	const indicatorRect = context.get("indicatorRect");
+ 	const indicatorPending = context.get("ssr") || indicatorRect != null && isRectEmpty(indicatorRect);
+@@ -121,7 +124,7 @@ function connect(service, normalize) {
+ 				role: "radio",
+ 				dir: prop("dir"),
+ 				disabled: itemState.disabled,
+-				tabIndex: tabStopValue === props.value ? 0 : -1,
++				tabIndex: (toolbarOrientation ? toolbarTabStopValue : tabStopValue) === props.value ? 0 : -1,
+ 				"aria-checked": itemState.checked,
+ 				"aria-labelledby": getItemTextId(scope, props.value),
+ 				"aria-invalid": itemState.invalid || void 0,
+@@ -163,12 +166,18 @@ function connect(service, normalize) {
+ 						focusVisible: isFocusVisible()
+ 					});
+ 				},
+-				onBlur() {
+-					send({ type: "ITEM.BLUR" });
++				onBlur(event) {
++					const toolbar = toolbarOrientation ? event.currentTarget.closest("[role=toolbar]") : null;
++					send({
++						type: "ITEM.BLUR",
++						withinToolbar: contains(toolbar, event.relatedTarget)
++					});
+ 				},
+ 				onKeyDown(event) {
+ 					if (event.defaultPrevented) return;
+ 					if (isComposingEvent(event) || isModifierKey(event)) return;
++					const key = getEventKey(event, { dir: prop("dir") });
++					if (toolbarOrientation && isToolbarKey(key, toolbarOrientation)) return;
+ 					const exec = {
+ 						ArrowRight() {
+ 							send({
+@@ -206,7 +215,7 @@ function connect(service, normalize) {
+ 								to: "last"
+ 							});
+ 						}
+-					}[getEventKey(event, { dir: prop("dir") })];
++					}[key];
+ 					if (!exec) return;
+ 					event.preventDefault();
+ 					exec(event);
+diff --git a/dist/segmented-control.machine.js b/dist/segmented-control.machine.js
+index b6c1116..42d7586 100644
+--- a/dist/segmented-control.machine.js
++++ b/dist/segmented-control.machine.js
+@@ -48,6 +48,8 @@ const machine = (0, _zag_js_core.createMachine)({
+ 			hoveredValue: bindable(() => ({ defaultValue: null })),
+ 			previewValue: bindable(() => ({ defaultValue: null })),
+ 			tabStopValue: bindable(() => ({ defaultValue: null })),
++			toolbarOrientation: bindable(() => ({ defaultValue: null })),
++			toolbarTabStopValue: bindable(() => ({ defaultValue: null })),
+ 			indicatorRect: bindable(() => ({ defaultValue: null })),
+ 			indicatorInstant: bindable(() => ({ defaultValue: false })),
+ 			fieldsetDisabled: bindable(() => ({ defaultValue: false })),
+@@ -70,7 +72,8 @@ const machine = (0, _zag_js_core.createMachine)({
+ 	entry: [
+ 		"syncIndicatorRect",
+ 		"syncTabStopValue",
+-		"syncSsr"
++		"syncSsr",
++		"checkIfWithinToolbar"
+ 	],
+ 	exit: ["cleanupObserver", "cancelIndicatorFrame"],
+ 	effects: [
+@@ -109,7 +112,10 @@ const machine = (0, _zag_js_core.createMachine)({
+ 		"ITEM.PRESS": { actions: ["setActiveValue"] },
+ 		"ITEM.RELEASE": { actions: ["clearActiveValue"] },
+ 		"ITEM.FOCUS": { actions: ["setFocusedValue"] },
+-		"ITEM.BLUR": { actions: ["clearFocusedValue"] },
++		"ITEM.BLUR": [{
++			guard: "isFocusWithinToolbar",
++			actions: ["clearFocusedValue", "clearToolbarTabStopValue"]
++		}, { actions: ["clearFocusedValue"] }],
+ 		"ITEMS.CHANGE": { actions: [
+ 			"snapIndicator",
+ 			"syncIndicatorRect",
+@@ -124,7 +130,8 @@ const machine = (0, _zag_js_core.createMachine)({
+ 	implementations: {
+ 		guards: {
+ 			isReadOnly: ({ prop }) => !!prop("readOnly"),
+-			isIndicatorTransitioning: ({ event }) => !!event.transitioning
++			isIndicatorTransitioning: ({ event }) => !!event.transitioning,
++			isFocusWithinToolbar: ({ event }) => !!event.withinToolbar
+ 		},
+ 		effects: {
+ 			trackRenderedElements({ context, scope }) {
+@@ -185,6 +192,16 @@ const machine = (0, _zag_js_core.createMachine)({
+ 			setFocusedValue({ context, event }) {
+ 				context.set("focusedValue", event.value);
+ 				context.set("focusVisibleValue", event.focusVisible ? event.value : null);
++				if (context.get("toolbarOrientation")) context.set("toolbarTabStopValue", event.value);
++			},
++			clearToolbarTabStopValue({ context }) {
++				context.set("toolbarTabStopValue", null);
++			},
++			checkIfWithinToolbar({ context, scope }) {
++				const toolbar = require_segmented_control_dom.getRootEl(scope)?.closest("[role=toolbar]");
++				if (!toolbar) return context.set("toolbarOrientation", null);
++				const vertical = toolbar.getAttribute("aria-orientation") === "vertical";
++				context.set("toolbarOrientation", vertical ? "vertical" : "horizontal");
+ 			},
+ 			clearFocusedValue({ context }) {
+ 				context.set("focusedValue", null);
+diff --git a/dist/segmented-control.machine.mjs b/dist/segmented-control.machine.mjs
+index 507ab30..dda344f 100644
+--- a/dist/segmented-control.machine.mjs
++++ b/dist/segmented-control.machine.mjs
+@@ -44,6 +44,8 @@ const machine = createMachine({
+ 			hoveredValue: bindable(() => ({ defaultValue: null })),
+ 			previewValue: bindable(() => ({ defaultValue: null })),
+ 			tabStopValue: bindable(() => ({ defaultValue: null })),
++			toolbarOrientation: bindable(() => ({ defaultValue: null })),
++			toolbarTabStopValue: bindable(() => ({ defaultValue: null })),
+ 			indicatorRect: bindable(() => ({ defaultValue: null })),
+ 			indicatorInstant: bindable(() => ({ defaultValue: false })),
+ 			fieldsetDisabled: bindable(() => ({ defaultValue: false })),
+@@ -66,7 +68,8 @@ const machine = createMachine({
+ 	entry: [
+ 		"syncIndicatorRect",
+ 		"syncTabStopValue",
+-		"syncSsr"
++		"syncSsr",
++		"checkIfWithinToolbar"
+ 	],
+ 	exit: ["cleanupObserver", "cancelIndicatorFrame"],
+ 	effects: [
+@@ -105,7 +108,10 @@ const machine = createMachine({
+ 		"ITEM.PRESS": { actions: ["setActiveValue"] },
+ 		"ITEM.RELEASE": { actions: ["clearActiveValue"] },
+ 		"ITEM.FOCUS": { actions: ["setFocusedValue"] },
+-		"ITEM.BLUR": { actions: ["clearFocusedValue"] },
++		"ITEM.BLUR": [{
++			guard: "isFocusWithinToolbar",
++			actions: ["clearFocusedValue", "clearToolbarTabStopValue"]
++		}, { actions: ["clearFocusedValue"] }],
+ 		"ITEMS.CHANGE": { actions: [
+ 			"snapIndicator",
+ 			"syncIndicatorRect",
+@@ -120,7 +126,8 @@ const machine = createMachine({
+ 	implementations: {
+ 		guards: {
+ 			isReadOnly: ({ prop }) => !!prop("readOnly"),
+-			isIndicatorTransitioning: ({ event }) => !!event.transitioning
++			isIndicatorTransitioning: ({ event }) => !!event.transitioning,
++			isFocusWithinToolbar: ({ event }) => !!event.withinToolbar
+ 		},
+ 		effects: {
+ 			trackRenderedElements({ context, scope }) {
+@@ -181,6 +188,16 @@ const machine = createMachine({
+ 			setFocusedValue({ context, event }) {
+ 				context.set("focusedValue", event.value);
+ 				context.set("focusVisibleValue", event.focusVisible ? event.value : null);
++				if (context.get("toolbarOrientation")) context.set("toolbarTabStopValue", event.value);
++			},
++			clearToolbarTabStopValue({ context }) {
++				context.set("toolbarTabStopValue", null);
++			},
++			checkIfWithinToolbar({ context, scope }) {
++				const toolbar = getRootEl(scope)?.closest("[role=toolbar]");
++				if (!toolbar) return context.set("toolbarOrientation", null);
++				const vertical = toolbar.getAttribute("aria-orientation") === "vertical";
++				context.set("toolbarOrientation", vertical ? "vertical" : "horizontal");
+ 			},
+ 			clearFocusedValue({ context }) {
+ 				context.set("focusedValue", null);
+diff --git a/dist/segmented-control.types.d.mts b/dist/segmented-control.types.d.mts
+index c22501d..202f98e 100644
+--- a/dist/segmented-control.types.d.mts
++++ b/dist/segmented-control.types.d.mts
+@@ -106,6 +106,14 @@ interface PrivateContext {
+    * The item that takes focus on Tab when the checked one can't: nothing checked, or it's disabled
+    */
+   tabStopValue: string | null;
++  /**
++   * The orientation of the toolbar the control sits in, or `null` outside a toolbar
++   */
++  toolbarOrientation: "horizontal" | "vertical" | null;
++  /**
++   * The item that keeps the toolbar's tab stop after focus leaves the toolbar
++   */
++  toolbarTabStopValue: string | null;
+   /**
+    * Whether the indicator should skip transitions for the current frame
+    */
+diff --git a/dist/segmented-control.types.d.ts b/dist/segmented-control.types.d.ts
+index c22501d..202f98e 100644
+--- a/dist/segmented-control.types.d.ts
++++ b/dist/segmented-control.types.d.ts
+@@ -106,6 +106,14 @@ interface PrivateContext {
+    * The item that takes focus on Tab when the checked one can't: nothing checked, or it's disabled
+    */
+   tabStopValue: string | null;
++  /**
++   * The orientation of the toolbar the control sits in, or `null` outside a toolbar
++   */
++  toolbarOrientation: "horizontal" | "vertical" | null;
++  /**
++   * The item that keeps the toolbar's tab stop after focus leaves the toolbar
++   */
++  toolbarTabStopValue: string | null;
+   /**
+    * Whether the indicator should skip transitions for the current frame
+    */
