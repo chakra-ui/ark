@@ -3,6 +3,7 @@ import type { Meta } from '@storybook/vue3-vite'
 import AcceptedFileTypesExample from './examples/accepted-file-types.vue'
 import BasicExample from './examples/basic.vue'
 import ClearTriggerExample from './examples/clear-trigger.vue'
+import CustomValidationExample from './examples/custom-validation.vue'
 import DirectoryUploadExample from './examples/directory-upload.vue'
 import DropzoneExample from './examples/dropzone.vue'
 import ErrorHandlingExample from './examples/error-handling.vue'
@@ -38,6 +39,13 @@ export const Basic = {
 export const ClearTrigger = {
   render: () => ({
     components: { Component: ClearTriggerExample },
+    template: '<Component />',
+  }),
+}
+
+export const CustomValidation = {
+  render: () => ({
+    components: { Component: CustomValidationExample },
     template: '<Component />',
   }),
 }

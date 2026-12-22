@@ -156,3 +156,32 @@
   font-size: 0.8125rem;
   color: var(--demo-neutral-emphasized);
 }
+
+.Table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  & th,
+  & td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--demo-border);
+    text-align: start;
+  }
+
+  & th {
+    color: var(--demo-neutral-fg-muted);
+    font-weight: 500;
+  }
+
+  & td:last-child,
+  & th:last-child {
+    text-align: end;
+  }
+}
+
+.Url {
+  font-family: var(--demo-font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--demo-neutral-fg-muted);
+}

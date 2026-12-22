@@ -3,6 +3,7 @@ import type { Meta } from '@storybook/svelte'
 import AcceptedFileTypesExample from './examples/accepted-file-types.svelte'
 import BasicExample from './examples/basic.svelte'
 import ClearTriggerExample from './examples/clear-trigger.svelte'
+import CustomValidationExample from './examples/custom-validation.svelte'
 import DirectoryUploadExample from './examples/directory-upload.svelte'
 import DropzoneExample from './examples/dropzone.svelte'
 import ErrorHandlingExample from './examples/error-handling.svelte'
@@ -36,6 +37,12 @@ export const AcceptedFileTypes = {
 export const ClearTrigger = {
   render: () => ({
     Component: ClearTriggerExample,
+  }),
+}
+
+export const CustomValidation = {
+  render: () => ({
+    Component: CustomValidationExample,
   }),
 }
 

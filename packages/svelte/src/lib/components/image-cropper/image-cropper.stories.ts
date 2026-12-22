@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/svelte'
 import AspectRatioExample from './examples/aspect-ratio.svelte'
+import AvatarExample from './examples/avatar.svelte'
 import BasicExample from './examples/basic.svelte'
 import CircleExample from './examples/circle.svelte'
 import ContextExample from './examples/context.svelte'
@@ -30,6 +31,12 @@ export const Basic = {
 export const AspectRatio = {
   render: () => ({
     Component: AspectRatioExample,
+  }),
+}
+
+export const Avatar = {
+  render: () => ({
+    Component: AvatarExample,
   }),
 }
 

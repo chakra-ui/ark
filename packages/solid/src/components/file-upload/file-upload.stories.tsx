@@ -9,6 +9,7 @@ export default meta
 export { AcceptedFileTypes } from './examples/accepted-file-types.tsx'
 export { Basic } from './examples/basic.tsx'
 export { ClearTrigger } from './examples/clear-trigger.tsx'
+export { CustomValidation } from './examples/custom-validation.tsx'
 export { DirectoryUpload } from './examples/directory-upload.tsx'
 export { Dropzone } from './examples/dropzone.tsx'
 export { ErrorHandling } from './examples/error-handling.tsx'

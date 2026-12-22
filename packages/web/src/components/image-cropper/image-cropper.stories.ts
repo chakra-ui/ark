@@ -1,6 +1,7 @@
 import { renderExample } from '../../../.storybook/render-example.js'
 import type { Meta, StoryObj } from '@storybook/html-vite'
 import { mount as AspectRatioExample } from './examples/aspect-ratio.js'
+import { mount as AvatarExample } from './examples/avatar.js'
 import { mount as BasicExample } from './examples/basic.js'
 import { mount as CircleExample } from './examples/circle.js'
 import { mount as ControlledZoomExample } from './examples/controlled-zoom.js'
@@ -20,6 +21,8 @@ export default meta
 export const Basic: StoryObj = { name: 'Basic', render: renderExample(BasicExample) }
 
 export const AspectRatio: StoryObj = { name: 'Aspect Ratio', render: renderExample(AspectRatioExample) }
+
+export const Avatar: StoryObj = { name: 'Avatar', render: renderExample(AvatarExample) }
 
 export const Circle: StoryObj = { name: 'Circle', render: renderExample(CircleExample) }
 

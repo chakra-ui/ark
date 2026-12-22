@@ -8,6 +8,7 @@ export default meta
 
 export { Basic } from './examples/basic.tsx'
 export { AspectRatio } from './examples/aspect-ratio.tsx'
+export { Avatar } from './examples/avatar.tsx'
 export { Circle } from './examples/circle.tsx'
 export { Context } from './examples/context.tsx'
 export { ControlledZoom } from './examples/controlled-zoom.tsx'

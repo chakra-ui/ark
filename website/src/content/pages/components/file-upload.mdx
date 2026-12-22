@@ -87,6 +87,14 @@ valid ones are kept and the rest are rejected. Rejected files include error code
 
 <Example id="error-handling" />
 
+### Custom Validation
+
+Pass `validate` to add your own rules. It runs for each file and returns a list of error codes, or `null` to accept it.
+Custom codes show up in `rejectedFiles` next to the built-in ones, so you can map each to a message that says how to fix
+the file.
+
+<Example id="custom-validation" />
+
 ### File Transformations
 
 Use `transformFiles` to process files before they're added, for example to compress, convert, or resize images.

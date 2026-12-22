@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/vue3-vite'
 
 import AspectRatioExample from './examples/aspect-ratio.vue'
+import AvatarExample from './examples/avatar.vue'
 import BasicExample from './examples/basic.vue'
 import CircleExample from './examples/circle.vue'
 import ContextExample from './examples/context.vue'
@@ -32,6 +33,13 @@ export const Basic = {
 export const AspectRatio = {
   render: () => ({
     components: { Component: AspectRatioExample },
+    template: '<Component />',
+  }),
+}
+
+export const Avatar = {
+  render: () => ({
+    components: { Component: AvatarExample },
     template: '<Component />',
   }),
 }

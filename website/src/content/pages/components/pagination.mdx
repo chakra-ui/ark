@@ -76,6 +76,13 @@ Items and triggers render as anchors with the generated `href`:
 
 <Example id="link" />
 
+### URL State
+
+Control `page` from the URL's `?page=` so reloading or sharing the link keeps the page. Write it with
+`history.pushState` in `onPageChange`, and read it back on `popstate` so the back button works.
+
+<Example id="url-state" />
+
 To use a router's link component, pass it through `asChild` on the items and triggers. See the
 [Composition guide](/docs/guides/composition).
 

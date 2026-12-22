@@ -7,6 +7,7 @@ const meta: Meta = {
 export default meta
 
 export { AspectRatio } from './examples/aspect-ratio.tsx'
+export { Avatar } from './examples/avatar.tsx'
 export { Basic } from './examples/basic.tsx'
 export { Circle } from './examples/circle.tsx'
 export { Context } from './examples/context.tsx'

@@ -8,6 +8,7 @@ import LinkExample from './examples/link.svelte'
 import PageRangeExample from './examples/page-range.svelte'
 import PageSizeControlExample from './examples/page-size-control.svelte'
 import RootProviderExample from './examples/root-provider.svelte'
+import UrlStateExample from './examples/url-state.svelte'
 import WithEdgesExample from './examples/with-edges.svelte'
 
 const meta: Meta = {
@@ -49,6 +50,12 @@ export const DataSlicing = {
 export const RootProvider = {
   render: () => ({
     Component: RootProviderExample,
+  }),
+}
+
+export const UrlState = {
+  render: () => ({
+    Component: UrlStateExample,
   }),
 }
 
