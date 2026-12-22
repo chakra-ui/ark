@@ -267,7 +267,7 @@ Ark UI provides **45+ production-ready components** covering common UI patterns:
 - Collection
 - Listbox
 
-[View all components →](https://ark-ui.com/docs/overview/introduction)
+[View all components →](https://ark-ui.com/docs/overview/about)
 
 ## Documentation
 
