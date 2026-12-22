@@ -48,6 +48,13 @@ Pass `selectedValue` and `onSelectionChange` to `TreeView.Root`.
 
 <Example id="controlled-selected" />
 
+### Multiple Selection
+
+Set `selectionMode` to `"multiple"` to let users pick several nodes. Cmd/Ctrl-click toggles a node, Shift-click selects
+a range, and Shift with the arrow keys extends the selection.
+
+<Example id="multiple-selection" />
+
 ### Root Provider
 
 Use `RootProvider` with the `useTreeView` hook to access the state and methods from outside the component.

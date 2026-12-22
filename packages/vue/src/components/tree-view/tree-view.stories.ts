@@ -15,6 +15,7 @@ import MutationExample from './examples/mutation.vue'
 import RenameNodeExample from './examples/rename-node.vue'
 import RootProviderExample from './examples/root-provider.vue'
 import VirtualizedExample from './examples/virtualized.vue'
+import MultipleSelectionExample from './examples/multiple-selection.vue'
 
 const meta: Meta = {
   title: 'Components / TreeView',
@@ -123,6 +124,13 @@ export const RootProvider = {
 export const Virtualized = {
   render: () => ({
     components: { Component: VirtualizedExample },
+    template: '<Component />',
+  }),
+}
+
+export const MultipleSelection = {
+  render: () => ({
+    components: { Component: MultipleSelectionExample },
     template: '<Component />',
   }),
 }

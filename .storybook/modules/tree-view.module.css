@@ -301,3 +301,29 @@
     transform: rotate(360deg);
   }
 }
+
+.NodeMeta {
+  margin-inline-start: auto;
+  color: var(--demo-neutral-emphasized);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.SelectionBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+  border: 1px solid var(--demo-border);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+
+  & > span {
+    flex: 1;
+  }
+
+  &:not([data-empty]) > span {
+    color: var(--demo-coral-fg);
+  }
+}

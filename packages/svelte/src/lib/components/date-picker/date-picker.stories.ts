@@ -24,6 +24,7 @@ import FixedWeeksExample from './examples/fixed-weeks.svelte'
 import FormExample from './examples/form.svelte'
 import MaxSelectedDatesExample from './examples/max-selected-dates.svelte'
 import CustomCalendarExample from './examples/custom-calendar.svelte'
+import DayContentExample from './examples/day-content.svelte'
 import FormatParseExample from './examples/format-parse.svelte'
 import MonthPickerRangeExample from './examples/month-picker-range.svelte'
 import YearPickerRangeExample from './examples/year-picker-range.svelte'
@@ -199,5 +200,11 @@ export const MonthPickerRange = {
 export const YearPickerRange = {
   render: () => ({
     Component: YearPickerRangeExample,
+  }),
+}
+
+export const DayContent = {
+  render: () => ({
+    Component: DayContentExample,
   }),
 }

@@ -17,6 +17,7 @@ import { mount as MutationExample } from './examples/mutation.js'
 import { mount as RenameNodeExample } from './examples/rename-node.js'
 import { mount as ShadowRootExample } from './examples/shadow-root.js'
 import { mount as VirtualizedExample } from './examples/virtualized.js'
+import { mount as MultipleSelectionExample } from './examples/multiple-selection.js'
 
 const meta: Meta = { title: 'Components / Tree View' }
 export default meta
@@ -63,3 +64,7 @@ export const AsyncLoading: StoryObj = { name: 'Async Loading', render: renderExa
 export const Mutation: StoryObj = { name: 'Mutation', render: renderExample(MutationExample) }
 
 export const Virtualized: StoryObj = { name: 'Virtualized', render: renderExample(VirtualizedExample) }
+export const MultipleSelection: StoryObj = {
+  name: 'Multiple Selection',
+  render: renderExample(MultipleSelectionExample),
+}

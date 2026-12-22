@@ -616,3 +616,49 @@
     transform: translateY(-4px);
   }
 }
+
+.PriceCellTrigger {
+  flex-direction: column;
+  gap: 0.125rem;
+  height: 2.75rem;
+
+  &[data-view='day'] {
+    width: 2.75rem;
+  }
+}
+
+.DayPrice {
+  font-size: 0.625rem;
+  line-height: 1;
+  color: var(--demo-neutral-emphasized);
+  font-variant-numeric: tabular-nums;
+
+  [data-selected] &,
+  [data-range-start] &,
+  [data-range-end] & {
+    color: inherit;
+    opacity: 0.85;
+  }
+
+  [data-outside-range] &,
+  [data-disabled] & {
+    visibility: hidden;
+  }
+}
+
+.StaySummary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.25rem 0.25rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--demo-border);
+  font-size: 0.8125rem;
+  color: var(--demo-neutral-emphasized);
+
+  & strong {
+    color: var(--demo-neutral-fg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -25,6 +25,7 @@ import FixedWeeksExample from './examples/fixed-weeks.vue'
 import FormExample from './examples/form.vue'
 import MaxSelectedDatesExample from './examples/max-selected-dates.vue'
 import CustomCalendarExample from './examples/custom-calendar.vue'
+import DayContentExample from './examples/day-content.vue'
 import FormatParseExample from './examples/format-parse.vue'
 import MonthPickerRangeExample from './examples/month-picker-range.vue'
 import YearPickerRangeExample from './examples/year-picker-range.vue'
@@ -227,6 +228,13 @@ export const MonthPickerRange = {
 export const YearPickerRange = {
   render: () => ({
     components: { Component: YearPickerRangeExample },
+    template: '<Component />',
+  }),
+}
+
+export const DayContent = {
+  render: () => ({
+    components: { Component: DayContentExample },
     template: '<Component />',
   }),
 }

@@ -13,6 +13,7 @@ import { mount as RangeSelectionExample } from './examples/range-selection.js'
 import { mount as SelectTodayExample } from './examples/select-today.js'
 import { mount as UnavailableExample } from './examples/unavailable.js'
 import { mount as CustomCalendarExample } from './examples/custom-calendar.js'
+import { mount as DayContentExample } from './examples/day-content.js'
 import { mount as DefaultValueExample } from './examples/default-value.js'
 import { mount as FixedWeeksExample } from './examples/fixed-weeks.js'
 import { mount as FormExample } from './examples/form.js'
@@ -87,3 +88,4 @@ export const WithTime: StoryObj = { name: 'With Time', render: renderExample(Wit
 export const YearPicker: StoryObj = { name: 'Year Picker', render: renderExample(YearPickerExample) }
 
 export const YearPickerRange: StoryObj = { name: 'Year Picker Range', render: renderExample(YearPickerRangeExample) }
+export const DayContent: StoryObj = { name: 'Day Content', render: renderExample(DayContentExample) }
