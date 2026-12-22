@@ -1,5 +1,16 @@
 # @ark-ui/vue
 
+## [5.40.4] - 2026-12-22
+
+### Fixed
+
+- **DateInput**: Add the missing `isDateUnavailable` and `createCalendar` props to `DateInput.Root`.
+- **Field**: Fix `Field.Root` not inheriting `disabled` from an enclosing `Fieldset.Root`, matching the React, Solid and
+  Svelte packages.
+- Emit `valueCommit` from `NumberInput.Root` when the value is committed on blur or Enter, matching the React, Solid and
+  Svelte adapters.
+- Add `update:activeIds` emit to `Toc.Root` so `v-model:active-ids` writes back the active heading ids.
+
 ## [5.40.3] - 2026-12-10
 
 ### Fixed

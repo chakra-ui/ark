@@ -1,5 +1,12 @@
 # @ark-ui/svelte
 
+## [5.25.5] - 2026-12-22
+
+### Fixed
+
+- **Portal**: Fix portaled content re-rendering with stale props, and throwing, when its owner is removed in the same
+  update (Svelte 5.58.1+).
+
 ## [5.25.4] - 2026-12-10
 
 ### Fixed
