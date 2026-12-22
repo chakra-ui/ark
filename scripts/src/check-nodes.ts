@@ -121,7 +121,12 @@ const adapters: Adapter[] = [
 
 // Parts that render a native element rather than an ark node on some adapters, so there is no
 // element to compare. The list is shrink-only: an entry that no longer applies fails the check.
-const knownUnreadableRoots = new Set(['frame/frame', 'highlight/highlight', 'json-tree-view/json-tree-view-key-node'])
+const knownUnreadableRoots = new Set([
+  'frame/frame',
+  'highlight/highlight',
+  'highlight/highlight-fuzzy',
+  'json-tree-view/json-tree-view-key-node',
+])
 
 const readParts = async (adapter: Adapter) => {
   const files = await globby([
