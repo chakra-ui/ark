@@ -60,6 +60,7 @@ export const sidebarConfig: SidebarTabConfig[] = [
           { id: 'autocomplete' },
           { id: 'avatar' },
           { id: 'carousel' },
+          { id: 'cascade-select' },
           { id: 'checkbox' },
           { id: 'clipboard' },
           { id: 'collapsible' },
