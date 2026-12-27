@@ -9,7 +9,7 @@ export const frameworkLabels: Record<Framework, string> = {
   solid: 'Solid',
   vue: 'Vue',
   svelte: 'Svelte',
-  web: 'Web Components',
+  web: 'Web',
 }
 
 export const isFramework = (value: string | undefined): value is Framework => frameworks.includes(value as Framework)
