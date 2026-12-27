@@ -38,11 +38,15 @@ Use `value` and `onValueChange` to control the value.
 
 <Example id="controlled" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useDateInput` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Granularity
 
@@ -140,7 +144,17 @@ Set `dir="rtl"` for right-to-left languages.
 
 ### With Clear Button
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 Call `clearValue` from `useDateInput` (via `RootProvider`) to build a clear button.
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+Add `<ark-date-input-clear-trigger>` around a button to clear the date.
+
+</FrameworkOnly>
 
 <Example id="with-clear-button" />
 

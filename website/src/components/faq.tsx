@@ -35,7 +35,11 @@ export const Faq = () => {
     },
     {
       question: 'Which JavaScript frameworks are supported?',
-      answer: <div>Ark UI currently supports React, Solid, Vue, and Svelte.</div>,
+      answer: (
+        <div>
+          Ark UI supports React, Solid, Vue, and Svelte, plus Web Components for plain HTML or any other framework.
+        </div>
+      ),
     },
   ]
   return (

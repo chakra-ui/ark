@@ -1,8 +1,10 @@
 ---
 id: locale
 title: Locale
-description: Locale provider for setting the locale and direction of the app.
+description: Set the locale and direction of your app.
 ---
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
 
 ## Setup
 
@@ -18,6 +20,8 @@ The `LocaleProvider` component sets the locale for your app, formatting dates, n
 To access the current locale and direction settings, use the `useLocaleContext` hook.
 
 <ExampleCode id="usage" component="locale" />
+
+</FrameworkOnly>
 
 <FrameworkOnly framework="web">
 

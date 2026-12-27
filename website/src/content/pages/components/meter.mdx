@@ -80,11 +80,17 @@ Map each strength score to a word with the `value` translation. Let `data-state`
 
 <Example id="password-strength" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Use `Context` to read `valueState` and render content that depends on it.
 
 <Example id="context" />
+
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
 
 ### Root Provider
 
@@ -92,6 +98,8 @@ Use the `useMeter` hook with `RootProvider` to read the meter's state from outsi
 own state and pass it to `useMeter`.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ## Guides
 

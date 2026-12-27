@@ -77,6 +77,8 @@ Use `value` and `onValueChange` to control the active item.
 
 <Example id="controlled" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useNavigationMenu` hook to access the state and methods from outside the component.
@@ -85,11 +87,17 @@ Use `RootProvider` with the `useNavigationMenu` hook to access the state and met
 
 > `RootProvider` replaces `Root`. Don't use both.
 
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Read state with `NavigationMenu.Context` or the `useNavigationMenuContext` hook.
 
 <Example id="context" />
+
+</FrameworkOnly>
 
 ## Guides
 

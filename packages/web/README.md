@@ -115,8 +115,7 @@ remove them to disable the option. Controlled `open` and `checked` also accept `
 supports `"indeterminate"`.
 
 Events use lowercase names such as `valuechange`, `checkedchange`, and `openchange`. Their `CustomEvent.detail` is the
-Zag change details object. They bubble through the component's DOM tree. Filter `event.target` when listening to nested
-components. Events remain within a shadow root unless the application forwards them.
+Zag change details object. Events don't bubble, so listen on the element itself.
 
 ```html
 <ark-checkbox checked="false" name="terms" value="accepted">

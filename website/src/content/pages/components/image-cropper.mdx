@@ -111,11 +111,17 @@ preview.
 
 <Example id="events" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Use `ImageCropper.Context` to reach the API anywhere inside the root, including `zoomBy`, `rotateBy`, and `setZoom`.
 
 <Example id="context" />
+
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
 
 ### Root Provider
 
@@ -123,6 +129,8 @@ Use `RootProvider` with `useImageCropper` to control the cropper from outside th
 toolbar.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 <FrameworkOnly framework="web">
 

@@ -9,13 +9,19 @@ export const frameworkLabels: Record<Framework, string> = {
   solid: 'Solid',
   vue: 'Vue',
   svelte: 'Svelte',
-  web: 'Web Components',
+  web: 'Web',
 }
 
 export const isFramework = (value: string | undefined): value is Framework => frameworks.includes(value as Framework)
 
 const unavailableDocs: Partial<Record<Framework, string[]>> = {
-  web: ['overview/changelog', 'utilities/client-only', 'utilities/environment', 'utilities/presence'],
+  web: [
+    'overview/changelog',
+    'utilities/client-only',
+    'utilities/environment',
+    'utilities/presence',
+    'utilities/timers',
+  ],
 }
 
 export const isDocAvailable = (framework: Framework, slug: string) => !unavailableDocs[framework]?.includes(slug)

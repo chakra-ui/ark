@@ -35,6 +35,11 @@
         "isRequired": false,
         "description": "Whether the active tab can be deselected when clicking on it."
       },
+      "preview-on-hover": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the indicator moves to the hovered tab as a preview. It goes back to the selected tab\nwhen the pointer leaves the list. Hovering doesn't change the value."
+      },
       "unmount-on-exit": {
         "type": "boolean",
         "defaultValue": "false",

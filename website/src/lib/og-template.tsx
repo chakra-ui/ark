@@ -112,7 +112,7 @@ export const OgTemplate = ({ title, description, category, author, authorImage }
         <div style={{ display: 'flex', fontSize: 28, color: '#8d8d86' }}>ark-ui.com</div>
       )}
       <div style={{ display: 'flex', fontSize: 28, color: '#8d8d86' }}>
-        {author ? 'ark-ui.com' : 'Headless UI for React, Solid, Vue & Svelte'}
+        {author ? 'ark-ui.com' : 'Headless UI for React, Solid, Vue, Svelte & Web Components'}
       </div>
     </div>
   </div>

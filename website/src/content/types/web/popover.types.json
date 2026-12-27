@@ -7,6 +7,16 @@
         "isRequired": false,
         "description": "The controlled open state of the popover"
       },
+      "trigger-value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The controlled trigger value"
+      },
+      "default-trigger-value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The initial trigger value when rendered.\nUse when you don't need to control the trigger value."
+      },
       "default-open": {
         "type": "boolean",
         "isRequired": false,
@@ -200,6 +210,11 @@
   "Content": {
     "tag": "ark-popover-content",
     "props": {
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The trigger value this content belongs to. Use one content per trigger inside the viewport."
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,
@@ -311,6 +326,28 @@
     "properties": {
       "state": {
         "type": "TriggerState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "Viewport": {
+    "tag": "ark-popover-viewport",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "ViewportState",
         "isRequired": false,
         "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
       }

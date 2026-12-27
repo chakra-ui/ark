@@ -84,6 +84,8 @@ These props customize the display:
 - **`collapseStringsAfterLength`**: collapse strings longer than this
 - **`groupArraysAfterLength`**: group items of arrays longer than this
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Using the Root Provider
 
 Use `RootProvider` with the `useJsonTreeView` hook to access the state and methods from outside the component.
@@ -91,6 +93,8 @@ Use `RootProvider` with the `useJsonTreeView` hook to access the state and metho
 <Example id="root-provider" />
 
 > With `RootProvider`, you don't need `Root`.
+
+</FrameworkOnly>
 
 ## API Reference
 

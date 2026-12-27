@@ -44,11 +44,15 @@ Use `inputValue` and `onInputValueChange` to control the text field on its own, 
 
 <Example id="controlled-input-value" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useTagsInput` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Field
 
@@ -128,7 +132,17 @@ Tags aren't editable by default. Pass `editable` to let users double-click a tag
 
 ### Programmatic Control
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 Use `useTagsInput` with `RootProvider` to call API methods like `addValue()`, `setValue()` and `clearValue()`.
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+Call `addValue()`, `removeValue()` and `clearValue()` on the element, or set its `value` property.
+
+</FrameworkOnly>
 
 <Example id="programmatic-control" />
 
@@ -138,12 +152,16 @@ Use `useTagsInput` with `RootProvider` to call API methods like `addValue()`, `s
 
 <Example id="normalize-value" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Combobox
 
 Combine TagsInput with Combobox for autocomplete. Share IDs between both components and compose the inputs with
 `asChild`.
 
 <Example id="with-combobox" />
+
+</FrameworkOnly>
 
 ## Guides
 

@@ -55,11 +55,15 @@ a range, and Shift with the arrow keys extends the selection.
 
 <Example id="multiple-selection" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useTreeView` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Lazy Loading
 
@@ -96,10 +100,21 @@ render each item as an `<a>` with an `href`.
 
 For trees with thousands of nodes, render only the visible rows with the [Virtualizer](/docs/utilities/virtualizer).
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 - Use `useTreeView` with `TreeView.RootProvider`.
 - `getVisibleNodes()` returns the flat list of visible nodes. Keep the virtualizer's `count` in sync with it.
 - Render `TreeView.Tree` as `ListVirtualizer.Root` and each `TreeView.Node` as `ListVirtualizer.Item`.
 - Pass `scrollToIndexFn` to enable keyboard navigation.
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+- `getVisibleNodes()` returns the flat list of visible nodes. Keep the virtualizer's `count` in sync with it.
+- Set `scrollToIndexFn` on the tree view to enable keyboard navigation.
+
+</FrameworkOnly>
 
 <Example id="virtualized" />
 

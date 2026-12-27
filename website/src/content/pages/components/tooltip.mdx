@@ -53,11 +53,15 @@ can't keep an open you rejected.
 
 </FrameworkOnly>
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useTooltip` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Arrow
 
@@ -83,11 +87,15 @@ Use `positioning.getAnchorElement` with the pointer position to make the tooltip
 
 <Example id="follow-cursor" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Read the state and methods with `Tooltip.Context` or the `useTooltipContext` hook.
 
 <Example id="context" />
+
+</FrameworkOnly>
 
 ### Within Fixed Containers
 

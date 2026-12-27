@@ -7,6 +7,16 @@
         "isRequired": false,
         "description": "The controlled open state of the menu"
       },
+      "trigger-value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The controlled trigger value"
+      },
+      "default-trigger-value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The initial trigger value when rendered.\nUse when you don't need to control the trigger value."
+      },
       "default-open": {
         "type": "boolean",
         "isRequired": false,
@@ -249,6 +259,11 @@
   "Content": {
     "tag": "ark-menu-content",
     "props": {
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The trigger value this content belongs to. Use one content per trigger inside the viewport."
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,
@@ -271,6 +286,11 @@
   "ContextTrigger": {
     "tag": "ark-menu-context-trigger",
     "props": {
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The value that identifies this specific trigger"
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,
@@ -449,6 +469,11 @@
   "List": {
     "tag": "ark-menu-list",
     "props": {
+      "value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The trigger value of the content this list sits in. Match the content's `value` inside the viewport."
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,
@@ -597,5 +622,27 @@
       }
     },
     "properties": {}
+  },
+  "Viewport": {
+    "tag": "ark-menu-viewport",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "ViewportState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
   }
 }

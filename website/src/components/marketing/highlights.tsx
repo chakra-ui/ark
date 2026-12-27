@@ -13,7 +13,7 @@ const features = [
   {
     icon: Braces,
     title: 'Framework Agnostic',
-    description: 'Write once, use everywhere. The same API works across React, Solid, Vue, and Svelte.',
+    description: 'Write once, use everywhere. The same API works across React, Solid, Vue, Svelte, and Web Components.',
   },
   {
     icon: Keyboard,

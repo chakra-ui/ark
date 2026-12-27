@@ -120,17 +120,25 @@ Wrap a `Checkbox` in `Field`.
 
 <Example component="checkbox" id="with-field" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useField` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
 
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Custom Control
 
 Use `Field.Context` or the `useFieldContext` hook to read the field state and wire up a custom control.
 
 <Example id="custom-control" />
+
+</FrameworkOnly>
 
 ## API Reference
 

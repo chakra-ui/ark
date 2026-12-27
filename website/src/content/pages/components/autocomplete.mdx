@@ -135,11 +135,17 @@ keyboard navigation can reach suggestions that aren't mounted yet.
 
 <Example id="virtualized" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Use `Autocomplete.Context` to read the open state, the collection or the highlighted value.
 
 <Example id="context" />
+
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
 
 ### Root Provider
 
@@ -147,6 +153,8 @@ Use `useAutocomplete` with `Autocomplete.RootProvider` to control the autocomple
 clear it.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ## API Reference
 

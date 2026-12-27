@@ -1,0 +1,138 @@
+{
+  "Root": {
+    "tag": "ark-infinite-scroll",
+    "props": {
+      "count": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The number of items currently loaded.\n\nThis is the growth signal: a load is only allowed when it has increased since the last one,\nwhich is what makes an unbounded fetch loop impossible."
+      },
+      "has-more": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether more items are available."
+      },
+      "loading": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether a load is in flight. When omitted, it is derived from the promise\nreturned by `onLoadMore`."
+      },
+      "edge": {
+        "type": "Edge",
+        "defaultValue": "\"end\"",
+        "isRequired": false,
+        "description": "Which edge of the scroller triggers loading. Use `start` for reversed layouts."
+      },
+      "orientation": {
+        "type": "Orientation",
+        "defaultValue": "\"vertical\"",
+        "isRequired": false,
+        "description": "The scroll axis."
+      },
+      "offset": {
+        "type": "string | number",
+        "defaultValue": "1",
+        "isRequired": false,
+        "description": "How far ahead of the edge to trigger. A number is a ratio of the viewport size\n(`1` = one viewport ahead); a string is any CSS length."
+      },
+      "disabled": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether automatic loading is paused."
+      },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "debug": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Log state transitions, events and prop changes to the console. Applies to descendants too."
+      }
+    },
+    "properties": {
+      "ids": {
+        "type": "Partial<{ sentinel: string; }>",
+        "isRequired": false,
+        "description": "The ids of the elements. Useful for composition."
+      },
+      "translations": {
+        "type": "IntlTranslations",
+        "isRequired": false,
+        "description": "Specifies the localized strings that represent the element state."
+      },
+      "scrollEl": {
+        "type": "() => HTMLElement | null",
+        "isRequired": false,
+        "description": "Returns the scroll container. Use when the nearest scrolling ancestor of the sentinel\nis not the right element, e.g. an external scroll area."
+      },
+      "onLoadMore": {
+        "type": "(details: LoadMoreDetails) => void | Promise<void>",
+        "isRequired": false,
+        "description": "Called when the sentinel approaches the leading edge of the scroller.\nIf it returns a promise, the loading state is derived from it."
+      },
+      "ready": {
+        "type": "Promise<void>",
+        "isRequired": false,
+        "description": "Resolves once the element's machine has started, so `api`, state and parts are in place."
+      },
+      "api": {
+        "type": "InfiniteScrollApi<PropTypes>",
+        "isRequired": false,
+        "description": "The Zag API of the component. `undefined` until it connects."
+      }
+    },
+    "methods": {
+      "loadMore": {
+        "type": "() => void",
+        "isRequired": false,
+        "description": "Loads the next page, bypassing the scroll trigger, the growth guard, and `disabled`.\nNo-op when `hasMore` is false or a load is already in flight."
+      },
+      "reset": {
+        "type": "() => void",
+        "isRequired": false,
+        "description": "Clears the growth guard and re-arms the sentinel. Call after replacing the list in place,\nor to retry once a load that added nothing has blocked automatic loading."
+      }
+    }
+  },
+  "Indicator": {
+    "tag": "ark-infinite-scroll-indicator",
+    "props": {
+      "type": {
+        "type": "\"loading\" | \"complete\"",
+        "isRequired": false,
+        "description": "Which status this indicator renders for."
+      },
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {}
+  },
+  "Sentinel": {
+    "tag": "ark-infinite-scroll-sentinel",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {}
+  }
+}

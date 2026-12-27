@@ -2,6 +2,7 @@ import { cacheLife } from 'next/cache'
 import { getHighlighter } from '~/lib/highlighter'
 import { Tabs } from '~/components/ui/tabs'
 import { CodePreview } from '../code-preview'
+import { frameworkLabels } from '~/lib/frameworks'
 import * as snippets from './code-snippets'
 
 const frameworks = {
@@ -9,7 +10,8 @@ const frameworks = {
   solid: { lang: 'tsx', theme: 'github-dark-default' },
   vue: { lang: 'vue', theme: 'github-dark-default' },
   svelte: { lang: 'svelte', theme: 'github-dark-default' },
-}
+  web: { lang: 'html', theme: 'github-dark-default' },
+} as const
 
 export const CodeExamples = async () => {
   'use cache'
@@ -32,15 +34,9 @@ export const CodeExamples = async () => {
         pt="2"
         px="4"
       >
-        {Object.keys(frameworks).map((framework) => (
-          <Tabs.Trigger
-            key={framework}
-            value={framework}
-            textTransform="capitalize"
-            color="gray.dark.11"
-            _selected={{ color: 'white' }}
-          >
-            {framework}
+        {(Object.keys(frameworks) as (keyof typeof frameworks)[]).map((framework) => (
+          <Tabs.Trigger key={framework} value={framework} color="gray.dark.11" _selected={{ color: 'white' }}>
+            {frameworkLabels[framework]}
           </Tabs.Trigger>
         ))}
         <Tabs.Indicator />

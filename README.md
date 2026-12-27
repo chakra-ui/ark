@@ -31,7 +31,8 @@
 
 Ark UI is a headless component library that provides the foundation for building high-quality, accessible design systems
 and web applications. Built on top of [Zag.js](https://zagjs.com) state machines, Ark UI delivers robust,
-framework-agnostic component logic with perfect parity across **React**, **Solid**, **Vue**, and **Svelte**.
+framework-agnostic component logic with perfect parity across **React**, **Solid**, **Vue**, **Svelte**, and **Web
+Components**.
 
 ### Why Ark UI?
 
@@ -39,7 +40,7 @@ framework-agnostic component logic with perfect parity across **React**, **Solid
   any styling solution
 - **♿️ Accessibility First** - WCAG compliant components tested with real assistive technologies out of the box
 - **🔄 State Machine Powered** - Predictable, testable behavior powered by Zag.js finite state machines
-- **🌍 Multi-Framework** - Same API across React, Solid, Vue, and Svelte - write once, use everywhere
+- **🌍 Multi-Framework** - Same API across React, Solid, Vue, Svelte, and Web Components - write once, use everywhere
 - **📦 Truly Composable** - Granular component primitives that work together seamlessly
 - **⚡️ Production Ready** - Battle-tested in products like Chakra UI, used by teams at OVHCloud, PluralSight, and more
 - **🎯 Type-Safe** - Fully typed with TypeScript for exceptional developer experience
@@ -60,6 +61,9 @@ npm install @ark-ui/vue
 
 # Svelte
 npm install @ark-ui/svelte
+
+# Web Components
+npm install @ark-ui/web
 ```
 
 ## Quick Start
@@ -299,8 +303,8 @@ Ark UI works seamlessly with:
 
 ### Developer Tools
 
-- **[MCP Server](https://github.com/chakra-ui/ark/tree/main/packages/mcp)** - AI-assisted development with Claude
-  and other AI agents
+- **[MCP Server](https://github.com/chakra-ui/ark/tree/main/packages/mcp)** - AI-assisted development with Claude and
+  other AI agents
 
 ## Community
 

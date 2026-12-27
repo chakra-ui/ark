@@ -43,11 +43,15 @@ Set `name` and `value` to submit a switch with a form. Only checked switches are
 
 <Example id="with-form" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useSwitch` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Field
 
@@ -55,11 +59,17 @@ Wrap the switch in `Field` to wire up the label, helper text, error text and ARI
 
 <Example id="with-field" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Read the switch state with `Switch.Context` or the `useSwitchContext` hook.
 
 <Example id="context" />
+
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
 
 ## Guides
 
@@ -69,6 +79,8 @@ Read the switch state with `Switch.Context` or the `useSwitchContext` hook.
 accessibility structure are invalid.
 
 > With `asChild`, make sure a `label` element is the direct child of `Switch.Root`.
+
+</FrameworkOnly>
 
 ## API Reference
 

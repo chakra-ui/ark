@@ -37,11 +37,15 @@ Use `value` and `onValueChange` to control the selected value.
 
 <Example id="controlled" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useRadioGroup` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Disabled
 
@@ -70,6 +74,8 @@ error text and marks the radios invalid.
 
 ## Guides
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### asChild
 
 `RadioGroup.Item` renders a `label` by default, since radio inputs need labels for form semantics and accessibility.
@@ -97,6 +103,8 @@ With `asChild`, you must **render a `label` element** as the direct child of `Ra
   </label>
 </RadioGroup.Item>
 ```
+
+</FrameworkOnly>
 
 ### Hidden Input
 

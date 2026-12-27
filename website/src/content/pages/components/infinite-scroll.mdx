@@ -32,12 +32,16 @@ Pass the item `count`, `hasMore` and `loading` state, and load the next page in 
 
 <Example id="basic" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `useInfiniteScroll` with `InfiniteScroll.RootProvider` to read or drive the state from outside, for example to
 reload the list.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Load More Button
 

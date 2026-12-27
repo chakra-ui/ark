@@ -4,7 +4,7 @@ import { Button } from '~/components/ui/button'
 import { Heading } from '~/components/ui/heading'
 import { Text } from '~/components/ui/text'
 import { Announcement } from './annoucement'
-import { ReactIcon, SolidIcon, SvelteIcon, VueIcon } from './icons'
+import { ReactIcon, SolidIcon, SvelteIcon, VueIcon, WebComponentsIcon } from './icons'
 
 export const Hero = () => {
   return (
@@ -28,7 +28,7 @@ export const Hero = () => {
             </Stack>
             <Text textStyle={{ base: 'lg', md: 'xl' }} color="fg.muted">
               A headless library with 45+ accessible components. Bring your own styles and build a design system that
-              works across React, Solid, Vue, and Svelte.
+              works across React, Solid, Vue, Svelte, and Web Components.
             </Text>
           </Stack>
           <Stack direction={{ base: 'column', sm: 'row' }} gap="3">
@@ -39,7 +39,7 @@ export const Hero = () => {
               <NextLink href="/docs/react/components/overview">Show Components</NextLink>
             </Button>
           </Stack>
-          <HStack gap={{ base: '4', md: '8' }}>
+          <HStack gap={{ base: '4', md: '8' }} flexWrap="wrap">
             <HStack gap={{ base: '1', md: '2' }}>
               <ReactIcon />
               <Text color="fg.muted">React</Text>
@@ -55,6 +55,10 @@ export const Hero = () => {
             <HStack gap={{ base: '1', md: '2' }}>
               <SvelteIcon />
               <Text color="fg.muted">Svelte</Text>
+            </HStack>
+            <HStack gap={{ base: '1', md: '2' }}>
+              <WebComponentsIcon />
+              <Text color="fg.muted">Web Components</Text>
             </HStack>
           </HStack>
         </Stack>

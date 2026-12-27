@@ -315,3 +315,16 @@ export const SolidStartIcon = (props: SVGProps<SVGSVGElement>) => (
     </defs>
   </svg>
 )
+
+export const WebComponentsIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg width={props.width || props.height || '24'} viewBox="0 0 24 24" fill="none" {...props}>
+    <title>Web Components Icon</title>
+    <path
+      d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"
+      stroke="#29abe2"
+      strokeWidth="2.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+)

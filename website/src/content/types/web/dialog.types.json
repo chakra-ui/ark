@@ -7,6 +7,16 @@
         "isRequired": false,
         "description": "The controlled open state of the dialog"
       },
+      "trigger-value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The controlled active trigger value"
+      },
+      "default-trigger-value": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The initial active trigger value when rendered.\nUse when you don't need to control the active trigger value."
+      },
       "modal": {
         "type": "ModalMode",
         "defaultValue": "true",
