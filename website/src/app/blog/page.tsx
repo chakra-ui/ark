@@ -1,6 +1,7 @@
 import NextLink from 'next/link'
 import { css } from 'styled-system/css'
 import { Box, Container, Flex, Grid, HStack, Stack } from 'styled-system/jsx'
+import { BlogAuthor } from '~/components/blog-author'
 import { Footer } from '~/components/marketing/footer'
 import { Navbar } from '~/components/marketing/navbar'
 import { Heading } from '~/components/ui/heading'
@@ -54,18 +55,20 @@ export default async function Page() {
             <NextLink href={`/blog/${blog.slug}`} key={index}>
               <Card.Root h="100%">
                 <Card.Header gap="2">
-                  <Card.Title textStyle="xl" _hover={{ textDecoration: 'underline' }}>
+                  <Card.Title textStyle="xl" lineClamp={{ md: 1 }} _hover={{ textDecoration: 'underline' }}>
                     {blog.title}
                   </Card.Title>
-                  <HStack gap="2" className={css({ color: 'fg.muted', textStyle: 'sm' })}>
-                    <Text>{blog.author}</Text>
+                  <HStack gap="2" whiteSpace={{ md: 'nowrap' }} className={css({ color: 'fg.muted', textStyle: 'sm' })}>
+                    <BlogAuthor author={blog.author} />
                     <span>/</span>
                     <time dateTime={blog.date}>{formatDate(blog.date)}</time>
                   </HStack>
                 </Card.Header>
                 <Card.Body>
-                  <Text minH="2lh">{blog.description}</Text>
-                  <Text mt="2" fontWeight="medium" color="colorPalette.default">
+                  <Text minH="2lh" lineClamp={{ md: 2 }}>
+                    {blog.description}
+                  </Text>
+                  <Text mt="auto" pt="2" fontWeight="medium" color="colorPalette.default">
                     Read more
                   </Text>
                 </Card.Body>

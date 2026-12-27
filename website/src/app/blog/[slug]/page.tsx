@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { css } from 'styled-system/css'
 import { Container, Flex, HStack, Stack } from 'styled-system/jsx'
 import { hstack } from 'styled-system/patterns'
+import { BlogAuthor } from '~/components/blog-author'
 import { Footer } from '~/components/marketing/footer'
 import { Navbar } from '~/components/marketing/navbar'
 import { Heading } from '~/components/ui/heading'
@@ -60,7 +61,7 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
           </Heading>
           <Text color="fg.muted">{blog.description}</Text>
           <HStack mt="4" gap="2" className={css({ color: 'fg.muted' })}>
-            <Text>{blog.author}</Text>
+            <BlogAuthor author={blog.author} linked />
             <span>/</span>
             <time dateTime={blog.date}>{formatDate(blog.date)}</time>
           </HStack>
