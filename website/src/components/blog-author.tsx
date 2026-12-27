@@ -15,11 +15,11 @@ export const BlogAuthor = ({ author, linked }: Props) => {
       {avatar && (
         <img src={avatar} alt="" width={28} height={28} className={css({ rounded: 'full', bg: 'bg.muted' })} />
       )}
-      {name}
+      <span className={css({ overflow: 'hidden', textOverflow: 'ellipsis' })}>{name}</span>
     </>
   )
 
-  if (!linked || !url) return <span className={hstack({ gap: '2' })}>{content}</span>
+  if (!linked || !url) return <span className={hstack({ gap: '2', minW: '0' })}>{content}</span>
 
   return (
     <a

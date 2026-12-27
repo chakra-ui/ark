@@ -58,7 +58,7 @@ export default async function Page() {
                   <Card.Title textStyle="xl" lineClamp={{ md: 1 }} _hover={{ textDecoration: 'underline' }}>
                     {blog.title}
                   </Card.Title>
-                  <HStack gap="2" className={css({ color: 'fg.muted', textStyle: 'sm' })}>
+                  <HStack gap="2" whiteSpace={{ md: 'nowrap' }} className={css({ color: 'fg.muted', textStyle: 'sm' })}>
                     <BlogAuthor author={blog.author} />
                     <span>/</span>
                     <time dateTime={blog.date}>{formatDate(blog.date)}</time>
