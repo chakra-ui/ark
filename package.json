@@ -41,7 +41,7 @@
     "setup:prod": "vc link --scope=chakra-ui -p ark-docs -y && vc env pull --environment production website/.env",
     "changeset": "changeset",
     "version": "changeset version && node .changeset/postprocess-changelogs.cjs",
-    "release": "changeset publish"
+    "release": "perl -pi -e 's/^## \\[(.+?)\\] - .+/## $1/' packages/*/CHANGELOG.md && changeset publish"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.11",
