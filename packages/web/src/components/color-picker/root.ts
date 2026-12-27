@@ -11,6 +11,7 @@ definePresenceRoot<colorPicker.Api>({
   present: (api) => api.open,
 
   attributes: [
+    'modal',
     'value',
     'default-value',
     'format',
@@ -54,6 +55,7 @@ definePresenceRoot<colorPicker.Api>({
       inline: el.hasAttribute('inline'),
       closeOnSelect: el.hasAttribute('close-on-select'),
       disabled: el.hasAttribute('disabled'),
+      modal: el.hasAttribute('modal'),
       readOnly: el.hasAttribute('readonly'),
       required: el.hasAttribute('required'),
       invalid: el.hasAttribute('invalid'),

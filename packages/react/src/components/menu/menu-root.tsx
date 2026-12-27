@@ -32,6 +32,7 @@ export const MenuRoot = (props: MenuRootProps) => {
     'dismissable',
     'finalFocusEl',
     'highlightedValue',
+    'highlightOnHover',
     'id',
     'ids',
     'initialFocusEl',
@@ -50,6 +51,7 @@ export const MenuRoot = (props: MenuRootProps) => {
     'scrollToIndexFn',
     'triggerValue',
     'typeahead',
+    'virtualFocus',
   ])
 
   const parentApi = useMenuContext()

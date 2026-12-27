@@ -59,12 +59,14 @@
       'finalFocusEl',
       'form',
       'highlightedValue',
+      'highlightOnHover',
       'id',
       'ids',
       'initialFocusEl',
       'invalid',
       'loopFocus',
       'maxSelected',
+      'modal',
       'multiple',
       'name',
       'onHighlightChange',
@@ -80,6 +82,7 @@
       'scrollToIndexFn',
       'translations',
       'value',
+      'virtualFocus',
     ]),
   )
 

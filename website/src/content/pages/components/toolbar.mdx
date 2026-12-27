@@ -36,8 +36,11 @@ Set `orientation` to `vertical` to move focus with the up and down arrows.
 
 ### With Toggle Group
 
-Render each `ToggleGroup.Item` through a `Toolbar.Item`. Set `rovingFocus` to `false` on the toggle group to leave the
-arrow keys to the toolbar.
+Put a `ToggleGroup.Root` straight inside the toolbar, with no `Toolbar.Item`. The toolbar's arrow keys move across its
+items, and the group follows the toolbar's `orientation` and `disabled`. Give every item in the toolbar its own `value`,
+across groups too.
+
+> With `ToggleGroup.RootProvider`, call `useToggleGroup` in a component inside `Toolbar.Root` so the group can join it.
 
 <Example id="with-toggle-group" />
 
@@ -45,6 +48,9 @@ arrow keys to the toolbar.
 
 Put a `SegmentGroup.Root` straight inside the toolbar, with no `Toolbar.Item`. The toolbar's arrow keys move across the
 segments without selecting them, Space or Enter selects the focused one, and the toolbar keeps a single tab stop.
+
+> With `SegmentGroup.RootProvider`, call `useSegmentGroup` in a component inside `Toolbar.Root` so the group can join
+> it.
 
 <Example id="with-segment-group" />
 

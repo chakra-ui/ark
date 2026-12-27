@@ -57,6 +57,12 @@ export interface RootProps {
    */
   highlightedValue?: string | null
   /**
+   * Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from
+   * `[data-highlighted]`, which then only follows the keyboard.
+   * @default true
+   */
+  highlightOnHover?: boolean
+  /**
    * The unique identifier of the machine.
    */
   id?: string
@@ -118,6 +124,13 @@ export interface RootProps {
    * @default true
    */
   typeahead?: boolean
+  /**
+   * Whether the content keeps focus and points at the highlighted item with `aria-activedescendant`.
+   * When `false`, the highlighted item takes focus. A menu with a filter input always keeps focus in the input.
+   *
+   * @default true
+   */
+  virtualFocus?: boolean
 }
 
 export type RootEmits = {

@@ -13,8 +13,16 @@
   "Fuzzy": {
     "tag": "ark-highlight-fuzzy",
     "props": {
-      "query": { "type": "string | string[]", "isRequired": false },
-      "text": { "type": "string", "isRequired": false }
+      "query": {
+        "type": "string | string[]",
+        "isRequired": false,
+        "description": "The query to match. Marks the letters a fuzzy search matched, like `btn` in `button`,\nignoring case and accents. An array is matched word by word."
+      },
+      "text": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The text to highlight"
+      }
     },
     "properties": {}
   }

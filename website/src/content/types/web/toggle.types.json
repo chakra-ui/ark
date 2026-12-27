@@ -3,12 +3,12 @@
     "tag": "ark-toggle",
     "props": {
       "pressed": {
-        "type": "boolean",
+        "type": "PressedState",
         "isRequired": false,
-        "description": "The pressed state of the toggle."
+        "description": "The pressed state of the toggle. `\"mixed\"` shows it partly pressed; a press makes it pressed."
       },
       "default-pressed": {
-        "type": "boolean",
+        "type": "PressedState",
         "isRequired": false,
         "description": "The default pressed state of the toggle."
       },
@@ -33,9 +33,9 @@
     },
     "properties": {
       "pressed": {
-        "type": "boolean",
+        "type": "PressedState",
         "isRequired": false,
-        "description": "The pressed state of the toggle."
+        "description": "The pressed state of the toggle. `\"mixed\"` shows it partly pressed; a press makes it pressed."
       },
       "state": {
         "type": "RootState",

@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { BooleanDefaults } from '../../types.ts'
 import type { TriggerProps, TriggerState } from '@zag-js/dialog'
 import type { ButtonHTMLAttributes } from 'vue'
 import type { PolymorphicProps, PolymorphicSlots } from '../factory.ts'
@@ -11,7 +12,7 @@ export interface DialogTriggerProps
     /**
      * @vue-ignore
      */
-    Omit<ButtonHTMLAttributes, 'value'> {}
+    Omit<ButtonHTMLAttributes, 'disabled' | 'value'> {}
 </script>
 
 <script setup lang="ts">
@@ -21,7 +22,9 @@ import { usePresenceContext } from '../presence/index.ts'
 import { useDialogContext } from './use-dialog-context.ts'
 import { useForwardExpose } from '../../utils/use-forward-expose.ts'
 
-const props = defineProps<DialogTriggerProps>()
+const props = withDefaults(defineProps<DialogTriggerProps>(), {
+  disabled: undefined,
+} satisfies BooleanDefaults<TriggerProps>)
 
 defineSlots<PolymorphicSlots<DialogTriggerState>>()
 const dialog = useDialogContext()

@@ -159,7 +159,7 @@
         "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "finalFocusEl": {
         "type": "false | (() => MaybeElement)",
@@ -315,6 +315,11 @@
         "type": "(props: PropsFn<'button'>) => Element",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the trigger is disabled. It won't open the popover."
       },
       "id": { "type": "string", "isRequired": false },
       "prop:command": { "type": "string | number", "isRequired": false },

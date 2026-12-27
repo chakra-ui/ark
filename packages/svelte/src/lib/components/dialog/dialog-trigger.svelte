@@ -16,7 +16,7 @@
   import { useDialogContext } from './use-dialog-context.ts'
 
   let { ref = $bindable(null), ...props }: DialogTriggerProps = $props()
-  const [triggerProps, localProps] = $derived(createSplitProps<TriggerProps>()(props, ['value']))
+  const [triggerProps, localProps] = $derived(createSplitProps<TriggerProps>()(props, ['value', 'disabled']))
 
   const dialog = useDialogContext()
   const presence = usePresenceContext()

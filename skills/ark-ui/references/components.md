@@ -14,6 +14,7 @@ Section: `components`.
 | ------------------- | ------------------- | ------------------------------------- | --- | -------------------------------------------------------------------------------------------------------------- |
 | Accordion           | `accordion`         | `@ark-ui/{framework}/accordion`       | Yes | A collapsible component for displaying content in a vertical stack.                                            |
 | Angle Slider        | `angle-slider`      | `@ark-ui/{framework}/angle-slider`    | Yes | A component for selecting a value within a circular range.                                                     |
+| Autocomplete        | `autocomplete`      | `@ark-ui/{framework}/autocomplete`    | Yes | A text input that suggests completions as the user types.                                                      |
 | Avatar              | `avatar`            | `@ark-ui/{framework}/avatar`          | Yes | A graphical representation of the user, often used in profile sections.                                        |
 | Carousel            | `carousel`          | `@ark-ui/{framework}/carousel`        | Yes | An interactive slideshow component for cycling through elements.                                               |
 | Checkbox            | `checkbox`          | `@ark-ui/{framework}/checkbox`        | Yes | A control element that allows for multiple selections within a set.                                            |
@@ -33,6 +34,7 @@ Section: `components`.
 | Floating Panel      | `floating-panel`    | `@ark-ui/{framework}/floating-panel`  | Yes | Used to display content in a non-modal floating window.                                                        |
 | Hover Card          | `hover-card`        | `@ark-ui/{framework}/hover-card`      | Yes | A card that appears when a user hovers over an element.                                                        |
 | Image Cropper       | `image-cropper`     | `@ark-ui/{framework}/image-cropper`   | Yes | Crop and transform images with zoom, rotation, and aspect ratio controls.                                      |
+| Infinite Scroll     | `infinite-scroll`   | `@ark-ui/{framework}/infinite-scroll` | Yes | Loads more items as the user scrolls to the end of a list.                                                     |
 | JSON Tree View      | `json-tree-view`    | `@ark-ui/{framework}/json-tree-view`  | Yes | A component that displays JSON data in an interactive, collapsible tree structure.                             |
 | Listbox             | `listbox`           | `@ark-ui/{framework}/listbox`         | Yes | A component for selecting a single or multiple items from a list.                                              |
 | Marquee             | `marquee`           | `@ark-ui/{framework}/marquee`         | Yes | A continuous scrolling component for displaying content in a seamless loop.                                    |
@@ -67,6 +69,7 @@ Section: `components`.
 | Toast               | `toast`             | `@ark-ui/{framework}/toast`           | Yes | A message that appears on the screen to provide feedback on an action.                                         |
 | Toggle              | `toggle`            | `@ark-ui/{framework}/toggle`          | Yes | A two-state button that can be toggled on or off.                                                              |
 | Toggle Group        | `toggle-group`      | `@ark-ui/{framework}/toggle-group`    | Yes | A set of two-state buttons that can be toggled on or off.                                                      |
+| Toolbar             | `toolbar`           | `@ark-ui/{framework}/toolbar`         | Yes | A row of controls that shares one tab stop and moves focus with the arrow keys.                                |
 | Tooltip             | `tooltip`           | `@ark-ui/{framework}/tooltip`         | Yes | A label that provides information on hover or focus.                                                           |
 | Tour                | `tour`              | `@ark-ui/{framework}/tour`            | Yes | A guided tour that helps users understand the interface.                                                       |
 | Tree View           | `tree-view`         | `@ark-ui/{framework}/tree-view`       | Yes | A component that is used to show a tree hierarchy.                                                             |
@@ -75,22 +78,25 @@ Section: `components`.
 
 Section: `utilities`.
 
-| Name                 | Slug                   | Import                                 | Web | What it is                                                                                        |
-| -------------------- | ---------------------- | -------------------------------------- | --- | ------------------------------------------------------------------------------------------------- |
-| Client Only          | `client-only`          | `@ark-ui/{framework}/client-only`      | No  | Render content only on the client side.                                                           |
-| Download Trigger     | `download-trigger`     | `@ark-ui/{framework}/download-trigger` | Yes | Trigger file downloads programmatically.                                                          |
-| Environment          | `environment`          | `@ark-ui/{framework}/environment`      | No  | Set up components for custom environments like iframes, Shadow DOM, or Electron.                  |
-| Focus Trap           | `focus-trap`           | `@ark-ui/{framework}/focus-trap`       | Yes | Trap focus within a specified container.                                                          |
-| Format Byte          | `format-byte`          | `@ark-ui/{framework}/format`           | Yes | Used to format byte values with various options and units                                         |
-| Format Number        | `format-number`        | `@ark-ui/{framework}/format`           | Yes | Used to format numbers to a specific locale and options                                           |
-| Format Relative Time | `format-relative-time` | `@ark-ui/{framework}/format`           | Yes | Used to format relative time to a specific locale and options                                     |
-| Format Time          | `format-time`          | `@ark-ui/{framework}/format`           | Yes | Used to format time values to a specific locale and options                                       |
-| Frame                | `frame`                | `@ark-ui/{framework}/frame`            | Yes | Used to render a component in an iframe                                                           |
-| Highlight            | `highlight`            | `@ark-ui/{framework}/highlight`        | Yes | Used to emphasize specific words or phrases within a larger body of text.                         |
-| Hotkeys              | `hotkeys`              | `@ark-ui/{framework}/hotkeys`          | Yes | Register keyboard shortcuts, sequences and scopes, and read them back to build a command palette. |
-| Locale               | `locale`               | `@ark-ui/{framework}/locale`           | Yes | Locale provider for setting the locale and direction of the app.                                  |
-| Presence             | `presence`             | `@ark-ui/{framework}/presence`         | No  | Helps control the rendering and unmounting of your content based on a given state.                |
-| Virtualizer          | `virtualizer`          | `@ark-ui/{framework}/virtualizer`      | Yes | Render large lists, grids, and window-scrolled content by only mounting the items in view.        |
+| Name                 | Slug                   | Import                                 | Web | What it is                                                                                                  |
+| -------------------- | ---------------------- | -------------------------------------- | --- | ----------------------------------------------------------------------------------------------------------- |
+| Client Only          | `client-only`          | `@ark-ui/{framework}/client-only`      | No  | Render content only on the client side.                                                                     |
+| Download Trigger     | `download-trigger`     | `@ark-ui/{framework}/download-trigger` | Yes | Trigger file downloads programmatically.                                                                    |
+| Environment          | `environment`          | `@ark-ui/{framework}/environment`      | No  | Set up components for custom environments like iframes, Shadow DOM, or Electron.                            |
+| Focus Trap           | `focus-trap`           | `@ark-ui/{framework}/focus-trap`       | Yes | Trap focus within a specified container.                                                                    |
+| Format Byte          | `format-byte`          | `@ark-ui/{framework}/format`           | Yes | Used to format byte values with various options and units                                                   |
+| Format Number        | `format-number`        | `@ark-ui/{framework}/format`           | Yes | Used to format numbers to a specific locale and options                                                     |
+| Format Relative Time | `format-relative-time` | `@ark-ui/{framework}/format`           | Yes | Used to format relative time to a specific locale and options                                               |
+| Format Time          | `format-time`          | `@ark-ui/{framework}/format`           | Yes | Used to format time values to a specific locale and options                                                 |
+| Frame                | `frame`                | `@ark-ui/{framework}/frame`            | Yes | Used to render a component in an iframe                                                                     |
+| Highlight            | `highlight`            | `@ark-ui/{framework}/highlight`        | Yes | Used to emphasize specific words or phrases within a larger body of text.                                   |
+| Hotkeys              | `hotkeys`              | `@ark-ui/{framework}/hotkeys`          | Yes | Register keyboard shortcuts, sequences and scopes, and read them back to build a command palette.           |
+| Locale               | `locale`               | `@ark-ui/{framework}/locale`           | Yes | Set the locale and direction of your app.                                                                   |
+| Portal               | `portal`               | `@ark-ui/{framework}/portal`           | No  | Renders content in a different part of the DOM, outside its parent.                                         |
+| Presence             | `presence`             | `@ark-ui/{framework}/presence`         | No  | Helps control the rendering and unmounting of your content based on a given state.                          |
+| Storage              | `storage`              | `@ark-ui/{framework}/storage`          | Yes | Save a value in local storage, session storage or a cookie, and keep every component that reads it in sync. |
+| Timers               | `timers`               | `@ark-ui/{framework}/timers`           | No  | Run a callback after a delay or on the next frame, cancelled when the component unmounts.                   |
+| Virtualizer          | `virtualizer`          | `@ark-ui/{framework}/virtualizer`      | Yes | Render large lists, grids, and window-scrolled content by only mounting the items in view.                  |
 
 ## Collections
 

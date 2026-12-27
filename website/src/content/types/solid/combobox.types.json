@@ -430,7 +430,7 @@
         "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "form": {
         "type": "string",
@@ -441,6 +441,12 @@
         "type": "string",
         "isRequired": false,
         "description": "The controlled highlighted value of the combobox"
+      },
+      "highlightOnHover": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from\n`[data-highlighted]`, which then only follows the keyboard."
       },
       "id": { "type": "string", "isRequired": false },
       "ids": {
@@ -485,6 +491,12 @@
         "type": "number",
         "isRequired": false,
         "description": "With `multiple`, the most items that can be selected.\nOnce reached, the other items are disabled until one is deselected."
+      },
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the list blocks outside pointers and locks scroll while open. The input, triggers and chips stay usable.\nIgnored when `inline` is set."
       },
       "multiple": {
         "type": "boolean",
@@ -687,6 +699,22 @@
         "defaultValue": "false",
         "isRequired": false,
         "description": "Whether to unmount on exit."
+      }
+    }
+  },
+  "SelectAll": {
+    "props": {
+      "asChild": {
+        "type": "(props: PropsFn<'div'>) => Element",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state. It takes the same props function, plus the state."
+      },
+      "id": { "type": "string", "isRequired": false },
+      "prop:align": { "type": "string | number", "isRequired": false },
+      "render": {
+        "type": "RenderFn<'div', ComboboxSelectAllState>",
+        "isRequired": false,
+        "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
       }
     }
   },

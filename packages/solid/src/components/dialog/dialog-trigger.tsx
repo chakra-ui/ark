@@ -12,7 +12,7 @@ export interface DialogTriggerBaseProps extends TriggerProps, PolymorphicProps<'
 export interface DialogTriggerProps extends Assign<HTMLProps<'button'>, DialogTriggerBaseProps> {}
 
 export const DialogTrigger = (props: DialogTriggerProps) => {
-  const [triggerProps, localProps] = createSplitProps<TriggerProps>()(props, ['value'])
+  const [triggerProps, localProps] = createSplitProps<TriggerProps>()(props, ['value', 'disabled'])
   const api = useDialogContext()
   const presenceApi = usePresenceContext()
   const mergedProps = mergeProps(() => {

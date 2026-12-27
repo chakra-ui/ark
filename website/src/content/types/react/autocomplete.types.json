@@ -248,7 +248,7 @@
         "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "form": {
         "type": "string",
@@ -265,6 +265,12 @@
         "type": "string",
         "isRequired": false,
         "description": "The controlled highlighted suggestion"
+      },
+      "highlightOnHover": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from\n`[data-highlighted]`, which then only follows the keyboard."
       },
       "id": {
         "type": "string",

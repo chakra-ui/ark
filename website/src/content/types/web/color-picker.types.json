@@ -2,6 +2,12 @@
   "Root": {
     "tag": "ark-color-picker",
     "props": {
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the color picker blocks outside pointers and locks scroll while open. Ignored when `inline` is set."
+      },
       "value": {
         "type": "ColorType",
         "isRequired": false,
@@ -14,12 +20,12 @@
         "description": "The initial color value when rendered.\nUse when you don't need to control the color value of the color picker."
       },
       "format": {
-        "type": "ColorFormat",
+        "type": "'rgba' | 'hsla' | 'hsba' | 'oklab' | 'oklch'",
         "isRequired": false,
         "description": "The controlled color format to use"
       },
       "default-format": {
-        "type": "ColorFormat",
+        "type": "'rgba' | 'hsla' | 'hsba' | 'oklab' | 'oklch'",
         "defaultValue": "\"rgba\"",
         "isRequired": false,
         "description": "The initial color format when rendered.\nUse when you don't need to control the color format of the color picker."
@@ -76,7 +82,7 @@
         "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "placement": {
         "type": "Placement",
@@ -159,7 +165,7 @@
         "type": "Dismissable",
         "isRequired": false,
         "defaultValue": "true",
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "parentId": {
         "type": "string",
@@ -177,7 +183,7 @@
         "description": "The controlled color value of the color picker"
       },
       "format": {
-        "type": "ColorFormat",
+        "type": "\"rgba\" | \"hsla\" | \"hsba\" | \"oklab\" | \"oklch\"",
         "isRequired": false,
         "description": "The controlled color format to use"
       },
@@ -789,7 +795,10 @@
   "View": {
     "tag": "ark-color-picker-view",
     "props": {
-      "format": { "type": "ColorFormat", "isRequired": false },
+      "format": {
+        "type": "'rgba' | 'hsla' | 'hsba' | 'oklab' | 'oklch'",
+        "isRequired": false
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,

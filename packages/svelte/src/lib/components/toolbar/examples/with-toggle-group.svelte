@@ -21,33 +21,19 @@
 
 <div class={styles.Editor}>
   <Toolbar.Root class={styles.Root} aria-label="Formatting">
-    <ToggleGroup.Root class={styles.Group} aria-label="Text style" rovingFocus={false} multiple bind:value={format}>
+    <ToggleGroup.Root class={styles.Group} aria-label="Text style" multiple bind:value={format}>
       {#each formats as item (item.value)}
-        <Toolbar.Item value={item.value}>
-          {#snippet render(props)}
-            <ToggleGroup.Item value={item.value} {...props({ class: styles.Item, 'aria-label': item.label })}>
-              <item.icon />
-            </ToggleGroup.Item>
-          {/snippet}
-        </Toolbar.Item>
+        <ToggleGroup.Item value={item.value} class={styles.Item} aria-label={item.label}>
+          <item.icon />
+        </ToggleGroup.Item>
       {/each}
     </ToggleGroup.Root>
     <Toolbar.Separator class={styles.Separator} />
-    <ToggleGroup.Root
-      class={styles.Group}
-      aria-label="Text alignment"
-      rovingFocus={false}
-      deselectable={false}
-      bind:value={align}
-    >
+    <ToggleGroup.Root class={styles.Group} aria-label="Text alignment" deselectable={false} bind:value={align}>
       {#each alignments as item (item.value)}
-        <Toolbar.Item value={item.value}>
-          {#snippet render(props)}
-            <ToggleGroup.Item value={item.value} {...props({ class: styles.Item, 'aria-label': item.label })}>
-              <item.icon />
-            </ToggleGroup.Item>
-          {/snippet}
-        </Toolbar.Item>
+        <ToggleGroup.Item value={item.value} class={styles.Item} aria-label={item.label}>
+          <item.icon />
+        </ToggleGroup.Item>
       {/each}
     </ToggleGroup.Root>
   </Toolbar.Root>

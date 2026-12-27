@@ -75,6 +75,11 @@ export interface RootProps {
    */
   locale?: string
   /**
+   * Whether the color picker blocks outside pointers and locks scroll while open. Ignored when `inline` is set.
+   * @default false
+   */
+  modal?: boolean
+  /**
    * The v-model value of the color picker
    */
   modelValue?: colorPicker.Color

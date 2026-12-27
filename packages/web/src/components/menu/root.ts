@@ -33,6 +33,8 @@ definePresenceRoot<menu.Api>({
   connect: menu.connect,
   present: (api) => api.open,
   attributes: [
+    'virtual-focus',
+    'highlight-on-hover',
     'open',
     ...triggerValueAttributes,
     'default-open',
@@ -57,6 +59,8 @@ definePresenceRoot<menu.Api>({
     defaultOpen: el.hasAttribute('default-open'),
     loopFocus: el.hasAttribute('loop-focus'),
     modal: el.hasAttribute('modal'),
+    virtualFocus: el.getAttribute('virtual-focus') !== 'false',
+    highlightOnHover: el.getAttribute('highlight-on-hover') !== 'false',
     dismissable: el.getAttribute('dismissable') === 'false' ? false : undefined,
     closeOnSelect: el.getAttribute('close-on-select') !== 'false',
     typeahead: el.getAttribute('typeahead') !== 'false',

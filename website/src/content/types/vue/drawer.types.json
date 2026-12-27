@@ -241,7 +241,7 @@
   },
   "RootProvider": {
     "props": {
-      "value": { "type": "DrawerApi<PropTypes>", "isRequired": true },
+      "value": { "type": "DrawerApi<PropTypes> & { id: string | undefined }", "isRequired": true },
       "lazyMount": {
         "type": "boolean",
         "defaultValue": "false",

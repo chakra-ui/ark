@@ -326,6 +326,24 @@ export const renameTransforms: RenameTransformDef[] = [
     ],
   },
   {
+    slug: 'listbox-highlight-on-hover',
+    description: 'Listbox.Item: remove highlightOnHover, which moves to Listbox.Root and is on by default',
+    rules: [
+      {
+        component: 'Listbox',
+        part: 'Item',
+        replaces: [
+          {
+            from: 'highlightOnHover',
+            to: 'highlightOnHover',
+            values: { true: null },
+            message: 'highlightOnHover moves to Listbox.Root, where it is on by default',
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'manual-props',
     description: 'Report the removed props that need a manual rewrite (dismissable, modal, Editable, …)',
     rules: [...Object.entries(manualProps).map(([component, manual]) => ({ component, part: 'Root', manual }))],

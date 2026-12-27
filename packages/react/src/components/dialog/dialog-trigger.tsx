@@ -17,7 +17,7 @@ export interface DialogTriggerProps extends Assign<HTMLProps<'button'>, DialogTr
 const splitTriggerProps = createSplitProps<TriggerProps>()
 
 export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>((props, ref) => {
-  const [triggerProps, localProps] = splitTriggerProps(props, ['value'])
+  const [triggerProps, localProps] = splitTriggerProps(props, ['value', 'disabled'])
   const dialog = useDialogContext()
   const presence = usePresenceContext()
 

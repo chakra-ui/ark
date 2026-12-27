@@ -102,7 +102,7 @@
     "tag": "ark-infinite-scroll-indicator",
     "props": {
       "type": {
-        "type": "\"loading\" | \"complete\"",
+        "type": "'loading' | 'complete'",
         "isRequired": false,
         "description": "Which status this indicator renders for."
       },

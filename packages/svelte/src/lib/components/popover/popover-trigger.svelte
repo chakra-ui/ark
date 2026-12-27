@@ -16,7 +16,7 @@
   import { usePopoverContext } from './use-popover-context.ts'
 
   let { ref = $bindable(null), ...props }: PopoverTriggerProps = $props()
-  const [triggerProps, localProps] = $derived(createSplitProps<TriggerProps>()(props, ['value']))
+  const [triggerProps, localProps] = $derived(createSplitProps<TriggerProps>()(props, ['value', 'disabled']))
 
   const popover = usePopoverContext()
   const presence = usePresenceContext()

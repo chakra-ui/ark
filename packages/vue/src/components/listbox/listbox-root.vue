@@ -34,9 +34,11 @@ const props = withDefaults(defineProps<ListboxRootBaseProps<T>>(), {
   deselectable: undefined,
   disabled: undefined,
   disallowSelectAll: undefined,
+  highlightOnHover: undefined,
   loopFocus: undefined,
   selectOnHighlight: undefined,
   typeahead: undefined,
+  virtualFocus: undefined,
 } satisfies BooleanDefaults<RootProps<T>>)
 
 const emits = defineEmits<RootEmits<T>>()

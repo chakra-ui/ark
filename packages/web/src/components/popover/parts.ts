@@ -4,13 +4,15 @@ import { definePart, wrappedButton } from '../../utils/define.js'
 import { definePresencePart } from '../../utils/presence.js'
 import { root } from './shared.js'
 
+const triggerProps = (el: HTMLElement) => ({ value: str(el, 'value'), disabled: el.hasAttribute('disabled') })
+
 export const PopoverTrigger = definePart<popover.Api, popover.TriggerState>({
   tag: 'ark-popover-trigger',
   root,
-  attributes: ['value'],
+  attributes: ['value', 'disabled'],
   target: wrappedButton,
-  props: (api, el) => api.getTriggerProps({ value: str(el, 'value') }),
-  state: (api, el) => api.getTriggerState({ value: str(el, 'value') }),
+  props: (api, el) => api.getTriggerProps(triggerProps(el)),
+  state: (api, el) => api.getTriggerState(triggerProps(el)),
 })
 
 export const PopoverAnchor = definePart<popover.Api>({

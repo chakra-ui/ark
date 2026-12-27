@@ -45,6 +45,7 @@ export const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerRootProps>((p
     'maxView',
     'min',
     'minView',
+    'modal',
     'name',
     'numOfMonths',
     'onFocusChange',

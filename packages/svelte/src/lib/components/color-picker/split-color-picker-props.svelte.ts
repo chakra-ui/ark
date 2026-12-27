@@ -20,6 +20,7 @@ export const splitColorPickerProps = <T extends Optional<UseColorPickerProps, 'i
     'initialFocusEl',
     'invalid',
     'locale',
+    'modal',
     'name',
     'onFormatChange',
     'onOpenChange',

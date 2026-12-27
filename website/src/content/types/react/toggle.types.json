@@ -28,7 +28,7 @@
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
       },
       "defaultPressed": {
-        "type": "boolean",
+        "type": "PressedState",
         "isRequired": false,
         "description": "The default pressed state of the toggle."
       },
@@ -38,9 +38,9 @@
         "description": "Event handler called when the pressed state of the toggle changes."
       },
       "pressed": {
-        "type": "boolean",
+        "type": "PressedState",
         "isRequired": false,
-        "description": "The pressed state of the toggle."
+        "description": "The pressed state of the toggle. `\"mixed\"` shows it partly pressed; a press makes it pressed."
       },
       "render": {
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<ToggleRootState>",

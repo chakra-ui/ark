@@ -31,12 +31,14 @@ export const SelectRoot = <T extends CollectionItem>(props: SelectRootProps<T>) 
     'finalFocusEl',
     'form',
     'highlightedValue',
+    'highlightOnHover',
     'id',
     'ids',
     'initialFocusEl',
     'invalid',
     'loopFocus',
     'maxSelected',
+    'modal',
     'multiple',
     'name',
     'onHighlightChange',
@@ -52,6 +54,7 @@ export const SelectRoot = <T extends CollectionItem>(props: SelectRootProps<T>) 
     'scrollToIndexFn',
     'translations',
     'value',
+    'virtualFocus',
   ])
 
   const select = useSelect(useSelectProps)

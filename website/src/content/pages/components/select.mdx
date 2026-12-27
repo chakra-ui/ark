@@ -153,6 +153,16 @@ keyboard navigation can reach unmounted options.
 
 ## Guides
 
+### Hover Highlight
+
+Moving the pointer over an item highlights it. Set `highlightOnHover` to `false` on the root so `[data-highlighted]`
+only follows the keyboard, and style the pointer with `:hover`.
+
+### Focus on Items
+
+Focus stays on the list, which points at the highlighted item with `aria-activedescendant`. Set `virtualFocus` to
+`false` on the root to move focus to the highlighted item instead. A filter input always keeps focus.
+
 ### Type Safety
 
 Use the `Select.RootComponent` type to build wrappers that keep collection items typed.

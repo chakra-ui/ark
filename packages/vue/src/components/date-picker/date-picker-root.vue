@@ -37,6 +37,7 @@ const props = withDefaults(defineProps<DatePickerRootProps>(), {
   fixedWeeks: undefined,
   inline: undefined,
   invalid: undefined,
+  modal: undefined,
   open: undefined,
   openOnClick: undefined,
   readOnly: undefined,

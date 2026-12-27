@@ -33,6 +33,7 @@ const AutocompleteImpl = <T extends CollectionItem>(props: AutocompleteRootProps
     'dismissable',
     'form',
     'highlightedValue',
+    'highlightOnHover',
     'id',
     'ids',
     'invalid',

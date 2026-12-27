@@ -25,22 +25,20 @@ const alignments: Item[] = [
 ]
 
 const item = ({ value, label, icon: node }: Item) => /* html */ `
-  <ark-toolbar-item value="${value}">
-    <ark-toggle-group-item value="${value}">
-      <button class="${styles.Item}" aria-label="${label}">${icon(node)}</button>
-    </ark-toggle-group-item>
-  </ark-toolbar-item>`
+  <ark-toggle-group-item value="${value}">
+    <button class="${styles.Item}" aria-label="${label}">${icon(node)}</button>
+  </ark-toggle-group-item>`
 
 export function mount(root: HTMLElement) {
   const host = document.createElement('div')
   host.className = styles.Editor
   host.innerHTML = /* html */ `
     <ark-toolbar class="${styles.Root}" aria-label="Formatting">
-      <ark-toggle-group class="${styles.Group}" aria-label="Text style" multiple roving-focus="false" data-group="format">
+      <ark-toggle-group class="${styles.Group}" aria-label="Text style" multiple data-group="format">
         ${formats.map(item).join('')}
       </ark-toggle-group>
       <ark-toolbar-separator class="${styles.Separator}"></ark-toolbar-separator>
-      <ark-toggle-group class="${styles.Group}" aria-label="Text alignment" value="left" deselectable="false" roving-focus="false" data-group="align">
+      <ark-toggle-group class="${styles.Group}" aria-label="Text alignment" value="left" deselectable="false" data-group="align">
         ${alignments.map(item).join('')}
       </ark-toggle-group>
     </ark-toolbar>

@@ -25,42 +25,28 @@ export const WithToggleGroup = () => {
         <ToggleGroup.Root
           className={styles.Group}
           aria-label="Text style"
-          rovingFocus={false}
           multiple
           value={format}
           onValueChange={(details) => setFormat(details.value)}
         >
           {formats.map(({ value, label, icon: Icon }) => (
-            <Toolbar.Item
-              key={value}
-              value={value}
-              render={
-                <ToggleGroup.Item value={value} className={styles.Item} aria-label={label}>
-                  <Icon />
-                </ToggleGroup.Item>
-              }
-            />
+            <ToggleGroup.Item key={value} value={value} className={styles.Item} aria-label={label}>
+              <Icon />
+            </ToggleGroup.Item>
           ))}
         </ToggleGroup.Root>
         <Toolbar.Separator className={styles.Separator} />
         <ToggleGroup.Root
           className={styles.Group}
           aria-label="Text alignment"
-          rovingFocus={false}
           deselectable={false}
           value={align}
           onValueChange={(details) => setAlign(details.value)}
         >
           {alignments.map(({ value, label, icon: Icon }) => (
-            <Toolbar.Item
-              key={value}
-              value={value}
-              render={
-                <ToggleGroup.Item value={value} className={styles.Item} aria-label={label}>
-                  <Icon />
-                </ToggleGroup.Item>
-              }
-            />
+            <ToggleGroup.Item key={value} value={value} className={styles.Item} aria-label={label}>
+              <Icon />
+            </ToggleGroup.Item>
           ))}
         </ToggleGroup.Root>
       </Toolbar.Root>

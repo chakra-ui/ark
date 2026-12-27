@@ -1,6 +1,11 @@
 {
   "Indicator": {
     "props": {
+      "type": {
+        "type": "'loading' | 'complete'",
+        "isRequired": true,
+        "description": "Which status this indicator renders for."
+      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -10,11 +15,6 @@
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | RenderFn<EmptyState>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
-      },
-      "type": {
-        "type": "\"loading\" | \"complete\"",
-        "isRequired": true,
-        "description": "Which status this indicator renders for."
       }
     },
     "element": "HTMLDivElement",
@@ -45,9 +45,13 @@
         "isRequired": false,
         "description": "Whether more items are available."
       },
-      "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
+      "id": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The unique identifier of the machine."
+      },
       "ids": {
-        "type": "Partial<{ sentinel: string; indicator: string }>",
+        "type": "Partial<{ sentinel: string }>",
         "isRequired": false,
         "description": "The ids of the elements. Useful for composition."
       },
@@ -85,7 +89,14 @@
       }
     }
   },
-  "RootProvider": { "props": { "value": { "type": "UseInfiniteScrollReturn", "isRequired": true } } },
+  "RootProvider": {
+    "props": {
+      "value": {
+        "type": "UseInfiniteScrollReturn",
+        "isRequired": true
+      }
+    }
+  },
   "Sentinel": {
     "props": {
       "asChild": {

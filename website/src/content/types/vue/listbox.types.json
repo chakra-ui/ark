@@ -73,11 +73,6 @@
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
       },
-      "highlightOnHover": {
-        "type": "boolean",
-        "isRequired": false,
-        "description": "Whether to highlight the item on hover"
-      },
       "item": { "type": "any", "isRequired": false, "description": "The item to render" }
     }
   },
@@ -143,6 +138,12 @@
         "isRequired": false,
         "description": "The controlled key of the highlighted item"
       },
+      "highlightOnHover": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from\n`[data-highlighted]`, which then only follows the keyboard."
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "Partial<{\n  root: string\n  content: string\n  list: string\n  label: string\n  item(id: string | number): string\n  itemGroup(id: string | number): string\n  itemGroupLabel(id: string | number): string\n}>",
@@ -188,12 +189,27 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Whether to enable typeahead on the listbox"
+      },
+      "virtualFocus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the list keeps focus and points at the highlighted item with `aria-activedescendant`.\nWhen `false`, the highlighted item takes focus and is the tab stop."
       }
     }
   },
   "RootProvider": {
     "props": {
       "value": { "type": "ListboxApi<PropTypes, T>", "isRequired": true },
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      }
+    }
+  },
+  "SelectAll": {
+    "props": {
       "asChild": {
         "type": "boolean",
         "isRequired": false,

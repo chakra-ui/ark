@@ -26,11 +26,13 @@ const props = withDefaults(defineProps<MenuRootProps>(), {
   defaultOpen: undefined,
   dismissable: undefined,
   finalFocusEl: undefined,
+  highlightOnHover: undefined,
   initialFocusEl: undefined,
   loopFocus: undefined,
   modal: undefined,
   open: undefined,
   typeahead: undefined,
+  virtualFocus: undefined,
 } satisfies BooleanDefaults<RootProps> & Pick<RootProps, 'initialFocusEl' | 'finalFocusEl'>)
 
 const emits = defineEmits<MenuRootEmits>()

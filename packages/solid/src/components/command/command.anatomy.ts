@@ -1,4 +1,4 @@
-import { createAnatomy } from '@zag-js/anatomy'
+import { createAnatomy } from '@zag-js/utils/anatomy'
 
 export const commandAnatomy = createAnatomy('command').parts(
   'root',

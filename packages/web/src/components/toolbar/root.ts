@@ -1,6 +1,7 @@
 import * as toolbar from '@zag-js/toolbar'
 import { str } from '../../utils/attrs.js'
 import { defineRoot } from '../../utils/define.js'
+import { refreshGroups } from '../../utils/toolbar.js'
 import { root } from './shared.js'
 
 defineRoot<toolbar.Api>({
@@ -16,4 +17,5 @@ defineRoot<toolbar.Api>({
     loopFocus: el.getAttribute('loop-focus') !== 'false',
   }),
   rootProps: (api) => api.getRootProps(),
+  render: refreshGroups,
 })

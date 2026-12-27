@@ -341,6 +341,12 @@
         "isRequired": false,
         "description": "The minimum view of the calendar"
       },
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the calendar blocks outside pointers and locks scroll while open. The inputs and triggers stay usable.\nIgnored when `inline` is set."
+      },
       "name": {
         "type": "string",
         "isRequired": false,

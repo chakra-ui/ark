@@ -107,8 +107,7 @@ describe('Menu', () => {
     const menu = new MenuModel({ element: container })
 
     await menu.rightClickContextTrigger()
-    await menu.seeContent()
-    expect(screen.getByText(/Ark UI/i)).toBeVisible()
+    await waitFor(() => expect(screen.getByText(/Ark UI/i)).toBeVisible())
   })
 
   it('should open on nested menu', async () => {

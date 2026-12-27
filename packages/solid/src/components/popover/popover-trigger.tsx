@@ -12,7 +12,7 @@ export interface PopoverTriggerBaseProps extends TriggerProps, PolymorphicProps<
 export interface PopoverTriggerProps extends Assign<HTMLProps<'button'>, PopoverTriggerBaseProps> {}
 
 export const PopoverTrigger = (props: PopoverTriggerProps) => {
-  const [triggerProps, localProps] = createSplitProps<TriggerProps>()(props, ['value'])
+  const [triggerProps, localProps] = createSplitProps<TriggerProps>()(props, ['value', 'disabled'])
   const api = usePopoverContext()
   const presenceApi = usePresenceContext()
   const mergedProps = mergeProps(() => {

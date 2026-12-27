@@ -30,6 +30,18 @@
         "isRequired": false,
         "description": "The orientation of the listbox."
       },
+      "highlight-on-hover": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from\n`[data-highlighted]`, which then only follows the keyboard."
+      },
+      "virtual-focus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the list keeps focus and points at the highlighted item with `aria-activedescendant`.\nWhen `false`, the highlighted item takes focus and is the tab stop."
+      },
       "as-child": {
         "type": "boolean",
         "isRequired": false,

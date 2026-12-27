@@ -21,6 +21,7 @@ definePresenceRoot<autocomplete.Api>({
   present: (api) => api.open,
 
   attributes: [
+    'highlight-on-hover',
     'value',
     'default-value',
     'mode',
@@ -73,6 +74,7 @@ definePresenceRoot<autocomplete.Api>({
       defaultValue: str(el, 'default-value'),
       mode: str<autocomplete.Mode>(el, 'mode'),
       disabled: el.hasAttribute('disabled'),
+      highlightOnHover: el.getAttribute('highlight-on-hover') !== 'false',
       readOnly: el.hasAttribute('readonly'),
       invalid: el.hasAttribute('invalid'),
       required: el.hasAttribute('required'),

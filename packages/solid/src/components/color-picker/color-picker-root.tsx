@@ -30,6 +30,7 @@ export const ColorPickerRoot = (props: ColorPickerRootProps) => {
     'initialFocusEl',
     'invalid',
     'locale',
+    'modal',
     'name',
     'onFormatChange',
     'onOpenChange',

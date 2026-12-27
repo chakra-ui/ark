@@ -1,7 +1,11 @@
 {
   "Group": {
     "props": {
-      "value": { "type": "string", "isRequired": true, "description": "The unique value of the group." },
+      "value": {
+        "type": "string",
+        "isRequired": true,
+        "description": "The unique value of the group."
+      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -18,17 +22,26 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
-    "element": "HTMLDivElement"
+    "element": "HTMLDivElement",
+    "tag": "div"
   },
   "Input": {
     "props": {
-      "value": { "type": "string", "isRequired": true, "description": "The unique value of the item." },
+      "value": {
+        "type": "string",
+        "isRequired": true,
+        "description": "The unique value of the item."
+      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
       },
-      "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the item is disabled." },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the item is disabled."
+      },
       "focusableWhenDisabled": {
         "type": "boolean",
         "defaultValue": "true",
@@ -41,17 +54,26 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
-    "element": "HTMLInputElement"
+    "element": "HTMLInputElement",
+    "tag": "input"
   },
   "Item": {
     "props": {
-      "value": { "type": "string", "isRequired": true, "description": "The unique value of the item." },
+      "value": {
+        "type": "string",
+        "isRequired": true,
+        "description": "The unique value of the item."
+      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse `render` when you need the part's state: `render={(props, state) => <MyButton {...props} />}`."
       },
-      "disabled": { "type": "boolean", "isRequired": false, "description": "Whether the item is disabled." },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the item is disabled."
+      },
       "focusableWhenDisabled": {
         "type": "boolean",
         "defaultValue": "true",
@@ -64,11 +86,16 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
-    "element": "HTMLButtonElement"
+    "element": "HTMLButtonElement",
+    "tag": "button"
   },
   "Link": {
     "props": {
-      "value": { "type": "string", "isRequired": true, "description": "The unique value of the link." },
+      "value": {
+        "type": "string",
+        "isRequired": true,
+        "description": "The unique value of the link."
+      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -80,7 +107,8 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
-    "element": "HTMLAnchorElement"
+    "element": "HTMLAnchorElement",
+    "tag": "a"
   },
   "Root": {
     "props": {
@@ -94,7 +122,11 @@
         "isRequired": false,
         "description": "Whether the toolbar is disabled. This cascades into every item's\neffective `disabled` state, but never affects `getLinkProps`."
       },
-      "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
+      "id": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The unique identifier of the machine."
+      },
       "ids": {
         "type": "Partial<{ root: string; group: (value: string) => string }>",
         "isRequired": false,
@@ -118,11 +150,15 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
-    "element": "HTMLDivElement"
+    "element": "HTMLDivElement",
+    "tag": "div"
   },
   "RootProvider": {
     "props": {
-      "value": { "type": "UseToolbarReturn", "isRequired": true },
+      "value": {
+        "type": "UseToolbarReturn",
+        "isRequired": true
+      },
       "asChild": {
         "type": "boolean",
         "isRequired": false,
@@ -134,7 +170,8 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
-    "element": "HTMLDivElement"
+    "element": "HTMLDivElement",
+    "tag": "div"
   },
   "Separator": {
     "props": {
@@ -149,6 +186,7 @@
         "description": "Render the part as a custom element, combining their props and behavior.\n\nPass an element to have the part's props merged into it, or a function to control the merge\nyourself and read the part's state."
       }
     },
-    "element": "HTMLDivElement"
+    "element": "HTMLDivElement",
+    "tag": "div"
   }
 }

@@ -40,6 +40,7 @@ export const DatePickerRoot = (props: DatePickerRootProps) => {
     'maxView',
     'min',
     'minView',
+    'modal',
     'name',
     'numOfMonths',
     'onFocusChange',

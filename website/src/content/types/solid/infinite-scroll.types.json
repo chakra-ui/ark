@@ -1,6 +1,11 @@
 {
   "Indicator": {
     "props": {
+      "type": {
+        "type": "'loading' | 'complete'",
+        "isRequired": true,
+        "description": "Which status this indicator renders for."
+      },
       "asChild": {
         "type": "(props: PropsFn<'div'>) => Element",
         "isRequired": false,
@@ -12,11 +17,6 @@
         "type": "RenderFn<'div', EmptyState>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nCall `props()` to spread the part's props, passing your own to merge them rather than overwrite them.\nThe state arrives as an accessor:\n`render={(props, state) => <button {...props({ onClick: mine })}>{state().open}</button>}`"
-      },
-      "type": {
-        "type": "\"loading\" | \"complete\"",
-        "isRequired": true,
-        "description": "Which status this indicator renders for."
       }
     }
   },
@@ -47,7 +47,7 @@
       },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
-        "type": "Partial<{ sentinel: string; indicator: string }>",
+        "type": "Partial<{ sentinel: string }>",
         "isRequired": false,
         "description": "The ids of the elements. Useful for composition."
       },

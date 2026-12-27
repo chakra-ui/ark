@@ -41,14 +41,17 @@ const props = withDefaults(defineProps<SelectRootProps<T>>(), {
   deselectable: undefined,
   disabled: undefined,
   dismissable: undefined,
+  highlightOnHover: undefined,
   invalid: undefined,
   loopFocus: undefined,
+  modal: undefined,
   multiple: undefined,
   open: undefined,
   readOnly: undefined,
   required: undefined,
   initialFocusEl: undefined,
   finalFocusEl: undefined,
+  virtualFocus: undefined,
 } satisfies BooleanDefaults<RootProps<T>> & Pick<RootProps<T>, 'finalFocusEl' | 'initialFocusEl'>)
 
 defineSlots<PolymorphicSlots<SelectRootState>>()

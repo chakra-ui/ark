@@ -1,6 +1,12 @@
 {
+  "Context": { "props": { "render": { "type": "Snippet<[UseInfiniteScrollContext]>", "isRequired": true } } },
   "Indicator": {
     "props": {
+      "type": {
+        "type": "'loading' | 'complete'",
+        "isRequired": true,
+        "description": "Which status this indicator renders for."
+      },
       "asChild": {
         "type": "Snippet<[PropsFn<'div'>]>",
         "isRequired": false,
@@ -11,11 +17,6 @@
         "type": "Snippet<[PropsFn<'div'>, EmptyState]>",
         "isRequired": false,
         "description": "Render the part as a custom element, combining their props and behavior.\n\nA template can't take an element as a prop value, so this is a snippet rather than react's\n`render` prop. It receives the props to bind and the part's state."
-      },
-      "type": {
-        "type": "\"loading\" | \"complete\"",
-        "isRequired": true,
-        "description": "Which status this indicator renders for."
       }
     }
   },
@@ -46,7 +47,7 @@
       },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
-        "type": "Partial<{ sentinel: string; indicator: string }>",
+        "type": "Partial<{ sentinel: string }>",
         "isRequired": false,
         "description": "The ids of the elements. Useful for composition."
       },
@@ -84,7 +85,7 @@
       }
     }
   },
-  "RootProvider": { "props": { "value": { "type": "UseInfiniteScrollContext", "isRequired": true } } },
+  "RootProvider": { "props": { "value": { "type": "UseInfiniteScrollReturn", "isRequired": true } } },
   "Sentinel": {
     "props": {
       "asChild": {
