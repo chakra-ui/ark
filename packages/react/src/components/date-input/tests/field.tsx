@@ -20,3 +20,14 @@ export const DateInputWithField = (props: Field.RootProps) => (
     <Field.ErrorText>Error Info</Field.ErrorText>
   </Field.Root>
 )
+
+export const DateInputWithFieldItem = () => (
+  <Field.Root>
+    <Field.Item value="start">
+      <DateInput.Root>
+        <DateInput.Label>Departure</DateInput.Label>
+        <DateInput.SegmentGroup />
+      </DateInput.Root>
+    </Field.Item>
+  </Field.Root>
+)

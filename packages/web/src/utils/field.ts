@@ -13,17 +13,20 @@ export function describedBy(el: HTMLElement): { 'aria-describedby'?: string } {
   return id ? { 'aria-describedby': id } : {}
 }
 
-const itemValueOf = (el: HTMLElement, fieldEl: HTMLElement) => {
+const itemOf = (el: HTMLElement, fieldEl: HTMLElement) => {
   const item = el.parentElement?.closest('ark-field-item')
-  return item && fieldEl.contains(item) ? item.getAttribute('value') : null
+  return item && fieldEl.contains(item) ? item : null
 }
 
 export function fieldOf(el: HTMLElement): FieldApi | undefined {
   const fieldEl = el.parentElement?.closest<HTMLElement & { api?: FieldApi }>('ark-field')
   const field = fieldEl?.api
   if (!fieldEl || !field) return undefined
-  const value = itemValueOf(el, fieldEl)
-  return value == null ? field : { ...field, labelId: `${field.getItemControlId(value)}:label` }
+  const item = itemOf(el, fieldEl)
+  const value = item?.getAttribute('value')
+  return value == null || !item?.querySelector('ark-field-label')
+    ? field
+    : { ...field, labelId: `${field.getItemControlId(value)}:label` }
 }
 
 export function withField<P extends Dict>(
@@ -35,7 +38,7 @@ export function withField<P extends Dict>(
   const fieldEl = el.parentElement?.closest<HTMLElement & { api?: FieldApi }>('ark-field')
   const field = fieldEl?.api
   if (!fieldEl || !field) return props
-  const value = itemValueOf(el, fieldEl)
+  const value = itemOf(el, fieldEl)?.getAttribute('value')
   const controlId = value == null ? field.ids.control : field.getItemControlId(value)
   const labelId = value == null ? field.ids.label : `${controlId}:label`
   return {

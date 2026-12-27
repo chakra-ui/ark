@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/svelte'
 import { describe, expect, it } from 'vitest'
+import DateInputWithFieldItem from './date-input-field-item.test.svelte'
 import ComponentUnderTest from './date-input-field.test.svelte'
 
 describe('Date Input / Field', () => {
@@ -38,5 +39,9 @@ describe('Date Input / Field', () => {
       expect(inputs).toHaveLength(2)
       for (const input of inputs) expect(input).toBeRequired()
     })
+  })
+  it('should keep its own label inside a Field.Item without one', async () => {
+    render(DateInputWithFieldItem)
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Departure' })).toBeInTheDocument())
   })
 })

@@ -208,4 +208,18 @@ describe('inside a field', () => {
     })
     await waitFor(() => expect(screen.getByRole('group', { name: 'Departure' })).toBeInTheDocument())
   })
+  test('a field item without a label keeps the control label', async () => {
+    mount((root) => {
+      root.innerHTML = /* html */ `
+        <ark-field>
+          <ark-field-item value="start">
+            <ark-date-input>
+              <ark-date-input-label>Departure</ark-date-input-label>
+              <ark-date-input-segment-group></ark-date-input-segment-group>
+            </ark-date-input>
+          </ark-field-item>
+        </ark-field>`
+    })
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Departure' })).toBeInTheDocument())
+  })
 })

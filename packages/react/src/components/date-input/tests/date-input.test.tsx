@@ -4,7 +4,7 @@ import { act, render, screen, waitFor } from '@testing-library/react'
 import user from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { ComponentUnderTest } from './basic.tsx'
-import { DateInputWithField } from './field.tsx'
+import { DateInputWithField, DateInputWithFieldItem } from './field.tsx'
 
 describe('Date Input', () => {
   it('should have no a11y violations', async () => {
@@ -153,5 +153,9 @@ describe('Date Input / Field', () => {
     const inputs = container.querySelectorAll('input[aria-hidden="true"]')
     expect(inputs).toHaveLength(2)
     for (const input of inputs) expect(input).toBeRequired()
+  })
+  it('should keep its own label inside a Field.Item without one', async () => {
+    render(<DateInputWithFieldItem />)
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Departure' })).toBeInTheDocument())
   })
 })

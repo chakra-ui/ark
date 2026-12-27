@@ -5,6 +5,7 @@ import { axe } from 'vitest-axe'
 import ComponentUnderTest from './date-input.test.vue'
 import RangeComponentUnderTest from './date-input-range.test.vue'
 import DateInputWithField from './field.test.vue'
+import DateInputWithFieldItem from './field-item.test.vue'
 
 describe('Date Input', () => {
   it('should have no a11y violations', async () => {
@@ -158,5 +159,9 @@ describe('Date Input / Field', () => {
       expect(inputs).toHaveLength(2)
       for (const input of inputs) expect(input).toBeRequired()
     })
+  })
+  it('should keep its own label inside a Field.Item without one', async () => {
+    render(DateInputWithFieldItem)
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Departure' })).toBeInTheDocument())
   })
 })
