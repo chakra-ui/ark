@@ -40,8 +40,8 @@ Vue went from under 10k a week to 57k, for 1.4M downloads this year, up from 372
   alt="Weekly downloads of @ark-ui/vue through 2026, rising from under 10k to 57k"
 />
 
-And Svelte, in its first full year, went from almost nothing to 43k a week, with more than 610k downloads across the
-year.
+And Svelte, in its first full year since 5.0, went from almost nothing to 43k a week, with more than 610k downloads
+across the year.
 
 <img
   src="/blog/2026-year-in-review/svelte-weekly-downloads.png"
@@ -99,11 +99,11 @@ npm install @ark-ui/react@next # or solid, svelte, vue
 The part I'm most excited about is **web components**. `@ark-ui/web` brings Ark to plain HTML as custom elements, so you
 can use it without a framework.
 
-v6 also adds **Autocomplete**, **Command**, **Infinite Scroll**, **Meter**, **Number Flow** and **Toolbar**, along with
-filterable menus and searchable selects. Solid users move to Solid 2.
+v6 also adds **Autocomplete**, **Command**, **Infinite Scroll**, **Menubar**, **Meter**, **Number Flow**, **Toolbar**
+and **Virtualizer**, along with filterable menus and searchable selects. Solid users move to Solid 2.
 
-Composition gets easier too. Parts now take a `render` prop: pass an element, or a function that receives the part's
-props and state. `asChild` still works, so you can switch when you're ready:
+Composition gets easier too. Parts now take a `render` prop, or a `render` slot in Vue and a snippet in Svelte, and it
+can read the part's state. `asChild` is deprecated but still works, so you can switch when you're ready. In React:
 
 ```tsx
 // still works
@@ -147,7 +147,7 @@ If something's on your list for next year, tell us in
 
 ## Thank you
 
-Ark is maintained by a small team, and a lot of this year's work came from people outside it. Thank you to:
+Ark is maintained by a small team, and many of this year's fixes came from people outside it. Thank you to:
 
 - [Kevin](https://github.com/kalisaNkevin) for building Date Input and Table of Contents
 - [@aaron-easygo](https://github.com/aaron-easygo) for 15 pull requests, including Pagination items that render as real
@@ -155,7 +155,7 @@ Ark is maintained by a small team, and a lot of this year's work came from peopl
 - [@Hwacc](https://github.com/Hwacc) for seven fixes, most of them in Vue
 - [@kazbekaskarov](https://github.com/kazbekaskarov) and [@tannn86](https://github.com/tannn86) for nine more fixes,
   nearly all of them in Vue
-- [@justintoman](https://github.com/justintoman) for making Field associate its error text with `aria-errormessage`
+- [@justintoman](https://github.com/justintoman) for work on how Field announces its error text
 - [Ivica](https://github.com/isBatak) for exposing the DOM attribute utilities
 - [@ytahirkose](https://github.com/ytahirkose) for fixes in Svelte and Vue
 - [@devunt](https://github.com/devunt), [@rjsgud49](https://github.com/rjsgud49),
