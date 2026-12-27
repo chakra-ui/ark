@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/svelte'
 import { describe, expect, it } from 'vitest'
+import WithFieldItem from './date-picker-field-item.test.svelte'
 import ComponentUnderTest from './date-picker-field.test.svelte'
 
 describe('Date Picker / Field', () => {
@@ -43,5 +44,9 @@ describe('Date Picker / Field', () => {
     await waitFor(() => {
       for (const input of screen.getAllByRole('textbox')) expect(input).toHaveAttribute('readonly')
     })
+  })
+  it('should name an input inside Field.Item with the item label', async () => {
+    render(WithFieldItem)
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Departure' })).toBeInTheDocument())
   })
 })

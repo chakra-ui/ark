@@ -3,10 +3,8 @@
 '@ark-ui/solid': minor
 '@ark-ui/svelte': minor
 '@ark-ui/vue': minor
+'@ark-ui/web': minor
 ---
 
-- **DatePicker**: Inside `Field.Root`, the field's label names the inputs, including both inputs of a range, and its
-  helper and error text describe them. `Field.Root`'s `disabled`, `invalid`, `required` and `readOnly` apply to the
-  picker.
-- **DateInput**: Inside `Field.Root`, the field's label names the segment groups and its helper and error text describe
-  them. `Field.Root`'s `disabled`, `invalid`, `required` and `readOnly` apply to the input.
+- **DatePicker, DateInput**: Inside `Field.Root` (`ark-field` on web), the field now labels and describes the control,
+  including both ends of a range, and passes on `disabled`, `invalid`, `required` and `readOnly`.

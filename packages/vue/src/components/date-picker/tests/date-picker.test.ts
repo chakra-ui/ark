@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/vue'
 import { parseDate } from '@ark-ui/vue/date-picker'
 import ComponentUnderTest from './date-picker.test.vue'
 import DatePickerWithField from './field.test.vue'
+import DatePickerWithFieldItem from './field-item.test.vue'
 import MonthPicker from '../examples/month-picker.vue'
 import YearPicker from '../examples/year-picker.vue'
 
@@ -143,5 +144,9 @@ describe('Date Picker / Field', () => {
     await waitFor(() => {
       for (const input of screen.getAllByRole('textbox')) expect(input).toHaveAttribute('readonly')
     })
+  })
+  it('should name an input inside Field.Item with the item label', async () => {
+    render(DatePickerWithFieldItem)
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Departure' })).toBeInTheDocument())
   })
 })

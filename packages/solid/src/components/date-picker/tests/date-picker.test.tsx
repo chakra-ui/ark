@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { parseDate } from '@ark-ui/solid/date-picker'
 import { ComponentUnderTest } from './basic.tsx'
-import { DatePickerWithField } from './field.tsx'
+import { DatePickerWithField, DatePickerWithFieldItem } from './field.tsx'
 import { MonthPicker } from '../examples/month-picker.tsx'
 import { YearPicker } from '../examples/year-picker.tsx'
 
@@ -146,5 +146,9 @@ describe('Date Picker / Field', () => {
     await waitFor(() => {
       for (const input of screen.getAllByRole('textbox')) expect(input).toHaveAttribute('readonly')
     })
+  })
+  it('should name an input inside Field.Item with the item label', async () => {
+    render(() => <DatePickerWithFieldItem />)
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Departure' })).toBeInTheDocument())
   })
 })

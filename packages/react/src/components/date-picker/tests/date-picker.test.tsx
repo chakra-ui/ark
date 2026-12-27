@@ -3,7 +3,7 @@ import user from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { parseDate } from '@ark-ui/react/date-picker'
 import { ComponentUnderTest } from './basic.tsx'
-import { DatePickerWithField } from './field.tsx'
+import { DatePickerWithField, DatePickerWithFieldItem } from './field.tsx'
 import { MonthPicker } from '../examples/month-picker.tsx'
 import { YearPicker } from '../examples/year-picker.tsx'
 
@@ -148,5 +148,9 @@ describe('Date Picker / Field', () => {
   it('should set both inputs as readonly', async () => {
     render(<DatePickerWithField readOnly />)
     for (const input of screen.getAllByRole('textbox')) expect(input).toHaveAttribute('readonly')
+  })
+  it('should name an input inside Field.Item with the item label', async () => {
+    render(<DatePickerWithFieldItem />)
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Departure' })).toBeInTheDocument())
   })
 })

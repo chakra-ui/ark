@@ -28,5 +28,5 @@ defineRoot<field.Api>({
   events: { onValidityChange: 'validitychange' },
   rootProps: (api) => api.getRootProps(),
   render: (api, el) =>
-    refreshOnChange(el, [api.disabled, api.invalid, api.readOnly, api.required, api.ariaDescribedby]),
+    refreshOnChange(el, [api.disabled, api.invalid, api.readOnly, api.required, api.ariaDescribedby, api.labelId]),
 })

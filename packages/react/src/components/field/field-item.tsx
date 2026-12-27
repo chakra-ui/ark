@@ -27,6 +27,7 @@ export const FieldItem = (props: FieldItemProps) => {
     return {
       ...parentField,
       ids: { ...parentField.ids, control, label },
+      labelId: label,
       getLabelProps: (props) => ({ ...parentField.getLabelProps(item(props)), id: label }),
       getControlProps: (props) => parentField.getControlProps(item(props)),
       getInputProps: (props) => parentField.getInputProps(item(props)),

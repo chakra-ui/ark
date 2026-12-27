@@ -29,6 +29,7 @@ import { mount as WeekNumbersExample } from './examples/week-numbers.js'
 import { mount as WithTimeExample } from './examples/with-time.js'
 import { mount as YearPickerExample } from './examples/year-picker.js'
 import { mount as YearPickerRangeExample } from './examples/year-picker-range.js'
+import { mount as WithFieldExample } from './examples/with-field.js'
 
 const meta: Meta = { title: 'Components / Date Picker' }
 export default meta
@@ -89,3 +90,5 @@ export const YearPicker: StoryObj = { name: 'Year Picker', render: renderExample
 
 export const YearPickerRange: StoryObj = { name: 'Year Picker Range', render: renderExample(YearPickerRangeExample) }
 export const DayContent: StoryObj = { name: 'Day Content', render: renderExample(DayContentExample) }
+
+export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }

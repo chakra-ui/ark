@@ -15,3 +15,15 @@ export const DatePickerWithField = (props: Field.RootProps) => (
     <Field.ErrorText>Error Info</Field.ErrorText>
   </Field.Root>
 )
+
+export const DatePickerWithFieldItem = () => (
+  <Field.Root>
+    <Field.Label>Trip</Field.Label>
+    <Field.Item value="start">
+      <Field.Label>Departure</Field.Label>
+      <DatePicker.Root>
+        <DatePicker.Input />
+      </DatePicker.Root>
+    </Field.Item>
+  </Field.Root>
+)

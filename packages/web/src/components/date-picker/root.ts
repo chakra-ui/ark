@@ -2,6 +2,7 @@ import * as datePicker from '@zag-js/date-picker'
 import { controlled, num, positioning, positioningAttributes, str } from '../../utils/attrs.js'
 import { definePresenceRoot } from '../../utils/presence.js'
 import { parseDateValues } from '../../utils/date-value.js'
+import { fieldOf } from '../../utils/field.js'
 import { date, dates, root } from './shared.js'
 
 definePresenceRoot<datePicker.Api>({
@@ -69,6 +70,7 @@ definePresenceRoot<datePicker.Api>({
     },
   },
   props: (el) => ({
+    field: fieldOf(el),
     value: dates(el, 'value'),
     defaultValue: dates(el, 'default-value'),
     min: date(el, 'min'),

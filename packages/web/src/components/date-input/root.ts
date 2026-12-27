@@ -3,6 +3,7 @@ import * as dateInput from '@zag-js/date-input'
 import { num, str } from '../../utils/attrs.js'
 import { parseDateValues } from '../../utils/date-value.js'
 import { defineRoot } from '../../utils/define.js'
+import { fieldOf } from '../../utils/field.js'
 import { type Api, date, dates, root } from './shared.js'
 
 type Granularity = NonNullable<dateInput.Props['granularity']>
@@ -49,6 +50,7 @@ defineRoot<Api>({
     },
   },
   props: (el) => ({
+    field: fieldOf(el),
     value: controlledValue(el),
     defaultValue: dates(el, 'default-value'),
     min: date(el, 'min'),
