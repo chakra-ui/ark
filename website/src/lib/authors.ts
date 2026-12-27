@@ -6,7 +6,7 @@ interface Author {
 
 const AUTHORS: Record<string, Author> = {
   Sage: { name: 'Segun Adebayo', login: 'segunadebayo', x: 'thesegunadebayo' },
-  Esther: { name: 'Esther Agbaje', login: 'estheragbaje', x: '_estheradebayo' },
+  Esther: { name: 'Esther Adebayo', login: 'estheragbaje', x: '_estheradebayo' },
   Lope: { name: 'Adebesin Tolulope', login: 'Adebesin-Cell', x: 'I_am_Lope' },
   Kevin: { name: 'Kevin', login: 'kalisaNkevin' },
 }
