@@ -12,6 +12,9 @@ definePresenceRoot<select.Api>({
   present: (api) => api.open,
 
   attributes: [
+    'virtual-focus',
+    'modal',
+    'highlight-on-hover',
     'value',
     'default-value',
     'multiple',
@@ -63,6 +66,9 @@ definePresenceRoot<select.Api>({
       defaultValue: listOf(el, 'default-value'),
       multiple: el.hasAttribute('multiple'),
       disabled: el.hasAttribute('disabled'),
+      virtualFocus: el.getAttribute('virtual-focus') !== 'false',
+      modal: el.hasAttribute('modal'),
+      highlightOnHover: el.getAttribute('highlight-on-hover') !== 'false',
       invalid: el.hasAttribute('invalid'),
       required: el.hasAttribute('required'),
       name: str(el, 'name'),

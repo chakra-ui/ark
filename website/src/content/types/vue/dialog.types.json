@@ -163,7 +163,7 @@
       }
     },
     "props": {
-      "value": { "type": "DialogApi<PropTypes>", "isRequired": true },
+      "value": { "type": "DialogApi<PropTypes> & { id: string | undefined }", "isRequired": true },
       "lazyMount": {
         "type": "boolean",
         "defaultValue": "false",
@@ -193,6 +193,11 @@
         "type": "boolean",
         "isRequired": false,
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      },
+      "disabled": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Whether the trigger is disabled. It won't open the dialog."
       },
       "value": {
         "type": "string",

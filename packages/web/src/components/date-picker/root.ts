@@ -25,6 +25,7 @@ definePresenceRoot<datePicker.Api>({
   connect: datePicker.connect,
   present: (api) => api.open,
   attributes: [
+    'modal',
     'value',
     'default-value',
     'min',
@@ -94,6 +95,7 @@ definePresenceRoot<datePicker.Api>({
     defaultOpen: el.hasAttribute('default-open'),
     inline: el.hasAttribute('inline'),
     disabled: el.hasAttribute('disabled'),
+    modal: el.hasAttribute('modal'),
     readOnly: el.hasAttribute('readonly'),
     required: el.hasAttribute('required'),
     invalid: el.hasAttribute('invalid'),

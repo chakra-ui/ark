@@ -17,7 +17,7 @@
 
   let { ref = $bindable(null), ...props }: ListboxItemProps = $props()
 
-  const [itemProps, localProps] = $derived(createSplitProps<ItemProps>()(props, ['item', 'highlightOnHover']))
+  const [itemProps, localProps] = $derived(createSplitProps<ItemProps>()(props, ['item']))
   const listbox = useListboxContext()
   const mergedProps = $derived(mergeProps(listbox().getItemProps(itemProps), localProps))
   const itemState = $derived(listbox().getItemState(itemProps))

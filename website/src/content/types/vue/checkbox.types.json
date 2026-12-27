@@ -109,12 +109,12 @@
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
       },
       "checked": {
-        "type": "CheckedState",
+        "type": "boolean | 'indeterminate'",
         "isRequired": false,
         "description": "The controlled checked state of the checkbox"
       },
       "defaultChecked": {
-        "type": "CheckedState",
+        "type": "boolean | 'indeterminate'",
         "isRequired": false,
         "description": "The initial checked state of the checkbox when rendered.\nUse when you don't need to control the checked state of the checkbox."
       },

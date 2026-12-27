@@ -42,6 +42,7 @@
       'disabled',
       'disallowSelectAll',
       'highlightedValue',
+      'highlightOnHover',
       'id',
       'ids',
       'loopFocus',
@@ -55,6 +56,7 @@
       'selectOnHighlight',
       'typeahead',
       'value',
+      'virtualFocus',
     ]),
   )
 

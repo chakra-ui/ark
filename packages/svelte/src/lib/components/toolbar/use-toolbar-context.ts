@@ -3,7 +3,7 @@ import type { UseToolbarReturn } from './use-toolbar.svelte.ts'
 
 export interface UseToolbarContext extends UseToolbarReturn {}
 
-export const [ToolbarProvider, useToolbarContext] = createContext<UseToolbarContext>({
+export const [ToolbarProvider, useToolbarContext, ToolbarContextKey] = createContext<UseToolbarContext>({
   name: 'ToolbarContext',
   hookName: 'useToolbarContext',
   providerName: '<ToolbarProvider />',

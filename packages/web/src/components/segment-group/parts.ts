@@ -1,9 +1,10 @@
 import type * as segmentGroup from '@zag-js/segmented-control'
 
 import { definePart, ownInput, wrapped } from '../../utils/define.js'
+import { withToolbarItem } from '../../utils/toolbar.js'
 import { itemTag, root } from './shared.js'
 
-type ItemPropsFn = (api: segmentGroup.Api, item: segmentGroup.ItemProps) => Record<string, any>
+type ItemPropsFn = (api: segmentGroup.Api, item: segmentGroup.ItemProps, el: HTMLElement) => Record<string, any>
 type Target = (el: HTMLElement) => HTMLElement | null
 
 const itemOf = (part: HTMLElement): segmentGroup.ItemProps | null => {
@@ -26,7 +27,7 @@ const defineItemPart = (tag: string, props: ItemPropsFn, target?: Target, attrib
     target,
     props: (api, el) => {
       const item = itemOf(el)
-      return item ? props(api, item) : {}
+      return item ? props(api, item, el) : {}
     },
     state: (api, el) => {
       const item = itemOf(el)
@@ -46,11 +47,13 @@ export const SegmentGroupIndicator = definePart<segmentGroup.Api>({
   props: (api) => api.getIndicatorProps(),
 })
 
-export const SegmentGroupItem = defineItemPart(itemTag, (api, item) => api.getItemProps(item), wrapped('button'), [
-  'value',
-  'disabled',
-  'invalid',
-])
+export const SegmentGroupItem = defineItemPart(
+  itemTag,
+  (api, item, el) =>
+    withToolbarItem(el, api.getItemProps(item), { value: item.value, disabled: api.getItemState(item).disabled }),
+  wrapped('button'),
+  ['value', 'disabled', 'invalid'],
+)
 
 export const SegmentGroupItemText = defineItemPart('ark-segment-group-item-text', (api, item) =>
   api.getItemTextProps(item),

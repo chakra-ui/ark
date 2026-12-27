@@ -61,6 +61,7 @@
       'maxView',
       'min',
       'minView',
+      'modal',
       'name',
       'numOfMonths',
       'onFocusChange',

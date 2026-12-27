@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/dom'
+import { screen, waitFor } from '@testing-library/dom'
 import { DialogModel } from '@zag-js/testing/vitest'
 
 import { mount as Basic } from '../examples/basic.js'
@@ -35,4 +35,14 @@ test('a dialog rendered in a portal opens, keeps Tab inside and closes', async (
 
   await dialog.dontSeeContent()
   await dialog.seeTriggerIsFocused()
+})
+
+test('a disabled trigger does not open the dialog', async () => {
+  const root = mount(Basic)
+  root.querySelector('ark-dialog-trigger')!.setAttribute('disabled', '')
+  const trigger = root.querySelector('button')!
+  await waitFor(() => expect(trigger).toBeDisabled())
+
+  trigger.click()
+  expect(root.querySelector('ark-dialog')!.open).toBe(false)
 })

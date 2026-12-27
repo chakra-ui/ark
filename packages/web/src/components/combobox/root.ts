@@ -32,6 +32,8 @@ definePresenceRoot<combobox.Api>({
   present: (api) => api.open,
 
   attributes: [
+    'modal',
+    'highlight-on-hover',
     'value',
     'default-value',
     'multiple',
@@ -99,6 +101,8 @@ definePresenceRoot<combobox.Api>({
       defaultValue: listOf(el, 'default-value'),
       multiple: el.hasAttribute('multiple'),
       disabled: el.hasAttribute('disabled'),
+      modal: el.hasAttribute('modal'),
+      highlightOnHover: el.getAttribute('highlight-on-hover') !== 'false',
       readOnly: el.hasAttribute('readonly'),
       invalid: el.hasAttribute('invalid'),
       required: el.hasAttribute('required'),

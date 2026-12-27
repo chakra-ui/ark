@@ -41,6 +41,7 @@
       'dismissable',
       'finalFocusEl',
       'highlightedValue',
+      'highlightOnHover',
       'id',
       'ids',
       'initialFocusEl',
@@ -59,6 +60,7 @@
       'scrollToIndexFn',
       'triggerValue',
       'typeahead',
+      'virtualFocus',
     ]),
   )
 

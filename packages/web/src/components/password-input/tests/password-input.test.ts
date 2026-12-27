@@ -25,13 +25,25 @@ test('the visibility trigger shows and hides the password and reports each chang
   await user.click(screen.getByRole('button', { name: 'Show password' }))
 
   await waitFor(() => expect(input).toHaveAttribute('type', 'text'))
-  await waitFor(() => expect(input).toHaveFocus())
+  expect(input).not.toHaveFocus()
   expect(changes.at(-1)).toBe(true)
 
-  await user.click(screen.getByRole('button', { name: 'Hide password' }))
+  expect(screen.getByRole('button', { name: 'Show password' })).toHaveAttribute('aria-pressed', 'true')
+  await user.click(screen.getByRole('button', { name: 'Show password' }))
 
   await waitFor(() => expect(input).toHaveAttribute('type', 'password'))
   expect(changes.at(-1)).toBe(false)
+})
+
+test('the visibility trigger keeps focus in the input while typing', async () => {
+  mount(Basic)
+  const input = await findInput()
+
+  await user.type(input, 'secret')
+  await user.click(screen.getByRole('button', { name: 'Show password' }))
+
+  await waitFor(() => expect(input).toHaveAttribute('type', 'text'))
+  expect(input).toHaveFocus()
 })
 
 test('a controlled password input only changes visibility through its visible attribute', async () => {

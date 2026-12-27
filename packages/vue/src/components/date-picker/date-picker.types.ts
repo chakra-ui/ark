@@ -120,6 +120,12 @@ export interface RootProps {
    */
   minView?: datePicker.DateView
   /**
+   * Whether the calendar blocks outside pointers and locks scroll while open. The inputs and triggers stay usable.
+   * Ignored when `inline` is set.
+   * @default false
+   */
+  modal?: boolean
+  /**
    * The v-model value of the date picker
    */
   modelValue?: datePicker.DateValue[]

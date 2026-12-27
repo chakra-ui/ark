@@ -79,3 +79,13 @@ test('the indicator swaps its fallback for the pressed content', async () => {
   expect(pressed).toHaveAttribute('data-pressed', '')
   expect(fallback).not.toBeVisible()
 })
+
+test('a mixed toggle becomes pressed on the first press', async () => {
+  mount((root) => {
+    root.innerHTML = '<ark-toggle default-pressed="mixed"><button>Bold</button></ark-toggle>'
+  })
+  const button = await screen.findByRole('button', { name: 'Bold' })
+  await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'mixed'))
+  await user.click(button)
+  await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'))
+})

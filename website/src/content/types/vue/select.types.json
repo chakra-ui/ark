@@ -26,6 +26,15 @@
       }
     }
   },
+  "Empty": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      }
+    }
+  },
   "HiddenInput": {
     "props": {
       "asChild": {
@@ -45,6 +54,15 @@
     }
   },
   "Indicator": {
+    "props": {
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      }
+    }
+  },
+  "Input": {
     "props": {
       "asChild": {
         "type": "boolean",
@@ -199,6 +217,12 @@
         "isRequired": false,
         "description": "The controlled key of the highlighted item"
       },
+      "highlightOnHover": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from\n`[data-highlighted]`, which then only follows the keyboard."
+      },
       "id": { "type": "string", "isRequired": false, "description": "The unique identifier of the machine." },
       "ids": {
         "type": "Partial<{\n  root: string\n  content: string\n  control: string\n  trigger: string\n  clearTrigger: string\n  label: string\n  hiddenSelect: string\n  positioner: string\n  item(id: string | number): string\n  itemGroup(id: string | number): string\n  itemGroupLabel(id: string | number): string\n}>",
@@ -227,6 +251,12 @@
         "type": "number",
         "isRequired": false,
         "description": "The most items `multiple` can select. Once reached, the other items are disabled."
+      },
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the select blocks outside pointers and locks scroll while open"
       },
       "modelValue": { "type": "string[]", "isRequired": false, "description": "The model value of the select" },
       "multiple": { "type": "boolean", "isRequired": false, "description": "Whether to allow multiple selection" },
@@ -270,6 +300,12 @@
         "defaultValue": "false",
         "isRequired": false,
         "description": "Whether to unmount on exit."
+      },
+      "virtualFocus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the list keeps focus and points at the highlighted item with `aria-activedescendant`.\nWhen `false`, the highlighted item takes focus. A select with a filter input always keeps focus in the input."
       }
     }
   },
@@ -314,6 +350,15 @@
         "isRequired": true,
         "description": "Where the scroll arrow is placed.\n- `\"top\"`: the arrow shown at the top of the popup (scrolls content up)\n- `\"bottom\"`: the arrow shown at the bottom of the popup (scrolls content down)"
       },
+      "asChild": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` slot when you need the part's state."
+      }
+    }
+  },
+  "SelectAll": {
+    "props": {
       "asChild": {
         "type": "boolean",
         "isRequired": false,

@@ -17,7 +17,7 @@ export interface PopoverTriggerProps extends Assign<HTMLProps<'button'>, Popover
 const splitTriggerProps = createSplitProps<TriggerProps>()
 
 export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>((props, ref) => {
-  const [triggerProps, localProps] = splitTriggerProps(props, ['value'])
+  const [triggerProps, localProps] = splitTriggerProps(props, ['value', 'disabled'])
   const popover = usePopoverContext()
   const presence = usePresenceContext()
   const triggerPropsRaw = popover.getTriggerProps(triggerProps)

@@ -2,6 +2,24 @@
   "Root": {
     "tag": "ark-select",
     "props": {
+      "virtual-focus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the list keeps focus and points at the highlighted item with `aria-activedescendant`.\nWhen `false`, the highlighted item takes focus. A select with a filter input always keeps focus in the input."
+      },
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the select blocks outside pointers and locks scroll while open"
+      },
+      "highlight-on-hover": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from\n`[data-highlighted]`, which then only follows the keyboard."
+      },
       "value": {
         "type": "string[]",
         "isRequired": false,
@@ -63,7 +81,7 @@
         "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "popup-type": {
         "type": "'dialog' | 'listbox'",
@@ -146,7 +164,7 @@
         "type": "Dismissable",
         "isRequired": false,
         "defaultValue": "true",
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "ids": {
         "type": "Partial<{ root: string; content: string; list: string; input: string; control: string; trigger: string; clearTrigger: string; label: string; hiddenSelect: string; positioner: string; item: (id: string | number) => string; itemGroup: (id: string | number) => string; itemGroupLabel: (id: string | number) => string; }>",

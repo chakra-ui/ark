@@ -1,4 +1,14 @@
 {
+  "Fuzzy": {
+    "props": {
+      "query": {
+        "type": "string | string[]",
+        "isRequired": true,
+        "description": "The query to match. Marks the letters a fuzzy search matched, like `btn` in `button`,\nignoring case and accents. An array is matched word by word."
+      },
+      "text": { "type": "string", "isRequired": true, "description": "The text to highlight" }
+    }
+  },
   "Highlight": {
     "props": {
       "query": { "type": "string | string[]", "isRequired": true, "description": "The query to highlight in the text" },

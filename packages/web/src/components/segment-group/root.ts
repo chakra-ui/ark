@@ -2,6 +2,7 @@ import * as segmentGroup from '@zag-js/segmented-control'
 
 import { str } from '../../utils/attrs.js'
 import { defineRoot } from '../../utils/define.js'
+import { toolbarOf } from '../../utils/toolbar.js'
 import { root } from './shared.js'
 
 type Orientation = NonNullable<segmentGroup.Props['orientation']>
@@ -42,6 +43,7 @@ defineRoot<segmentGroup.Api>({
     name: str(el, 'name'),
     form: str(el, 'form'),
     disabled: el.hasAttribute('disabled'),
+    toolbar: toolbarOf(el),
     invalid: el.hasAttribute('invalid'),
     required: el.hasAttribute('required'),
     readOnly: el.hasAttribute('readonly'),

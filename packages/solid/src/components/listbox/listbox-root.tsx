@@ -18,6 +18,7 @@ export const ListboxRoot = <T extends CollectionItem>(props: ListboxRootProps<T>
     'disabled',
     'disallowSelectAll',
     'highlightedValue',
+    'highlightOnHover',
     'id',
     'ids',
     'loopFocus',
@@ -31,6 +32,7 @@ export const ListboxRoot = <T extends CollectionItem>(props: ListboxRootProps<T>
     'selectOnHighlight',
     'typeahead',
     'value',
+    'virtualFocus',
   ])
 
   const listbox = useListbox(useListboxProps)

@@ -46,6 +46,7 @@ const props = withDefaults(defineProps<AutocompleteRootProps<T>>(), {
   defaultOpen: undefined,
   disabled: undefined,
   dismissable: undefined,
+  highlightOnHover: undefined,
   invalid: undefined,
   loading: undefined,
   loopFocus: undefined,

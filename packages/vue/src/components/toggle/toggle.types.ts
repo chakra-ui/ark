@@ -4,7 +4,7 @@ export interface RootProps {
   /**
    * The default pressed state of the toggle.
    */
-  defaultPressed?: boolean
+  defaultPressed?: boolean | 'mixed'
   /**
    * Whether the toggle is disabled.
    */
@@ -16,7 +16,7 @@ export interface RootProps {
   /**
    * The pressed state of the toggle.
    */
-  pressed?: boolean
+  pressed?: boolean | 'mixed'
 }
 
 export type RootEmits = {

@@ -47,6 +47,12 @@ export interface RootProps<T extends CollectionItem> {
    */
   highlightedValue?: string | null
   /**
+   * Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from
+   * `[data-highlighted]`, which then only follows the keyboard.
+   * @default true
+   */
+  highlightOnHover?: boolean
+  /**
    * The unique identifier of the machine.
    */
   id?: string

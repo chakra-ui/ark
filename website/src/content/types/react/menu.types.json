@@ -401,7 +401,7 @@
         "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "finalFocusEl": {
         "type": "false | (() => HTMLElement | null)",
@@ -418,6 +418,12 @@
         "type": "string",
         "isRequired": false,
         "description": "The controlled highlighted value of the menu item."
+      },
+      "highlightOnHover": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from\n`[data-highlighted]`, which then only follows the keyboard."
       },
       "id": {
         "type": "string",
@@ -551,6 +557,12 @@
         "defaultValue": "false",
         "isRequired": false,
         "description": "Whether to unmount on exit."
+      },
+      "virtualFocus": {
+        "type": "boolean",
+        "defaultValue": "true",
+        "isRequired": false,
+        "description": "Whether the content keeps focus and points at the highlighted item with `aria-activedescendant`.\nWhen `false`, the highlighted item takes focus. A menu with a filter input always keeps focus in the input."
       }
     }
   },

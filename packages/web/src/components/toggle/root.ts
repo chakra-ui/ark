@@ -4,6 +4,8 @@ import { controlled } from '../../utils/attrs.js'
 import { defineRoot, wrapped } from '../../utils/define.js'
 import { root } from './shared.js'
 
+const pressedOf = (el: Element, name: string) => (el.getAttribute(name) === 'mixed' ? 'mixed' : controlled(el, name))
+
 defineRoot<toggle.Api>({
   tag: root,
   machine: toggle.machine,
@@ -17,8 +19,8 @@ defineRoot<toggle.Api>({
     },
   },
   props: (el) => ({
-    pressed: controlled(el, 'pressed'),
-    defaultPressed: el.hasAttribute('default-pressed'),
+    pressed: pressedOf(el, 'pressed'),
+    defaultPressed: pressedOf(el, 'default-pressed'),
     disabled: el.hasAttribute('disabled'),
   }),
 

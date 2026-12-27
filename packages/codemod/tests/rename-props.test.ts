@@ -466,6 +466,27 @@ const A = () => <ListVirtualizer.Item item={item} measure />`,
   })
 })
 
+describe('listbox-highlight-on-hover', () => {
+  it('removes highlightOnHover from Listbox.Item', () => {
+    const result = renameRun('listbox-highlight-on-hover')(
+      `import { Listbox } from '@ark-ui/react/listbox'
+const A = () => <Listbox.Item item={item} highlightOnHover />`,
+      'a.tsx',
+    )
+    expect(result.code).toContain('<Listbox.Item item={item} />')
+  })
+
+  it('reports any other value', () => {
+    const result = renameRun('listbox-highlight-on-hover')(
+      `import { Listbox } from '@ark-ui/react/listbox'
+const A = () => <Listbox.Item item={item} highlightOnHover={false} />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+    expect(result.skipped[0]).toContain('moves to Listbox.Root')
+  })
+})
+
 describe('manual-props', () => {
   const run = renameRun('manual-props')
   it('reports removed props without changing the file', () => {

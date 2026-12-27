@@ -26,21 +26,15 @@ export const WithToggleGroup = () => {
         <ToggleGroup.Root
           class={styles.Group}
           aria-label="Text style"
-          rovingFocus={false}
           multiple
           value={format()}
           onValueChange={(details) => setFormat(details.value)}
         >
           <For each={formats}>
             {(item) => (
-              <Toolbar.Item
-                value={item.value}
-                render={(props) => (
-                  <ToggleGroup.Item {...props({ class: styles.Item, 'aria-label': item.label })} value={item.value}>
-                    <Dynamic component={item.icon} />
-                  </ToggleGroup.Item>
-                )}
-              />
+              <ToggleGroup.Item value={item.value} class={styles.Item} aria-label={item.label}>
+                <Dynamic component={item.icon} />
+              </ToggleGroup.Item>
             )}
           </For>
         </ToggleGroup.Root>
@@ -48,21 +42,15 @@ export const WithToggleGroup = () => {
         <ToggleGroup.Root
           class={styles.Group}
           aria-label="Text alignment"
-          rovingFocus={false}
           deselectable={false}
           value={align()}
           onValueChange={(details) => setAlign(details.value)}
         >
           <For each={alignments}>
             {(item) => (
-              <Toolbar.Item
-                value={item.value}
-                render={(props) => (
-                  <ToggleGroup.Item {...props({ class: styles.Item, 'aria-label': item.label })} value={item.value}>
-                    <Dynamic component={item.icon} />
-                  </ToggleGroup.Item>
-                )}
-              />
+              <ToggleGroup.Item value={item.value} class={styles.Item} aria-label={item.label}>
+                <Dynamic component={item.icon} />
+              </ToggleGroup.Item>
             )}
           </For>
         </ToggleGroup.Root>

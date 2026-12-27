@@ -21,6 +21,7 @@ const ListboxImpl = <T extends CollectionItem>(props: ListboxRootProps<T>, ref: 
     'disabled',
     'disallowSelectAll',
     'highlightedValue',
+    'highlightOnHover',
     'id',
     'ids',
     'loopFocus',
@@ -34,6 +35,7 @@ const ListboxImpl = <T extends CollectionItem>(props: ListboxRootProps<T>, ref: 
     'selectOnHighlight',
     'typeahead',
     'value',
+    'virtualFocus',
   ])
   const listbox = useListbox(useListboxProps)
   const mergedProps = mergeProps(listbox.getRootProps(), localProps)

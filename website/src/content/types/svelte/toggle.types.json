@@ -28,7 +28,7 @@
         "description": "Use the provided child element as the default rendered element, combining their props and behavior.\n\nUse the `render` snippet when you need the part's state."
       },
       "defaultPressed": {
-        "type": "boolean",
+        "type": "PressedState",
         "isRequired": false,
         "description": "The default pressed state of the toggle."
       },
@@ -39,7 +39,11 @@
         "isRequired": false,
         "description": "Event handler called when the pressed state of the toggle changes."
       },
-      "pressed": { "type": "boolean", "isRequired": false, "description": "The pressed state of the toggle." },
+      "pressed": {
+        "type": "PressedState",
+        "isRequired": false,
+        "description": "The pressed state of the toggle. `\"mixed\"` shows it partly pressed; a press makes it pressed."
+      },
       "ref": { "type": "Element", "isRequired": false },
       "render": {
         "type": "Snippet<[PropsFn<'button'>, ToggleRootState]>",

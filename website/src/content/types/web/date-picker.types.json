@@ -2,6 +2,12 @@
   "Root": {
     "tag": "ark-date-picker",
     "props": {
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the calendar blocks outside pointers and locks scroll while open. The inputs and triggers stay usable.\nIgnored when `inline` is set."
+      },
       "value": {
         "type": "DateValue[]",
         "isRequired": false,

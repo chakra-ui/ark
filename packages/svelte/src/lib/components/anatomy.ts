@@ -1,4 +1,4 @@
-export * from '@zag-js/anatomy'
+export * from '@zag-js/utils/anatomy'
 export { accordionAnatomy } from './accordion/accordion.anatomy.ts'
 export { angleSliderAnatomy } from './angle-slider/angle-slider.anatomy.ts'
 export { autocompleteAnatomy } from './autocomplete/autocomplete.anatomy.ts'

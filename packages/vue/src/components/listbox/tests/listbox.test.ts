@@ -1,5 +1,5 @@
 import user from '@testing-library/user-event'
-import { render, screen } from '@testing-library/vue'
+import { render, screen, waitFor } from '@testing-library/vue'
 import { axe } from 'vitest-axe'
 import ComponentUnderTest from './listbox.test.vue'
 
@@ -94,5 +94,18 @@ describe('Listbox', () => {
     await user.click(await screen.findByRole('option', { name: 'React' }))
 
     expect(onUpdateModelValue).toHaveBeenCalledWith(['react'])
+  })
+
+  it.each([
+    [undefined, true],
+    [false, false],
+  ])('should set the hover highlight from highlightOnHover %s', async (highlightOnHover, highlighted) => {
+    render(ComponentUnderTest, { props: { highlightOnHover } })
+    const option = await screen.findByRole('option', { name: 'Solid' })
+    await user.tab()
+    await waitFor(() => expect(screen.getByRole('listbox')).toHaveFocus())
+    await user.hover(option)
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(option.hasAttribute('data-highlighted')).toBe(highlighted)
   })
 })

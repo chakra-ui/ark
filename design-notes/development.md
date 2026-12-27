@@ -136,7 +136,7 @@ bun run svelte dev     # Port 6006
 
    ```ts
    // {component}.anatomy.ts
-   import { createAnatomy } from '@zag-js/anatomy'
+   import { createAnatomy } from '@zag-js/utils/anatomy'
 
    export const componentAnatomy = createAnatomy('component').parts(
      'root',
@@ -357,7 +357,7 @@ export const Demo = () => (
 **Anatomy Definition:**
 
 - Each component has `{component}.anatomy.ts` file
-- Uses `@zag-js/anatomy` to define component parts
+- Uses `@zag-js/utils/anatomy` to define component parts
 - Powers documentation and styling consistency
 
 ```tsx

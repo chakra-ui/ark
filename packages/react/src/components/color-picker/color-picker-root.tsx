@@ -36,6 +36,7 @@ export const ColorPickerRoot = forwardRef<HTMLDivElement, ColorPickerRootProps>(
     'initialFocusEl',
     'invalid',
     'locale',
+    'modal',
     'name',
     'onFormatChange',
     'onOpenChange',

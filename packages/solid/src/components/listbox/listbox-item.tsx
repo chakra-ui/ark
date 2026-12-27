@@ -13,7 +13,7 @@ export interface ListboxItemBaseProps extends ItemProps, PolymorphicProps<'div',
 export interface ListboxItemProps extends HTMLProps<'div'>, ListboxItemBaseProps {}
 
 export const ListboxItem = (props: ListboxItemProps) => {
-  const [itemProps, localProps] = createSplitProps<ItemProps>()(props, ['item', 'highlightOnHover'])
+  const [itemProps, localProps] = createSplitProps<ItemProps>()(props, ['item'])
   const listbox = useListboxContext()
   const mergedProps = mergeProps(() => listbox().getItemProps(itemProps), localProps)
   const itemState = createMemo(() => listbox().getItemState(itemProps))

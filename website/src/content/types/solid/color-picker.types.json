@@ -395,7 +395,7 @@
         "description": "Whether to close the color picker when a swatch is selected"
       },
       "defaultFormat": {
-        "type": "ColorFormat",
+        "type": "'rgba' | 'hsla' | 'hsba' | 'oklab' | 'oklch'",
         "defaultValue": "\"rgba\"",
         "isRequired": false,
         "description": "The initial color format when rendered.\nUse when you don't need to control the color format of the color picker."
@@ -416,14 +416,18 @@
         "type": "Dismissable",
         "defaultValue": "true",
         "isRequired": false,
-        "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
+        "description": "Whether the user can dismiss it with Escape, Android's Back, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
       "finalFocusEl": {
         "type": "false | (() => HTMLElement | null)",
         "isRequired": false,
         "description": "The element to focus when the color picker closes. Set `false` to leave focus where it is, or return `null` to\nfocus the trigger."
       },
-      "format": { "type": "ColorFormat", "isRequired": false, "description": "The controlled color format to use" },
+      "format": {
+        "type": "'rgba' | 'hsla' | 'hsba' | 'oklab' | 'oklch'",
+        "isRequired": false,
+        "description": "The controlled color format to use"
+      },
       "gamut": {
         "type": "false | ColorGamut",
         "defaultValue": "false",
@@ -459,6 +463,12 @@
         "defaultValue": "\"en-US\"",
         "isRequired": false,
         "description": "The current locale. Based on the BCP 47 definition."
+      },
+      "modal": {
+        "type": "boolean",
+        "defaultValue": "false",
+        "isRequired": false,
+        "description": "Whether the color picker blocks outside pointers and locks scroll while open. Ignored when `inline` is set."
       },
       "name": { "type": "string", "isRequired": false, "description": "The name for the form input" },
       "onEnterComplete": {
@@ -771,7 +781,7 @@
   },
   "View": {
     "props": {
-      "format": { "type": "ColorFormat", "isRequired": true },
+      "format": { "type": "'rgba' | 'hsla' | 'hsba' | 'oklab' | 'oklch'", "isRequired": true },
       "asChild": {
         "type": "(props: PropsFn<'div'>) => Element",
         "isRequired": false,

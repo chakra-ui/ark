@@ -30,6 +30,7 @@ export const AutocompleteRoot = <T extends CollectionItem>(props: AutocompleteRo
     'dismissable',
     'form',
     'highlightedValue',
+    'highlightOnHover',
     'id',
     'ids',
     'invalid',

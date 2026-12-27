@@ -34,6 +34,7 @@ const props = withDefaults(defineProps<ColorPickerRootProps>(), {
   disabled: undefined,
   dismissable: undefined,
   invalid: undefined,
+  modal: undefined,
   open: undefined,
   readOnly: undefined,
   required: undefined,

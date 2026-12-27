@@ -53,6 +53,7 @@ Each transform exists for `react/*`, `solid/*`, `svelte/*` and `vue/*`:
 | `file-upload-page-drop`           | `FileUpload` `preventDocumentDrop={false}` → `pageDropBehavior="allow"`                                  |
 | `combobox-auto-highlight`         | `Combobox` `inputBehavior="autohighlight"` → `autoHighlight`, flags autocomplete                         |
 | `virtualizer-measure`             | removes `measure` from the virtualizer items and rows                                                    |
+| `listbox-highlight-on-hover`      | removes `highlightOnHover` from `Listbox.Item`                                                           |
 | `manual-props`                    | changes nothing; lists each removed prop that needs a hand rewrite (`dismissable`, `modal`, Editable, …) |
 
 Stylesheets and selectors have their own transform:
@@ -304,6 +305,11 @@ with `role="status"`, so screen readers announce it. Put its message in a child 
 | `disableLayer`      | `inline` (Combobox)  |
 
 For loading and error states, use the new `Status` part.
+
+Listbox items now highlight on hover by default, and `highlightOnHover` moves from `Listbox.Item` to `Listbox.Root`. Set
+it to `false` to keep the v5 default, where hover leaves the highlight alone.
+
+Codemod: `<framework>/listbox-highlight-on-hover`.
 
 ### Dialog, Drawer, Popover, HoverCard and Menu
 
@@ -606,7 +612,8 @@ Codemod: `<framework>/tags-input-editable`.
 
 ### Tour
 
-The `"prev"` action is now `"previous"`.
+The `"prev"` action is now `"previous"`. A tooltip step's `offset` is replaced by `positioning`, such as
+`positioning: { gutter: 12 }`.
 
 ### Tooltip
 

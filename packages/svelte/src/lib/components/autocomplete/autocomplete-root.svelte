@@ -59,6 +59,7 @@
       'dismissable',
       'form',
       'highlightedValue',
+      'highlightOnHover',
       'id',
       'ids',
       'invalid',

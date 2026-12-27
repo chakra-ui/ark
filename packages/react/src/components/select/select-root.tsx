@@ -32,12 +32,14 @@ const SelectImpl = <T extends CollectionItem>(props: SelectRootProps<T>, ref: Re
     'finalFocusEl',
     'form',
     'highlightedValue',
+    'highlightOnHover',
     'id',
     'ids',
     'initialFocusEl',
     'invalid',
     'loopFocus',
     'maxSelected',
+    'modal',
     'multiple',
     'name',
     'onHighlightChange',
@@ -54,6 +56,7 @@ const SelectImpl = <T extends CollectionItem>(props: SelectRootProps<T>, ref: Re
     'translations',
     'autoComplete',
     'value',
+    'virtualFocus',
   ])
   const select = useSelect(useSelectProps)
   const presence = usePresence(mergeProps({ present: select.open }, presenceProps))

@@ -12,7 +12,15 @@ defineRoot<listbox.Api>({
   machine: listbox.machine,
   connect: listbox.connect,
 
-  attributes: ['value', 'default-value', 'selection-mode', 'disabled', 'orientation'],
+  attributes: [
+    'value',
+    'default-value',
+    'selection-mode',
+    'disabled',
+    'orientation',
+    'highlight-on-hover',
+    'virtual-focus',
+  ],
   properties: ['scrollToIndexFn', 'ids'],
   ownProperties: ['collection'],
   propertyChanged: (el, name) => {
@@ -36,6 +44,8 @@ defineRoot<listbox.Api>({
     defaultValue: listOf(el, 'default-value'),
     selectionMode: str<SelectionMode>(el, 'selection-mode') ?? 'single',
     disabled: el.hasAttribute('disabled'),
+    virtualFocus: el.getAttribute('virtual-focus') !== 'false',
+    highlightOnHover: el.getAttribute('highlight-on-hover') !== 'false',
     orientation: str<Orientation>(el, 'orientation') ?? 'vertical',
   }),
 

@@ -65,6 +65,12 @@ export interface RootProps<T extends CollectionItem> {
    */
   highlightedValue?: string
   /**
+   * Whether moving the pointer over an item highlights it. Turn it off to style `:hover` apart from
+   * `[data-highlighted]`, which then only follows the keyboard.
+   * @default true
+   */
+  highlightOnHover?: boolean
+  /**
    * The unique identifier of the machine.
    */
   id?: string
@@ -106,6 +112,11 @@ export interface RootProps<T extends CollectionItem> {
    * The most items `multiple` can select. Once reached, the other items are disabled.
    */
   maxSelected?: number
+  /**
+   * Whether the select blocks outside pointers and locks scroll while open
+   * @default false
+   */
+  modal?: boolean
   /**
    * Whether to allow multiple selection
    */
@@ -152,6 +163,13 @@ export interface RootProps<T extends CollectionItem> {
    * Specifies the localized strings that identifies the accessibility elements and their states
    */
   translations?: select.IntlTranslations
+  /**
+   * Whether the list keeps focus and points at the highlighted item with `aria-activedescendant`.
+   * When `false`, the highlighted item takes focus. A select with a filter input always keeps focus in the input.
+   *
+   * @default true
+   */
+  virtualFocus?: boolean
 }
 
 export type RootEmits<T extends CollectionItem> = {
