@@ -132,7 +132,17 @@ Tags aren't editable by default. Pass `editable` to let users double-click a tag
 
 ### Programmatic Control
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 Use `useTagsInput` with `RootProvider` to call API methods like `addValue()`, `setValue()` and `clearValue()`.
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+Call `addValue()`, `removeValue()` and `clearValue()` on the element, or set its `value` property.
+
+</FrameworkOnly>
 
 <Example id="programmatic-control" />
 

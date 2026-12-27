@@ -104,7 +104,7 @@ every component. Pin an exact version.
   object.
 - **State:** roots have live properties (`open`, `value`, `checked`) that work like `input.value`, plus a read-only
   `state` on every root and part. While the controlled attribute is present, it wins.
-- **Events** are lowercase and bubble: `valuechange`, `openchange`, `checkedchange`. `event.detail` is the change
-  details object. Filter on `event.target` when components nest.
+- **Events** are lowercase: `valuechange`, `openchange`, `checkedchange`. `event.detail` is the change details object.
+  They don't bubble, so listen on the element itself, not a wrapper.
 - **The full API:** `await el.ready`, then call `el.api`, like `el.api.setOpen(true)`.
 - **Linked components:** set `ids` as a property, like `tooltip.ids = { trigger: 'avatar' }`.

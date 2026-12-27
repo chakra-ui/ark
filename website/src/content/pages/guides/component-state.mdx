@@ -1,8 +1,10 @@
 ---
 id: component-state
 title: Component State
-description: Learn how to manage component state using Context and Provider components.
+description: Read and control a component's state from inside or outside its tree.
 ---
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
 
 Need to access a component's state? You have four options:
 
@@ -12,6 +14,8 @@ Need to access a component's state? You have four options:
 | `Component.Context`             | Quick inline access via render props          |
 | `use*Context` hooks             | Build custom child components that read state |
 | `useComponent` + `RootProvider` | Control the component from outside            |
+
+</FrameworkOnly>
 
 <FrameworkOnly framework="web">
 

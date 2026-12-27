@@ -9,8 +9,11 @@ status: new
 
 ## Usage
 
-The virtualizer renders only the items in the scroll viewport, plus a few extra for smooth scrolling. There are three
-flavors, each a hook plus components:
+The virtualizer renders only the items in the scroll viewport, plus a few extra for smooth scrolling.
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
+There are three flavors, each a hook plus components:
 
 - `useListVirtualizer` + `ListVirtualizer` for lists that scroll inside their own container.
 - `useGridVirtualizer` + `GridVirtualizer` for grids of rows and cells.
@@ -36,6 +39,15 @@ const virtualizer = useListVirtualizer({
   </ListVirtualizer.Content>
 </ListVirtualizer.Root>
 ```
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+Use `<ark-list-virtualizer>`, `<ark-grid-virtualizer>` or `<ark-window-virtualizer>`. See
+[Web Components](#web-components) for the markup.
+
+</FrameworkOnly>
 
 `Root` is the scroll container. Give it a fixed height (or width when horizontal). `Content` is a spacer sized to the
 whole list. `Item` is positioned with a `transform`. Set `itemSize` when every item has the same size, or
@@ -81,6 +93,8 @@ list is part of the page flow.
 
 <ExampleCode id="window" component="virtualizer" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Using the Context
 
 `Context` exposes the virtualizer to children, for derived state like the visible range.
@@ -118,6 +132,8 @@ Forward the component's `scrollToIndexFn` to `virtualizer.scrollToIndex` so keyb
 See the virtualized examples for [Select](/docs/components/select#virtualized),
 [Combobox](/docs/components/combobox#virtualized), [Listbox](/docs/components/listbox#virtualized), and
 [Tree View](/docs/components/tree-view#virtualized).
+
+</FrameworkOnly>
 
 <FrameworkOnly framework="web">
 

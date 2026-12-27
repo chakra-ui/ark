@@ -144,7 +144,17 @@ Set `dir="rtl"` for right-to-left languages.
 
 ### With Clear Button
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 Call `clearValue` from `useDateInput` (via `RootProvider`) to build a clear button.
+
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+Add `<ark-date-input-clear-trigger>` around a button to clear the date.
+
+</FrameworkOnly>
 
 <Example id="with-clear-button" />
 

@@ -64,12 +64,26 @@ users a pause button. Hover and focus still hold the marquee without changing `p
 
 ### Programmatic Control
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 Use the `useMarquee` hook with `Marquee.RootProvider` to control playback through the API with `play()`, `pause()` and
 `togglePlaying()`.
 
+</FrameworkOnly>
+
+<FrameworkOnly framework="web">
+
+Set the element's `playing` property to play or pause, and call `restart()` to start over.
+
+</FrameworkOnly>
+
 <Example id="programmatic-control" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 > `Marquee.RootProvider` replaces `Marquee.Root`. Don't use both.
+
+</FrameworkOnly>
 
 ### Loops
 
