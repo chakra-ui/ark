@@ -34,11 +34,17 @@ editing and `null` otherwise.
 
 <Example id="controlled" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useEditable` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
 
 ### Context
 
@@ -46,6 +52,8 @@ Read the state with `Editable.Context` or the `useEditableContext` hook, for exa
 editing.
 
 <Example id="context" />
+
+</FrameworkOnly>
 
 ### Controls
 

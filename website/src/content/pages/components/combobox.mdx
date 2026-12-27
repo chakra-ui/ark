@@ -71,17 +71,25 @@ Wrap the combobox in `Field` to wire up the label, helper text and error text ac
 
 <Example id="with-field" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Use `Combobox.Context` or the `useComboboxContext` hook to read the state, for example to show the selected value.
 
 <Example id="context" />
 
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useCombobox` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Links
 

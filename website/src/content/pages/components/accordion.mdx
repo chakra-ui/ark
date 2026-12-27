@@ -35,11 +35,15 @@ Use `value` and `onValueChange` to control the expanded items.
 
 <Example id="controlled" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useAccordion` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Collapsible
 
@@ -72,17 +76,25 @@ match.
 
 <Example id="find-in-page" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Use `Accordion.Context` or `useAccordionContext` to access the accordion state.
 
 <Example id="context" />
 
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Item State
 
 Use `Accordion.ItemContext` or `useAccordionItemContext` to access an item's state.
 
 <Example id="item-context" />
+
+</FrameworkOnly>
 
 ## Guides
 

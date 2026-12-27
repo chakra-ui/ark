@@ -36,11 +36,15 @@ Use `checked` and `onCheckedChange` to control the state.
 
 <Example id="controlled" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useCheckbox` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Disabled
 
@@ -50,8 +54,8 @@ Set `disabled` to make the checkbox non-interactive.
 
 ### Read-only
 
-Set `readOnly` to show a value that can't be changed. Unlike a disabled checkbox, a read-only checkbox stays focusable and
-is still submitted with its form.
+Set `readOnly` to show a value that can't be changed. Unlike a disabled checkbox, a read-only checkbox stays focusable
+and is still submitted with its form.
 
 <Example id="read-only" />
 
@@ -73,11 +77,15 @@ Pass `name` and `value` to `Checkbox.Root` to submit the checkbox value with a f
 
 <Example id="with-form" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Access the checkbox's state and methods with `Checkbox.Context` or the `useCheckboxContext` hook.
 
 <Example id="context" />
+
+</FrameworkOnly>
 
 ## Checkbox Group
 
@@ -103,12 +111,16 @@ Use `value` and `onValueChange` to control the group. The value is an array of c
 
 <Example id="group-controlled" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Create the group store with `useCheckboxGroup` and pass it to `Checkbox.GroupProvider`. This works like `RootProvider`
 for a single checkbox.
 
 <Example id="group-provider" />
+
+</FrameworkOnly>
 
 ### Invalid
 

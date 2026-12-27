@@ -41,11 +41,15 @@ aren't, mark the field invalid and leave the dialog open.
 
 <Example id="with-form" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useDialog` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Alert Dialog
 
@@ -108,11 +112,15 @@ Make the positioner scrollable so the dialog can grow past the viewport.
 
 <Example id="outside-scroll" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Access the dialog's state and methods with `Dialog.Context` or the `useDialogContext` hook.
 
 <Example id="context" />
+
+</FrameworkOnly>
 
 ### Open from Menu
 

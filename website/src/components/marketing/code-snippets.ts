@@ -84,3 +84,23 @@ export const svelte = `<script lang="ts">
     <Slider.Thumb index={0} />
   </Slider.Control>
 </Slider.Root>`
+
+export const web = `<script type="module">
+  import '@ark-ui/web/slider'
+
+  const slider = document.querySelector('ark-slider')
+  slider.addEventListener('valuechange', (e) => {
+    console.log(e.detail.value)
+  })
+</script>
+
+<ark-slider min="-50" max="50" default-value="30">
+  <ark-slider-label>Label</ark-slider-label>
+  <ark-slider-value-text></ark-slider-value-text>
+  <ark-slider-control>
+    <ark-slider-track>
+      <ark-slider-range></ark-slider-range>
+    </ark-slider-track>
+    <ark-slider-thumb index="0"></ark-slider-thumb>
+  </ark-slider-control>
+</ark-slider>`

@@ -65,6 +65,12 @@
         "isRequired": false,
         "description": "Whether the user can dismiss it with Escape, an outside press or focus, or a swipe. A function is asked on each\nattempt with its `reason` and `target`; return `false` to keep it open, like when there are unsaved changes."
       },
+      "popup-type": {
+        "type": "'dialog' | 'listbox'",
+        "defaultValue": "\"listbox\"",
+        "isRequired": false,
+        "description": "The ARIA pattern of the popup. Drives `aria-haspopup` on the trigger and\nthe `role` of the content element.\n- `\"listbox\"` (default): content is a passthrough wrapper; the list bears `role=\"listbox\"`.\n- `\"dialog\"`: content is announced as a dialog; useful when composing search inputs, tabs, or other widgets inside the popup."
+      },
       "placement": {
         "type": "Placement",
         "isRequired": false,
@@ -262,6 +268,28 @@
       }
     }
   },
+  "Empty": {
+    "tag": "ark-select-empty",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "RootState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
   "HiddenInput": {
     "tag": "ark-select-hidden-input",
     "props": {
@@ -286,6 +314,28 @@
   },
   "Indicator": {
     "tag": "ark-select-indicator",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "RootState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "Input": {
+    "tag": "ark-select-input",
     "props": {
       "as-child": {
         "type": "boolean",
@@ -508,6 +558,28 @@
     "properties": {
       "state": {
         "type": "RootState",
+        "isRequired": false,
+        "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
+      }
+    }
+  },
+  "SelectAll": {
+    "tag": "ark-select-select-all",
+    "props": {
+      "as-child": {
+        "type": "boolean",
+        "isRequired": false,
+        "description": "Apply the props to the first child element instead of this element."
+      },
+      "for": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The id of the root this part belongs to, when it is not a descendant."
+      }
+    },
+    "properties": {
+      "state": {
+        "type": "SelectAllState",
         "isRequired": false,
         "description": "The part's state from its machine, such as an item's `selected` and `highlighted`. `undefined` until it connects."
       }

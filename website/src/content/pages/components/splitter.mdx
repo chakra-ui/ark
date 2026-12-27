@@ -24,11 +24,15 @@ description: A component that divides your interface into resizable sections
 
 <Example id="basic" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Use `Splitter.Context` or the `useSplitterContext` hook to resize panels programmatically.
 
 <Example id="context" />
+
+</FrameworkOnly>
 
 ### Vertical
 
@@ -61,11 +65,15 @@ Save the sizes from `onResizeEnd` with [`useStorage`](/docs/utilities/storage) a
 
 <Example id="persist-layout" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useSplitter` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ### Resize Indicator
 

@@ -115,12 +115,16 @@ once the roll settles, so a fast counter is read once, not per step.
 
 <Example id="live" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use the `useNumberFlow` hook with `RootProvider` to read the number's state from outside. Keep the value in your own
 state and pass it to `useNumberFlow`.
 
 <Example id="root-provider" />
+
+</FrameworkOnly>
 
 ## Guides
 

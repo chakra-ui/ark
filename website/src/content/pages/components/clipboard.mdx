@@ -32,17 +32,25 @@ Use `value` and `onValueChange` to control the clipboard value.
 
 <Example id="controlled" />
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Root Provider
 
 Use `RootProvider` with the `useClipboard` hook to access the state and methods from outside the component.
 
 <Example id="root-provider" />
 
+</FrameworkOnly>
+
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ### Context
 
 Use `Clipboard.Context` or the `useClipboardContext` hook to read `copied`, `value` and `setValue`.
 
 <Example id="context" />
+
+</FrameworkOnly>
 
 ### Copy Status
 

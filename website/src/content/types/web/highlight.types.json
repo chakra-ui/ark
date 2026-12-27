@@ -9,5 +9,13 @@
       "exact-match": { "type": "boolean", "isRequired": false }
     },
     "properties": {}
+  },
+  "Fuzzy": {
+    "tag": "ark-highlight-fuzzy",
+    "props": {
+      "query": { "type": "string | string[]", "isRequired": false },
+      "text": { "type": "string", "isRequired": false }
+    },
+    "properties": {}
   }
 }

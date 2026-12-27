@@ -19,6 +19,8 @@ In `@ark-ui/web`, the elements are the API. See [Web Components](#web-components
 
 </FrameworkOnly>
 
+<FrameworkOnly framework={["react", "solid", "vue", "svelte"]}>
+
 ## The render Prop
 
 When you replace a part with your own element, `render` hands you that part's state alongside its props. No context is
@@ -78,6 +80,8 @@ Need to control a component from outside its tree? Use a `useComponent` hook (li
 
 <ExampleCode id="root-provider" component="accordion" />
 
+</FrameworkOnly>
+
 <FrameworkOnly framework="web">
 
 ## Web Components
@@ -103,7 +107,7 @@ writes are ignored. Values written before the element connects apply once it sta
 ### Events
 
 Change callbacks are lowercase events such as `valuechange`, `checkedchange`, and `openchange`. `event.detail` is the
-Zag change details object. Events bubble, so filter `event.target` when components are nested.
+Zag change details object. Events don't bubble, so listen on the element itself.
 
 ```ts
 const checkbox = document.querySelector('ark-checkbox')!
