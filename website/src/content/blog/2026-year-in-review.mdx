@@ -1,0 +1,187 @@
+---
+title: 'Ark UI 2026: Year in Review'
+description: A look back at what we shipped in Ark UI this year, the people behind it, and what's coming in v6
+date: '2026-12-30'
+author: 'Lope'
+tags: ['year-in-review', 'ark-ui', 'community']
+---
+
+<img src="/blog/2026-year-in-review/cover.webp" alt="Ark UI 2026: Year in Review" />
+
+Hey everyone 👋
+
+If you used Chakra UI or Park UI this year, you used Ark UI, even if you never imported it. That's the job of a headless
+library: stay out of sight and make everything built on top of it behave.
+
+This year we gave that foundation a lot of attention. New components for React, Solid, Svelte and Vue, rebuilt docs, and
+two previews of v6. Here's our first year in review: what we shipped, the people behind it, and where Ark is going next.
+
+## The year in numbers
+
+Ark grew on every framework this year. `@ark-ui/react` started 2026 at around 300k downloads a week and is ending it at
+1.4M, with more than 47M downloads across the year, up from 21.1M in 2025.
+
+<img
+  src="/blog/2026-year-in-review/react-weekly-downloads.png"
+  alt="Weekly downloads of @ark-ui/react through 2026, rising from about 300k to 1.4M"
+/>
+
+Solid went from around 20k a week to 117k, for 2.8M downloads this year, up from just under 1M.
+
+<img
+  src="/blog/2026-year-in-review/solid-weekly-downloads.png"
+  alt="Weekly downloads of @ark-ui/solid through 2026, rising from about 20k to 117k"
+/>
+
+Vue went from under 10k a week to 57k, for 1.4M downloads this year, up from 372k.
+
+<img
+  src="/blog/2026-year-in-review/vue-weekly-downloads.png"
+  alt="Weekly downloads of @ark-ui/vue through 2026, rising from under 10k to 57k"
+/>
+
+And Svelte, in its first full year, went from almost nothing to 43k a week, with more than 610k downloads across the
+year.
+
+<img
+  src="/blog/2026-year-in-review/svelte-weekly-downloads.png"
+  alt="Weekly downloads of @ark-ui/svelte through 2026, rising from almost zero to 43k"
+/>
+
+On GitHub, **31** people had more than **320** pull requests merged, and **25** of them were contributing to Ark for the
+first time. We shipped ten minor releases, from v5.31 to v5.40, closed **125** issues, and we're ending the year with
+just one open.
+
+## New components
+
+**[Date Input](/docs/components/date-input)** lets people type a date one segment at a time, ordered for their locale.
+It was contributed by [Kevin](https://github.com/kalisaNkevin).
+
+<Example component="date-input" id="basic" />
+
+**[Table of Contents](/docs/components/toc)** tracks which heading is in view and highlights it as you scroll. Kevin
+built this one too, and wrote about it in the [Design System series](/blog/design-system-table-of-contents).
+
+<Example component="toc" id="basic" />
+
+**[Drawer](/docs/components/drawer)** replaced Bottom Sheet. It slides in from any side and can be swiped away in the
+direction it came from.
+
+<Example component="drawer" id="basic" />
+
+We also added **[Swap](/docs/utilities/swap)**, **[Hotkeys](/docs/utilities/hotkeys)** and
+**[Format Time](/docs/utilities/format-time)**. And [Tour](/docs/components/tour), which Christian Schröter
+([@cschroeter](https://github.com/cschroeter)) first brought to Ark, finally got
+[a proper introduction](/blog/introducing-tour) in November.
+
+## Better docs
+
+In January, Sage [rebuilt the docs](/blog/we-improved-the-docs) around live previews and real CSS Modules for every
+component, so you can see exactly how to style Ark in a real project. In April we added a guide for
+[using Ark UI with Storybook](/blog/using-ark-ui-with-storybook).
+
+## Built with Ark
+
+Ark sits underneath a lot of products and design systems. This year
+[AdGuard](https://adguard.com/adguard-home/overview.html) and [Adaptive Security](https://www.adaptivesecurity.com)
+joined the [showcase](/showcase), next to teams like [OVHcloud](https://ovh.github.io/design-system/latest),
+[NDLA](https://ndla.no/en/) and [HASH](https://hash.dev/). If you've built something with Ark, we'd love to add it.
+
+## Ark UI v6
+
+The biggest thing we worked on this year is Ark UI v6. The second preview, `6.0.0-next.1`, came out just after
+Christmas, and you can try it today:
+
+```bash
+npm install @ark-ui/react@next # or solid, svelte, vue
+```
+
+The part I'm most excited about is **web components**. `@ark-ui/web` brings Ark to plain HTML as custom elements, so you
+can use it without a framework.
+
+v6 also adds **Autocomplete**, **Command**, **Infinite Scroll**, **Meter**, **Number Flow** and **Toolbar**, along with
+filterable menus and searchable selects. Solid users move to Solid 2.
+
+Composition gets easier too. Parts now take a `render` prop: pass an element, or a function that receives the part's
+props and state. `asChild` still works, so you can switch when you're ready:
+
+```tsx
+// still works
+<Popover.Trigger asChild>
+  <Button>Open</Button>
+</Popover.Trigger>
+
+// new in v6
+<Popover.Trigger render={<Button>Open</Button>} />
+```
+
+There are a lot of breaking changes, so we wrote a codemod that handles many of the renames for you. Start by listing
+what it can do:
+
+```bash
+npx @ark-ui/codemod@next list
+```
+
+If you work with coding agents, v6 comes with an Ark UI skill, and every docs page is served as markdown.
+
+I also gave a talk on v6 this month: **Ark UI v6 for Vue**, about Ark as the behaviour layer for your components, at
+[VueVerse Online Connect 5](https://luma.com/g3p6tz2t).
+
+People are already building on it. [Ivica](https://github.com/isBatak) styled the v6 components with Panda for all four
+frameworks in his [design system](https://isbatak.dev/ds/components). Give it a try and
+[tell us what breaks](https://github.com/chakra-ui/ark/discussions/3997).
+
+## What's next in 2027
+
+- **A stable v6.** Ark v6 sits on top of Zag.js v2, so it goes stable once Zag does. Until then, expect more `next`
+  releases, and what you report now shapes the final one
+- **Docs for both versions.** v6 gets its own home on the site when it launches, with a switcher so v5 is always a click
+  away
+- **More from what you already use.** We'd rather make the components we have better than keep adding new ones, so
+  expect more guides, examples and fixes, web components included
+- **Chakra UI v4.** The next Chakra is built on Ark v6 and Panda v2. You can follow along in the
+  [v4 discussion](https://github.com/chakra-ui/chakra-ui/discussions/10959)
+
+If something's on your list for next year, tell us in
+[GitHub Discussions](https://github.com/chakra-ui/ark/discussions).
+
+## Thank you
+
+Ark is maintained by a small team, and a lot of this year's work came from people outside it. Thank you to:
+
+- [Kevin](https://github.com/kalisaNkevin) for building Date Input and Table of Contents
+- [@aaron-easygo](https://github.com/aaron-easygo) for 15 pull requests, including Pagination items that render as real
+  links
+- [@Hwacc](https://github.com/Hwacc) for seven fixes, most of them in Vue
+- [@kazbekaskarov](https://github.com/kazbekaskarov) and [@tannn86](https://github.com/tannn86) for nine more fixes,
+  nearly all of them in Vue
+- [@justintoman](https://github.com/justintoman) for making Field associate its error text with `aria-errormessage`
+- [Ivica](https://github.com/isBatak) for exposing the DOM attribute utilities
+- [@ytahirkose](https://github.com/ytahirkose) for fixes in Svelte and Vue
+- [@devunt](https://github.com/devunt), [@rjsgud49](https://github.com/rjsgud49),
+  [@sougo002](https://github.com/sougo002), [@tad-bit-better](https://github.com/tad-bit-better),
+  [@vdavid](https://github.com/vdavid), [@moczolaszlo](https://github.com/moczolaszlo),
+  [@woohyun-park](https://github.com/woohyun-park), [@RyanGreenup](https://github.com/RyanGreenup),
+  [@alysonmota](https://github.com/alysonmota), [@h4ckedneko](https://github.com/h4ckedneko),
+  [@DavidJFelix](https://github.com/DavidJFelix) and [@Gr3edIsGood](https://github.com/Gr3edIsGood) for bug fixes across
+  the packages
+- [@ZadhidPowell](https://github.com/ZadhidPowell), [@fabian-hiller](https://github.com/fabian-hiller),
+  [@juliomuhlbauer](https://github.com/juliomuhlbauer), [@pritulaziah](https://github.com/pritulaziah),
+  [@priyanshi498](https://github.com/priyanshi498), [@vinihvc](https://github.com/vinihvc) and
+  [@Blinks44](https://github.com/Blinks44) for improving the docs and the showcase
+- [@anubra266](https://github.com/anubra266) for keeping Zag and Panda up to date
+- Everyone who reported a bug or answered a question on Discord, and our sponsors, for keeping Ark free and open source
+
+Want to help next year? Start with the [contributing guide](https://github.com/chakra-ui/ark/blob/main/CONTRIBUTING.md),
+or support us on [Open Collective](https://opencollective.com/chakra-ui). Maybe we'll thank you by name next time 💚
+
+Happy holidays, and Merry Christmas to everyone celebrating 🎄 See you in 2027!
+
+<img
+  src="/blog/2026-year-in-review/thanks.webp"
+  alt="Thank you and Merry Christmas from the Ark maintainers: Christian, Sage and Lope"
+/>
+
+[Docs](/docs/overview/getting-started) • [GitHub](https://github.com/chakra-ui/ark) •
+[Discord](https://discord.gg/ww6HE5xaZ2) • [X](https://x.com/ark_ui_) •
+[Open Collective](https://opencollective.com/chakra-ui)
