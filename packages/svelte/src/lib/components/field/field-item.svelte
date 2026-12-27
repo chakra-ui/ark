@@ -12,10 +12,13 @@
 
 <script lang="ts">
   import type { ItemProps } from '@zag-js/field'
+  import { useEnvironmentContext } from '$lib/providers/environment'
   import { FieldProvider, useFieldContext } from './use-field-context.ts'
 
   let { value, children }: FieldItemProps = $props()
   const parentField = useFieldContext()
+  const environment = useEnvironmentContext()
+  let hasLabel = $state(false)
 
   const itemField = $derived.by(() => {
     const parent = parentField?.()
@@ -30,6 +33,7 @@
     return {
       ...parent,
       ids: { ...parent.ids, control, label },
+      labelId: hasLabel ? label : parent.labelId,
       getLabelProps: (itemProps?: ItemProps) => ({ ...parent.getLabelProps(item(itemProps)), id: label }),
       getControlProps: (itemProps?: ItemProps) => parent.getControlProps(item(itemProps)),
       getInputProps: (itemProps?: ItemProps) => parent.getInputProps(item(itemProps)),
@@ -39,6 +43,10 @@
   })
 
   FieldProvider(() => itemField)
+
+  $effect(() => {
+    hasLabel = !!(environment().getRootNode() as Document).getElementById(itemField.ids.label)
+  })
 </script>
 
 {#if children}

@@ -4,6 +4,7 @@ import { type ComputedRef, type MaybeRefOrGetter, computed, toValue, useId } fro
 import { DEFAULT_ENVIRONMENT, DEFAULT_LOCALE, useEnvironmentContext, useLocaleContext } from '../../providers/index.ts'
 import type { EmitFn, Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
+import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './date-input.types.ts'
 
 export interface UseDateInputProps extends Optional<Omit<dateInput.Props, 'dir' | 'field' | 'getRootNode'>, 'id'> {
@@ -22,6 +23,7 @@ export const useDateInput = (
   const id = useId()
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
   const locale = useLocaleContext(DEFAULT_LOCALE)
+  const field = useFieldContext()
 
   const context = computed<dateInput.Props>(() => {
     const localeProps = toValue<UseDateInputProps>(props)
@@ -32,6 +34,7 @@ export const useDateInput = (
       locale: locale.value.locale,
       value: localeProps.modelValue,
       getRootNode: env?.value.getRootNode,
+      field: field?.value,
       ...cleanProps(localeProps),
       onFocusChange: (details) => {
         emit?.('focusChange', details)

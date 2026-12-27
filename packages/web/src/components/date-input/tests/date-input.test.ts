@@ -8,6 +8,7 @@ import { mount as TimeZone } from '../examples/time-zone.js'
 import { mount as UnavailableDates } from '../examples/unavailable-dates.js'
 import { mount as WithClearButton } from '../examples/with-clear-button.js'
 import { mount } from '../../../test-utils.js'
+import '../../field/index.js'
 
 const user = userEvent.setup()
 
@@ -130,4 +131,95 @@ test('an unavailable date marks the input invalid', async () => {
 
   await waitFor(() => expect(dateInput).toHaveAttribute('data-invalid'))
   expect(screen.getByText('We don’t deliver on weekends or public holidays.')).toBeInTheDocument()
+})
+
+const mountInField = (attributes = '') =>
+  mount((root) => {
+    root.innerHTML = /* html */ `
+      <ark-field ${attributes}>
+        <ark-field-label><label>Trip dates</label></ark-field-label>
+        <ark-date-input selection-mode="range">
+          <ark-date-input-control>
+            <ark-date-input-segment-group index="0"></ark-date-input-segment-group>
+            <ark-date-input-segment-group index="1"></ark-date-input-segment-group>
+          </ark-date-input-control>
+          <ark-date-input-hidden-input index="0"></ark-date-input-hidden-input>
+          <ark-date-input-hidden-input index="1"></ark-date-input-hidden-input>
+        </ark-date-input>
+        <ark-field-helper-text>Additional Info</ark-field-helper-text>
+        <ark-field-error-text>Error Info</ark-field-error-text>
+      </ark-field>`
+  })
+
+describe('inside a field', () => {
+  test('the field label names both ends of a range', async () => {
+    mountInField()
+    await waitFor(() => expect(screen.getAllByRole('group', { name: 'Trip dates' })).toHaveLength(2))
+  })
+
+  test('the helper and error text describe both ends of a range', async () => {
+    mountInField('invalid')
+    await waitFor(() => {
+      for (const control of screen.getAllByRole('group', { name: 'Trip dates' })) {
+        expect(control).toHaveAccessibleDescription('Additional Info Error Info')
+      }
+    })
+  })
+
+  test('disabled, invalid and required reach both groups', async () => {
+    mountInField('disabled invalid required')
+    await waitFor(() => {
+      for (const group of screen.getAllByRole('group', { name: 'Trip dates' })) {
+        expect(group).toHaveAttribute('data-disabled')
+        expect(group).toHaveAttribute('data-invalid')
+      }
+      const inputs = document.querySelectorAll('ark-date-input-hidden-input input')
+      expect(inputs).toHaveLength(2)
+      for (const input of inputs) expect(input).toBeRequired()
+    })
+  })
+
+  test('a state set on the field later reaches the control', async () => {
+    mountInField()
+    await waitFor(() => expect(screen.getAllByRole('group', { name: 'Trip dates' })).toHaveLength(2))
+    document.querySelector('ark-field')!.setAttribute('disabled', '')
+    await waitFor(() => expect(document.querySelector('ark-date-input')!.state).toMatchObject({ disabled: true }))
+  })
+
+  test('a label added later names the control', async () => {
+    mountInField()
+    const label = document.querySelector('ark-field-label')!
+    label.remove()
+    await waitFor(() => expect(screen.queryAllByRole('group', { name: 'Trip dates' })).toHaveLength(0))
+    document.querySelector('ark-field')!.prepend(label)
+    await waitFor(() => expect(screen.getAllByRole('group', { name: 'Trip dates' })).toHaveLength(2))
+  })
+
+  test('a field item label names its own control', async () => {
+    mount((root) => {
+      root.innerHTML = /* html */ `
+        <ark-field>
+          <ark-field-label><label>Trip</label></ark-field-label>
+          <ark-field-item value="start">
+            <ark-field-label><label>Departure</label></ark-field-label>
+            <ark-date-input><ark-date-input-segment-group></ark-date-input-segment-group></ark-date-input>
+          </ark-field-item>
+        </ark-field>`
+    })
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Departure' })).toBeInTheDocument())
+  })
+  test('a field item without a label keeps the control label', async () => {
+    mount((root) => {
+      root.innerHTML = /* html */ `
+        <ark-field>
+          <ark-field-item value="start">
+            <ark-date-input>
+              <ark-date-input-label>Departure</ark-date-input-label>
+              <ark-date-input-segment-group></ark-date-input-segment-group>
+            </ark-date-input>
+          </ark-field-item>
+        </ark-field>`
+    })
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Departure' })).toBeInTheDocument())
+  })
 })

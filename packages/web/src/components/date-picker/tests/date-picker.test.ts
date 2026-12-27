@@ -14,6 +14,7 @@ import { mount as Unavailable } from '../examples/unavailable.js'
 import { mount as WeekNumbers } from '../examples/week-numbers.js'
 import { mount as WithTime } from '../examples/with-time.js'
 import { mount } from '../../../test-utils.js'
+import '../../field/index.js'
 
 const user = userEvent.setup()
 
@@ -448,4 +449,80 @@ test('an absolute date-time is read in the picker time zone', async () => {
   })
   picker().value = ['2025-03-20T14:00:00Z']
   await waitFor(() => expect(String(picker().value[0])).toBe('2025-03-20T10:00:00-04:00[America/New_York]'))
+})
+
+const mountInField = (attributes = '') =>
+  mount((root) => {
+    root.innerHTML = /* html */ `
+      <ark-field ${attributes}>
+        <ark-field-label><label>Trip dates</label></ark-field-label>
+        <ark-date-picker selection-mode="range">
+          <ark-date-picker-control>
+            <ark-date-picker-input index="0"><input /></ark-date-picker-input>
+            <ark-date-picker-input index="1"><input /></ark-date-picker-input>
+          </ark-date-picker-control>
+        </ark-date-picker>
+        <ark-field-helper-text>Additional Info</ark-field-helper-text>
+        <ark-field-error-text>Error Info</ark-field-error-text>
+      </ark-field>`
+  })
+
+describe('inside a field', () => {
+  test('the field label names both ends of a range', async () => {
+    mountInField()
+    await waitFor(() => expect(screen.getAllByRole('textbox', { name: 'Trip dates' })).toHaveLength(2))
+  })
+
+  test('the helper and error text describe both ends of a range', async () => {
+    mountInField('invalid')
+    await waitFor(() => {
+      for (const control of screen.getAllByRole('textbox', { name: 'Trip dates' })) {
+        expect(control).toHaveAccessibleDescription('Additional Info Error Info')
+      }
+    })
+  })
+
+  test('disabled, invalid, required and readonly reach both inputs', async () => {
+    mountInField('disabled invalid required readonly')
+    await waitFor(() => {
+      const inputs = screen.getAllByRole('textbox')
+      expect(inputs).toHaveLength(2)
+      for (const input of inputs) {
+        expect(input).toBeDisabled()
+        expect(input).toBeRequired()
+        expect(input).toHaveAttribute('aria-invalid', 'true')
+        expect(input).toHaveAttribute('readonly')
+      }
+    })
+  })
+
+  test('a state set on the field later reaches the control', async () => {
+    mountInField()
+    await waitFor(() => expect(screen.getAllByRole('textbox', { name: 'Trip dates' })).toHaveLength(2))
+    document.querySelector('ark-field')!.setAttribute('disabled', '')
+    await waitFor(() => expect(document.querySelector('ark-date-picker')!.state).toMatchObject({ disabled: true }))
+  })
+
+  test('a label added later names the control', async () => {
+    mountInField()
+    const label = document.querySelector('ark-field-label')!
+    label.remove()
+    await waitFor(() => expect(screen.queryAllByRole('textbox', { name: 'Trip dates' })).toHaveLength(0))
+    document.querySelector('ark-field')!.prepend(label)
+    await waitFor(() => expect(screen.getAllByRole('textbox', { name: 'Trip dates' })).toHaveLength(2))
+  })
+
+  test('a field item label names its own control', async () => {
+    mount((root) => {
+      root.innerHTML = /* html */ `
+        <ark-field>
+          <ark-field-label><label>Trip</label></ark-field-label>
+          <ark-field-item value="start">
+            <ark-field-label><label>Departure</label></ark-field-label>
+            <ark-date-picker><ark-date-picker-input><input /></ark-date-picker-input></ark-date-picker>
+          </ark-field-item>
+        </ark-field>`
+    })
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Departure' })).toBeInTheDocument())
+  })
 })

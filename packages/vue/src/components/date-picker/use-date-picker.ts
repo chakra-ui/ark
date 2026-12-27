@@ -5,6 +5,7 @@ import { DEFAULT_ENVIRONMENT, DEFAULT_LOCALE, useEnvironmentContext, useLocaleCo
 import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { EmitFn, Optional } from '../../types.ts'
 import { cleanProps } from '../../utils/clean-props.ts'
+import { useFieldContext } from '../field/index.ts'
 import type { RootEmits } from './date-picker.types.ts'
 
 export interface UseDatePickerProps extends Optional<
@@ -27,6 +28,7 @@ export const useDatePicker = (
   const parentId = usePopupParentContext()
   const env = useEnvironmentContext(DEFAULT_ENVIRONMENT)
   const locale = useLocaleContext(DEFAULT_LOCALE)
+  const field = useFieldContext()
 
   const context = computed<datePicker.Props>(() => {
     const localeProps = toValue<UseDatePickerProps>(props)
@@ -38,6 +40,7 @@ export const useDatePicker = (
       locale: locale.value.locale,
       value: localeProps.modelValue,
       getRootNode: env?.value.getRootNode,
+      field: field?.value,
       ...cleanProps(localeProps),
       onFocusChange: (details) => {
         emit?.('focusChange', details)

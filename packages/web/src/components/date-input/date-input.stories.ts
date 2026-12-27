@@ -19,6 +19,7 @@ import { mount as UnavailableDatesExample } from './examples/unavailable-dates.j
 import { mount as WithClearButtonExample } from './examples/with-clear-button.js'
 import { mount as WithDatePickerExample } from './examples/with-date-picker.js'
 import { mount as HourCycleExample } from './examples/hour-cycle.js'
+import { mount as WithFieldExample } from './examples/with-field.js'
 
 const meta: Meta = { title: 'Components / Date Input' }
 export default meta
@@ -66,3 +67,5 @@ export const WithDatePicker: StoryObj = {
 }
 
 export const HourCycle: StoryObj = { name: 'Hour Cycle', render: renderExample(HourCycleExample) }
+
+export const WithField: StoryObj = { name: 'With Field', render: renderExample(WithFieldExample) }
