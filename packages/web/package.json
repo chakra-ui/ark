@@ -1,6 +1,6 @@
 {
   "name": "@ark-ui/web",
-  "version": "0.1.0-next.0",
+  "version": "6.0.0-next.1",
   "type": "module",
   "description": "Unstyled, accessible light-DOM web components powered by Zag.js state machines.",
   "scripts": {
