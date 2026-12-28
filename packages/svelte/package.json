@@ -229,7 +229,7 @@
     "@storybook/sveltekit": "11.1.0",
     "@sveltejs/adapter-auto": "7.0.1",
     "@sveltejs/kit": "2.70.4",
-    "@sveltejs/package": "3.0.3",
+    "@sveltejs/package": "4.0.1",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@tanstack/svelte-form": "1.33.6",
     "@tanstack/svelte-virtual": "3.14.4",
