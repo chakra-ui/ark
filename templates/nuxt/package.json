@@ -13,7 +13,7 @@
     "@ark-ui/vue": "workspace:*",
     "lucide-vue-next": "1.0.0",
     "nuxt": "4.7.1",
-    "vue": "3.5.47",
-    "vue-router": "5.6.1"
+    "vue": "3.5.48",
+    "vue-router": "5.7.7"
   }
 }
