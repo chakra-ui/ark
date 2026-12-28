@@ -48,7 +48,7 @@
     "rehype-autolink-headings": "7.1.0",
     "rehype-slug": "6.0.0",
     "shiki": "4.8.2",
-    "ts-morph": "28.0.0",
+    "ts-morph": "29.1.1",
     "typescript": "6.0.3",
     "velite": "0.4.0"
   },

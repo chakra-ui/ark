@@ -30,7 +30,7 @@
     "glob": "15.0.17",
     "globby": "16.2.4",
     "pkg-dir": "9.0.0",
-    "ts-morph": "28.0.0",
+    "ts-morph": "29.1.1",
     "ts-pattern": "5.9.2",
     "typescript": "6.0.3",
     "voca": "1.4.1"
