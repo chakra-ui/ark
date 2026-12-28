@@ -38,24 +38,24 @@
     "release": "changeset publish"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@changesets/cli": "3.1.0",
-    "@shikijs/langs": "4.6.1",
-    "@shikijs/themes": "4.6.1",
-    "@types/bun": "1.4.5",
-    "lefthook": "2.3.2",
-    "next": "16.5.1",
-    "prettier": "3.10.2",
+    "@biomejs/biome": "2.6.12",
+    "@changesets/cli": "3.2.0",
+    "@shikijs/langs": "4.8.2",
+    "@shikijs/themes": "4.8.2",
+    "@types/bun": "1.5.0",
+    "lefthook": "2.3.3",
+    "next": "16.5.3",
+    "prettier": "3.10.3",
     "prettier-plugin-svelte": "4.2.0",
     "typescript": "6.0.3",
-    "vercel": "68.9.0"
+    "vercel": "68.10.0"
   },
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "trustedDependencies": [
     "@ark-ui/website"
   ],
   "overrides": {
     "flexsearch": "0.8.212",
-    "vite": "8.4.2"
+    "vite": "8.4.6"
   }
 }
