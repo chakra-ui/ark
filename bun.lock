@@ -337,7 +337,7 @@
         "@storybook/addon-a11y": "11.1.0",
         "@storybook/svelte": "11.1.0",
         "@storybook/sveltekit": "11.1.0",
-        "@sveltejs/adapter-auto": "7.0.1",
+        "@sveltejs/adapter-auto": "10.0.0",
         "@sveltejs/kit": "2.70.4",
         "@sveltejs/package": "3.0.3",
         "@sveltejs/vite-plugin-svelte": "7.4.0",
@@ -543,7 +543,7 @@
         "@ark-ui/svelte": "workspace:*",
       },
       "devDependencies": {
-        "@sveltejs/adapter-auto": "7.0.1",
+        "@sveltejs/adapter-auto": "10.0.0",
         "@sveltejs/kit": "2.70.4",
         "@sveltejs/vite-plugin-svelte": "7.4.0",
         "lucide-svelte": "1.0.1",
@@ -1428,7 +1428,7 @@
 
     "@sveltejs/acorn-typescript": ["@sveltejs/acorn-typescript@1.0.13", "", { "peerDependencies": { "acorn": "^8.9.0" } }, "sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ=="],
 
-    "@sveltejs/adapter-auto": ["@sveltejs/adapter-auto@7.0.1", "", { "peerDependencies": { "@sveltejs/kit": "^2.0.0" } }, "sha512-dvuPm1E7M9NI/+canIQ6KKQDU2AkEefEZ2Dp7cY6uKoPq9Z/PhOXABe526UdW2mN986gjVkuSLkOYIBnS/M2LQ=="],
+    "@sveltejs/adapter-auto": ["@sveltejs/adapter-auto@10.0.0", "", { "peerDependencies": { "@sveltejs/kit": "^3.4.0" } }, "sha512-eWIy3jZ26eWEx6jDC02OeniQp1y/Yl6SjQwFeFLUaUtD9vMts37t/TNJgdJhxK2UIAMAvv4fAsAbXxvIKPBsAw=="],
 
     "@sveltejs/kit": ["@sveltejs/kit@2.70.4", "", { "dependencies": { "@standard-schema/spec": "^1.0.0", "@sveltejs/acorn-typescript": "^1.0.9", "@types/cookie": "^0.6.0", "acorn": "^8.16.0", "cookie": "^0.6.0", "devalue": "^5.8.1", "esm-env": "^1.2.2", "kleur": "^4.1.5", "magic-string": "^0.30.5", "mrmime": "^2.0.0", "set-cookie-parser": "^3.0.0", "sirv": "^3.0.0" }, "peerDependencies": { "@opentelemetry/api": "^1.0.0", "@sveltejs/vite-plugin-svelte": "^3.0.0 || ^4.0.0-next.1 || ^5.0.0 || ^6.0.0-next.0 || ^7.0.0", "svelte": "^4.0.0 || ^5.0.0-next.0", "typescript": "^5.3.3 || ^6.0.0", "vite": "^5.0.3 || ^6.0.0 || ^7.0.0-beta.0 || ^8.0.0" }, "optionalPeers": ["@opentelemetry/api", "typescript"], "bin": { "svelte-kit": "svelte-kit.js" } }, "sha512-IDfRnmSXgtlmv5Q+KyvP1HGr2XUvZooo0yBwzTnJA7CBbczy+sSMHXubfbcI9gz4EKksRSyYx44y/eCcf/B+rg=="],
 

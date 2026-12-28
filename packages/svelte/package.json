@@ -227,7 +227,7 @@
     "@storybook/addon-a11y": "11.1.0",
     "@storybook/svelte": "11.1.0",
     "@storybook/sveltekit": "11.1.0",
-    "@sveltejs/adapter-auto": "7.0.1",
+    "@sveltejs/adapter-auto": "10.0.0",
     "@sveltejs/kit": "2.70.4",
     "@sveltejs/package": "3.0.3",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
