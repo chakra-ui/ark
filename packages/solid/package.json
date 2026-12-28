@@ -172,7 +172,7 @@
     "check-password-strength": "3.0.0",
     "clean-package": "2.2.0",
     "esbuild-plugin-solid": "0.6.0",
-    "globby": "16.2.4",
+    "globby": "17.0.0",
     "image-conversion": "2.1.1",
     "jsdom": "30.1.3",
     "lucide-solid": "1.96.0",

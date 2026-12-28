@@ -173,7 +173,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "check-password-strength": "3.0.0",
     "clean-package": "2.2.0",
-    "globby": "16.2.4",
+    "globby": "17.0.0",
     "happy-dom": "21.0.4",
     "image-conversion": "2.1.1",
     "lucide-react": "1.96.0",
