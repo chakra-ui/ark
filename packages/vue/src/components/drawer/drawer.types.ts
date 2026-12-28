@@ -121,6 +121,10 @@ export interface RootProps {
 
 export type RootEmits = {
   /**
+   * Function called when the escape key is pressed
+   */
+  escapeKeyDown: [event: KeyboardEvent]
+  /**
    * Function called when the animation ends in the open state
    */
   enterComplete: []
@@ -128,6 +132,14 @@ export type RootEmits = {
    * Function called when the animation ends in the closed state
    */
   exitComplete: []
+  /**
+   * Function called when the focus is moved outside the component
+   */
+  focusOutside: [event: drawer.FocusOutsideEvent]
+  /**
+   * Function called when an interaction happens outside the component
+   */
+  interactOutside: [event: drawer.InteractOutsideEvent]
   /**
    * Function called when the open state changes.
    */
@@ -144,6 +156,21 @@ export type RootEmits = {
    * The callback fired when the snap point changes.
    */
   'update:snapPoint': [snapPoint: drawer.SnapPoint | null]
+  /**
+   * Function called when the pointer is pressed down outside the component
+   */
+  pointerDownOutside: [event: drawer.PointerDownOutsideEvent]
+  /**
+   * Function called when this layer is closed due to a parent layer being closed
+   */
+  requestDismiss: [
+    event: CustomEvent<{
+      originalLayer: HTMLElement
+      targetLayer: HTMLElement | undefined
+      originalIndex: number
+      targetIndex: number
+    }>,
+  ]
   /**
    * Function called when the trigger value changes
    */
