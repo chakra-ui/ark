@@ -43,7 +43,7 @@ export interface FormatNumberProps {
   /**
    * Whether to use grouping separators.
    */
-  useGrouping?: Intl.NumberFormatOptions['useGrouping'] | undefined
+  useGrouping?: boolean | 'min2' | 'auto' | 'always' | undefined
   /**
    * The minimum number of integer digits.
    */
@@ -96,7 +96,7 @@ import { formatNumber } from '@zag-js/utils/i18n'
 import { computed } from 'vue'
 import { DEFAULT_LOCALE, useLocaleContext } from '../../providers/index.ts'
 
-const props = defineProps<FormatNumberProps>()
+const props = withDefaults(defineProps<FormatNumberProps>(), { useGrouping: undefined })
 const locale = useLocaleContext(DEFAULT_LOCALE)
 const text = computed(() => {
   const { value, formatStyle, ...options } = props

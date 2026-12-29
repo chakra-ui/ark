@@ -8,6 +8,7 @@ import NumberWithPercentageExample from '../examples/number-with-percentage.vue'
 import RelativeTimeShortExample from '../examples/relative-time-short.vue'
 import TimeWithAmPmLabelsExample from '../examples/time-with-am-pm-labels.vue'
 import TimeWithDateExample from '../examples/time-with-date.vue'
+import NumberUseGrouping from './number-use-grouping.test.vue'
 
 const texts = (container: Element, selector: string) =>
   Array.from(container.querySelectorAll(selector), (el) => el.textContent?.trim())
@@ -74,6 +75,12 @@ describe('Format', () => {
 
     await rerender({ useGrouping: false })
     expect(container).toHaveTextContent('2000')
+  })
+
+  it('should keep the grouping when `use-grouping` has no value', () => {
+    const { container } = render(NumberUseGrouping)
+
+    expect(container).toHaveTextContent('2,000')
   })
 
   it('should format a relative time in the short style', () => {
