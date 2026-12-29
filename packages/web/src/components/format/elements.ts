@@ -12,19 +12,19 @@ import { define, FormatElement } from './shared.js'
 export class FormatNumberElement extends FormatElement<number, Intl.NumberFormatOptions> {
   static options = {
     'format-style': 'string',
-    'format-currency': 'string',
-    'format-currency-display': 'string',
-    'format-currency-sign': 'string',
-    'format-unit': 'string',
-    'format-unit-display': 'string',
-    'format-notation': 'string',
-    'format-compact-display': 'string',
-    'format-sign-display': 'string',
-    'format-minimum-integer-digits': 'number',
-    'format-minimum-fraction-digits': 'number',
-    'format-maximum-fraction-digits': 'number',
-    'format-minimum-significant-digits': 'number',
-    'format-maximum-significant-digits': 'number',
+    currency: 'string',
+    'currency-display': 'string',
+    'currency-sign': 'string',
+    unit: 'string',
+    'unit-display': 'string',
+    notation: 'string',
+    'compact-display': 'string',
+    'sign-display': 'string',
+    'minimum-integer-digits': 'number',
+    'minimum-fraction-digits': 'number',
+    'maximum-fraction-digits': 'number',
+    'minimum-significant-digits': 'number',
+    'maximum-significant-digits': 'number',
   } as const
 
   protected parse(value: string) {
@@ -57,7 +57,7 @@ export class FormatByteElement extends FormatElement<number, FormatBytesOptions>
 
 export class FormatRelativeTimeElement extends FormatElement<Date, Intl.RelativeTimeFormatOptions> {
   static options = {
-    'format-numeric': 'string',
+    numeric: 'string',
     'format-style': 'string',
   } as const
 

@@ -79,7 +79,7 @@ describe('Format', () => {
     const [locale, setLocale] = createSignal('en-US')
     const { container } = render(() => (
       <LocaleProvider locale={locale()}>
-        <Format.Number value={value()} formatStyle={currency() ? 'currency' : undefined} formatCurrency={currency()} />
+        <Format.Number value={value()} formatStyle={currency() ? 'currency' : undefined} currency={currency()} />
       </LocaleProvider>
     ))
     expect(container).toHaveTextContent('1,450.45')
@@ -99,9 +99,7 @@ describe('Format', () => {
 
   it('should format a relative time against now', () => {
     vi.useFakeTimers({ now: new Date('2026-01-10T00:00:00Z') })
-    const { container } = render(() => (
-      <Format.RelativeTime value={new Date('2026-01-05T00:00:00Z')} formatNumeric="auto" />
-    ))
+    const { container } = render(() => <Format.RelativeTime value={new Date('2026-01-05T00:00:00Z')} numeric="auto" />)
 
     expect(container).toHaveTextContent('5 days ago')
   })

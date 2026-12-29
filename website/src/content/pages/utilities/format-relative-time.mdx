@@ -9,8 +9,8 @@ description: Used to format relative time to a specific locale and options
 ## Usage
 
 The relative time formatting logic is handled by the native `Intl.RelativeTimeFormat` API and smartly cached to avoid
-performance issues when using the same locale and options. Pass its options as props with a `format` prefix, so `style`
-is `formatStyle` and `numeric` is `formatNumeric`.
+performance issues when using the same locale and options. Pass its options as props. Only `style` has another name,
+`formatStyle`.
 
 ```jsx
 import { Format } from '@ark-ui/react'
@@ -21,10 +21,10 @@ import { Format } from '@ark-ui/react'
 In `@ark-ui/web`, import `@ark-ui/web/format` to register the `<ark-format-relative-time>` element.
 
 ```html
-<ark-format-relative-time value="2025-05-05" format-numeric="auto"></ark-format-relative-time>
+<ark-format-relative-time value="2025-05-05" numeric="auto"></ark-format-relative-time>
 ```
 
-Options are kebab-case attributes, such as `format-numeric`. The locale comes from the `locale` attribute, then the
+Options are kebab-case attributes, and `style` is `format-style`. The locale comes from the `locale` attribute, then the
 closest `lang`. Each element also takes `value`, `locale`, and `options` as properties, for anything the attributes
 don't cover.
 

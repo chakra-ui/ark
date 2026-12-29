@@ -487,27 +487,16 @@ const A = () => <Listbox.Item item={item} highlightOnHover={false} />`,
   })
 })
 
-describe('format-option-props', () => {
-  const run = renameRun('format-option-props')
-
-  it('prefixes the Intl options of Number and RelativeTime', () => {
-    const result = run(
+describe('format-style', () => {
+  it('renames style on Number and RelativeTime', () => {
+    const result = renameRun('format-style')(
       `import { Format } from '@ark-ui/react/format'
-const A = () => <><Format.Number value={1} style="currency" currency="USD" /><Format.RelativeTime value={date} numeric="auto" /></>`,
+const A = () => <><Format.Number value={1} style="currency" currency="USD" /><Format.RelativeTime value={date} style="short" /></>`,
       'a.tsx',
     )
-    expect(result.count).toBe(3)
-    expect(result.code).toContain('<Format.Number value={1} formatStyle="currency" formatCurrency="USD" />')
-    expect(result.code).toContain('<Format.RelativeTime value={date} formatNumeric="auto" />')
-  })
-
-  it('leaves Byte alone', () => {
-    const result = run(
-      `import { Format } from '@ark-ui/react/format'
-const A = () => <Format.Byte value={1} unit="bit" />`,
-      'a.tsx',
-    )
-    expect(result.code).toBeNull()
+    expect(result.count).toBe(2)
+    expect(result.code).toContain('<Format.Number value={1} formatStyle="currency" currency="USD" />')
+    expect(result.code).toContain('<Format.RelativeTime value={date} formatStyle="short" />')
   })
 })
 

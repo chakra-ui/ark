@@ -1,7 +1,9 @@
 <script module lang="ts">
-  import type { FormatOptionProps } from './format-options'
-
-  export interface FormatNumberProps extends FormatOptionProps<Intl.NumberFormatOptions> {
+  export interface FormatNumberProps extends Omit<Intl.NumberFormatOptions, 'style'> {
+    /**
+     * The `style` option of the `Intl` formatter
+     */
+    formatStyle?: Intl.NumberFormatOptions['style'] | undefined
     /**
      * The number to format
      */
@@ -12,11 +14,10 @@
 <script lang="ts">
   import { formatNumber } from '@zag-js/utils/i18n'
   import { useLocaleContext } from '$lib/providers/locale'
-  import { toFormatOptions } from './format-options'
 
-  const { value, ...props }: FormatNumberProps = $props()
+  const { value, formatStyle, ...props }: FormatNumberProps = $props()
   const locale = useLocaleContext()
-  const text = $derived(formatNumber(value, locale().locale, toFormatOptions<Intl.NumberFormatOptions>(props)))
+  const text = $derived(formatNumber(value, locale().locale, { ...props, style: formatStyle }))
 </script>
 
 {text}

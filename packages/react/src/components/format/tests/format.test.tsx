@@ -79,12 +79,12 @@ describe('Format', () => {
     rerender(<Format.Number value={2000} />)
     expect(container).toHaveTextContent('2,000')
 
-    rerender(<Format.Number value={2000} formatStyle="currency" formatCurrency="EUR" />)
+    rerender(<Format.Number value={2000} formatStyle="currency" currency="EUR" />)
     expect(container).toHaveTextContent('€2,000.00')
 
     rerender(
       <LocaleProvider locale="de-DE">
-        <Format.Number value={2000} formatStyle="currency" formatCurrency="EUR" />
+        <Format.Number value={2000} formatStyle="currency" currency="EUR" />
       </LocaleProvider>,
     )
     expect(container).toHaveTextContent('2.000,00 €')
@@ -92,7 +92,7 @@ describe('Format', () => {
 
   it('should format a relative time against now', () => {
     vi.useFakeTimers({ now: new Date('2026-01-10T00:00:00Z') })
-    const { container } = render(<Format.RelativeTime value={new Date('2026-01-05T00:00:00Z')} formatNumeric="auto" />)
+    const { container } = render(<Format.RelativeTime value={new Date('2026-01-05T00:00:00Z')} numeric="auto" />)
 
     expect(container).toHaveTextContent('5 days ago')
   })

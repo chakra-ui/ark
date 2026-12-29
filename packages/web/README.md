@@ -391,9 +391,9 @@ follow an element's `lang`. `createDateFormatter` returns `@internationalized/da
 
 ```html
 <p lang="de-DE">
-  <ark-format-number value="1234.45" format-style="currency" format-currency="EUR"></ark-format-number>
+  <ark-format-number value="1234.45" format-style="currency" currency="EUR"></ark-format-number>
   <ark-format-byte value="5000000"></ark-format-byte>
-  <ark-format-relative-time value="2025-05-05" format-numeric="auto"></ark-format-relative-time>
+  <ark-format-relative-time value="2025-05-05" numeric="auto"></ark-format-relative-time>
   <ark-format-time value="17:15" format="12h"></ark-format-time>
 </p>
 ```

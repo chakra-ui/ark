@@ -37,34 +37,19 @@
       },
       "locale": { "type": "string", "isRequired": false },
       "format-style": { "type": "string", "isRequired": false },
-      "format-currency": { "type": "string", "isRequired": false },
-      "format-currency-display": { "type": "string", "isRequired": false },
-      "format-currency-sign": { "type": "string", "isRequired": false },
-      "format-unit": { "type": "string", "isRequired": false },
-      "format-unit-display": { "type": "string", "isRequired": false },
-      "format-notation": { "type": "string", "isRequired": false },
-      "format-compact-display": { "type": "string", "isRequired": false },
-      "format-sign-display": { "type": "string", "isRequired": false },
-      "format-minimum-integer-digits": {
-        "type": "string",
-        "isRequired": false
-      },
-      "format-minimum-fraction-digits": {
-        "type": "string",
-        "isRequired": false
-      },
-      "format-maximum-fraction-digits": {
-        "type": "string",
-        "isRequired": false
-      },
-      "format-minimum-significant-digits": {
-        "type": "string",
-        "isRequired": false
-      },
-      "format-maximum-significant-digits": {
-        "type": "string",
-        "isRequired": false
-      }
+      "currency": { "type": "string", "isRequired": false },
+      "currency-display": { "type": "string", "isRequired": false },
+      "currency-sign": { "type": "string", "isRequired": false },
+      "unit": { "type": "string", "isRequired": false },
+      "unit-display": { "type": "string", "isRequired": false },
+      "notation": { "type": "string", "isRequired": false },
+      "compact-display": { "type": "string", "isRequired": false },
+      "sign-display": { "type": "string", "isRequired": false },
+      "minimum-integer-digits": { "type": "string", "isRequired": false },
+      "minimum-fraction-digits": { "type": "string", "isRequired": false },
+      "maximum-fraction-digits": { "type": "string", "isRequired": false },
+      "minimum-significant-digits": { "type": "string", "isRequired": false },
+      "maximum-significant-digits": { "type": "string", "isRequired": false }
     },
     "properties": {}
   },
@@ -77,7 +62,7 @@
         "description": "The date to format"
       },
       "locale": { "type": "string", "isRequired": false },
-      "format-numeric": { "type": "string", "isRequired": false },
+      "numeric": { "type": "string", "isRequired": false },
       "format-style": { "type": "string", "isRequired": false }
     },
     "properties": {}

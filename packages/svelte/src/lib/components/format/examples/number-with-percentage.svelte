@@ -4,5 +4,5 @@
 </script>
 
 <span class={styles.Value}>
-  <Format.Number value={0.145} formatStyle="percent" formatMaximumFractionDigits={2} formatMinimumFractionDigits={2} />
+  <Format.Number value={0.145} formatStyle="percent" maximumFractionDigits={2} minimumFractionDigits={2} />
 </span>

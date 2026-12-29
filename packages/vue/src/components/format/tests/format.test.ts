@@ -72,7 +72,7 @@ describe('Format', () => {
     const { container, rerender } = render(Format.Number, { props: { value: 2000 } })
     expect(container).toHaveTextContent('2,000')
 
-    await rerender({ formatUseGrouping: false })
+    await rerender({ useGrouping: false })
     expect(container).toHaveTextContent('2000')
   })
 
@@ -86,7 +86,7 @@ describe('Format', () => {
   it('should format a date relative to now', () => {
     vi.useFakeTimers({ now: new Date('2026-01-10T00:00:00Z') })
     const { container } = render(Format.RelativeTime, {
-      props: { value: new Date('2026-01-05T00:00:00Z'), formatNumeric: 'auto' },
+      props: { value: new Date('2026-01-05T00:00:00Z'), numeric: 'auto' },
     })
 
     expect(container).toHaveTextContent('5 days ago')
