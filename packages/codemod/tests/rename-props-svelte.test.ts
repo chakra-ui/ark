@@ -179,6 +179,15 @@ describe('svelte manual-props', () => {
 })
 
 describe('svelte edge cases', () => {
+  it('renames and inverts shorthand props', () => {
+    const renamed = carousel(wrap('Carousel', `<Carousel.Root {slideCount} {loop} {...rest} />`), 'a.svelte')
+    expect(renamed.count).toBe(1)
+    expect(renamed.code).toContain('<Carousel.Root count={slideCount} {loop} {...rest} />')
+
+    const inverted = tabs(wrap('Tabs', `<Tabs.Root {composite} />`), 'a.svelte')
+    expect(inverted.code).toContain('<Tabs.Root virtualFocus={!(composite)} />')
+  })
+
   it('reports bind: and shorthand props it cannot rewrite', () => {
     const result = renameRun('manual-props', 'svelte')(
       `<script>import { Editable } from '@ark-ui/svelte/editable'</script>\n<Editable.Root bind:edit />`,

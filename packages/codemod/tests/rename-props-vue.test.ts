@@ -190,6 +190,15 @@ describe('vue manual-props', () => {
 })
 
 describe('vue edge cases', () => {
+  it('renames and inverts shorthand props', () => {
+    const renamed = carousel(wrap('Carousel', `<Carousel.Root :slide-count :loop />`), 'a.vue')
+    expect(renamed.count).toBe(1)
+    expect(renamed.code).toContain('<Carousel.Root :count="slideCount" :loop />')
+
+    const inverted = tabs(wrap('Tabs', `<Tabs.Root :composite />`), 'a.vue')
+    expect(inverted.code).toContain(':virtual-focus="!(composite)"')
+  })
+
   it('reports a static restore-focus="false", which is a truthy string', () => {
     const result = renameRun('final-focus', 'vue')(wrap('Dialog', `<Dialog.Root restore-focus="false" />`), 'a.vue')
     expect(result.code).toBeNull()
