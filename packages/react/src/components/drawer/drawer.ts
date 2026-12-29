@@ -6,7 +6,7 @@ export type {
   SnapPointChangeDetails,
   TriggerValueChangeDetails,
 } from '@zag-js/drawer'
-export { isDismissedFromInside } from '@zag-js/drawer'
+export { isDismissedFromInside } from '../../utils/is-dismissed-from-inside.ts'
 export {
   DrawerBackdrop as Backdrop,
   type DrawerBackdropBaseProps as BackdropBaseProps,
