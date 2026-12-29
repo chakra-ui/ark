@@ -4,7 +4,8 @@ import { localeOf } from '../../utils/locale.js'
 
 type Kind = 'string' | 'number' | 'boolean'
 
-const camel = (name: string) => name.replace(/-(\w)/g, (_, char: string) => char.toUpperCase())
+const optionName = (name: string) =>
+  name.replace(/^format-/, '').replace(/-(\w)/g, (_, char: string) => char.toUpperCase())
 
 function read(el: Element, name: string, kind: Kind) {
   const value = el.getAttribute(name)
@@ -52,7 +53,7 @@ export abstract class FormatElement<Value, Options extends object> extends HTMLE
 
     for (const [name, kind] of Object.entries(kinds)) {
       const value = read(this, name, kind)
-      if (value !== undefined) options[camel(name)] = value
+      if (value !== undefined) options[optionName(name)] = value
     }
 
     return { ...options, ...this.#options } as Options

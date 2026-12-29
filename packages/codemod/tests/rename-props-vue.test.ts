@@ -213,3 +213,18 @@ describe('vue edge cases', () => {
     ])
   })
 })
+
+describe('vue format-option-props', () => {
+  it('prefixes static and bound options', () => {
+    const result = renameRun('format-option-props', 'vue')(
+      wrap(
+        'Format',
+        `<Format.Number :value="n" notation="compact" compact-display="short" /><Format.RelativeTime :value="d" :style="'short'" />`,
+      ),
+      'a.vue',
+    )
+    expect(result.count).toBe(3)
+    expect(result.code).toContain('format-notation="compact" format-compact-display="short"')
+    expect(result.code).toContain(`:format-style="'short'"`)
+  })
+})

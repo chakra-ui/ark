@@ -7,6 +7,7 @@ import { ByteWithUnitDisplay } from '../examples/byte-with-unit-display.tsx'
 import { NumberWithCurrency } from '../examples/number-with-currency.tsx'
 import { NumberWithLocale } from '../examples/number-with-locale.tsx'
 import { NumberWithPercentage } from '../examples/number-with-percentage.tsx'
+import { RelativeTimeShort } from '../examples/relative-time-short.tsx'
 import { TimeWithAmPmLabels } from '../examples/time-with-am-pm-labels.tsx'
 import { TimeWithDate } from '../examples/time-with-date.tsx'
 
@@ -78,12 +79,12 @@ describe('Format', () => {
     rerender(<Format.Number value={2000} />)
     expect(container).toHaveTextContent('2,000')
 
-    rerender(<Format.Number value={2000} style="currency" currency="EUR" />)
+    rerender(<Format.Number value={2000} formatStyle="currency" formatCurrency="EUR" />)
     expect(container).toHaveTextContent('€2,000.00')
 
     rerender(
       <LocaleProvider locale="de-DE">
-        <Format.Number value={2000} style="currency" currency="EUR" />
+        <Format.Number value={2000} formatStyle="currency" formatCurrency="EUR" />
       </LocaleProvider>,
     )
     expect(container).toHaveTextContent('2.000,00 €')
@@ -91,8 +92,15 @@ describe('Format', () => {
 
   it('should format a relative time against now', () => {
     vi.useFakeTimers({ now: new Date('2026-01-10T00:00:00Z') })
-    const { container } = render(<Format.RelativeTime value={new Date('2026-01-05T00:00:00Z')} numeric="auto" />)
+    const { container } = render(<Format.RelativeTime value={new Date('2026-01-05T00:00:00Z')} formatNumeric="auto" />)
 
     expect(container).toHaveTextContent('5 days ago')
+  })
+
+  it('should format a relative time in the short style', () => {
+    vi.useFakeTimers({ now: new Date('2025-05-05T03:00:00Z') })
+    const { container } = render(<RelativeTimeShort />)
+
+    expect(container).toHaveTextContent('3 hr. ago')
   })
 })

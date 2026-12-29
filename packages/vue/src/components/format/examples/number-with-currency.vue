@@ -5,6 +5,6 @@ import styles from 'styles/format.module.css'
 
 <template>
   <span :class="styles.Value">
-    <Format.Number :value="1234.45" style="currency" currency="USD" />
+    <Format.Number :value="1234.45" format-style="currency" format-currency="USD" />
   </span>
 </template>

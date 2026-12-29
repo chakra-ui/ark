@@ -8,7 +8,7 @@ export const Demo = () => {
   return (
     <VStack gap="1">
       <Heading size="5xl" as="div">
-        <Format.Number value={120000} notation="compact" />
+        <Format.Number value={120000} formatNotation="compact" />
       </Heading>
       <Text>downloads per month</Text>
     </VStack>

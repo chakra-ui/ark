@@ -3,8 +3,9 @@
 import { formatNumber } from '@zag-js/utils/i18n'
 import { useMemo } from 'react'
 import { useLocaleContext } from '../../providers/locale/index.ts'
+import { type FormatOptionProps, toFormatOptions } from './format-options.ts'
 
-export interface FormatNumberProps extends Intl.NumberFormatOptions {
+export interface FormatNumberProps extends FormatOptionProps<Intl.NumberFormatOptions> {
   /**
    * The number to format
    */
@@ -15,8 +16,8 @@ export const FormatNumber = (props: FormatNumberProps) => {
   const { locale } = useLocaleContext()
 
   const text = useMemo(() => {
-    const { value, ...intlOptions } = props
-    return formatNumber(value, locale, intlOptions)
+    const { value, ...options } = props
+    return formatNumber(value, locale, toFormatOptions<Intl.NumberFormatOptions>(options))
   }, [props, locale])
 
   return <>{text}</>

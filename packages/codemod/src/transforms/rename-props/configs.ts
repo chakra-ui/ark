@@ -94,6 +94,9 @@ const manualProps: Record<string, { name: string; message: string }[]> = {
   Editable: editableManual,
 }
 
+const formatOptions = (...names: string[]) =>
+  names.map((name) => ({ from: name, to: `format${name.charAt(0).toUpperCase()}${name.slice(1)}` }))
+
 export const renameTransforms: RenameTransformDef[] = [
   {
     slug: 'carousel-props',
@@ -340,6 +343,44 @@ export const renameTransforms: RenameTransformDef[] = [
             message: 'highlightOnHover moves to Listbox.Root, where it is on by default',
           },
         ],
+      },
+    ],
+  },
+  {
+    slug: 'format-option-props',
+    description: 'Format.Number, Format.RelativeTime: prefix the Intl options (style → formatStyle)',
+    rules: [
+      {
+        component: 'Format',
+        part: 'Number',
+        renames: formatOptions(
+          'style',
+          'currency',
+          'currencyDisplay',
+          'currencySign',
+          'unit',
+          'unitDisplay',
+          'notation',
+          'compactDisplay',
+          'signDisplay',
+          'useGrouping',
+          'minimumIntegerDigits',
+          'minimumFractionDigits',
+          'maximumFractionDigits',
+          'minimumSignificantDigits',
+          'maximumSignificantDigits',
+          'roundingIncrement',
+          'roundingMode',
+          'roundingPriority',
+          'trailingZeroDisplay',
+          'numberingSystem',
+          'localeMatcher',
+        ),
+      },
+      {
+        component: 'Format',
+        part: 'RelativeTime',
+        renames: formatOptions('style', 'numeric', 'localeMatcher'),
       },
     ],
   },

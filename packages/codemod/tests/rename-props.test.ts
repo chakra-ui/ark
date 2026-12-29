@@ -487,6 +487,30 @@ const A = () => <Listbox.Item item={item} highlightOnHover={false} />`,
   })
 })
 
+describe('format-option-props', () => {
+  const run = renameRun('format-option-props')
+
+  it('prefixes the Intl options of Number and RelativeTime', () => {
+    const result = run(
+      `import { Format } from '@ark-ui/react/format'
+const A = () => <><Format.Number value={1} style="currency" currency="USD" /><Format.RelativeTime value={date} numeric="auto" /></>`,
+      'a.tsx',
+    )
+    expect(result.count).toBe(3)
+    expect(result.code).toContain('<Format.Number value={1} formatStyle="currency" formatCurrency="USD" />')
+    expect(result.code).toContain('<Format.RelativeTime value={date} formatNumeric="auto" />')
+  })
+
+  it('leaves Byte alone', () => {
+    const result = run(
+      `import { Format } from '@ark-ui/react/format'
+const A = () => <Format.Byte value={1} unit="bit" />`,
+      'a.tsx',
+    )
+    expect(result.code).toBeNull()
+  })
+})
+
 describe('manual-props', () => {
   const run = renameRun('manual-props')
   it('reports removed props without changing the file', () => {

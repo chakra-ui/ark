@@ -5,6 +5,7 @@ import ByteWithLocaleExample from '../examples/byte-with-locale.svelte'
 import NumberWithCurrencyExample from '../examples/number-with-currency.svelte'
 import NumberWithLocaleExample from '../examples/number-with-locale.svelte'
 import NumberWithPercentageExample from '../examples/number-with-percentage.svelte'
+import RelativeTimeShortExample from '../examples/relative-time-short.svelte'
 import TimeWithAmPmLabelsExample from '../examples/time-with-am-pm-labels.svelte'
 import TimeWithDateExample from '../examples/time-with-date.svelte'
 
@@ -66,16 +67,23 @@ describe('Format', () => {
     await rerender({ value: 2000 })
     expect(container).toHaveTextContent('2,000')
 
-    await rerender({ value: 2000, style: 'currency', currency: 'EUR' })
+    await rerender({ value: 2000, formatStyle: 'currency', formatCurrency: 'EUR' })
     expect(container).toHaveTextContent('€2,000.00')
   })
 
   it('should format a date relative to now', () => {
     vi.useFakeTimers({ now: new Date('2026-01-10T00:00:00Z') })
     const { container } = render(Format.RelativeTime, {
-      props: { value: new Date('2026-01-05T00:00:00Z'), numeric: 'auto' },
+      props: { value: new Date('2026-01-05T00:00:00Z'), formatNumeric: 'auto' },
     })
 
     expect(container).toHaveTextContent('5 days ago')
+  })
+
+  it('should format a relative time in the short style', () => {
+    vi.useFakeTimers({ now: new Date('2025-05-05T03:00:00Z') })
+    const { container } = render(RelativeTimeShortExample)
+
+    expect(container).toHaveTextContent('3 hr. ago')
   })
 })

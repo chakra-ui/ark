@@ -9,7 +9,8 @@ description: Used to format numbers to a specific locale and options
 ## Usage
 
 The number formatting logic is handled by the native `Intl.NumberFormat` API and smartly cached to avoid performance
-issues when using the same locale and options.
+issues when using the same locale and options. Pass its options as props with a `format` prefix, so `style` is
+`formatStyle` and `currency` is `formatCurrency`.
 
 ```jsx
 import { Format } from '@ark-ui/react'
@@ -20,11 +21,12 @@ import { Format } from '@ark-ui/react'
 In `@ark-ui/web`, import `@ark-ui/web/format` to register the `<ark-format-number>` element.
 
 ```html
-<ark-format-number value="1234.45" style="currency" currency="EUR"></ark-format-number>
+<ark-format-number value="1234.45" format-style="currency" format-currency="EUR"></ark-format-number>
 ```
 
-Options are kebab-case attributes. The locale comes from the `locale` attribute, then the closest `lang`. Each element
-also takes `value`, `locale`, and `options` as properties, for anything the attributes don't cover.
+Options are kebab-case attributes, such as `format-currency`. The locale comes from the `locale` attribute, then the
+closest `lang`. Each element also takes `value`, `locale`, and `options` as properties, for anything the attributes
+don't cover.
 
 </FrameworkOnly>
 
@@ -38,13 +40,13 @@ Use the `Format.Number` component to format a number with default options.
 
 ### Percentage
 
-Use the `style="percent"` prop to format the number as a percentage.
+Use the `formatStyle="percent"` prop to format the number as a percentage.
 
 <Example component="format" id="number-with-percentage" />
 
 ### Currency
 
-Use the `style="currency"` prop along with the `currency` prop to format the number as a currency.
+Use the `formatStyle="currency"` prop along with the `formatCurrency` prop to format the number as a currency.
 
 <Example component="format" id="number-with-currency" />
 
@@ -56,12 +58,12 @@ Use the `locale` prop to format the number according to a specific locale.
 
 ### Unit
 
-Use the `style="unit"` prop along with the `unit` prop to format the number with a specific unit.
+Use the `formatStyle="unit"` prop along with the `formatUnit` prop to format the number with a specific unit.
 
 <Example component="format" id="number-with-unit" />
 
 ### Compact Notation
 
-Use the `notation="compact"` prop to format the number in compact notation.
+Use the `formatNotation="compact"` prop to format the number in compact notation.
 
 <Example component="format" id="number-with-compact" />

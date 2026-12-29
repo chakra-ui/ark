@@ -13,30 +13,124 @@
   },
   "Number": {
     "props": {
-      "value": { "type": "number", "isRequired": true, "description": "The byte size to format" },
-      "compactDisplay": { "type": "'short' | 'long'", "isRequired": false },
-      "currencyDisplay": { "type": "'symbol' | 'narrowSymbol' | 'code' | 'name'", "isRequired": false },
-      "currencySign": { "type": "'standard' | 'accounting'", "isRequired": false },
-      "notation": { "type": "'standard' | 'scientific' | 'engineering' | 'compact'", "isRequired": false },
-      "signDisplay": { "type": "'always' | 'auto' | 'never' | 'exceptZero'", "isRequired": false },
-      "unit": { "type": "string", "isRequired": false },
-      "unitDisplay": { "type": "'short' | 'long' | 'narrow'", "isRequired": false }
+      "value": { "type": "number", "isRequired": true, "description": "The number to format" },
+      "formatCompactDisplay": {
+        "type": "'long' | 'short'",
+        "isRequired": false,
+        "description": "How to display the `compact` notation."
+      },
+      "formatCurrency": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The ISO 4217 currency code. Required when `formatStyle` is `currency`."
+      },
+      "formatCurrencyDisplay": {
+        "type": "'symbol' | 'narrowSymbol' | 'code' | 'name'",
+        "isRequired": false,
+        "description": "How to display the currency."
+      },
+      "formatCurrencySign": {
+        "type": "'standard' | 'accounting'",
+        "isRequired": false,
+        "description": "Whether to show negative currency values in parentheses."
+      },
+      "formatLocaleMatcher": {
+        "type": "'lookup' | 'best fit'",
+        "isRequired": false,
+        "description": "The locale matching algorithm to use. For information about this option, see [Intl page](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl#Locale_negotiation)."
+      },
+      "formatMaximumFractionDigits": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The maximum number of fraction digits."
+      },
+      "formatMaximumSignificantDigits": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The maximum number of significant digits."
+      },
+      "formatMinimumFractionDigits": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The minimum number of fraction digits."
+      },
+      "formatMinimumIntegerDigits": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The minimum number of integer digits."
+      },
+      "formatMinimumSignificantDigits": {
+        "type": "number",
+        "isRequired": false,
+        "description": "The minimum number of significant digits."
+      },
+      "formatNotation": {
+        "type": "'standard' | 'scientific' | 'engineering' | 'compact'",
+        "isRequired": false,
+        "description": "The notation to format the number in."
+      },
+      "formatNumberingSystem": { "type": "string", "isRequired": false, "description": "The numbering system to use." },
+      "formatRoundingIncrement": {
+        "type": "1 | 2 | 5 | 10 | 20 | 25 | 50 | 100 | 200 | 250 | 500 | 1000 | 2000 | 2500 | 5000",
+        "isRequired": false,
+        "description": "The increment to round to."
+      },
+      "formatRoundingMode": {
+        "type": "'ceil' | 'floor' | 'expand' | 'trunc' | 'halfCeil' | 'halfFloor' | 'halfExpand' | 'halfTrunc' | 'halfEven'",
+        "isRequired": false,
+        "description": "How to round the number."
+      },
+      "formatRoundingPriority": {
+        "type": "'auto' | 'morePrecision' | 'lessPrecision'",
+        "isRequired": false,
+        "description": "Which digits win when both fraction and significant digits are set."
+      },
+      "formatSignDisplay": {
+        "type": "'auto' | 'never' | 'always' | 'exceptZero' | 'negative'",
+        "isRequired": false,
+        "description": "When to display the sign."
+      },
+      "formatStyle": {
+        "type": "'decimal' | 'percent' | 'currency' | 'unit'",
+        "isRequired": false,
+        "description": "The formatting style, such as `currency`, `percent` or `unit`."
+      },
+      "formatTrailingZeroDisplay": {
+        "type": "'auto' | 'stripIfInteger'",
+        "isRequired": false,
+        "description": "Whether to show trailing zeros on whole numbers."
+      },
+      "formatUnit": {
+        "type": "string",
+        "isRequired": false,
+        "description": "The unit to format. Required when `formatStyle` is `unit`."
+      },
+      "formatUnitDisplay": {
+        "type": "'long' | 'short' | 'narrow'",
+        "isRequired": false,
+        "description": "How to display the unit."
+      },
+      "formatUseGrouping": {
+        "type": "boolean | 'min2' | 'auto' | 'always'",
+        "isRequired": false,
+        "description": "Whether to use grouping separators."
+      }
     }
   },
   "RelativeTime": {
     "props": {
       "value": { "type": "Date", "isRequired": true, "description": "The date to format" },
-      "localeMatcher": {
+      "formatLocaleMatcher": {
         "type": "RelativeTimeFormatLocaleMatcher",
         "isRequired": false,
         "description": "The locale matching algorithm to use. For information about this option, see [Intl page](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl#Locale_negotiation)."
       },
-      "numeric": {
+      "formatNumeric": {
         "type": "RelativeTimeFormatNumeric",
         "isRequired": false,
         "description": "The format of output message."
       },
-      "style": {
+      "formatStyle": {
         "type": "RelativeTimeFormatStyle",
         "isRequired": false,
         "description": "The length of the internationalized message."

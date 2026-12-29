@@ -72,7 +72,7 @@ test('the value, options and locale can be changed after render', () => {
 
 test('a relative time reads its value as a date', () => {
   vi.useFakeTimers({ now: new Date('2026-01-10T00:00:00Z') })
-  document.body.innerHTML = /* html */ `<ark-format-relative-time value="2026-01-05T00:00:00Z" numeric="auto"></ark-format-relative-time>`
+  document.body.innerHTML = /* html */ `<ark-format-relative-time value="2026-01-05T00:00:00Z" format-numeric="auto"></ark-format-relative-time>`
 
   expect(document.querySelector('ark-format-relative-time')).toHaveTextContent('5 days ago')
 

@@ -5,17 +5,17 @@ export interface FormatRelativeTimeProps {
    */
   value: Date
   /**
-   * The locale matching algorithm to use. For information about this option, see [Intl page](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl#Locale_negotiation).
+   * The length of the internationalized message.
    */
-  localeMatcher?: Intl.RelativeTimeFormatLocaleMatcher
+  formatStyle?: Intl.RelativeTimeFormatOptions['style'] | undefined
   /**
    * The format of output message.
    */
-  numeric?: Intl.RelativeTimeFormatNumeric
+  formatNumeric?: Intl.RelativeTimeFormatOptions['numeric'] | undefined
   /**
-   * The length of the internationalized message.
+   * The locale matching algorithm to use. For information about this option, see [Intl page](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl#Locale_negotiation).
    */
-  style?: Intl.RelativeTimeFormatStyle
+  formatLocaleMatcher?: Intl.RelativeTimeFormatOptions['localeMatcher'] | undefined
 }
 </script>
 
@@ -23,12 +23,13 @@ export interface FormatRelativeTimeProps {
 import { formatRelativeTime } from '@zag-js/utils/i18n'
 import { computed } from 'vue'
 import { DEFAULT_LOCALE, useLocaleContext } from '../../providers/index.ts'
+import { toFormatOptions } from './format-options.ts'
 
 const props = defineProps<FormatRelativeTimeProps>()
 const locale = useLocaleContext(DEFAULT_LOCALE)
 const text = computed(() => {
-  const { value, ...intlProps } = props
-  return formatRelativeTime(value, locale.value.locale, intlProps)
+  const { value, ...options } = props
+  return formatRelativeTime(value, locale.value.locale, toFormatOptions<Intl.RelativeTimeFormatOptions>(options))
 })
 </script>
 

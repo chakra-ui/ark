@@ -4,5 +4,5 @@
 </script>
 
 <span class={styles.Value}>
-  <Format.Number value={384.4} style="unit" unit="kilometer" />
+  <Format.Number value={384.4} formatStyle="unit" formatUnit="kilometer" />
 </span>

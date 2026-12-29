@@ -5,6 +5,7 @@ import ByteWithLocaleExample from '../examples/byte-with-locale.vue'
 import NumberWithCurrencyExample from '../examples/number-with-currency.vue'
 import NumberWithLocaleExample from '../examples/number-with-locale.vue'
 import NumberWithPercentageExample from '../examples/number-with-percentage.vue'
+import RelativeTimeShortExample from '../examples/relative-time-short.vue'
 import TimeWithAmPmLabelsExample from '../examples/time-with-am-pm-labels.vue'
 import TimeWithDateExample from '../examples/time-with-date.vue'
 
@@ -16,15 +17,13 @@ describe('Format', () => {
     vi.useRealTimers()
   })
 
-  // format-number.vue:2-13 declares no style/currency/fraction-digit props, so they fall through as attrs and never reach Intl
-  it.skip('should format a number with its Intl options', () => {
+  it('should format a number with its Intl options', () => {
     const { container } = render(NumberWithCurrencyExample)
 
     expect(container).toHaveTextContent('$1,234.45')
   })
 
-  // format-number.vue:2-13 declares no style/currency/fraction-digit props, so they fall through as attrs and never reach Intl
-  it.skip('should apply fraction digit options', () => {
+  it('should apply fraction digit options', () => {
     const { container } = render(NumberWithPercentageExample)
 
     expect(container).toHaveTextContent('14.50%')
@@ -69,10 +68,25 @@ describe('Format', () => {
     expect(container).toHaveTextContent('2,000')
   })
 
+  it('should keep the grouping unless it is turned off', async () => {
+    const { container, rerender } = render(Format.Number, { props: { value: 2000 } })
+    expect(container).toHaveTextContent('2,000')
+
+    await rerender({ formatUseGrouping: false })
+    expect(container).toHaveTextContent('2000')
+  })
+
+  it('should format a relative time in the short style', () => {
+    vi.useFakeTimers({ now: new Date('2025-05-05T03:00:00Z') })
+    const { container } = render(RelativeTimeShortExample)
+
+    expect(container).toHaveTextContent('3 hr. ago')
+  })
+
   it('should format a date relative to now', () => {
     vi.useFakeTimers({ now: new Date('2026-01-10T00:00:00Z') })
     const { container } = render(Format.RelativeTime, {
-      props: { value: new Date('2026-01-05T00:00:00Z'), numeric: 'auto' },
+      props: { value: new Date('2026-01-05T00:00:00Z'), formatNumeric: 'auto' },
     })
 
     expect(container).toHaveTextContent('5 days ago')
