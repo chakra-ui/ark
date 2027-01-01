@@ -11,8 +11,26 @@
       }
     }
   },
-  "Number": { "props": { "value": { "type": "number", "isRequired": true, "description": "The number to format" } } },
-  "RelativeTime": { "props": { "value": { "type": "Date", "isRequired": true, "description": "The date to format" } } },
+  "Number": {
+    "props": {
+      "value": { "type": "number", "isRequired": true, "description": "The number to format" },
+      "formatStyle": {
+        "type": "'decimal' | 'percent' | 'currency' | 'unit'",
+        "isRequired": false,
+        "description": "The `style` option of the `Intl` formatter"
+      }
+    }
+  },
+  "RelativeTime": {
+    "props": {
+      "value": { "type": "Date", "isRequired": true, "description": "The date to format" },
+      "formatStyle": {
+        "type": "'long' | 'short' | 'narrow'",
+        "isRequired": false,
+        "description": "The `style` option of the `Intl` formatter"
+      }
+    }
+  },
   "Time": {
     "props": {
       "value": { "type": "string | Date", "isRequired": true, "description": "The time to format" },

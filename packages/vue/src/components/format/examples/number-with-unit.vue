@@ -5,6 +5,6 @@ import styles from 'styles/format.module.css'
 
 <template>
   <span :class="styles.Value">
-    <Format.Number :value="384.4" style="unit" unit="kilometer" />
+    <Format.Number :value="384.4" format-style="unit" unit="kilometer" />
   </span>
 </template>

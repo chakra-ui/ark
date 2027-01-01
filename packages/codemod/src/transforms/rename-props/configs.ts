@@ -344,6 +344,15 @@ export const renameTransforms: RenameTransformDef[] = [
     ],
   },
   {
+    slug: 'format-style',
+    description: 'Format.Number, Format.RelativeTime: style → formatStyle',
+    rules: ['Number', 'RelativeTime'].map((part) => ({
+      component: 'Format',
+      part,
+      renames: [{ from: 'style', to: 'formatStyle' }],
+    })),
+  },
+  {
     slug: 'manual-props',
     description: 'Report the removed props that need a manual rewrite (dismissable, modal, Editable, …)',
     rules: [...Object.entries(manualProps).map(([component, manual]) => ({ component, part: 'Root', manual }))],
