@@ -1,5 +1,19 @@
 # @ark-ui/vue
 
+## [5.40.4] - 2027-01-01
+
+### Fixed
+
+- **DateInput**: Add the missing `isDateUnavailable` and `createCalendar` props to `DateInput.Root`.
+- **Drawer**: Emit `escapeKeyDown`, `focusOutside`, `interactOutside`, `pointerDownOutside` and `requestDismiss` from
+  `Drawer.Root`.
+- **Field**: Fix `Field.Root` not inheriting `disabled` from an enclosing `Fieldset.Root`, matching the React, Solid and
+  Svelte packages.
+- Emit `valueCommit` from `NumberInput.Root` when the value is committed on blur or Enter, matching the React, Solid and
+  Svelte adapters.
+- **Pagination**: Add the missing `boundaryCount` prop to `Pagination.Root`.
+- Add `update:activeIds` emit to `Toc.Root` so `v-model:active-ids` writes back the active heading ids.
+
 ## [5.40.3] - 2026-12-10
 
 ### Fixed
