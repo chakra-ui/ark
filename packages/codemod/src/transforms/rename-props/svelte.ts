@@ -4,6 +4,8 @@ import { arkImportOriginsFromSource, jsxBaseNameFromText } from '../../utils/ark
 import type { PropRule, RenameConfig } from './engine.ts'
 import { literalOf } from './literal.ts'
 
+const COMMENT = /\/\/[^\r\n]*|\/\*[\s\S]*?\*\//y
+
 interface Attr {
   kind: 'attr' | 'expr'
   name?: string
@@ -163,6 +165,13 @@ function parseAttrs(input: string): Attr[] {
     while (i < input.length && isSpace(input[i])) i++
     if (i >= input.length) break
 
+    const comment = commentAt(input, i)
+    if (comment) {
+      attrs.push({ kind: 'expr', raw: comment })
+      i += comment.length
+      continue
+    }
+
     if (input[i] === '{') {
       const end = matchBrace(input, i)
       const raw = input.slice(i, end + 1)
@@ -173,7 +182,7 @@ function parseAttrs(input: string): Attr[] {
     }
 
     let n = i
-    while (n < input.length && !isSpace(input[n]) && input[n] !== '=' && input[n] !== '/') n++
+    while (n < input.length && !isSpace(input[n]) && input[n] !== '=' && !commentAt(input, n)) n++
     const name = input.slice(i, n)
     i = n
     while (i < input.length && isSpace(input[i])) i++
@@ -192,13 +201,9 @@ function parseAttrs(input: string): Attr[] {
       while (j < input.length && input[j] !== quote) j++
       value = input.slice(i, j + 1)
       i = j + 1
-    } else if (input[i] === '{') {
-      const end = matchBrace(input, i)
-      value = input.slice(i, end + 1)
-      i = end + 1
     } else {
       let j = i
-      while (j < input.length && !isSpace(input[j])) j++
+      while (j < input.length && !isSpace(input[j])) j = input[j] === '{' ? matchBrace(input, j) + 1 : j + 1
       value = input.slice(i, j)
       i = j
     }
@@ -208,11 +213,29 @@ function parseAttrs(input: string): Attr[] {
   return attrs
 }
 
+function commentAt(input: string, index: number): string | undefined {
+  COMMENT.lastIndex = index
+  return COMMENT.exec(input)?.[0]
+}
+
 function attrsEndOf(source: string, from: number): number {
   let quote = ''
+  let unquoted = false
   let depth = 0
+  let commentEnd = -1
   for (let i = from; i < source.length; i++) {
     const c = source[i]
+    const comment = !quote && depth === 0 && !unquoted ? commentAt(source, i) : undefined
+    if (comment) {
+      i += comment.length - 1
+      commentEnd = i
+      continue
+    }
+    if (!quote && depth === 0) {
+      if (c === '=') unquoted = true
+      else if (/[\s"']/.test(c)) unquoted = false
+    }
+
     if (quote) {
       if (c === quote) quote = ''
     } else if (depth > 0) {
@@ -220,7 +243,7 @@ function attrsEndOf(source: string, from: number): number {
       else if (c === '}') depth--
     } else if (c === '"' || c === "'") quote = c
     else if (c === '{') depth++
-    else if (c === '>') return source[i - 1] === '/' ? i - 1 : i
+    else if (c === '>') return source[i - 1] === '/' && commentEnd !== i - 1 ? i - 1 : i
   }
   return source.length
 }
@@ -240,5 +263,5 @@ function serialize(attrs: Attr[]): string {
     if (attr.raw && attr.value === `{${attr.name}}`) return attr.raw
     return attr.value === undefined ? attr.name : `${attr.name}=${attr.value}`
   })
-  return parts.length > 0 ? ` ${parts.join(' ')}` : ''
+  return parts.map((part, i) => (parts[i - 1]?.startsWith('//') ? `\n  ${part}` : ` ${part}`)).join('')
 }

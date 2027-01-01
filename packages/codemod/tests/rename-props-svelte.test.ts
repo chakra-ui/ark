@@ -188,6 +188,21 @@ describe('svelte edge cases', () => {
     expect(inverted.code).toContain('<Tabs.Root virtualFocus={!(composite)} />')
   })
 
+  it.each([
+    ['a line comment', `// don't show > 3\n  {slideCount}`, `// don't show > 3\n  count={slideCount}`],
+    ['a block comment', `/* it's > 3 */ {slideCount}`, `/* it's > 3 */ count={slideCount}`],
+    ['a block comment before the end', `{slideCount} /* note */`, `count={slideCount} /* note */`],
+    ['a comment after a value', `slideCount="3"// note\n`, `count="3" // note\n`],
+    ['a comment after a name', `autoplay/* note */ {loop}`, `autoPlay /* note */ {loop}`],
+    ['a renamed prop inside a comment', `/* {slideCount} */ autoplay`, `/* {slideCount} */ autoPlay`],
+    ['an unquoted URL', `data-src=https://ark-ui.com slideCount={3}`, `data-src=https://ark-ui.com count={3}`],
+    ['a stray slash', `{slideCount} / `, `count={slideCount} / `],
+  ])('handles %s in a tag', (_, before, after) => {
+    const result = carousel(wrap('Carousel', `<Carousel.Root ${before}>x</Carousel.Root>`), 'a.svelte')
+    expect(result.count).toBe(1)
+    expect(result.code).toContain(`<Carousel.Root ${after}>x</Carousel.Root>`)
+  })
+
   it('reports bind: and shorthand props it cannot rewrite', () => {
     const result = renameRun('manual-props', 'svelte')(
       `<script>import { Editable } from '@ark-ui/svelte/editable'</script>\n<Editable.Root bind:edit />`,
