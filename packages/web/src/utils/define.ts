@@ -9,22 +9,45 @@ type Connect<Api> = (service: any, normalize: typeof normalizeProps) => Api
 
 let uid = 0
 
-const sheets = new WeakMap<Document, { sheet: CSSStyleSheet; rules: Set<string> }>()
+interface DisplaySheet {
+  sheet: CSSStyleSheet
+  rules: Set<string>
+  layered: boolean
+  order?: HTMLStyleElement
+}
+
+const sheets = new WeakMap<Document, DisplaySheet>()
 
 function sheetOf(doc: Document) {
   let entry = sheets.get(doc)
   const Sheet = (doc.defaultView as (Window & typeof globalThis) | null)?.CSSStyleSheet
   if (!entry && Sheet) {
-    entry = { sheet: new Sheet(), rules: new Set() }
+    const sheet = new Sheet()
+    entry = { sheet, rules: new Set(), layered: acceptsLayer(sheet) }
     sheets.set(doc, entry)
   }
   return entry
 }
 
+function acceptsLayer(sheet: CSSStyleSheet) {
+  try {
+    sheet.insertRule('@layer ark-ui{}')
+    return true
+  } catch {
+    return false
+  }
+}
+
 export function adoptDisplay(el: HTMLElement, display: string) {
-  const entry = sheetOf(el.ownerDocument)
+  const doc = el.ownerDocument
+  const entry = sheetOf(doc)
   const sheet = entry?.sheet
-  // `:where` so page styles win over defaults; `!important` so `hidden` wins over page styles
+  if (entry?.layered && !entry.order?.isConnected) {
+    entry.order = doc.createElement('style')
+    ;(doc.head ?? doc.documentElement).prepend(entry.order)
+    entry.order.sheet?.insertRule('@layer ark-ui;')
+  }
+  // The first layer, so page styles win over defaults; `!important` reverses that, so `hidden` wins over page styles
   for (const rule of [
     `:where(${el.localName}){display:${display}}`,
     `:where(${el.localName}[as-child]){display:contents}`,
@@ -33,11 +56,11 @@ export function adoptDisplay(el: HTMLElement, display: string) {
   ]) {
     if (!entry || entry.rules.has(rule)) continue
     entry.rules.add(rule)
-    entry.sheet.insertRule(rule, entry.sheet.cssRules.length)
+    entry.sheet.insertRule(entry.layered ? `@layer ark-ui{${rule}}` : rule, entry.sheet.cssRules.length)
   }
   const root = el.getRootNode() as Document | ShadowRoot
   if (sheet && 'adoptedStyleSheets' in root && !root.adoptedStyleSheets.includes(sheet)) {
-    root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet]
+    root.adoptedStyleSheets = [sheet, ...root.adoptedStyleSheets]
   }
 }
 

@@ -449,6 +449,10 @@ Style parts using your own classes or the `data-<scope>-<part>` attribute each p
 library supplies only default element display and hidden handling. Storybook's styles are examples and are not included
 in the published package.
 
+The defaults are in the `ark-ui` cascade layer, which is declared before your styles so that any of your CSS overrides
+them. If a Content Security Policy blocks injected styles, or your layers are inside a shadow root's `<style>`, declare
+the layer first yourself: `@layer ark-ui, reset, base;`.
+
 Components also work within an existing shadow root; include your styles in that root.
 
 A part can live outside its root, e.g. an overlay moved to the end of `<body>`, by pointing `for` at the root's `id`.
