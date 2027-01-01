@@ -13,7 +13,6 @@ interface DisplaySheet {
   sheet: CSSStyleSheet
   rules: Set<string>
   layered: boolean
-  order?: HTMLStyleElement
 }
 
 const sheets = new WeakMap<Document, DisplaySheet>()
@@ -39,15 +38,9 @@ function acceptsLayer(sheet: CSSStyleSheet) {
 }
 
 export function adoptDisplay(el: HTMLElement, display: string) {
-  const doc = el.ownerDocument
-  const entry = sheetOf(doc)
+  const entry = sheetOf(el.ownerDocument)
   const sheet = entry?.sheet
-  if (entry?.layered && !entry.order?.isConnected) {
-    entry.order = doc.createElement('style')
-    ;(doc.head ?? doc.documentElement).prepend(entry.order)
-    entry.order.sheet?.insertRule('@layer ark-ui;')
-  }
-  // The first layer, so page styles win over defaults; `!important` reverses that, so `hidden` wins over page styles
+  // `:where` and the layer let page styles win over defaults; `!important` so `hidden` wins over page styles
   for (const rule of [
     `:where(${el.localName}){display:${display}}`,
     `:where(${el.localName}[as-child]){display:contents}`,

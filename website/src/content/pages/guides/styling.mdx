@@ -87,6 +87,13 @@ that wrap a native control put them on that control: `[data-dialog-trigger]` mat
 `<ark-dialog-trigger>`, and `[data-checkbox-root]` the `label` inside `<ark-checkbox>`. Other parts put them on the
 custom element itself.
 
+The elements' default `display` is in the `ark-ui` cascade layer. If your styles are in layers, as with Panda CSS, put
+`ark-ui` first in the layer order so they override it:
+
+```css
+@layer ark-ui, reset, base, tokens, recipes, utilities;
+```
+
 Add classes with the `class` attribute, on the native element for wrapped parts:
 
 ```html
