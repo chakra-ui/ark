@@ -1,5 +1,9 @@
 <script module lang="ts">
-  export interface FormatRelativeTimeProps extends Intl.RelativeTimeFormatOptions {
+  export interface FormatRelativeTimeProps extends Omit<Intl.RelativeTimeFormatOptions, 'style'> {
+    /**
+     * The `style` option of the `Intl` formatter
+     */
+    formatStyle?: Intl.RelativeTimeFormatOptions['style'] | undefined
     /**
      * The date to format
      */
@@ -11,10 +15,10 @@
   import { formatRelativeTime } from '@zag-js/utils/i18n'
   import { useLocaleContext } from '$lib/providers/locale'
 
-  let { value, ...props }: FormatRelativeTimeProps = $props()
+  let { value, formatStyle, ...props }: FormatRelativeTimeProps = $props()
 
   const locale = useLocaleContext()
-  const text = $derived(formatRelativeTime(value, locale().locale, props))
+  const text = $derived(formatRelativeTime(value, locale().locale, { ...props, style: formatStyle }))
 </script>
 
 {text}

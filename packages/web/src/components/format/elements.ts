@@ -11,7 +11,7 @@ import { define, FormatElement } from './shared.js'
 
 export class FormatNumberElement extends FormatElement<number, Intl.NumberFormatOptions> {
   static options = {
-    style: 'string',
+    'format-style': 'string',
     currency: 'string',
     'currency-display': 'string',
     'currency-sign': 'string',
@@ -58,7 +58,7 @@ export class FormatByteElement extends FormatElement<number, FormatBytesOptions>
 export class FormatRelativeTimeElement extends FormatElement<Date, Intl.RelativeTimeFormatOptions> {
   static options = {
     numeric: 'string',
-    style: 'string',
+    'format-style': 'string',
   } as const
 
   protected parse(value: string) {

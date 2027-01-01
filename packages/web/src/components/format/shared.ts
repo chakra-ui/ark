@@ -52,7 +52,7 @@ export abstract class FormatElement<Value, Options extends object> extends HTMLE
 
     for (const [name, kind] of Object.entries(kinds)) {
       const value = read(this, name, kind)
-      if (value !== undefined) options[camel(name)] = value
+      if (value !== undefined) options[name === 'format-style' ? 'style' : camel(name)] = value
     }
 
     return { ...options, ...this.#options } as Options

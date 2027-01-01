@@ -54,6 +54,7 @@ Each transform exists for `react/*`, `solid/*`, `svelte/*` and `vue/*`:
 | `combobox-auto-highlight`         | `Combobox` `inputBehavior="autohighlight"` → `autoHighlight`, flags autocomplete                         |
 | `virtualizer-measure`             | removes `measure` from the virtualizer items and rows                                                    |
 | `listbox-highlight-on-hover`      | removes `highlightOnHover` from `Listbox.Item`                                                           |
+| `format-style`                    | `Format.Number` and `Format.RelativeTime`: `style` → `formatStyle`                                       |
 | `manual-props`                    | changes nothing; lists each removed prop that needs a hand rewrite (`dismissable`, `modal`, Editable, …) |
 
 Stylesheets and selectors have their own transform:
@@ -416,6 +417,18 @@ hand:
 | ----------------------- | --------------------------------------- |
 | `ResizeTriggerAxis`     | `HandlePlacement`                       |
 | `AnchorPositionDetails` | removed, along with `getAnchorPosition` |
+
+### Format
+
+The `style` prop of `Format.Number` and `Format.RelativeTime` is now `formatStyle`, because `style` clashed with the CSS
+`style` attribute in Vue and on the web.
+
+```diff
+- <Format.Number value={1234.45} style="currency" currency="USD" />
++ <Format.Number value={1234.45} formatStyle="currency" currency="USD" />
+```
+
+Codemod: `<framework>/format-style`.
 
 ### Menu
 

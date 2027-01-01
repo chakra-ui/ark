@@ -222,3 +222,15 @@ describe('vue edge cases', () => {
     ])
   })
 })
+
+describe('vue format-style', () => {
+  it('renames a static and a bound style', () => {
+    const result = renameRun('format-style', 'vue')(
+      wrap('Format', `<Format.Number :value="n" style="percent" /><Format.RelativeTime :value="d" :style="'short'" />`),
+      'a.vue',
+    )
+    expect(result.count).toBe(2)
+    expect(result.code).toContain('<Format.Number :value="n" format-style="percent" />')
+    expect(result.code).toContain(`:format-style="'short'"`)
+  })
+})
