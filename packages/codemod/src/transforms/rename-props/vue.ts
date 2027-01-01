@@ -29,6 +29,7 @@ const ELEMENT = 1
 const ATTRIBUTE = 6
 const DIRECTIVE = 7
 
+const camel = (name: string) => name.replace(/-(\w)/g, (_, char: string) => char.toUpperCase())
 const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
 export function makeVueRenameTransform(config: RenameConfig) {
@@ -172,18 +173,23 @@ function renameProp(s: MagicString, prop: Prop, to: string): void {
     return
   }
   const arg = prop.arg
-  if (arg?.content) s.overwrite(arg.loc.start.offset, arg.loc.start.offset + arg.content.length, kebab(to))
+  if (!arg?.content) return
+  s.overwrite(arg.loc.start.offset, arg.loc.start.offset + arg.content.length, kebab(to))
+  if (!prop.exp) s.appendLeft(prop.loc.end.offset, `="${expressionOf(prop)}"`)
+}
+
+function expressionOf(prop: Prop): string {
+  return prop.exp?.content ?? camel(prop.arg?.content ?? '')
 }
 
 function vueLiteral(prop: Prop): string {
   if (prop.type === ATTRIBUTE) return prop.value ? `"${prop.value.content ?? ''}"` : 'true'
-  return literalOf(prop.exp?.content)
+  return literalOf(expressionOf(prop))
 }
 
 function invertBoolean(prop: Prop): string {
   if (prop.type === DIRECTIVE) {
-    const expr = prop.exp?.content ?? 'true'
-    return `!(${expr})`
+    return `!(${expressionOf(prop)})`
   }
   const value = prop.value?.content
   if (value === 'false') return 'true'

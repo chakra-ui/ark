@@ -115,8 +115,7 @@ function applyRule(attrs: Attr[], rule: PropRule, where: string, skipped: string
     skipped.push(`${where}: ${message}`)
   }
 
-  const bound = (name: string) =>
-    attrs.some((a) => (a.kind === 'attr' && a.name === `bind:${name}`) || (a.kind === 'expr' && a.raw === `{${name}}`))
+  const bound = (name: string) => attrs.some((a) => a.name === `bind:${name}`)
 
   for (const { from, to, values, message } of rule.replaces ?? []) {
     const index = attrs.findIndex((a) => a.kind === 'attr' && a.name === from)
@@ -166,7 +165,9 @@ function parseAttrs(input: string): Attr[] {
 
     if (input[i] === '{') {
       const end = matchBrace(input, i)
-      attrs.push({ kind: 'expr', raw: input.slice(i, end + 1) })
+      const raw = input.slice(i, end + 1)
+      const name = raw.match(/^\{\s*([\w$]+)\s*\}$/)?.[1]
+      attrs.push(name ? { kind: 'attr', name, value: `{${name}}`, raw } : { kind: 'expr', raw })
       i = end + 1
       continue
     }
@@ -236,6 +237,7 @@ function matchBrace(input: string, open: number): number {
 function serialize(attrs: Attr[]): string {
   const parts = attrs.map((attr) => {
     if (attr.kind === 'expr') return attr.raw ?? ''
+    if (attr.raw && attr.value === `{${attr.name}}`) return attr.raw
     return attr.value === undefined ? attr.name : `${attr.name}=${attr.value}`
   })
   return parts.length > 0 ? ` ${parts.join(' ')}` : ''
