@@ -487,6 +487,19 @@ const A = () => <Listbox.Item item={item} highlightOnHover={false} />`,
   })
 })
 
+describe('format-style', () => {
+  it('renames style on Number and RelativeTime', () => {
+    const result = renameRun('format-style')(
+      `import { Format } from '@ark-ui/react/format'
+const A = () => <><Format.Number value={1} style="currency" currency="USD" /><Format.RelativeTime value={date} style="short" /></>`,
+      'a.tsx',
+    )
+    expect(result.count).toBe(2)
+    expect(result.code).toContain('<Format.Number value={1} formatStyle="currency" currency="USD" />')
+    expect(result.code).toContain('<Format.RelativeTime value={date} formatStyle="short" />')
+  })
+})
+
 describe('manual-props', () => {
   const run = renameRun('manual-props')
   it('reports removed props without changing the file', () => {

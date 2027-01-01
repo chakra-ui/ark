@@ -9,7 +9,8 @@ description: Used to format relative time to a specific locale and options
 ## Usage
 
 The relative time formatting logic is handled by the native `Intl.RelativeTimeFormat` API and smartly cached to avoid
-performance issues when using the same locale and options.
+performance issues when using the same locale and options. Pass its options as props. Only `style` has another name,
+`formatStyle`.
 
 ```jsx
 import { Format } from '@ark-ui/react'
@@ -23,8 +24,9 @@ In `@ark-ui/web`, import `@ark-ui/web/format` to register the `<ark-format-relat
 <ark-format-relative-time value="2025-05-05" numeric="auto"></ark-format-relative-time>
 ```
 
-Options are kebab-case attributes. The locale comes from the `locale` attribute, then the closest `lang`. Each element
-also takes `value`, `locale`, and `options` as properties, for anything the attributes don't cover.
+Options are kebab-case attributes, and `style` is `format-style`. The locale comes from the `locale` attribute, then the
+closest `lang`. Each element also takes `value`, `locale`, and `options` as properties, for anything the attributes
+don't cover.
 
 </FrameworkOnly>
 
@@ -38,6 +40,6 @@ Use the `Format.RelativeTime` component to format a relative time with default o
 
 ### Short
 
-Use the `style="short"` prop to format the relative time in short format.
+Use the `formatStyle="short"` prop to format the relative time in short format.
 
 <Example component="format" id="relative-time-short" />

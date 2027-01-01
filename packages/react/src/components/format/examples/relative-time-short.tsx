@@ -6,7 +6,7 @@ export const RelativeTimeShort = () => {
     <div className={styles.Inline}>
       <span className={styles.InlineLabel}>Edited</span>
       <span className={styles.InlineValue}>
-        <Format.RelativeTime value={new Date('2025-05-05')} style="short" />
+        <Format.RelativeTime value={new Date('2025-05-05')} formatStyle="short" />
       </span>
     </div>
   )

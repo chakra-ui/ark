@@ -36,7 +36,7 @@
         "description": "The number to format"
       },
       "locale": { "type": "string", "isRequired": false },
-      "style": { "type": "CSSStyleDeclaration", "isRequired": false },
+      "format-style": { "type": "string", "isRequired": false },
       "currency": { "type": "string", "isRequired": false },
       "currency-display": { "type": "string", "isRequired": false },
       "currency-sign": { "type": "string", "isRequired": false },
@@ -63,7 +63,7 @@
       },
       "locale": { "type": "string", "isRequired": false },
       "numeric": { "type": "string", "isRequired": false },
-      "style": { "type": "CSSStyleDeclaration", "isRequired": false }
+      "format-style": { "type": "string", "isRequired": false }
     },
     "properties": {}
   },
