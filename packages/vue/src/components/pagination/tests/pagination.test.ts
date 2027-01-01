@@ -38,6 +38,13 @@ describe('Pagination', () => {
     expect(screen.getByLabelText('page 1')).toHaveAttribute('aria-current', 'page')
   })
 
+  it('should render boundaryCount pages at the start and end', async () => {
+    render(ComponentUnderTest, { props: { count: 200, boundaryCount: 2, siblingCount: 1, defaultPage: 10 } })
+
+    const pages = screen.getAllByLabelText(/page \d+$/).map((item) => item.textContent?.trim())
+    expect(pages).toEqual(['1', '2', '9', '10', '11', '19', '20'])
+  })
+
   it('should render items and triggers as buttons by default', async () => {
     render(ComponentUnderTest)
 

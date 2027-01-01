@@ -2,6 +2,11 @@ import type * as pagination from '@zag-js/pagination'
 
 export interface RootProps {
   /**
+   * Number of pages to show at the beginning and end
+   * @default 1
+   */
+  boundaryCount?: number
+  /**
    * Total number of data items
    */
   count?: number
