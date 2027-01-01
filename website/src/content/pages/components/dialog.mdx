@@ -178,6 +178,8 @@ import { Dialog, isDismissedFromInside } from '@ark-ui/react/dialog'
 ;<Dialog.Root dismissable={isDismissedFromInside}>{/* ... */}</Dialog.Root>
 ```
 
+In a React server component, pass `isDismissedFromInside` directly. Export your own function from a `'use client'` file.
+
 ### Conditional Rendering
 
 Unmounting `Dialog.Root` on toggle can break focus, scroll lock, and cleanup. Keep the root mounted and control it with

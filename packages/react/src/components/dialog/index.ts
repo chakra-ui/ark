@@ -5,7 +5,7 @@ export type {
   OpenChangeReason as DialogOpenChangeReason,
   TriggerValueChangeDetails as DialogTriggerValueChangeDetails,
 } from '@zag-js/dialog'
-export { isDismissedFromInside } from '@zag-js/dialog'
+export { isDismissedFromInside } from '../../utils/is-dismissed-from-inside.ts'
 export {
   DialogBackdrop,
   type DialogBackdropBaseProps,

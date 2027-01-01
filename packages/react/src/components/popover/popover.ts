@@ -5,7 +5,7 @@ export type {
   OpenChangeReason,
   TriggerValueChangeDetails,
 } from '@zag-js/popover'
-export { isDismissedFromInside } from '@zag-js/popover'
+export { isDismissedFromInside } from '../../utils/is-dismissed-from-inside.ts'
 export {
   PopoverAnchor as Anchor,
   type PopoverAnchorBaseProps as AnchorBaseProps,
