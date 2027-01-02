@@ -449,6 +449,15 @@ Style parts using your own classes or the `data-<scope>-<part>` attribute each p
 library supplies only default element display and hidden handling. Storybook's styles are examples and are not included
 in the published package.
 
+The defaults are in the `ark-ui` cascade layer. If your own styles are in layers, as with Panda CSS, put `ark-ui` first
+in the layer order so they override the defaults:
+
+```css
+@layer ark-ui, reset, base, tokens, recipes, utilities;
+```
+
+Once `ark-ui` is first, you can remove any `!important` you added to override `display`.
+
 Components also work within an existing shadow root; include your styles in that root.
 
 A part can live outside its root, e.g. an overlay moved to the end of `<body>`, by pointing `for` at the root's `id`.
