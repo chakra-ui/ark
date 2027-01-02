@@ -1,5 +1,30 @@
 # @ark-ui/solid
 
+## [6.0.0-next.2] - 2027-01-02
+
+### Added
+
+- **Format**: Rename the `style` prop of `Format.Number` and `Format.RelativeTime` to `formatStyle`, so it no longer
+  clashes with the CSS attribute. On the web, the attribute is `format-style`.
+  ```diff
+  - <Format.Number value={1234.45} style="currency" currency="USD" />
+  + <Format.Number value={1234.45} formatStyle="currency" currency="USD" />
+  ```
+
+### Fixed
+
+- Fix Solid logging `STRICT_READ_UNTRACKED` warnings from inside Ark, e.g. when a dialog, menu or date input renders.
+
+- **DateInput**: Fix the segment passed to `DateInput.SegmentContext` not updating when you read it in JSX.
+
+- **FileUpload**: Fix `FileUpload.ItemPreview` not updating when `type` or the file changes.
+
+- **Frame**: Fix children not updating when they read a signal directly.
+
+- **Listbox**: Fix props passed to `Listbox.ValueText` not updating.
+
+- **Toc**: Fix props passed to `Toc.Nav` not updating.
+
 ## [6.0.0-next.1] - 2026-12-27
 
 ### Changed
