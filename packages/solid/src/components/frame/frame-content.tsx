@@ -1,4 +1,4 @@
-import { onSettled } from 'solid-js'
+import { onSettled, untrack } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 
 interface FrameContentProps {
@@ -8,12 +8,10 @@ interface FrameContentProps {
 }
 
 export const FrameContent = (props: FrameContentProps) => {
-  const { onMount, onUnmount, children } = props
-
   onSettled(() => {
-    onMount?.()
-    return () => onUnmount?.()
+    untrack(() => props.onMount)?.()
+    return () => untrack(() => props.onUnmount)?.()
   })
 
-  return children
+  return <>{props.children}</>
 }

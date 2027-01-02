@@ -21,7 +21,7 @@ export const WithCombobox = () => {
     ids: { input: `input_${uid}`, control: `control_${uid}` },
   })
 
-  const comboboxApi = useCombobox({
+  const comboboxApi = useCombobox(() => ({
     ids: { input: `input_${uid}`, control: `control_${uid}` },
     collection: collection(),
     onInputValueChange(details) {
@@ -35,7 +35,7 @@ export const WithCombobox = () => {
       }
     },
     selectionBehavior: 'clear',
-  })
+  }))
 
   return (
     <Combobox.RootProvider value={comboboxApi}>

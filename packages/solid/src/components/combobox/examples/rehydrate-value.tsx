@@ -1,5 +1,5 @@
 import { Combobox, useCombobox, useComboboxContext, useListCollection } from '@ark-ui/solid/combobox'
-import { For, createEffect, createSignal } from 'solid-js'
+import { For, createEffect, createSignal, untrack } from 'solid-js'
 import { Portal } from '@solidjs/web'
 import styles from 'styles/combobox.module.css'
 import { useAsync } from './use-async.ts'
@@ -36,7 +36,7 @@ export const RehydrateValue = () => {
   }))
 
   const state = useAsync(async (signal) => {
-    const response = await fetch(`https://swapi.py4e.com/api/people/?search=${inputValue()}`, { signal })
+    const response = await fetch(`https://swapi.py4e.com/api/people/?search=${untrack(inputValue)}`, { signal })
     const data = await response.json()
     set(data.results)
   })

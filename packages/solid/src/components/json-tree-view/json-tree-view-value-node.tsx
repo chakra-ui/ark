@@ -1,5 +1,5 @@
-import type { JsonNodeHastElement } from '@zag-js/utils/json-tree'
-import { For } from 'solid-js'
+import type { JsonNodeElement, JsonNodeHastElement, JsonNodeText } from '@zag-js/utils/json-tree'
+import { For, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { Dynamic } from '@solidjs/web'
 
@@ -9,20 +9,25 @@ interface JsonTreeViewValueNodeProps {
 }
 
 export const JsonTreeViewValueNode = (props: JsonTreeViewValueNodeProps): JSX.Element => {
-  if (props.node.type === 'text') {
-    return <>{props.renderValue?.(props.node) ?? props.node.value}</>
-  }
+  const element = () => props.node as JsonNodeElement
 
   return (
-    <Dynamic
-      component={props.node.tagName}
-      data-root={props.node.properties.root ? '' : undefined}
-      data-type={props.node.properties.nodeType}
-      data-kind={props.node.properties.kind}
+    <Show
+      when={props.node.type === 'text'}
+      fallback={
+        <Dynamic
+          component={element().tagName}
+          data-root={element().properties.root ? '' : undefined}
+          data-type={element().properties.nodeType}
+          data-kind={element().properties.kind}
+        >
+          <For each={element().children}>
+            {(child) => <JsonTreeViewValueNode node={child} renderValue={props.renderValue} />}
+          </For>
+        </Dynamic>
+      }
     >
-      <For each={props.node.children}>
-        {(child) => <JsonTreeViewValueNode node={child} renderValue={props.renderValue} />}
-      </For>
-    </Dynamic>
+      {props.renderValue?.(props.node) ?? (props.node as JsonNodeText).value}
+    </Show>
   )
 }

@@ -1,4 +1,5 @@
 import { mergeProps } from '@zag-js/solid'
+import { Show } from 'solid-js'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useFileUploadContext } from './use-file-upload-context.ts'
 import { useFileUploadItemPropsContext } from './use-file-upload-item-props-context.ts'
@@ -17,7 +18,9 @@ export const FileUploadItemPreview = (props: FileUploadItemPreviewProps) => {
   const itemProps = useFileUploadItemPropsContext()
   const mergedProps = mergeProps(() => fileUpload().getItemPreviewProps(itemProps()), props)
 
-  if (!itemProps().file.type.match(props.type ?? '.*')) return null
-
-  return <ark.div {...mergedProps} />
+  return (
+    <Show when={itemProps().file.type.match(props.type ?? '.*')}>
+      <ark.div {...mergedProps} />
+    </Show>
+  )
 }

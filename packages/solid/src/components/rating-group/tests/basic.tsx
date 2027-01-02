@@ -2,6 +2,12 @@ import { Field } from '@ark-ui/solid/field'
 import { RatingGroup } from '@ark-ui/solid/rating-group'
 import { For } from 'solid-js'
 
+const getItemText = (state: { fill: number; highlighted: boolean }) => {
+  if (state.fill > 0 && state.fill < 1) return 'half'
+  if (state.highlighted) return 'highlighted'
+  return 'empty'
+}
+
 export const ComponentUnderTest = (props: RatingGroup.RootProps) => (
   <RatingGroup.Root {...props}>
     <RatingGroup.Label>Label</RatingGroup.Label>
@@ -11,13 +17,7 @@ export const ComponentUnderTest = (props: RatingGroup.RootProps) => (
           <For each={api().items} keyed={false}>
             {(index) => (
               <RatingGroup.Item index={index()}>
-                <RatingGroup.ItemContext>
-                  {(api) => {
-                    if (api().fill > 0 && api().fill < 1) return 'half'
-                    if (api().highlighted) return 'highlighted'
-                    return 'empty'
-                  }}
-                </RatingGroup.ItemContext>
+                <RatingGroup.ItemContext>{(api) => <>{getItemText(api())}</>}</RatingGroup.ItemContext>
               </RatingGroup.Item>
             )}
           </For>
@@ -38,13 +38,7 @@ export const RatingGroupWithField = (props: Field.RootProps) => (
             <For each={api().items} keyed={false}>
               {(index) => (
                 <RatingGroup.Item index={index()}>
-                  <RatingGroup.ItemContext>
-                    {(api) => {
-                      if (api().fill > 0 && api().fill < 1) return 'half'
-                      if (api().highlighted) return 'highlighted'
-                      return 'empty'
-                    }}
-                  </RatingGroup.ItemContext>
+                  <RatingGroup.ItemContext>{(api) => <>{getItemText(api())}</>}</RatingGroup.ItemContext>
                 </RatingGroup.Item>
               )}
             </For>

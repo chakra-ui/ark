@@ -1,5 +1,5 @@
 import type { JsonNode } from '@zag-js/utils/json-tree'
-import { createMemo } from 'solid-js'
+import { createMemo, untrack } from 'solid-js'
 import { splitProps } from '../../utils/split-props.ts'
 import type { JSX } from '@solidjs/web'
 import { TreeView } from '../tree-view/index.tsx'
@@ -19,7 +19,7 @@ export const JsonTreeViewRootProvider = (props: JsonTreeViewRootProviderProps): 
   })
 
   return (
-    <JsonTreeViewPropsProvider value={localProps.value().options}>
+    <JsonTreeViewPropsProvider value={untrack(() => localProps.value().options)}>
       <TreeView.RootProvider data-scope="json-tree-view" value={treeView} {...restProps} />
     </JsonTreeViewPropsProvider>
   )

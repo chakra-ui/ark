@@ -27,27 +27,23 @@ export const ErrorHandling = () => (
       <h3>✅ Accepted Files</h3>
       <FileUpload.ItemGroup>
         <FileUpload.Context>
-          {(fileUpload) =>
-            fileUpload().acceptedFiles.length === 0 ? (
-              <div>No files uploaded yet</div>
-            ) : (
-              <For each={fileUpload().acceptedFiles}>
-                {(file) => (
-                  <FileUpload.Item file={file} class="file-item" data-status="accepted">
-                    <FileUpload.ItemPreview type="image/*">
-                      <FileUpload.ItemPreviewImage />
-                    </FileUpload.ItemPreview>
-                    <FileUpload.ItemPreview type="application/pdf">
-                      <div data-type="pdf">PDF</div>
-                    </FileUpload.ItemPreview>
-                    <FileUpload.ItemName />
-                    <FileUpload.ItemSizeText />
-                    <FileUpload.ItemRemoveTrigger>Remove</FileUpload.ItemRemoveTrigger>
-                  </FileUpload.Item>
-                )}
-              </For>
-            )
-          }
+          {(fileUpload) => (
+            <For each={fileUpload().acceptedFiles} fallback={<div>No files uploaded yet</div>}>
+              {(file) => (
+                <FileUpload.Item file={file} class="file-item" data-status="accepted">
+                  <FileUpload.ItemPreview type="image/*">
+                    <FileUpload.ItemPreviewImage />
+                  </FileUpload.ItemPreview>
+                  <FileUpload.ItemPreview type="application/pdf">
+                    <div data-type="pdf">PDF</div>
+                  </FileUpload.ItemPreview>
+                  <FileUpload.ItemName />
+                  <FileUpload.ItemSizeText />
+                  <FileUpload.ItemRemoveTrigger>Remove</FileUpload.ItemRemoveTrigger>
+                </FileUpload.Item>
+              )}
+            </For>
+          )}
         </FileUpload.Context>
       </FileUpload.ItemGroup>
     </div>
@@ -57,26 +53,22 @@ export const ErrorHandling = () => (
       <h3>❌ Rejected Files</h3>
       <FileUpload.ItemGroup>
         <FileUpload.Context>
-          {(fileUpload) =>
-            fileUpload().rejectedFiles.length === 0 ? (
-              <div>No rejected files</div>
-            ) : (
-              <For each={fileUpload().rejectedFiles}>
-                {(fileRejection) => (
-                  <FileUpload.Item file={fileRejection.file} class="file-item" data-status="rejected">
-                    <FileUpload.ItemName />
-                    <FileUpload.ItemSizeText />
-                    <div>
-                      <strong>Validation Errors:</strong>
-                      <For each={fileRejection.errors}>
-                        {(error) => <div data-error-code={error}>{errorMessages[error] || `❓ ${error}`}</div>}
-                      </For>
-                    </div>
-                  </FileUpload.Item>
-                )}
-              </For>
-            )
-          }
+          {(fileUpload) => (
+            <For each={fileUpload().rejectedFiles} fallback={<div>No rejected files</div>}>
+              {(fileRejection) => (
+                <FileUpload.Item file={fileRejection.file} class="file-item" data-status="rejected">
+                  <FileUpload.ItemName />
+                  <FileUpload.ItemSizeText />
+                  <div>
+                    <strong>Validation Errors:</strong>
+                    <For each={fileRejection.errors}>
+                      {(error) => <div data-error-code={error}>{errorMessages[error] || `❓ ${error}`}</div>}
+                    </For>
+                  </div>
+                </FileUpload.Item>
+              )}
+            </For>
+          )}
         </FileUpload.Context>
       </FileUpload.ItemGroup>
     </div>

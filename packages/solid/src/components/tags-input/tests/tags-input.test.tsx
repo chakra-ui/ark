@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { TagsInputModel } from '@zag-js/testing/vitest'
+import { WithCombobox } from '../examples/with-combobox.tsx'
 import { ComponentUnderTest, TagsInputWithField } from './basic.tsx'
 
 describe('TagsInput', () => {
@@ -126,5 +127,15 @@ describe('TagsInput / Field', () => {
   it('should not display error text when no error is present', async () => {
     render(() => <TagsInputWithField />)
     expect(screen.getByText('Error Info')).not.toBeVisible()
+  })
+})
+
+describe('TagsInput / With Combobox', () => {
+  it('should highlight the filtered items with the keyboard', async () => {
+    render(() => <WithCombobox />)
+    await user.type(screen.getByRole('combobox'), 'vue')
+    await waitFor(() => expect(screen.getAllByRole('option')).toHaveLength(1))
+    await user.keyboard('{ArrowDown}')
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Vue' })).toHaveAttribute('data-highlighted'))
   })
 })

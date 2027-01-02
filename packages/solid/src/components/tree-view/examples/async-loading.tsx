@@ -1,6 +1,6 @@
 import { TreeView, createTreeCollection, useTreeViewNodeContext } from '@ark-ui/solid/tree-view'
 import { ChevronRightIcon, FileIcon, FolderIcon, FolderOpenIcon, LoaderIcon } from 'lucide-solid'
-import { For, createSignal } from 'solid-js'
+import { For, Match, Switch, createSignal } from 'solid-js'
 import styles from 'styles/tree-view.module.css'
 
 // mock api result
@@ -51,12 +51,15 @@ export const AsyncLoading = () => {
 
 function TreeBranchIcon() {
   const nodeState = useTreeViewNodeContext()
-  return nodeState().loading ? (
-    <LoaderIcon class={styles.Loader} />
-  ) : nodeState().expanded ? (
-    <FolderOpenIcon />
-  ) : (
-    <FolderIcon />
+  return (
+    <Switch fallback={<FolderIcon />}>
+      <Match when={nodeState().loading}>
+        <LoaderIcon class={styles.Loader} />
+      </Match>
+      <Match when={nodeState().expanded}>
+        <FolderOpenIcon />
+      </Match>
+    </Switch>
   )
 }
 

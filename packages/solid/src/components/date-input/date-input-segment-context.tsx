@@ -1,4 +1,5 @@
 import type { DateSegment } from '@zag-js/date-input'
+import { mergeProps } from '@zag-js/solid'
 import { For } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { useDateInputContext } from './use-date-input-context.ts'
@@ -13,7 +14,7 @@ export const DateInputSegmentContext = (props: DateInputSegmentContextProps) => 
   const segmentGroupProps = useDateInputSegmentGroupPropsContext()
   return (
     <For each={api().getSegments(segmentGroupProps)} keyed={false}>
-      {(segment, index) => props.children({ ...segment(), index } as DateSegment)}
+      {(segment, index) => props.children(mergeProps(segment, { index }) as DateSegment)}
     </For>
   )
 }

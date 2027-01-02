@@ -1,5 +1,5 @@
 import { type HotkeyStore, createHotkeyStore } from '@zag-js/hotkeys'
-import { onSettled } from 'solid-js'
+import { onSettled, untrack } from 'solid-js'
 import { useEnvironmentContext } from '../environment/use-environment-context.ts'
 
 export interface UseHotkeyStoreProps {
@@ -27,12 +27,12 @@ export const useHotkeyStore = (props: UseHotkeyStoreProps = {}): HotkeyStore => 
   const env = useEnvironmentContext()
 
   // Solid props are getters, so resolve the store once rather than on every read.
-  const store = props.store ?? getDefaultHotkeyStore()
+  const store = untrack(() => props.store) ?? getDefaultHotkeyStore()
 
   onSettled(() => {
     if (initialized.has(store)) return
     initialized.add(store)
-    store.init({ target: env().getRootNode() as Document })
+    store.init({ target: untrack(env).getRootNode() as Document })
   })
 
   return store

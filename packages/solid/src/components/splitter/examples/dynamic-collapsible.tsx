@@ -1,5 +1,5 @@
 import { Splitter, useSplitter } from '@ark-ui/solid/splitter'
-import { createEffect, createSignal, onSettled } from 'solid-js'
+import { createEffect, createSignal, onSettled, untrack } from 'solid-js'
 import styles from 'styles/splitter.module.css'
 
 export const DynamicCollapsible = () => {
@@ -21,8 +21,9 @@ export const DynamicCollapsible = () => {
   }))
 
   createEffect(isBelowMd, (below) => {
-    if (below) splitter().collapsePanel('a')
-    else splitter().expandPanel('a')
+    const api = untrack(splitter)
+    if (below) api.collapsePanel('a')
+    else api.expandPanel('a')
   })
 
   return (

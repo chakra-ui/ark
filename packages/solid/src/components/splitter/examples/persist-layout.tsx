@@ -1,5 +1,6 @@
 import { Splitter, useSplitter } from '@ark-ui/solid/splitter'
 import { createLocalStorage, useStorage } from '@ark-ui/solid/storage'
+import { untrack } from 'solid-js'
 import button from 'styles/button.module.css'
 import styles from 'styles/splitter.module.css'
 
@@ -15,7 +16,7 @@ export const PersistLayout = () => {
       { id: 'messages', minSize: 25 },
       { id: 'reader', minSize: 30 },
     ],
-    defaultSize: layout.value(),
+    defaultSize: untrack(layout.value),
     onResizeEnd: (details) => {
       if (details.reason !== 'script') layout.set(details.size)
     },

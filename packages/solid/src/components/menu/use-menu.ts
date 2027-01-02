@@ -1,6 +1,6 @@
 import * as menu from '@zag-js/menu'
 import { type PropTypes, normalizeProps, useMachine } from '@zag-js/solid'
-import { type Accessor, createMemo, createUniqueId } from 'solid-js'
+import { type Accessor, createMemo, createUniqueId, untrack } from 'solid-js'
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index.tsx'
 import { usePopupParentContext } from '../../utils/popup-parent.ts'
 import type { MaybeAccessor, Optional } from '../../types.ts'
@@ -45,6 +45,6 @@ export const useMenu = (props?: MaybeAccessor<UseMenuProps>): UseMenuReturn => {
   return {
     api,
     service,
-    id: service.scope.id,
+    id: untrack(() => service.scope.id),
   }
 }

@@ -158,4 +158,28 @@ describe('Date Input / Field', () => {
     render(() => <DateInputWithFieldItem />)
     await waitFor(() => expect(screen.getByRole('group', { name: 'Departure' })).toBeInTheDocument())
   })
+
+  it('should update a segment read in the SegmentContext callback', async () => {
+    render(() => (
+      <DateInput.Root defaultValue={[parseDate('2024-06-15')]}>
+        <DateInput.Control>
+          <DateInput.SegmentGroup>
+            <DateInput.SegmentContext>
+              {(segment) => (
+                <>
+                  <DateInput.Segment segment={segment} />
+                  <output data-testid={segment.type}>{segment.text}</output>
+                </>
+              )}
+            </DateInput.SegmentContext>
+          </DateInput.SegmentGroup>
+        </DateInput.Control>
+      </DateInput.Root>
+    ))
+    const [month] = screen.getAllByRole('spinbutton')
+    await user.click(month)
+    await user.keyboard('{ArrowUp}')
+    await waitFor(() => expect(month).toHaveAttribute('aria-valuenow', '7'))
+    expect(screen.getByTestId('month')).toHaveTextContent('7')
+  })
 })

@@ -27,8 +27,7 @@ export function useVirtualizerStore<Options extends object, T extends Virtualize
     })
   const snapshot = useSyncExternalStore(subscribe, virtualizer.getSnapshot)
 
-  const sync = () => {
-    const next = options()
+  const sync = (next: Options) => {
     if (next === applied) return
     applied = next
     syncing = true
@@ -66,7 +65,7 @@ export function useVirtualizerStore<Options extends object, T extends Virtualize
   return new Proxy(virtualizer, {
     get(target, prop, receiver) {
       if (prop === 'ref') return ref
-      sync()
+      sync(options())
       snapshot()
       const value = Reflect.get(target, prop, receiver)
       if (typeof value !== 'function') return value
