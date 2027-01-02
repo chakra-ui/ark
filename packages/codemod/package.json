@@ -1,6 +1,6 @@
 {
   "name": "@ark-ui/codemod",
-  "version": "6.0.0-next.1",
+  "version": "6.0.0-next.2",
   "description": "Codemods for migrating Ark UI codebases between versions.",
   "type": "module",
   "bin": {

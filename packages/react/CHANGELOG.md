@@ -1,5 +1,20 @@
 # @ark-ui/react
 
+## [6.0.0-next.2] - 2027-01-02
+
+### Added
+
+- **Format**: Rename the `style` prop of `Format.Number` and `Format.RelativeTime` to `formatStyle`, so it no longer
+  clashes with the CSS attribute. On the web, the attribute is `format-style`.
+  ```diff
+  - <Format.Number value={1234.45} style="currency" currency="USD" />
+  + <Format.Number value={1234.45} formatStyle="currency" currency="USD" />
+  ```
+
+### Fixed
+
+- **Dialog, Drawer, Popover**: Fix `dismissable={isDismissedFromInside}` throwing when rendered from a server component.
+
 ## [6.0.0-next.1] - 2026-12-27
 
 ### Changed

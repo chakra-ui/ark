@@ -1,5 +1,13 @@
 # @ark-ui/codemod
 
+## [6.0.0-next.2] - 2027-01-02
+
+### Fixed
+
+- Add `format-style`, which renames `style` to `formatStyle` on `Format.Number` and `Format.RelativeTime`.
+- Fix prop renames breaking or skipping shorthand props, such as `:slide-count` in Vue and `{slideCount}` in Svelte.
+- Fix Svelte prop renames hanging when a tag has a comment between its props.
+
 ## [6.0.0-next.1] - 2026-12-27
 
 ### Fixed
