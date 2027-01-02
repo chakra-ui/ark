@@ -1,5 +1,7 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
+import { createSignal, flush } from 'solid-js'
 import { axe } from 'vitest-axe'
+import { Frame } from '@ark-ui/solid/frame'
 import { Basic } from '../examples/basic.tsx'
 import { SrcDoc } from '../examples/src-doc.tsx'
 import { ComponentUnderTest } from './basic.tsx'
@@ -70,5 +72,14 @@ describe('Frame', () => {
 
     expect(onUnmount).toHaveBeenCalledTimes(1)
     expect(onMount).toHaveBeenCalledTimes(1)
+  })
+
+  it('should update its children', async () => {
+    const [text, setText] = createSignal('Before')
+    render(() => <Frame title="Custom Frame">{text()}</Frame>)
+    await waitFor(() => expect(frameDoc()?.body).toHaveTextContent('Before'))
+    setText('After')
+    flush()
+    expect(frameDoc()?.body).toHaveTextContent('After')
   })
 })

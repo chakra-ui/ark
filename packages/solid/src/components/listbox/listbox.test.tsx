@@ -1,7 +1,7 @@
 import { type CollectionItem, Listbox, createListCollection } from '@ark-ui/solid/listbox'
 import { render, screen } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
-import { For } from 'solid-js'
+import { For, createSignal, flush } from 'solid-js'
 import { axe } from 'vitest-axe'
 
 const ComponentUnderTest = (props: Omit<Listbox.RootProps<CollectionItem>, 'collection'>) => {
@@ -140,5 +140,18 @@ describe('Listbox', () => {
       value: ['react', 'solid'],
       reason: 'item-select',
     })
+  })
+
+  it('should update the value text placeholder', () => {
+    const [placeholder, setPlaceholder] = createSignal('None')
+    render(() => (
+      <Listbox.Root collection={createListCollection<string>({ items: [] })}>
+        <Listbox.ValueText placeholder={placeholder()} />
+      </Listbox.Root>
+    ))
+    expect(screen.getByText('None')).toBeInTheDocument()
+    setPlaceholder('Nothing selected')
+    flush()
+    expect(screen.getByText('Nothing selected')).toBeInTheDocument()
   })
 })

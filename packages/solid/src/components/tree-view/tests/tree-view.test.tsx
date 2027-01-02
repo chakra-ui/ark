@@ -407,7 +407,9 @@ describe('TreeView', () => {
     await user.click(row('node_modules'))
 
     await waitFor(() => expect(row('node_modules')).toHaveAttribute('aria-busy', 'true'))
+    await waitFor(() => expect(row('node_modules').querySelector('[class*="Loader"]')).toBeInTheDocument())
     expect(await screen.findByRole('row', { name: 'zag-js' }, { timeout: 5000 })).toBeVisible()
+    expect(row('node_modules').querySelector('[class*="Loader"]')).not.toBeInTheDocument()
     expect(row('node_modules')).toHaveAttribute('aria-expanded', 'true')
     expect(row('node_modules')).not.toHaveAttribute('aria-busy')
   })

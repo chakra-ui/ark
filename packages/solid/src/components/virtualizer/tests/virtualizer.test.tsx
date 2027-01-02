@@ -1,6 +1,6 @@
 import { ListVirtualizer, useListVirtualizer } from '@ark-ui/solid/virtualizer'
 import { render, screen } from '@solidjs/testing-library'
-import { For, createSignal } from 'solid-js'
+import { For, createSignal, untrack } from 'solid-js'
 import { Grid } from '../examples/grid.tsx'
 import { List } from '../examples/list.tsx'
 import { Window } from '../examples/window.tsx'
@@ -56,7 +56,7 @@ describe('Virtualizer', () => {
             <For each={virtualizer.getVirtualItems()} keyed={false}>
               {(item) => {
                 const label = () => items()[item().index]
-                if (label() === undefined) errors.push(item().index)
+                if (untrack(label) === undefined) errors.push(untrack(item).index)
                 return <ListVirtualizer.Item item={item()}>{label()}</ListVirtualizer.Item>
               }}
             </For>

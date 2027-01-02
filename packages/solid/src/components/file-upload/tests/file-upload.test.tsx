@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { FileUpload } from '@ark-ui/solid/file-upload'
 import { createSignal, flush } from 'solid-js'
+import { ErrorHandling } from '../examples/error-handling.tsx'
 import { FileUploadWithField } from './basic.tsx'
 
 describe('File Upload / Field', () => {
@@ -94,5 +95,37 @@ describe('File Upload / ItemPreviewImage', () => {
 
     unmount()
     expect(URL.revokeObjectURL).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('File Upload / Error handling', () => {
+  it('should list accepted files', async () => {
+    const { container } = render(() => <ErrorHandling />)
+    expect(screen.getByText('No files uploaded yet')).toBeInTheDocument()
+
+    const input = container.querySelector<HTMLInputElement>('input[type=file]')
+    await user.upload(input!, new File(['a'.repeat(2048)], 'report.pdf', { type: 'application/pdf' }))
+
+    expect(await screen.findByText('report.pdf')).toBeInTheDocument()
+    expect(screen.queryByText('No files uploaded yet')).not.toBeInTheDocument()
+  })
+})
+
+describe('File Upload / ItemPreview', () => {
+  it('should update when its type changes', () => {
+    const [type, setType] = createSignal('image/*')
+    render(() => (
+      <FileUpload.Root>
+        <FileUpload.ItemGroup>
+          <FileUpload.Item file={new File([''], 'report.pdf', { type: 'application/pdf' })}>
+            <FileUpload.ItemPreview type={type()}>PDF</FileUpload.ItemPreview>
+          </FileUpload.Item>
+        </FileUpload.ItemGroup>
+      </FileUpload.Root>
+    ))
+    expect(screen.queryByText('PDF')).not.toBeInTheDocument()
+    setType('application/pdf')
+    flush()
+    expect(screen.getByText('PDF')).toBeInTheDocument()
   })
 })

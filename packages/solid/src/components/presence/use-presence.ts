@@ -1,6 +1,6 @@
 import * as presence from '@zag-js/presence'
 import { normalizeProps, useMachine } from '@zag-js/solid'
-import { createEffect, createMemo, createSignal } from 'solid-js'
+import { createEffect, createMemo, createSignal, untrack } from 'solid-js'
 import type { MaybeAccessor, Optional } from '../../types.ts'
 import { type RenderStrategyProps, splitRenderStrategyProps } from '../../utils/render-strategy.ts'
 import { runIfFn } from '../../utils/run-if-fn.ts'
@@ -15,7 +15,7 @@ export interface UsePresenceProps extends Optional<presence.Props, 'present'>, R
 export interface UsePresenceReturn extends ReturnType<typeof usePresence> {}
 
 export const usePresence = (props: MaybeAccessor<UsePresenceProps>) => {
-  const [renderStrategyProps, localProps] = splitRenderStrategyProps(runIfFn(props))
+  const [renderStrategyProps, localProps] = splitRenderStrategyProps(untrack(() => runIfFn(props)))
   const [wasEverPresent, setWasEverPresent] = createSignal(false)
 
   const service = useMachine(presence.machine, props)

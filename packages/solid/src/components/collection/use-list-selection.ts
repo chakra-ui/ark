@@ -1,5 +1,5 @@
 import { Selection, type SelectionMode } from '@zag-js/collection'
-import { createEffect, createMemo, createSignal } from 'solid-js'
+import { createEffect, createMemo, createSignal, untrack } from 'solid-js'
 import { splitProps } from '../../utils/split-props.ts'
 import type { MaybeAccessor } from '../../types.ts'
 import type { CollectionItem, ListCollection } from './list-collection.ts'
@@ -54,7 +54,7 @@ export function useListSelection<T extends CollectionItem>(
     return createSelection(localProps.initialSelectedValues ?? [])
   }
 
-  const [selection, setSelection] = createSignal(init())
+  const [selection, setSelection] = createSignal(untrack(init))
 
   const watchDeps = () => {
     const [{ collection, resetOnCollectionChange }] = splittedProps()

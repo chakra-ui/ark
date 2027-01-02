@@ -1,4 +1,6 @@
+import { Toc } from '@ark-ui/solid/toc'
 import { render, screen } from '@solidjs/testing-library'
+import { createSignal, flush } from 'solid-js'
 import { describe, it, expect } from 'vitest'
 import { ComponentUnderTest } from './basic.tsx'
 
@@ -55,5 +57,18 @@ describe('Toc', () => {
     expect(headings[2]).toHaveTextContent('Installation')
     expect(headings[3]).toHaveTextContent('Usage')
     expect(headings[4]).toHaveTextContent('Conclusion')
+  })
+
+  it('should update the nav attributes', () => {
+    const [expanded, setExpanded] = createSignal(false)
+    render(() => (
+      <Toc.Root items={[]}>
+        <Toc.Nav data-expanded={expanded() ? '' : undefined} />
+      </Toc.Root>
+    ))
+    expect(screen.getByRole('navigation')).not.toHaveAttribute('data-expanded')
+    setExpanded(true)
+    flush()
+    expect(screen.getByRole('navigation')).toHaveAttribute('data-expanded')
   })
 })

@@ -1,5 +1,5 @@
 import type { ComponentProps } from '@solidjs/web'
-import { For, Show } from 'solid-js'
+import { For, Show, untrack } from 'solid-js'
 import type { Assign } from '../../types.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
 import { ark } from '../factory.tsx'
@@ -10,7 +10,7 @@ export interface HighlightFuzzyBaseProps extends UseHighlightFuzzyProps {}
 export interface HighlightFuzzyProps extends Assign<ComponentProps<'mark'>, HighlightFuzzyBaseProps> {}
 
 export const HighlightFuzzy = (props: HighlightFuzzyProps) => {
-  if (typeof props.text !== 'string') {
+  if (typeof untrack(() => props.text) !== 'string') {
     throw new Error('[ark-ui/highlight] text must be a string')
   }
 

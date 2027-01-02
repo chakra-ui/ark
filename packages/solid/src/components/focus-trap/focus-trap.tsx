@@ -1,5 +1,5 @@
 import { type FocusTrapOptions, trapFocus } from '@zag-js/dom-query/focus-trap'
-import { createEffect } from 'solid-js'
+import { createEffect, untrack } from 'solid-js'
 import type { Assign } from '../../types.ts'
 import { composeRefs } from '../../utils/compose-refs.ts'
 import { createSplitProps } from '../../utils/create-split-props.ts'
@@ -44,7 +44,8 @@ export const FocusTrap = (props: FocusTrapProps) => {
     (disabled) => {
       if (!localNode || disabled) return
       const autoFocusNode = localNode.querySelector<HTMLElement>('[autofocus], [data-autofocus]')
-      return trapFocus(localNode, { ...trapProps, initialFocus: trapProps.initialFocus || autoFocusNode || undefined })
+      const options = untrack(() => ({ ...trapProps }))
+      return trapFocus(localNode, { ...options, initialFocus: options.initialFocus || autoFocusNode || undefined })
     },
   )
 

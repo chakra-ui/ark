@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js'
+import { createSignal, untrack } from 'solid-js'
 import { NumberFlow, type UseNumberFlowProps, useNumberFlow } from '../index.tsx'
 
 export const Controlled = () => {
@@ -15,7 +15,7 @@ export const Controlled = () => {
 }
 
 export const Provider = (props: UseNumberFlowProps) => {
-  const [value, setValue] = createSignal(props.value)
+  const [value, setValue] = createSignal(untrack(() => props.value))
   const numberFlow = useNumberFlow(() => ({ ...props, value: value() }))
   return (
     <>

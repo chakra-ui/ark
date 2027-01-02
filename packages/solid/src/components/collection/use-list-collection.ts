@@ -1,4 +1,4 @@
-import { createMemo, createSignal } from 'solid-js'
+import { createMemo, createSignal, untrack } from 'solid-js'
 import { splitProps } from '../../utils/split-props.ts'
 import type { MaybeAccessor } from '../../types.ts'
 import { type CollectionOptions, type ListCollection, createListCollection } from './list-collection.ts'
@@ -30,7 +30,7 @@ export function useListCollection<T>(props: MaybeAccessor<UseListCollectionProps
     return localProps.initialItems
   }
 
-  const [items, setItemsImpl] = createSignal<T[] | readonly T[]>(init())
+  const [items, setItemsImpl] = createSignal<T[] | readonly T[]>(untrack(init))
   const [filterText, setFilterText] = createSignal('')
 
   const setItems = (newItems: T[] | readonly T[]) => {

@@ -1,6 +1,6 @@
 import { TreeView, createTreeCollection, useTreeView } from '@ark-ui/solid/tree-view'
 import { ChevronRightIcon, FileIcon, FolderIcon, FolderOpenIcon } from 'lucide-solid'
-import { For } from 'solid-js'
+import { For, Show } from 'solid-js'
 import styles from 'styles/tree-view.module.css'
 
 export const RootProvider = () => {
@@ -20,8 +20,20 @@ const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
   return (
     <TreeView.NodeProvider node={props.node} indexPath={props.indexPath}>
       <TreeView.NodeContext>
-        {(nodeState) =>
-          nodeState().isBranch ? (
+        {(nodeState) => (
+          <Show
+            when={nodeState().isBranch}
+            fallback={
+              <TreeView.Node class={styles.Node}>
+                <TreeView.Cell class={styles.Cell}>
+                  <TreeView.NodeText class={styles.NodeText}>
+                    <FileIcon />
+                    {props.node.name}
+                  </TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
+            }
+          >
             <TreeView.NodeGroup class={styles.NodeGroup}>
               <TreeView.Node class={styles.Node}>
                 <TreeView.Cell class={styles.Cell}>
@@ -43,17 +55,8 @@ const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
                 </For>
               </TreeView.NodeGroupContent>
             </TreeView.NodeGroup>
-          ) : (
-            <TreeView.Node class={styles.Node}>
-              <TreeView.Cell class={styles.Cell}>
-                <TreeView.NodeText class={styles.NodeText}>
-                  <FileIcon />
-                  {props.node.name}
-                </TreeView.NodeText>
-              </TreeView.Cell>
-            </TreeView.Node>
-          )
-        }
+          </Show>
+        )}
       </TreeView.NodeContext>
     </TreeView.NodeProvider>
   )

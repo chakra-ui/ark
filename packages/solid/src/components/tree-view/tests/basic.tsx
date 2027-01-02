@@ -1,6 +1,6 @@
 import { TreeView, createTreeCollection } from '@ark-ui/solid/tree-view'
 import { ChevronRightIcon, FileIcon, FolderIcon, FolderOpenIcon } from 'lucide-solid'
-import { For } from 'solid-js'
+import { For, Show } from 'solid-js'
 
 interface Node {
   id: string
@@ -52,8 +52,20 @@ const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
   return (
     <TreeView.NodeProvider node={props.node} indexPath={props.indexPath}>
       <TreeView.NodeContext>
-        {(nodeState) =>
-          nodeState().isBranch ? (
+        {(nodeState) => (
+          <Show
+            when={nodeState().isBranch}
+            fallback={
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <TreeView.NodeText>
+                    <FileIcon />
+                    {props.node.name}
+                  </TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
+            }
+          >
             <TreeView.NodeGroup>
               <TreeView.Node>
                 <TreeView.Cell>
@@ -75,17 +87,8 @@ const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
                 </For>
               </TreeView.NodeGroupContent>
             </TreeView.NodeGroup>
-          ) : (
-            <TreeView.Node>
-              <TreeView.Cell>
-                <TreeView.NodeText>
-                  <FileIcon />
-                  {props.node.name}
-                </TreeView.NodeText>
-              </TreeView.Cell>
-            </TreeView.Node>
-          )
-        }
+          </Show>
+        )}
       </TreeView.NodeContext>
     </TreeView.NodeProvider>
   )

@@ -9,7 +9,7 @@ import {
 } from '@ark-ui/solid/hotkeys'
 import { useFilter } from '@ark-ui/solid/locale'
 import { CornerDownLeftIcon, SearchIcon } from 'lucide-solid'
-import { For, Show, createEffect, createSignal } from 'solid-js'
+import { For, Show, createEffect, createSignal, untrack } from 'solid-js'
 import { Portal } from '@solidjs/web'
 import button from 'styles/button.module.css'
 import styles from 'styles/command-palette.module.css'
@@ -56,7 +56,7 @@ export const CommandPalette = () => {
   const { contains } = useFilter({ sensitivity: 'base' })
 
   const { collection, filter, set } = useListCollection({
-    initialItems: commands(),
+    initialItems: untrack(commands),
     itemToString: (item) => item.label ?? item.id,
     itemToValue: (item) => item.id,
     groupBy: (item) => item.category ?? 'Other',

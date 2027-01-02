@@ -1,5 +1,5 @@
 import { mergeProps } from '@zag-js/solid'
-import { Show, createEffect, createSignal } from 'solid-js'
+import { Show, createEffect, createSignal, untrack } from 'solid-js'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useFileUploadContext } from './use-file-upload-context.ts'
 import { useFileUploadItemPropsContext } from './use-file-upload-item-props-context.ts'
@@ -14,7 +14,7 @@ export const FileUploadItemPreviewImage = (props: FileUploadItemPreviewImageProp
 
   createEffect(
     () => itemProps().file,
-    (file) => fileUpload().createFileUrl(file, (url) => setUrl(url)),
+    (file) => untrack(fileUpload).createFileUrl(file, (url) => setUrl(url)),
   )
 
   const mergedProps = mergeProps(() => fileUpload().getItemPreviewImageProps({ ...itemProps(), url: url() }), props)
