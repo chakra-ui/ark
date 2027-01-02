@@ -456,6 +456,8 @@ in the layer order so they override the defaults:
 @layer ark-ui, reset, base, tokens, recipes, utilities;
 ```
 
+Once `ark-ui` is first, you can remove any `!important` you added to override `display`.
+
 Components also work within an existing shadow root; include your styles in that root.
 
 A part can live outside its root, e.g. an overlay moved to the end of `<body>`, by pointing `for` at the root's `id`.
